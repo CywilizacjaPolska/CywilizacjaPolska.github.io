@@ -28,27 +28,73 @@ jobs:
           video_id = ""
           title = ""
 
+          def extract_json_object(text, marker):
+              idx = text.find(marker)
+              if idx == -1:
+                  return None
+              brace_start = text.find("{", idx)
+              if brace_start == -1:
+                  return None
+              depth = 0
+              in_string = False
+              escape = False
+              for i in range(brace_start, len(text)):
+                  ch = text[i]
+                  if in_string:
+                      if escape:
+                          escape = False
+                      elif ch == "\\":
+                          escape = True
+                      elif ch == "\"":
+                          in_string = False
+                  else:
+                      if ch == "\"":
+                          in_string = True
+                      elif ch == "{":
+                          depth += 1
+                      elif ch == "}":
+                          depth -= 1
+                          if depth == 0:
+                              try:
+                                  return json.loads(text[brace_start:i + 1])
+                              except Exception:
+                                  return None
+              return None
+
           try:
               req = urllib.request.Request(
                   url,
                   headers={
                       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                      "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.8"
+                      "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.8",
+                      "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+417;"
                   }
               )
               with urllib.request.urlopen(req, timeout=15) as response:
                   html = response.read().decode("utf-8", errors="ignore")
 
-              # Sprawdzenie w kodzie strony, czy transmisja jest aktywna teraz (nie zaplanowana na przyszłość)
-              if "\"isLive\":true" in html or "\"isLiveNow\":true" in html:
-                  vid_match = re.search(r"\"videoId\":\"([a-zA-Z0-9_-]{11})\"", html)
-                  if vid_match:
+              player_data = extract_json_object(html, "ytInitialPlayerResponse")
+              if isinstance(player_data, dict):
+                  details = player_data.get("videoDetails") or {}
+                  micro = ((player_data.get("microformat") or {}).get("playerMicroformatRenderer") or {})
+                  live_details = micro.get("liveBroadcastDetails") or {}
+
+                  vid_candidate = details.get("videoId") or ""
+                  title_candidate = details.get("title") or ""
+                  flag_is_live = bool(details.get("isLive") is True or live_details.get("isLiveNow") is True)
+                  flag_is_upcoming = bool(details.get("isUpcoming") is True)
+
+                  # Upewnij się, że to faktycznie aktywny stream tego kanału, a nie zapowiedź lub VOD
+                  if vid_candidate and flag_is_live and not flag_is_upcoming:
                       is_live = True
-                      video_id = vid_match.group(1)
-                      
-                      title_match = re.search(r"<meta property=\"og:title\" content=\"([^\"]+)\"", html)
-                      if title_match:
-                          title = title_match.group(1)
+                      video_id = vid_candidate
+                      title = title_candidate
+
+              if not title and is_live:
+                  title_match = re.search(r"<meta property=\"og:title\" content=\"([^\"]+)\"", html)
+                  if title_match:
+                      raw_title = title_match.group(1)
+                      title = re.sub(r"\s*-\s*YouTube$", "", raw_title).strip()
 
           except Exception as e:
               print(f"Błąd pobierania strony YouTube: {e}")

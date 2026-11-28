@@ -483,7 +483,7 @@
 
     async function updateYouTubeLive() {
       try {
-        const res = await fetch('./youtube_live.json?t=' + Date.now());
+        const res = await fetch('./youtube_live.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error();
 
         const data = await res.json();
@@ -501,10 +501,13 @@
           if (ytDot) ytDot.style.display = "inline-block";
           if (badgeText) badgeText.textContent = data.title ? `Transmisja: ${data.title}` : "Transmisja na żywo";
 
-          if (frameContainer && !frameContainer.querySelector('iframe')) {
+          const expectedSrc = `https://www.youtube.com/embed/${data.video_id}`;
+          const existingIframe = frameContainer ? frameContainer.querySelector('iframe') : null;
+
+          if (frameContainer && (!existingIframe || existingIframe.getAttribute('src') !== expectedSrc)) {
             frameContainer.innerHTML = `
               <iframe
-                src="https://www.youtube.com/embed/${data.video_id}"
+                src="${expectedSrc}"
                 title="YouTube Live"
                 frameborder="0"
                 loading="lazy"
@@ -549,7 +552,7 @@
 
     async function updateAllHomeStatuses() {
       try {
-        const res = await fetch('./status.json?t=' + Date.now());
+        const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error();
 
         const data = await res.json();
