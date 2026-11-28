@@ -35,32 +35,60 @@
       grid-template-columns: minmax(0, 1fr) 380px;
     }
     .yt-live-chat-wrap {
-  display: none;
-  min-height: 460px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0b0f17;
-}
-.yt-live-stage.has-chat .yt-live-chat-wrap {
-  display: block;
-}
-.yt-live-chat-wrap iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 460px;
-  border: 0;
-  display: block;
-  filter: invert(1) hue-rotate(180deg) brightness(1.55) contrast(0.85) saturate(1.1);
-}
+      display: none;
+      flex-direction: column;
+      min-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 160, 23, 0.22);
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 22, 0.98));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .yt-live-stage.has-chat .yt-live-chat-wrap {
+      display: flex;
+    }
+    .yt-live-chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .yt-live-chat-header a {
+      color: var(--gold, #d4a017);
+      text-decoration: none;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .yt-live-chat-header a:hover {
+      text-decoration: underline;
+    }
+    .yt-live-chat-frame {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 410px;
+      background: #0b0f17;
+    }
+    .yt-live-chat-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: invert(1) hue-rotate(180deg) brightness(1.22) contrast(0.95);
+    }
     @media (max-width: 980px) {
       .yt-live-stage.has-chat {
         grid-template-columns: minmax(0, 1fr);
       }
-      .yt-live-chat-wrap {
-        min-height: 380px;
-      }
-      .yt-live-chat-wrap iframe {
+      .yt-live-chat-wrap,
+      .yt-live-chat-frame {
         min-height: 380px;
       }
     }
@@ -575,16 +603,37 @@
 
           const embedDomain = window.location.hostname || 'cywilizacjapolska.github.io';
           const expectedChatSrc = `https://www.youtube.com/live_chat?v=${encodeURIComponent(data.video_id)}&embed_domain=${encodeURIComponent(embedDomain)}`;
-          const existingChatIframe = chatContainer ? chatContainer.querySelector('iframe') : null;
+          const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(data.video_id)}`;
 
-          if (chatContainer && (!existingChatIframe || existingChatIframe.getAttribute('src') !== expectedChatSrc)) {
-            chatContainer.innerHTML = `
-              <iframe
-                src="${expectedChatSrc}"
-                title="Czat transmisji na żywo YouTube"
-                referrerpolicy="origin">
-              </iframe>
-            `;
+          if (chatContainer) {
+            let headerEl = chatContainer.querySelector('.yt-live-chat-header');
+            let chatFrameWrap = chatContainer.querySelector('.yt-live-chat-frame');
+
+            if (!headerEl || !chatFrameWrap) {
+              chatContainer.innerHTML = `
+                <div class="yt-live-chat-header">
+                  <span>Czat na żywo</span>
+                  <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Otwórz na YouTube ↗</a>
+                </div>
+                <div class="yt-live-chat-frame"></div>
+              `;
+              headerEl = chatContainer.querySelector('.yt-live-chat-header');
+              chatFrameWrap = chatContainer.querySelector('.yt-live-chat-frame');
+            } else {
+              const extLink = headerEl.querySelector('a');
+              if (extLink) extLink.setAttribute('href', watchUrl);
+            }
+
+            const existingChatIframe = chatFrameWrap ? chatFrameWrap.querySelector('iframe') : null;
+            if (chatFrameWrap && (!existingChatIframe || existingChatIframe.getAttribute('src') !== expectedChatSrc)) {
+              chatFrameWrap.innerHTML = `
+                <iframe
+                  src="${expectedChatSrc}"
+                  title="Czat transmisji na żywo YouTube"
+                  referrerpolicy="origin">
+                </iframe>
+              `;
+            }
           }
         } else {
           if (stageEl) stageEl.classList.remove('has-chat');
