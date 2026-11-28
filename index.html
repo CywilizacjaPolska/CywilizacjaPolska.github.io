@@ -24,6 +24,46 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css?v=1.3.5" />
+  <style>
+    .yt-live-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+    .yt-live-stage.has-chat {
+      grid-template-columns: minmax(0, 1fr) 380px;
+    }
+    .yt-live-chat-wrap {
+      display: none;
+      min-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 14, 22, 0.92);
+    }
+    .yt-live-stage.has-chat .yt-live-chat-wrap {
+      display: block;
+    }
+    .yt-live-chat-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      border: 0;
+      display: block;
+    }
+    @media (max-width: 980px) {
+      .yt-live-stage.has-chat {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .yt-live-chat-wrap {
+        min-height: 380px;
+      }
+      .yt-live-chat-wrap iframe {
+        min-height: 380px;
+      }
+    }
+  </style>
 </head>
 <body class="cywilizacja-world-site">
 
@@ -310,7 +350,10 @@
             <span id="yt-badge-text">Sprawdzanie statusu streamu...</span>
           </div>
 
-          <div class="yt-live-frame-wrap" id="youtube-frame-container"></div>
+          <div class="yt-live-stage" id="yt-live-stage">
+            <div class="yt-live-frame-wrap" id="youtube-frame-container"></div>
+            <div class="yt-live-chat-wrap" id="youtube-chat-container"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -493,7 +536,9 @@
         if (!res.ok) throw new Error();
 
         const data = await res.json();
+        const stageEl = document.getElementById('yt-live-stage');
         const frameContainer = document.getElementById('youtube-frame-container');
+        const chatContainer = document.getElementById('youtube-chat-container');
         const badgeText = document.getElementById('yt-badge-text');
         const ytDot = document.getElementById('yt-dot');
         const ytBadgeContainer = document.getElementById('yt-badge-container');
@@ -507,6 +552,8 @@
           }
           if (ytDot) ytDot.style.display = "inline-block";
           if (badgeText) badgeText.textContent = cleanTitle ? `Transmisja: ${cleanTitle}` : "Transmisja na żywo";
+
+          if (stageEl) stageEl.classList.add('has-chat');
 
           const expectedSrc = `https://www.youtube.com/embed/${data.video_id}`;
           const existingIframe = frameContainer ? frameContainer.querySelector('iframe') : null;
@@ -524,7 +571,24 @@
               </iframe>
             `;
           }
+
+          const embedDomain = window.location.hostname || 'cywilizacjapolska.github.io';
+          const expectedChatSrc = `https://www.youtube.com/live_chat?v=${encodeURIComponent(data.video_id)}&embed_domain=${encodeURIComponent(embedDomain)}`;
+          const existingChatIframe = chatContainer ? chatContainer.querySelector('iframe') : null;
+
+          if (chatContainer && (!existingChatIframe || existingChatIframe.getAttribute('src') !== expectedChatSrc)) {
+            chatContainer.innerHTML = `
+              <iframe
+                src="${expectedChatSrc}"
+                title="Czat transmisji na żywo YouTube"
+                referrerpolicy="origin">
+              </iframe>
+            `;
+          }
         } else {
+          if (stageEl) stageEl.classList.remove('has-chat');
+          if (chatContainer) chatContainer.innerHTML = "";
+
           if (ytBadgeContainer) {
             ytBadgeContainer.style.background = "rgba(212, 160, 23, 0.1)";
             ytBadgeContainer.style.borderColor = "rgba(212, 160, 23, 0.3)";
