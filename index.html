@@ -481,6 +481,12 @@
       });
     }
 
+    function decodeHtmlEntities(str) {
+      if (typeof str !== 'string' || !str) return '';
+      const doc = new DOMParser().parseFromString(str, 'text/html');
+      return doc.documentElement.textContent || str;
+    }
+
     async function updateYouTubeLive() {
       try {
         const res = await fetch('./youtube_live.json?t=' + Date.now(), { cache: 'no-store' });
@@ -493,13 +499,14 @@
         const ytBadgeContainer = document.getElementById('yt-badge-container');
 
         if (data.is_live && data.video_id) {
+          const cleanTitle = decodeHtmlEntities(data.title);
           if (ytBadgeContainer) {
             ytBadgeContainer.style.background = "rgba(239, 68, 68, 0.15)";
             ytBadgeContainer.style.borderColor = "rgba(239, 68, 68, 0.35)";
             ytBadgeContainer.style.color = "#ef4444";
           }
           if (ytDot) ytDot.style.display = "inline-block";
-          if (badgeText) badgeText.textContent = data.title ? `Transmisja: ${data.title}` : "Transmisja na żywo";
+          if (badgeText) badgeText.textContent = cleanTitle ? `Transmisja: ${cleanTitle}` : "Transmisja na żywo";
 
           const expectedSrc = `https://www.youtube.com/embed/${data.video_id}`;
           const existingIframe = frameContainer ? frameContainer.querySelector('iframe') : null;
