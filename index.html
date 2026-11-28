@@ -35,23 +35,24 @@
       grid-template-columns: minmax(0, 1fr) 380px;
     }
     .yt-live-chat-wrap {
-      display: none;
-      min-height: 460px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(10, 14, 22, 0.92);
-    }
-    .yt-live-stage.has-chat .yt-live-chat-wrap {
-      display: block;
-    }
-    .yt-live-chat-wrap iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 460px;
-      border: 0;
-      display: block;
-    }
+  display: none;
+  min-height: 460px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b0f17;
+}
+.yt-live-stage.has-chat .yt-live-chat-wrap {
+  display: block;
+}
+.yt-live-chat-wrap iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  border: 0;
+  display: block;
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.96);
+}
     @media (max-width: 980px) {
       .yt-live-stage.has-chat {
         grid-template-columns: minmax(0, 1fr);
