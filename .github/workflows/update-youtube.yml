@@ -1,8 +1,8 @@
-name: Sprawdź status Live YouTube (bez API)
+name: Sprawdź status Live YouTube
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/20 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,47 +14,45 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Zainstaluj yt-dlp
-        run: python3 -m pip install -U yt-dlp
-
-      - name: Sprawdź stronę /live kanału YouTube
+      - name: Sprawdź aktywny live przez YouTube Data API
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           python3 -c '
-          import subprocess
-          import json
+          import os, json, urllib.request, urllib.parse
 
-          url = "https://www.youtube.com/@EJ2137XXD/live"
+          api_key = os.environ.get("YT_API_KEY", "").strip()
+          channel_id = "UCRKaPKrCc3IQQVcy_jq95HA"
 
           is_live = False
           video_id = ""
           title = ""
 
-          try:
-              proc = subprocess.run(
-                  [
-                      "yt-dlp",
-                      "--dump-single-json",
-                      "--no-warnings",
-                      "--skip-download",
-                      "--playlist-items", "1",
-                      url
-                  ],
-                  capture_output=True,
-                  text=True,
-                  timeout=30
-              )
+          if not api_key:
+              print("Brak sekretu YT_API_KEY w repozytorium.")
+          else:
+              params = urllib.parse.urlencode({
+                  "part": "snippet",
+                  "channelId": channel_id,
+                  "eventType": "live",
+                  "type": "video",
+                  "maxResults": "1",
+                  "key": api_key
+              })
+              url = f"https://www.googleapis.com/youtube/v3/search?{params}"
 
-              if proc.returncode == 0 and proc.stdout.strip():
-                  data = json.loads(proc.stdout)
-                  if data.get("is_live") is True and data.get("id"):
-                      is_live = True
-                      video_id = data.get("id", "")
-                      title = data.get("title", "")
-              else:
-                  print("Brak aktywnej transmisji lub komunikat yt-dlp:", proc.stderr.strip())
-
-          except Exception as e:
-              print(f"Błąd sprawdzania YouTube Live: {e}")
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  items = data.get("items") or []
+                  if items:
+                      item = items[0]
+                      video_id = ((item.get("id") or {}).get("videoId")) or ""
+                      title = ((item.get("snippet") or {}).get("title")) or ""
+                      if video_id:
+                          is_live = True
+              except Exception as e:
+                  print(f"Błąd YouTube Data API: {e}")
 
           output = {
               "is_live": is_live,
