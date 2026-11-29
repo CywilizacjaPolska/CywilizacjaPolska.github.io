@@ -21,7 +21,7 @@
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 30,
-      "Microsoft Visual Studio": 37
+      "Microsoft Visual Studio": 38
     },
     "game_icons": {
       "Mount & Blade II with Medal": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg",
@@ -30,7 +30,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-11-29T21:18:56.893879+00:00",
+        "timestamp": "2026-11-29T22:18:42.006601+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -38,28 +38,28 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-11-29T19:17:33.775807+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-11-29T16:21:33.692532+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-11-29T15:27:50.105543+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-11-29T05:19:32.101098+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -139,7 +139,7 @@
       "Tom Clancy's Ghost Recon: Wildlands": 37,
       "Mark of the Deep  ": 1,
       "The Elder Scrolls Online": 7,
-      "RuneScape: Dragonwilds": 1
+      "RuneScape: Dragonwilds": 2
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -153,7 +153,7 @@
     "activity_log": [
       {
         "game": "RuneScape: Dragonwilds",
-        "timestamp": "2026-11-29T21:18:56.893879+00:00",
+        "timestamp": "2026-11-29T22:18:42.006601+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1374490/f58347a40fdb989309b2b738c1176f67447aec11/capsule_231x87.jpg?t=1794565381"
@@ -161,7 +161,7 @@
       {
         "game": "The Elder Scrolls Online",
         "timestamp": "2026-11-29T18:14:00.745134+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/6fab2d1598b64e2b39ce9b5693e2fb96182af88f/capsule_231x87.jpg?t=1792607369"
       },
