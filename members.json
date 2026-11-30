@@ -140,7 +140,7 @@
       "Mark of the Deep  ": 1,
       "The Elder Scrolls Online": 7,
       "RuneScape: Dragonwilds": 2,
-      "Kenshi": 1
+      "Kenshi": 2
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -155,7 +155,7 @@
     "activity_log": [
       {
         "game": "Kenshi",
-        "timestamp": "2026-11-30T22:37:03.285054+00:00",
+        "timestamp": "2026-11-30T23:40:06.486575+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333"
@@ -296,7 +296,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 132,
+    "joined_days": 133,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -387,7 +387,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-11-26T22:50:40.158643+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -408,14 +408,14 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-11-23T22:46:33.833902+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       }
     ],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 132,
+    "joined_days": 133,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -457,7 +457,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-11-30T16:04:04.329006+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
       },
