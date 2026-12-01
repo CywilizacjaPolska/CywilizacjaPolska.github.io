@@ -21,7 +21,7 @@
       padding: 8rem 0 4rem;
       text-align: center;
       background:
-        linear-gradient(180deg, rgba(11, 15, 23, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%),
+        linear-gradient(180deg, rgba(11, 15, 23, 0.85) 0%, rgba(11, 15, 23, 0.96) 100%),
         url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       border-bottom: 1px solid rgba(212, 160, 23, 0.2);
     }
@@ -73,6 +73,7 @@
 
     .servers-screen-section {
       padding: 3.5rem 0 6rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212, 160, 23, 0.12) 0%, rgba(212, 160, 23, 0.02) 40%, transparent 72%);
     }
     .screen-servers-grid {
       display: grid;
@@ -80,17 +81,44 @@
       gap: 1.5rem;
       align-items: stretch;
     }
+
     .screen-server-card {
-      background: linear-gradient(180deg, rgba(16, 22, 34, 0.96) 0%, rgba(10, 14, 22, 0.99) 100%);
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 22, 34, 0.96) 0%, rgba(9, 13, 21, 0.99) 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
       cursor: pointer;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+    .screen-server-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, rgba(11, 15, 23, 0.78) 0%, rgba(11, 15, 23, 0.95) 68%, rgba(9, 13, 21, 0.99) 100%),
+        var(--cp-bg);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.42;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    .screen-server-card:hover::before {
+      opacity: 0.58;
+      transform: scale(1.03);
+    }
+    .screen-server-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
     .screen-server-card.is-hidden {
       display: none;
     }
@@ -98,17 +126,28 @@
       transform: translateY(-4px);
     }
 
+    .screen-server-card.card-valheim {
+      border-color: rgba(56, 176, 120, 0.45);
+    }
     .screen-server-card.card-valheim:hover {
-      border-color: rgba(56, 176, 120, 0.72);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(56, 176, 120, 0.18);
+      border-color: #4ade80;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 22px rgba(56, 176, 120, 0.22);
+    }
+
+    .screen-server-card.card-conan {
+      border-color: rgba(217, 119, 36, 0.48);
     }
     .screen-server-card.card-conan:hover {
-      border-color: rgba(217, 119, 36, 0.75);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(217, 119, 36, 0.18);
+      border-color: #f59e0b;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 22px rgba(217, 119, 36, 0.24);
+    }
+
+    .screen-server-card.card-enshrouded {
+      border-color: rgba(77, 163, 255, 0.45);
     }
     .screen-server-card.card-enshrouded:hover {
-      border-color: rgba(77, 163, 255, 0.72);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(77, 163, 255, 0.18);
+      border-color: #60a5fa;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 22px rgba(77, 163, 255, 0.22);
     }
 
     .screen-badge {
@@ -121,21 +160,22 @@
       padding: 0.28rem 0.68rem;
       border-radius: 5px;
       margin-bottom: 1.35rem;
+      backdrop-filter: blur(6px);
     }
     .screen-badge.badge-valheim {
       color: #e2c26d;
-      background: rgba(88, 72, 24, 0.35);
-      border: 1px solid rgba(212, 160, 23, 0.35);
+      background: rgba(88, 72, 24, 0.45);
+      border: 1px solid rgba(212, 160, 23, 0.4);
     }
     .screen-badge.badge-conan {
       color: #f87171;
-      background: rgba(127, 29, 29, 0.35);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(127, 29, 29, 0.45);
+      border: 1px solid rgba(239, 68, 68, 0.4);
     }
     .screen-badge.badge-enshrouded {
       color: #60a5fa;
-      background: rgba(30, 58, 138, 0.4);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(30, 58, 138, 0.48);
+      border: 1px solid rgba(59, 130, 246, 0.4);
     }
 
     .screen-server-card h3 {
@@ -144,9 +184,10 @@
       color: #ffffff;
       margin: 0 0 0.85rem;
       line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
     .screen-server-desc {
-      color: #94a3b8;
+      color: #cbd5e1;
       font-size: 0.92rem;
       line-height: 1.55;
       margin: 0 0 1.45rem;
@@ -168,7 +209,7 @@
       gap: 0.65rem;
     }
     .screen-features li {
-      color: #cbd5e1;
+      color: #e2e8f0;
       font-size: 0.88rem;
       line-height: 1.45;
       display: flex;
@@ -183,8 +224,8 @@
     }
 
     .screen-ip-box {
-      background: rgba(6, 10, 18, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 10, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px;
       padding: 0.8rem 1rem;
       display: flex;
@@ -193,20 +234,20 @@
       gap: 0.75rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.9rem;
-      color: #e2e8f0;
+      color: #f8fafc;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
     .screen-server-card.card-valheim .screen-ip-box:hover {
-      border-color: rgba(56, 176, 120, 0.65);
-      background: rgba(12, 34, 24, 0.45);
+      border-color: rgba(56, 176, 120, 0.72);
+      background: rgba(12, 34, 24, 0.65);
     }
     .screen-server-card.card-conan .screen-ip-box:hover {
-      border-color: rgba(217, 119, 36, 0.7);
-      background: rgba(42, 20, 9, 0.48);
+      border-color: rgba(217, 119, 36, 0.75);
+      background: rgba(42, 20, 9, 0.68);
     }
     .screen-server-card.card-enshrouded .screen-ip-box:hover {
-      border-color: rgba(77, 163, 255, 0.65);
-      background: rgba(11, 25, 46, 0.48);
+      border-color: rgba(77, 163, 255, 0.72);
+      background: rgba(11, 25, 46, 0.68);
     }
 
     .screen-copy-btn {
@@ -339,7 +380,7 @@
     <section class="servers-screen-section container">
       <div class="screen-servers-grid" id="servers-grid">
 
-        <article class="screen-server-card card-valheim" data-category="survival combat" onclick="openServerPage('valheim.html', event)">
+        <article class="screen-server-card card-valheim" style="--cp-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');" data-category="survival combat" onclick="openServerPage('valheim.html', event)">
           <div>
             <span class="screen-badge badge-valheim">VALHEIM PVE</span>
             <h3>Valheim</h3>
@@ -360,7 +401,7 @@
           </div>
         </article>
 
-        <article class="screen-server-card card-conan" data-category="combat" onclick="openServerPage('conan.html', event)">
+        <article class="screen-server-card card-conan" style="--cp-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');" data-category="combat" onclick="openServerPage('conan.html', event)">
           <div>
             <span class="screen-badge badge-conan">CONAN EXILES</span>
             <h3>Conan Exiles</h3>
@@ -381,7 +422,7 @@
           </div>
         </article>
 
-        <article class="screen-server-card card-enshrouded" data-category="survival" onclick="openServerPage('enshrouded.html', event)">
+        <article class="screen-server-card card-enshrouded" style="--cp-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');" data-category="survival" onclick="openServerPage('enshrouded.html', event)">
           <div>
             <span class="screen-badge badge-enshrouded">ENSHROUDED PVE</span>
             <h3>Enshrouded</h3>
