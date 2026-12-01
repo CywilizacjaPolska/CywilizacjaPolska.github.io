@@ -25,6 +25,119 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css?v=2.1.0" />
   <style>
+    /* WSKAŹNIK TRANSMISJI LIVE W NAWIGACJI */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1 1 auto;
+    }
+
+    .nav-live-wrap {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .nav-live-caption {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      opacity: 0;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      pointer-events: none;
+    }
+
+    .nav-live-wrap.is-live .nav-live-caption {
+      opacity: 1;
+      color: #cbd5e1;
+    }
+
+    .nav-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.36rem 0.9rem;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(20, 26, 36, 0.85);
+      color: #94a3b8;
+    }
+
+    .nav-live-badge.is-offline:hover {
+      border-color: rgba(212, 160, 23, 0.35);
+      color: #cbd5e1;
+      background: rgba(28, 36, 48, 0.92);
+    }
+
+    .nav-live-badge.is-live {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.32), inset 0 0 10px rgba(239, 68, 68, 0.14);
+    }
+
+    .nav-live-badge.is-live:hover {
+      background: rgba(220, 38, 38, 0.32);
+      border-color: rgba(252, 165, 165, 0.8);
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.48);
+    }
+
+    .nav-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #64748b;
+      transition: all 0.25s ease;
+    }
+
+    .nav-live-badge.is-live .nav-live-dot {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444, 0 0 16px rgba(239, 68, 68, 0.85);
+      animation: navLivePulse 1.6s infinite;
+    }
+
+    @keyframes navLivePulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 0.78;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .main-nav:not(.active) .nav-live-wrap {
+        display: none;
+      }
+      .main-nav.active {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-live-wrap {
+        margin-left: 0;
+        margin-top: 0.5rem;
+        justify-content: flex-start;
+      }
+    }
+
     .yt-live-stage {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -237,6 +350,13 @@
           <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
         </div>
 
+        <div class="nav-live-wrap" id="nav-live-wrap">
+          <span class="nav-live-caption" id="nav-live-caption">TRANSMISJA</span>
+          <a href="#live" class="nav-live-badge is-offline" id="nav-live-badge" aria-label="Status transmisji na żywo">
+            <span class="nav-live-dot" id="nav-live-dot"></span>
+            <span class="nav-live-text" id="nav-live-text">BRAK TRANSMISJI</span>
+          </a>
+        </div>
       </nav>
     </div>
   </header>
@@ -786,6 +906,28 @@
       return doc.documentElement.textContent || str;
     }
 
+    function syncNavLiveIndicator(isLive, streamTitle = '') {
+      const navWrap = document.getElementById('nav-live-wrap');
+      const navBadge = document.getElementById('nav-live-badge');
+      const navText = document.getElementById('nav-live-text');
+
+      if (!navBadge || !navText) return;
+
+      if (isLive) {
+        if (navWrap) navWrap.classList.add('is-live');
+        navBadge.classList.remove('is-offline');
+        navBadge.classList.add('is-live');
+        navText.textContent = 'LIVE';
+        navBadge.title = streamTitle ? `Trwa transmisja: ${streamTitle}` : 'Trwa transmisja na żywo';
+      } else {
+        if (navWrap) navWrap.classList.remove('is-live');
+        navBadge.classList.remove('is-live');
+        navBadge.classList.add('is-offline');
+        navText.textContent = 'BRAK TRANSMISJI';
+        navBadge.title = 'Aktualnie brak aktywnej transmisji na żywo';
+      }
+    }
+
     async function updateYouTubeLive() {
       try {
         const res = await fetch('./youtube_live.json?t=' + Date.now(), { cache: 'no-store' });
@@ -801,6 +943,8 @@
 
         if (data.is_live && data.video_id) {
           const cleanTitle = decodeHtmlEntities(data.title);
+          syncNavLiveIndicator(true, cleanTitle);
+
           if (ytBadgeContainer) {
             ytBadgeContainer.style.background = "rgba(239, 68, 68, 0.15)";
             ytBadgeContainer.style.borderColor = "rgba(239, 68, 68, 0.35)";
@@ -851,6 +995,8 @@
             }
           }
         } else {
+          syncNavLiveIndicator(false);
+
           if (stageEl) stageEl.classList.remove('has-chat');
           if (chatContainer) chatContainer.innerHTML = "";
 
@@ -883,7 +1029,9 @@
             }
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        syncNavLiveIndicator(false);
+      }
     }
 
     async function updateAllHomeStatuses() {
