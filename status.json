@@ -4,8 +4,8 @@
     "players": "0/0"
   },
   "conan": {
-    "online": true,
-    "players": "0/10"
+    "online": false,
+    "players": "0/0"
   },
   "enshrouded": {
     "online": false,
