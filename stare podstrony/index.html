@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style1.css?v=1.4.0" />
+  <link rel="stylesheet" href="style.css?v=1.3.5" />
   <style>
     .yt-live-stage {
       display: grid;
@@ -114,7 +114,7 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
-
+        
         <!-- LEWA KOLUMNA: NAGŁÓWEK -->
         <div class="hero-content">
           <div class="hero-pill"><i data-lucide="flame"></i> POLSKA SPOŁECZNOŚĆ SURVIVAL</div>
@@ -156,7 +156,7 @@
           <!-- WIDGET DISCORDA (DWÓCH UŻYTKOWNIKÓW) -->
           <div class="discord-widget-slot" id="discord-widgets-container" style="background: transparent; border: none; padding: 0;">
             <div class="discord-banners-grid">
-
+              
               <!-- GÓRA: EJ-DŻEJ (ID: 879347951506440222) - ZŁOTA OBRAMÓWKA (.custom-card1) -->
               <div class="custom-card1 discord-custom-banner lanyard-user-box" data-user-id="879347951506440222">
                 <div class="dcb-avatar-wrap">
@@ -230,161 +230,97 @@
           </div>
         </div>
 
-        <div class="cp-servers-grid">
-
+        <div class="home-world-grid">
+          
           <!-- KARTA 1: VALHEIM -->
-          <article class="cp-server-card card-valheim" style="--cp-bg: url('img/valheim.jpg');">
-            <div class="cp-server-banner">
-              <span class="cp-server-badge badge-valheim" id="valheim-badge">PVE SURVIVAL</span>
-              <div class="cp-server-title-wrap">
-                <h3>VALHEIM</h3>
-                <p>Dziedzictwo Odyna w Twoich rękach.</p>
+          <article class="home-world-card card-valheim" style="--card-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');">
+            <div class="card-bg-layer"></div>
+            <div class="home-world-art">
+              <span class="home-world-top">
+                <span class="home-world-symbol"><i data-lucide="axe"></i></span>
+                <span class="tag">VALHEIM PVE</span>
+              </span>
+              <div class="home-world-identity">
+                <span class="home-world-number">ŚWIAT / 01</span>
+                <h3>Valheim</h3>
+                <span>Dziedzictwo Odyna w Twoich rękach.</span>
               </div>
             </div>
-            <div class="cp-divider"></div>
-            <div class="cp-server-body">
-              <div class="cp-server-top-meta">
-                <span class="cp-players-wrap">
-                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                  Gracze: <strong id="valheim-players">brak odczytu</strong>
-                </span>
-                <span id="valheim-status" class="status offline"><span class="dot"></span> Offline</span>
+            <div class="home-world-body">
+              <div class="home-world-tags"><span>Drakkary</span><span>Rytuały</span><span>Bossowie</span></div>
+              <div class="home-world-live">
+                <div><small>Dostępność</small><span id="valheim-status" class="status offline"><span class="dot"></span> Offline</span></div>
+                <div><small>Wersja gry</small><strong id="valheim-version">Deep North</strong></div>
               </div>
-              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28700')" title="Kliknij, aby skopiować IP">
-                <div>
-                  <small>Adres serwera</small>
-                  <strong>51.83.239.219:28700</strong>
-                </div>
-                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28700')">
-                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
-                </button>
+              <div class="server-ip-box" onclick="copyServerIP(this, '51.83.239.219:28700')" title="Kliknij, aby skopiować IP">
+                <span>51.83.239.219:28700</span>
+                <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
                 <span class="copy-tooltip">Skopiowano IP!</span>
               </div>
-              <div class="cp-server-actions">
-                <a class="cp-join-btn" href="steam://connect/51.83.239.219:28700">Wejdź do Valheim</a>
-                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-              </div>
-              <div>
-                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                <div class="cp-server-foot">
-                  <span>Wersja <strong id="valheim-version">Deep North</strong></span>
-                  <span id="valheim-meta-note">Serwer PVE</span>
-                </div>
-                <details class="cp-server-details">
-                <summary>O rozgrywce</summary>
-                  <div class="cp-gameplay-tags">
-                    <span class="cp-gameplay-tag">Drakkary</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Rytuały</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Bossowie</span>
-                  </div>
-                </details>
-              </div>
+              <a class="home-world-cta" href="steam://connect/51.83.239.219:28700">Wejdź do Valheim <span>→</span></a>
+              <small class="home-world-checked">Serwer PVE</small>
             </div>
           </article>
 
           <!-- KARTA 2: CONAN EXILES -->
-          <article class="cp-server-card card-conan" style="--cp-bg: url('img/conan.jpg');">
-            <div class="cp-server-banner">
-              <span class="cp-server-badge badge-conan" id="conan-badge">PVP / PVE</span>
-              <div class="cp-server-title-wrap">
-                <h3>CONAN EXILES</h3>
-                <p>Zostaw ślad na wygnaniu.</p>
+          <article class="home-world-card card-conan" style="--card-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');">
+            <div class="card-bg-layer"></div>
+            <div class="home-world-art">
+              <span class="home-world-top">
+                <span class="home-world-symbol"><i data-lucide="sword"></i></span>
+                <span class="tag">CONAN EXILES</span>
+              </span>
+              <div class="home-world-identity">
+                <span class="home-world-number">ŚWIAT / 02</span>
+                <h3>Conan Exiles</h3>
+                <span>Zostaw ślad na ziemi wygnańców.</span>
               </div>
             </div>
-            <div class="cp-divider"></div>
-            <div class="cp-server-body">
-              <div class="cp-server-top-meta">
-                <span class="cp-players-wrap">
-                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                  Gracze: <strong id="conan-players">brak odczytu</strong>
-                </span>
-                <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
+            <div class="home-world-body">
+              <div class="home-world-tags"><span>Twierdze</span><span>Bóstwa</span><span>Rzemiosło</span></div>
+              
+              <div class="home-world-live">
+                <div><small>Dostępność</small><span id="conan-status" class="status offline"><span class="dot"></span> Sprawdzanie...</span></div>
+                <div><small>Wersja gry</small><strong id="conan-version">Enhanced</strong></div>
               </div>
-              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij, aby skopiować IP">
-                <div>
-                  <small>Adres serwera</small>
-                  <strong>146.59.1.3:20810</strong>
-                </div>
-                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '146.59.1.3:20810')">
-                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
-                </button>
+
+              <div class="server-ip-box" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij, aby skopiować IP">
+                <span>146.59.1.3:20810</span>
+                <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
                 <span class="copy-tooltip">Skopiowano IP!</span>
               </div>
-              <div class="cp-server-actions">
-                <a class="cp-join-btn" href="steam://connect/146.59.1.3:20810">Dołącz do serwera</a>
-                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-              </div>
-              <div>
-                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                <div class="cp-server-foot">
-                  <span>Wersja <strong id="conan-version">Enhanced</strong></span>
-                  <span id="conan-meta-note">Status live GitHub</span>
-                </div>
-                <details class="cp-server-details">
-                  <summary>O rozgrywce</summary>
-                  <div class="cp-gameplay-tags">
-                    <span class="cp-gameplay-tag">Twierdze</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Bóstwa</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Rzemiosło</span>
-                  </div>
-                </details>
-              </div>
+              <a class="home-world-cta" href="steam://connect/146.59.1.3:20810">Poznaj ten świat <span>→</span></a>
+              <small class="home-world-checked">Status live GitHub</small>
             </div>
           </article>
 
           <!-- KARTA 3: ENSHROUDED -->
-          <article class="cp-server-card card-enshrouded" style="--cp-bg: url('img/enshrouded.jpg');">
-            <div class="cp-server-banner">
-              <span class="cp-server-badge badge-enshrouded" id="enshrouded-badge">PVE SURVIVAL</span>
-              <div class="cp-server-title-wrap">
-                <h3>ENSHROUDED</h3>
-                <p>Przetrwaj w mgle.</p>
+          <article class="home-world-card card-epic" style="--card-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
+            <div class="card-bg-layer"></div>
+            <div class="home-world-art">
+              <span class="home-world-top">
+                <span class="home-world-symbol"><i data-lucide="compass"></i></span>
+                <span class="tag">ENSHROUDED PVE</span>
+              </span>
+              <div class="home-world-identity">
+                <span class="home-world-number">ŚWIAT / 03</span>
+                <h3>Enshrouded</h3>
+                <span>Przetrwaj w spowitej mgłą krainie.</span>
               </div>
             </div>
-            <div class="cp-divider"></div>
-            <div class="cp-server-body">
-              <div class="cp-server-top-meta">
-                <span class="cp-players-wrap">
-                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                  Gracze: <strong id="enshrouded-players">brak odczytu</strong>
-                </span>
-                <span id="enshrouded-status" class="status offline"><span class="dot"></span> Offline</span>
+            <div class="home-world-body">
+              <div class="home-world-tags"><span>Mgła</span><span>Budowanie</span><span>Eksploracja</span></div>
+              <div class="home-world-live">
+                <div><small>Dostępność</small><span id="enshrouded-status" class="status offline"><span class="dot"></span> Offline</span></div>
+                <div><small>Wersja gry</small><strong id="enshrouded-version">v1.0+</strong></div>
               </div>
-              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28710')" title="Kliknij, aby skopiować IP">
-                <div>
-                  <small>Adres serwera</small>
-                  <strong>51.83.239.219:28710</strong>
-                </div>
-                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28710')">
-                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
-                </button>
+              <div class="server-ip-box" onclick="copyServerIP(this, '51.83.239.219:28710')" title="Kliknij, aby skopiować IP">
+                <span>51.83.239.219:28710</span>
+                <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
                 <span class="copy-tooltip">Skopiowano IP!</span>
               </div>
-              <div class="cp-server-actions">
-                <a class="cp-join-btn" href="steam://connect/51.83.239.219:28710">Wejdź do Enshrouded</a>
-                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-              </div>
-              <div>
-                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                <div class="cp-server-foot">
-                  <span>Wersja <strong id="enshrouded-version">v1.0+</strong></span>
-                  <span id="enshrouded-meta-note">Serwer PVE</span>
-                </div>
-                <details class="cp-server-details">
-                  <summary>O rozgrywce</summary>
-                    <div class="cp-gameplay-tags">
-                      <span class="cp-gameplay-tag">Mgła</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Budowanie</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Eksploracja</span>
-                    </div>
-                </details>
-              </div>
+              <a class="home-world-cta" href="steam://connect/51.83.239.219:28710">Wejdź do Enshrouded <span>→</span></a>
+              <small class="home-world-checked">Serwer PVE</small>
             </div>
           </article>
 
@@ -437,7 +373,7 @@
           <div class="eyebrow">Cywilizacja to my</div>
           <h2>Jedna ekipa.<br><span class="gold">Setki historii.</span></h2>
           <p>Wspólna gra zaczyna się od ludzi. Poznaj ekipę, znajdź swój świat i dopisz własną historię na serwerze.</p>
-
+          
           <div class="community-features-grid">
             <div class="comm-feature-card">
               <i data-lucide="shield-check"></i>
@@ -710,29 +646,10 @@
         const data = await res.json();
 
         ['valheim', 'conan', 'enshrouded'].forEach(game => {
-          const info = data[game];
-          if (!info) return;
-
-          const statusEl = document.getElementById(game + "-status");
-          const playersEl = document.getElementById(game + "-players");
-          const badgeEl = document.getElementById(game + "-badge");
-          const noteEl = document.getElementById(game + "-meta-note");
-
-          if (statusEl) {
-            statusEl.className = info.online ? "status online" : "status offline";
-            statusEl.innerHTML = `<span class="dot"></span> ${info.online ? 'Online' : 'Offline'}`;
-          }
-
-          if (playersEl) {
-            playersEl.textContent = info.online ? (info.players ?? '0') : 'brak odczytu';
-          }
-
-          if (badgeEl && info.badge) {
-            badgeEl.textContent = info.badge;
-          }
-
-          if (noteEl && info.ping) {
-            noteEl.textContent = `Ping serwera gry · ${info.ping}`;
+          const el = document.getElementById(game + "-status");
+          if (el && data[game]) {
+            el.className = data[game].online ? "status online" : "status offline";
+            el.innerHTML = `<span class="dot"></span> ${data[game].online ? 'Online (' + (data[game].players || '0') + ')' : 'Offline'}`;
           }
         });
       } catch (e) {}
@@ -741,7 +658,7 @@
     async function manualRefresh() {
       const btn = document.getElementById("refresh-btn");
       const timeEl = document.getElementById("last-checked");
-
+      
       if (btn) {
         btn.style.opacity = "0.7";
         btn.textContent = "Odświeżanie...";
@@ -751,7 +668,7 @@
 
       const now = new Date();
       const timeString = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-
+      
       if (timeEl) {
         timeEl.textContent = `Sprawdzono o ${timeString}`;
       }
@@ -788,18 +705,21 @@
         if (!data.success) return;
 
         const user = data.data;
-
+        
+        // 1. Nazwa użytkownika (global_name z Discorda)
         const usernameEl = cardElement.querySelector(".dcb-username");
         if (usernameEl) {
           usernameEl.textContent = user.discord_user.global_name || user.discord_user.username;
         }
 
+        // 2. Awatar
         const avatarImg = cardElement.querySelector(".dcb-avatar-img");
         if (avatarImg && user.discord_user.avatar) {
           const avatarUrl = `https://cdn.discordapp.com/avatars/${userId}/${user.discord_user.avatar}.png?size=128`;
           if (avatarImg.src !== avatarUrl) avatarImg.src = avatarUrl;
         }
 
+        // 3. Kolor statusu
         const statusDot = cardElement.querySelector(".dcb-status-dot");
         const statusColors = {
           online: "#22c55e",
@@ -811,11 +731,12 @@
           statusDot.style.backgroundColor = statusColors[user.discord_status] || "#64748b";
         }
 
+        // 4. Aktywność
         const activityEl = cardElement.querySelector(".dcb-activity");
         if (activityEl) {
           if (user.activities && user.activities.length > 0) {
             const mainActivity = user.activities.find(act => act.type === 0 || act.type === 1) || user.activities[0];
-
+            
             if (mainActivity.type === 0) {
               activityEl.textContent = `Gra w ${mainActivity.name}`;
             } else if (mainActivity.type === 4 && mainActivity.state) {
