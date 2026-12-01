@@ -35,42 +35,45 @@
 
     @media (min-width: 981px) {
       .header-inner {
-        display: grid;
-        grid-template-columns: 240px minmax(0, 1fr) 240px;
+        position: relative;
+        display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 1rem;
       }
 
       .header-inner > .brand {
-        grid-column: 1;
-        justify-self: start;
+        flex: 0 0 auto;
+        z-index: 2;
       }
 
       .main-nav {
-        grid-column: 2 / 4;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 240px;
+        position: static;
+        display: flex;
         align-items: center;
+        justify-content: flex-end;
         gap: 1rem;
-        width: 100%;
+        flex: 1 1 auto;
       }
 
       .nav-links-group {
-        grid-column: 1;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 0.35rem;
-        margin-left: 240px;
+        z-index: 1;
       }
 
       .nav-live-wrap {
-        grid-column: 2;
-        justify-self: end;
+        margin-left: auto;
         display: inline-flex;
         align-items: center;
         justify-content: flex-end;
         gap: 0.65rem;
+        z-index: 2;
       }
     }
 
