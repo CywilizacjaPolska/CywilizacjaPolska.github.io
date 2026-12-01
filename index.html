@@ -71,6 +71,130 @@
         min-height: 380px;
       }
     }
+
+    /* NOWY STYL DLA SEKCJI WSPARCIA / BANERU DISCORD (img/footer.jpg) */
+    .discord-banner-illustrated {
+      position: relative;
+      background: url('img/footer.jpg') no-repeat center center / cover !important;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 160, 23, 0.15); /* Subtelna złota ramka */
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      padding: 4.5rem 4rem; /* Duży, epicki padding */
+      margin-bottom: 2rem;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    
+    .discord-banner-illustrated:hover {
+      border-color: rgba(212, 160, 23, 0.35); /* Rozświetlenie ramki przy hoverze */
+      box-shadow: 0 25px 60px rgba(212, 160, 23, 0.05);
+    }
+
+    /* Przyciemniający i kolorujący overlay, by napisy były mega czytelne na tle grafiki */
+    .discord-banner-illustrated::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 10, 12, 0.95) 20%, rgba(10, 10, 12, 0.8) 45%, rgba(10, 10, 12, 0.3) 100%);
+      z-index: 1;
+    }
+
+    /* Osobny lekki fioletowo-niebieski filtr z prawej strony dla spójności artystycznej */
+    .discord-banner-illustrated::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at right, rgba(88, 101, 242, 0.08), transparent 70%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Wymuszenie pozycji nad overlay'ami */
+    .discord-banner-illustrated .discord-copy {
+      position: relative;
+      z-index: 3;
+      max-width: 580px; /* Nie pozwala tekstowi zasłonić ilustracji z prawej strony */
+      text-align: left;
+    }
+
+    /* Dostosowanie tekstów pod design */
+    .discord-banner-illustrated .eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #e5b94e; /* Klasyczne złoto */
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .discord-banner-illustrated h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.35rem; /* Większy, bardziej kinowy nagłówek */
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .discord-banner-illustrated p {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #94a3b8; /* Łagodny szary/niebieskawy */
+      margin-bottom: 2rem;
+    }
+
+    /* Przycisk Discord z motywu */
+    .discord-banner-illustrated .button-discord {
+      background: #e5b94e !important;
+      color: #0b0c10 !important;
+      font-weight: 700;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      display-inline: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 4px 15px rgba(229, 185, 78, 0.25);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .discord-banner-illustrated .button-discord:hover {
+      background: #f1ca6a !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(229, 185, 78, 0.4);
+    }
+
+    .discord-banner-illustrated .button-discord i {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* RWD dla urządzeń mobilnych */
+    @media (max-width: 768px) {
+      .discord-banner-illustrated {
+        padding: 3rem 2rem;
+        background-position: 35% center !important; /* Przesunięcie kadru dla lepszego tła na pionowych ekranach */
+      }
+      
+      .discord-banner-illustrated::before {
+        background: linear-gradient(180deg, rgba(10, 10, 12, 0.96) 30%, rgba(10, 10, 12, 0.75) 100%);
+      }
+
+      .discord-banner-illustrated h2 {
+        font-size: 1.8rem;
+      }
+      
+      .discord-banner-illustrated p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+    }
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -213,7 +337,7 @@
       <div class="cp-hero-rift-emblem"><span></span></div>
     </div>
 
-<!-- PASEK SZYBKIEGO WYBORU -->
+    <!-- PASEK SZYBKIEGO WYBORU -->
     <section class="world-selector container">
       <div class="world-strip">
         <a class="world-tile" href="#serwery">
@@ -234,7 +358,7 @@
       </div>
     </section>
 
-<!-- GŁÓWNA SIATKA SERWERÓW -->
+    <!-- GŁÓWNA SIATKA SERWERÓW -->
     <section class="section home-worlds" id="serwery">
       <div class="container">
         <div class="section-heading">
@@ -420,7 +544,8 @@
       </div>
     </div>
     <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
-<!-- SEKCJA YOUTUBE LIVE -->
+
+    <!-- SEKCJA YOUTUBE LIVE -->
     <section class="section" id="live">
       <div class="container">
         <div class="section-heading">
@@ -444,7 +569,8 @@
         </div>
       </div>
     </section>
-<!-- SPOŁECZNOŚĆ -->
+
+    <!-- SPOŁECZNOŚĆ -->
     <div class="cp-step-edge cp-step-edge--enter-light" aria-hidden="true"></div>
     <section class="section home-people home-people-epic cp-light-band" id="spolecznosc">
       <div class="container home-crew-layout">
@@ -498,7 +624,8 @@
 
       </div>
     </section>
-<div class="cp-step-edge cp-step-edge--exit-light" aria-hidden="true"></div>
+    <div class="cp-step-edge cp-step-edge--exit-light" aria-hidden="true"></div>
+
     <!-- 3 KROKI -->
     <section class="section" id="kroki">
       <div class="container">
@@ -532,7 +659,8 @@
       </div>
     </section>
     <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
-<!-- BANER DISCORD -->
+
+    <!-- BANER DISCORD (NOWY WYGLĄD Z GRAFIKĄ W TLE footer.jpg) -->
     <section class="section" id="wsparcie">
       <div class="container">
         <div class="discord-banner discord-banner-illustrated">
@@ -549,9 +677,9 @@
         </div>
       </div>
     </section>
-</main>
+  </main>
 
-   <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
