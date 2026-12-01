@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style1.css" />
+  <link rel="stylesheet" href="style.css" />
   <style>
     /* Style dla dedykowanej podstrony serwerów */
     .servers-hero {
@@ -81,6 +81,9 @@
     .cp-servers-grid.servers-page-grid {
       gap: 1.5rem;
       align-items: stretch;
+    }
+    .cp-server-card {
+      cursor: pointer;
     }
     .cp-server-card.is-hidden {
       display: none;
@@ -166,9 +169,9 @@
 
         <!-- Pasek filtrów -->
         <div class="category-filters">
-          <button class="cat-btn active" onclick="filterServers('all', event)">Wszystkie światy</button>
-          <button class="cat-btn" onclick="filterServers('survival', event)">Budowanie i przetrwanie</button>
-          <button class="cat-btn" onclick="filterServers('combat', event)">Walka i fantasy</button>
+          <button type="button" class="cat-btn active" onclick="filterServers('all', event)">Wszystkie światy</button>
+          <button type="button" class="cat-btn" onclick="filterServers('survival', event)">Budowanie i przetrwanie</button>
+          <button type="button" class="cat-btn" onclick="filterServers('combat', event)">Walka i fantasy</button>
         </div>
       </div>
     </section>
@@ -178,7 +181,7 @@
       <div class="cp-servers-grid servers-page-grid" id="servers-grid">
 
         <!-- KARTA 1: VALHEIM -->
-        <article class="cp-server-card card-valheim" data-category="survival combat">
+        <article class="cp-server-card card-valheim" data-category="survival combat" data-url="valheim.html" onclick="openServerPage('valheim.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');">
             <div class="cp-server-top-row">
               <span class="cp-server-badge badge-valheim">PVE SURVIVAL</span>
@@ -220,7 +223,7 @@
               <li>Wspólne rajdy i polowania na bossów</li>
             </ul>
 
-            <div class="cp-server-actions">
+            <div class="cp-server-actions" onclick="event.stopPropagation()">
               <a href="valheim.html" class="cp-join-btn">Wejdź do Valheim</a>
               <a href="valheim.html" class="cp-details-link">Szczegóły →</a>
             </div>
@@ -230,7 +233,7 @@
               <span>Serwer PVE</span>
             </div>
 
-            <details class="cp-server-details">
+            <details class="cp-server-details" onclick="event.stopPropagation()">
               <summary>O rozgrywce</summary>
               <div class="cp-gameplay-tags">
                 <span class="cp-gameplay-tag">Drakkary</span>
@@ -244,7 +247,7 @@
         </article>
 
         <!-- KARTA 2: CONAN EXILES -->
-        <article class="cp-server-card card-conan" data-category="combat">
+        <article class="cp-server-card card-conan" data-category="combat" data-url="conan.html" onclick="openServerPage('conan.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');">
             <div class="cp-server-top-row">
               <span class="cp-server-badge badge-conan">PVP / PVE</span>
@@ -286,7 +289,7 @@
               <li>Klimatyczne, mroczne fantasy</li>
             </ul>
 
-            <div class="cp-server-actions">
+            <div class="cp-server-actions" onclick="event.stopPropagation()">
               <a href="conan.html" class="cp-join-btn">Dołącz do serwera</a>
               <a href="conan.html" class="cp-details-link">Szczegóły →</a>
             </div>
@@ -296,7 +299,7 @@
               <span>Brak odczytu · Status live GitHub</span>
             </div>
 
-            <details class="cp-server-details">
+            <details class="cp-server-details" onclick="event.stopPropagation()">
               <summary>O rozgrywce</summary>
               <div class="cp-gameplay-tags">
                 <span class="cp-gameplay-tag">Twierdze</span>
@@ -310,7 +313,7 @@
         </article>
 
         <!-- KARTA 3: ENSHROUDED -->
-        <article class="cp-server-card card-enshrouded" data-category="survival">
+        <article class="cp-server-card card-enshrouded" data-category="survival" data-url="enshrouded.html" onclick="openServerPage('enshrouded.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
             <div class="cp-server-top-row">
               <span class="cp-server-badge badge-enshrouded">PVE SURVIVAL</span>
@@ -352,7 +355,7 @@
               <li>Eksploracja z użyciem szybowca i haka</li>
             </ul>
 
-            <div class="cp-server-actions">
+            <div class="cp-server-actions" onclick="event.stopPropagation()">
               <a href="enshrouded.html" class="cp-join-btn">Wejdź do Enshrouded</a>
               <a href="enshrouded.html" class="cp-details-link">Szczegóły →</a>
             </div>
@@ -362,7 +365,7 @@
               <span>Serwer PVE</span>
             </div>
 
-            <details class="cp-server-details">
+            <details class="cp-server-details" onclick="event.stopPropagation()">
               <summary>O rozgrywce</summary>
               <div class="cp-gameplay-tags">
                 <span class="cp-gameplay-tag">Mgła</span>
@@ -444,6 +447,14 @@
           mainNav.classList.remove('active');
         });
       });
+    }
+
+    function openServerPage(url, event) {
+      if (!url) return;
+      if (event && event.target && event.target.closest('a, button, summary, details, .cp-server-ip-panel')) {
+        return;
+      }
+      window.location.href = url;
     }
 
     function copyIP(text, panelOrBtn, event) {
