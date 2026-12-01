@@ -7,20 +7,192 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Strefa Gracza i Społeczność — Cywilizacja Polska</title>
+
+  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    const cacheBuster = Date.now();
-    document.write('<link rel="stylesheet" href="style.css?v=' + cacheBuster + '" />');
-    document.write('<link rel="stylesheet" href="ekipa.css?v=' + cacheBuster + '" />');
-  </script>
+  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <link rel="stylesheet" href="ekipa.css?v=2.1.0" />
   <style>
-    /* Estetyczne dopasowanie kafelków listy graczy, aby etykieta rangi nie nachodziła na awatar */
+    .subpage-hero {
+      position: relative;
+      padding: 8.5rem 0 4.5rem;
+      overflow: hidden;
+    }
+    .subpage-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: brightness(0.88) contrast(1.06) saturate(1.1);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      z-index: -2;
+    }
+    .subpage-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 18, 0.86) 0%, rgba(6, 10, 18, 0.56) 55%, rgba(6, 10, 18, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 10, 18, 0.42) 0%, rgba(6, 10, 18, 0.25) 55%, rgba(9, 13, 22, 0.92) 88%, #090d16 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .subpage-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      margin: 0.35rem 0 0.85rem;
+      line-height: 1.1;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
+    }
+    .subpage-hero h1 .hero-gold-word {
+      color: #e5b94e;
+      text-shadow: 0 0 24px rgba(212, 160, 23, 0.35), 0 6px 24px rgba(0, 0, 0, 0.85);
+    }
+    .subpage-hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.62;
+      max-width: 620px;
+      margin: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+    }
+    .breadcrumb {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: rgba(13, 19, 31, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .breadcrumb a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold, #d4a017); }
+    .crew-hero {
+      text-align: center;
+    }
+    .crew-hero p {
+      margin: 0 auto;
+    }
+
+    /* Pasek filtrów i wyszukiwarka spójne ze style.css */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .filter-btn {
+      background: rgba(15, 22, 36, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 0.56rem 1.15rem;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: rgba(212, 160, 23, 0.5);
+      color: #fff;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
+      color: #090d16;
+      border-color: rgba(253, 224, 71, 0.65);
+      box-shadow: 0 6px 18px rgba(212, 160, 23, 0.28);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(6, 10, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 0.52rem 0.9rem;
+      min-width: 240px;
+      transition: border-color 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: rgba(212, 160, 23, 0.55);
+    }
+    .search-box i {
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .profile-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(15, 22, 36, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin: 7.5rem 0 1.5rem;
+      transition: all 0.2s ease;
+    }
+    .profile-back-btn:hover {
+      border-color: rgba(212, 160, 23, 0.5);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Estetyczne dopasowanie kafelków listy graczy */
     .member-card {
       position: relative;
       padding-top: 48px !important;
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 179, 8, 0.5);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58), 0 0 20px rgba(234, 179, 8, 0.14);
     }
     .member-card-badge {
       position: absolute;
@@ -37,28 +209,28 @@
 
     /* Kompaktowy, zbalansowany panel profilu */
     .rpg-profile-banner-card {
-      background: #0f141e;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
+      border: 1px solid rgba(212, 160, 23, 0.28);
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 1.5rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
     }
     .rpg-banner-cover {
-      height: 90px;
+      height: 96px;
       position: relative;
       background-size: cover;
       background-position: center;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .rpg-banner-body {
-      padding: 0 24px 20px 24px;
+      padding: 0 24px 22px 24px;
       position: relative;
     }
     .rpg-avatar-wrapper {
       display: flex;
       justify-content: center;
-      margin-top: -46px;
+      margin-top: -48px;
       margin-bottom: 10px;
       position: relative;
       z-index: 2;
@@ -70,8 +242,8 @@
       justify-content: center;
     }
     .rpg-center-avatar {
-      width: 92px;
-      height: 92px;
+      width: 94px;
+      height: 94px;
       border-radius: 50%;
       object-fit: cover;
       background: #0f141e;
@@ -79,7 +251,6 @@
       position: relative;
       z-index: 2;
     }
-    /* Kropka statusu idealnie na obwodzie awatara */
     .avatar-status-dot {
       position: absolute;
       bottom: 4px;
@@ -93,11 +264,10 @@
     .avatar-status-dot.online { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
     .avatar-status-dot.offline { background: #64748b; }
 
-    /* Zgrabna chmurka statusu */
     .discord-thought-bubble {
       position: absolute;
       top: -6px;
-      left: 82px;
+      left: 84px;
       background: rgba(15, 20, 30, 0.95);
       backdrop-filter: blur(8px);
       padding: 5px 12px;
@@ -138,8 +308,6 @@
       gap: 15px;
       flex-wrap: wrap;
     }
-    
-    /* Efekt najechania myszką (hover) dla kafelków */
     .rpg-stat-pill {
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.07);
@@ -151,11 +319,10 @@
     }
     .rpg-stat-pill:hover {
       transform: translateY(-3px);
-      border-color: rgba(212, 160, 23, 0.4);
+      border-color: rgba(212, 160, 23, 0.45);
       background: rgba(255, 255, 255, 0.05);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
-
     .rpg-stat-pill small {
       display: flex;
       align-items: center;
@@ -180,7 +347,13 @@
       min-width: 240px;
     }
 
-    /* Karty ostatniej aktywności w stylu Discorda */
+    .p-box {
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
     .discord-activity-section-title {
       display: flex;
       align-items: center;
@@ -259,42 +432,66 @@
 </head>
 <body class="cywilizacja-world-site">
 
+  <!-- PŁYWAJĄCY PRZYCISK DISCORDA -->
+  <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="floating-discord-btn" aria-label="Dołącz na Discord">
+    <i data-lucide="gamepad-2"></i>
+    <span class="tooltip">Dołącz na Discord ↗</span>
+  </a>
+
   <!-- GÓRNA NAWIGACJA -->
-  <header class="site-header">
+  <header class="site-header site-header--hero" id="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand">
-        <div class="brand-shield"><i data-lucide="shield"></i></div>
+      <a href="https://cywilizacjapolska.github.io/" class="brand">
+        <div class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <span class="brand-title">CYWILIZACJA</span>
           <span class="brand-subtitle">POLSKA</span>
         </div>
       </a>
 
-      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu">
+      <!-- PRZYCISK MENU MOBILNEGO -->
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">
         <i data-lucide="menu"></i>
       </button>
 
-      <nav class="main-nav" id="main-nav">
-        <a href="https://cywilizacjapolska.github.io/"><i data-lucide="home" class="nav-symbol"></i> Strona główna</a>
-        <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
-        <a href="ekipa.html" class="active"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
-        <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
-        <a href="index.html#kroki"><i data-lucide="compass" class="nav-symbol"></i> Jak zacząć</a>
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+        <div class="nav-links-group nav-links-group--custom">
+          <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol"></i> Strona główna</a>
+          <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
+          <a href="ekipa.html" class="active"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
+          <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" style="position: relative; z-index: 1;">
     
     <!-- WIDOK 1: LISTA GRACZY -->
     <div id="list-view">
-      <section class="crew-hero">
+      <section class="subpage-hero crew-hero">
+        <div class="subpage-hero-bg" style="background-image: url('img/header.jpg');" aria-hidden="true"></div>
+        <div class="subpage-hero-overlay" aria-hidden="true"></div>
         <div class="container">
           <div class="eyebrow">Cywilizacja to my</div>
-          <h1>Poznaj swoją <span>ekipę.</span></h1>
+          <h1>Poznaj swoją <span class="hero-gold-word">ekipę.</span></h1>
           <p>Wspólna gra buduje relacje. Kliknij na gracza, aby zobaczyć jego profil i postępy.</p>
         </div>
       </section>
+
+      <div class="cp-hero-rift" aria-hidden="true">
+        <div class="cp-hero-rift-arc"></div>
+        <div class="cp-hero-rift-sparks"></div>
+        <div class="cp-hero-rift-emblem"><span></span></div>
+      </div>
 
       <section class="section container" style="padding-top: 2rem;">
         <div class="filter-bar">
@@ -314,7 +511,7 @@
     </div>
 
     <!-- WIDOK 2: SZCZEGÓŁOWY PROFIL GRACZA -->
-    <div id="profile-view" class="container">
+    <div id="profile-view" class="container" style="display: none; padding-bottom: 4rem;">
       <button class="profile-back-btn" onclick="showListView()">
         <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i> Wróć do społeczności
       </button>
@@ -324,23 +521,31 @@
 
   </main>
 
+  <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
-        <div class="brand-shield" style="margin-bottom: 12px;"><i data-lucide="shield"></i></div>
+        <div class="brand-shield" style="margin-bottom: 12px;" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
       </div>
       <div>
         <h2>Odkrywaj</h2>
-        <a href="index.html#serwery">Nasze serwery</a>
+        <a href="serwery.html">Nasze serwery</a>
         <a href="ekipa.html">Społeczność</a>
-        <a href="index.html#kroki">Jak zacząć</a>
       </div>
       <div>
         <h2>Cywilizacja Polska</h2>
-        <a href="ekipa.html">O społeczności</a>
-        <a href="index.html#wsparcie">Wesprzyj serwery</a>
+        <a href="https://cywilizacjapolska.github.io/#kroki">Jak zacząć</a>
       </div>
       <div>
         <h2>Gramy fair</h2>
@@ -351,32 +556,62 @@
     <div class="container footer-bottom">
       <span>© 2026 Cywilizacja Polska</span>
       <span>Valheim · Conan Exiles · Enshrouded</span>
-      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank">Spotkajmy się na Discordzie ↗</a>
+      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
     </div>
   </footer>
 
-  <a href="https://discord.gg/jmFhmU2VWR" target="_blank" class="floating-discord-btn" aria-label="Dołącz na Discord">
-    <i data-lucide="gamepad-2"></i>
-    <span class="tooltip">Dołącz na Discord ↗</span>
-  </a>
-
-  <!-- SKRYPT -->
   <script>
     lucide.createIcons();
+    const siteHeader = document.getElementById('site-header');
+    function syncHeaderScroll() {
+      if (!siteHeader) return;
+      if (window.scrollY > 24) {
+        siteHeader.classList.add('is-scrolled');
+      } else {
+        siteHeader.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
 
     const menuToggle = document.getElementById('menu-toggle');
     const mainNav = document.getElementById('main-nav');
 
     if (menuToggle && mainNav) {
       menuToggle.addEventListener('click', () => {
-        mainNav.classList.toggle('active');
+        const isActive = mainNav.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', String(isActive));
       });
 
       mainNav.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
           mainNav.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
         });
       });
+    }
+
+    function copyServerIP(element, ip) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ip).then(() => {
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        });
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = ip;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
     }
 
     let allMembers = [];
@@ -527,14 +762,13 @@
         </div>
       ` : '';
 
-      // Ostatnia aktywność (historia gier z members.json)
       const activityLog = Array.isArray(member.activity_log) ? member.activity_log : [];
       let activityHistoryHtml = "";
 
       if (activityLog.length > 0) {
         const cardsHtml = activityLog.map(item => {
           const thumbHtml = item.icon
-            ? `<img src="${item.icon}" alt="${item.game}" class="discord-game-thumb" onerror="this.outerHTML='<div class=\\'discord-game-thumb\\'><i data-lucide=\\'gamepad-2\\' style=\\'width: 18px; height: 18px;\\'></i></div>'" />`
+            ? `<img src="${item.icon}" alt="${item.game}" class="discord-game-thumb" onerror="this.outerHTML='<div class=\'discord-game-thumb\'><i data-lucide=\'gamepad-2\' style=\'width: 18px; height: 18px;\'></i></div>'" />`
             : `<div class="discord-game-thumb"><i data-lucide="gamepad-2" style="width: 18px; height: 18px;"></i></div>`;
 
           return `
@@ -573,12 +807,10 @@
       }
 
       content.innerHTML = `
-        <!-- KOMPAKTOWY GÓRNY PANEL PROFILU -->
         <div class="rpg-profile-banner-card">
           <div class="rpg-banner-cover" style="background: linear-gradient(135deg, ${roleColor}33 0%, #151c2c 55%, #0b0f19 100%);"></div>
 
           <div class="rpg-banner-body">
-            <!-- Awatar na krawędzi banera z kropką i chmurką -->
             <div class="rpg-avatar-wrapper">
               <div class="rpg-avatar-anchor">
                 <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="rpg-center-avatar" style="border: 3px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
@@ -587,16 +819,12 @@
               </div>
             </div>
 
-            <!-- Zbalansowana belka statystyk -->
             <div class="rpg-stats-row">
-              
-              <!-- Lewa strona: Czas w osadzie -->
               <div class="rpg-stat-pill">
                 <small><i data-lucide="calendar" style="width: 12px; height: 12px; color: ${roleColor};"></i> W osadzie</small>
                 <strong>${days} dni</strong>
               </div>
 
-              <!-- Środek: Nazwa i odznaki rang -->
               <div class="rpg-center-identity">
                 <h2 style="font-family: 'Cinzel', serif; font-size: 1.7rem; color: #fff; margin: 0; line-height: 1.1; letter-spacing: 0.5px;">
                   ${member.name}
@@ -612,19 +840,15 @@
                 </div>
               </div>
 
-              <!-- Prawa strona: Ranking -->
               <div class="rpg-stat-pill">
                 <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
                 <strong style="color: var(--gold);">#${memberRank}</strong>
               </div>
-
             </div>
           </div>
         </div>
 
-        <!-- DOLNE BOKSY SZCZEGÓŁOWE -->
         <div class="profile-grid">
-          <!-- LEWA KOLUMNA: AKTYWNOŚĆ NA DISCORDZIE + OSTATNIA AKTYWNOŚĆ + CZAS W OSADZIE -->
           <div class="profile-col">
             <div class="p-box">
               <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Aktywność na Discordzie</h3>
@@ -669,7 +893,6 @@
             </div>
           </div>
 
-          <!-- PRAWA KOLUMNA: DRZEWKO RANG + RANGI DISCORD -->
           <div class="profile-col">
             <div class="p-box">
               <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Drzewko Rang i Postępy</h3>
