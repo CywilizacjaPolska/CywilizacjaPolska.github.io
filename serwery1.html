@@ -74,7 +74,7 @@
       box-shadow: 0 4px 15px rgba(212, 160, 23, 0.25);
     }
 
-    /* Siatka kart jak na screenie z index.html */
+    /* Siatka kart spójna z index.html */
     .servers-page-section {
       padding-top: 3.5rem;
     }
@@ -88,42 +88,34 @@
     .cp-server-card.is-hidden {
       display: none;
     }
-    .cp-server-details-copy {
-      color: #94a3b8;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      margin: 0.55rem 0 0.65rem;
-    }
-    .cp-server-audience-label {
-      color: var(--gold, #d4a017);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 0 0 0.45rem;
-    }
-    .cp-server-features {
+
+    /* Lista punktów pomiędzy statusem serwera a okienkiem IP */
+    .cp-card-bullet-list {
       list-style: none;
-      margin: 0 0 0.7rem;
-      padding: 0.5rem 0;
+      margin: 0.15rem 0 0.2rem;
+      padding: 0.85rem 0;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.6rem;
     }
-    .cp-server-features li {
-      color: #cbd5e1;
-      font-size: 0.8rem;
-      line-height: 1.4;
+    .cp-card-bullet-list li {
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      line-height: 1.45;
       display: flex;
       align-items: flex-start;
-      gap: 0.45rem;
+      gap: 0.55rem;
     }
-    .cp-server-features li::before {
+    .cp-card-bullet-list li::before {
       content: "•";
       color: var(--gold, #d4a017);
       font-weight: 700;
+      line-height: 1.4;
+    }
+    .cp-server-body .cp-server-ip-panel {
+      margin-top: auto;
     }
   </style>
 </head>
@@ -180,10 +172,10 @@
         <!-- KARTA 1: VALHEIM -->
         <article class="cp-server-card card-valheim" data-category="survival combat" onclick="openServerPage('valheim.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');">
-            <span class="cp-server-badge badge-valheim">VALHEIM PVE</span>
+            <span class="cp-server-badge badge-valheim">PVE SURVIVAL</span>
             <div class="cp-server-title-wrap">
               <h3>VALHEIM</h3>
-              <p>Dziedzictwo Odyna w Twoich rękach. Buduj drakkary i rzuć wyzwanie mitycznym bossom.</p>
+              <p>Dziedzictwo Odyna w Twoich rękach.</p>
             </div>
           </div>
 
@@ -200,6 +192,12 @@
               </span>
             </div>
 
+            <ul class="cp-card-bullet-list">
+              <li>Budowanie monumentalnych osad i hal</li>
+              <li>Eksploracja proceduralnie generowanego świata</li>
+              <li>Wspólne rajdy i polowania na bossów</li>
+            </ul>
+
             <div class="cp-server-ip-panel" onclick="copyIP('51.83.239.219:28700', this, event)">
               <span class="copy-tooltip">Kliknij, aby skopiować IP</span>
               <div>
@@ -210,43 +208,16 @@
                 <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
               </button>
             </div>
-
-            <div class="cp-server-actions" onclick="event.stopPropagation()">
-              <a href="valheim.html" class="cp-join-btn">Wejdź do Valheim</a>
-              <a href="valheim.html" class="cp-details-link">Szczegóły →</a>
-            </div>
-
-            <div class="cp-server-foot">
-              <span>Wersja <strong>v0.217.46</strong></span>
-              <span>Serwer PVE</span>
-            </div>
-
-            <details class="cp-server-details" onclick="event.stopPropagation()">
-              <summary>O rozgrywce</summary>
-              <p class="cp-server-audience-label">DLA TWÓRCÓW I ODKRYWCÓW</p>
-              <ul class="cp-server-features">
-                <li>Budowanie monumentalnych osad i hal</li>
-                <li>Eksploracja proceduralnie generowanego świata</li>
-                <li>Wspólne rajdy i polowania na bossów</li>
-              </ul>
-              <div class="cp-gameplay-tags">
-                <span class="cp-gameplay-tag">Drakkary</span>
-                <span class="cp-gameplay-sep">/</span>
-                <span class="cp-gameplay-tag">Rytuały</span>
-                <span class="cp-gameplay-sep">/</span>
-                <span class="cp-gameplay-tag">Bossowie</span>
-              </div>
-            </details>
           </div>
         </article>
 
         <!-- KARTA 2: CONAN EXILES -->
         <article class="cp-server-card card-conan" data-category="combat" onclick="openServerPage('conan.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');">
-            <span class="cp-server-badge badge-conan">CONAN EXILES</span>
+            <span class="cp-server-badge badge-conan">PVP / PVE</span>
             <div class="cp-server-title-wrap">
               <h3>CONAN EXILES</h3>
-              <p>Zostaw trwały ślad na ziemi wygnańców. Surowy świat pełen niebezpieczeństw.</p>
+              <p>Zostaw ślad na wygnaniu.</p>
             </div>
           </div>
 
@@ -263,6 +234,12 @@
               </span>
             </div>
 
+            <ul class="cp-card-bullet-list">
+              <li>Potężne twierdze i system bóstw</li>
+              <li>Zaawansowane rzemiosło i niewolnicy</li>
+              <li>Klimatyczne, mroczne fantasy</li>
+            </ul>
+
             <div class="cp-server-ip-panel" onclick="copyIP('146.59.1.3:20800', this, event)">
               <span class="copy-tooltip">Kliknij, aby skopiować IP</span>
               <div>
@@ -273,43 +250,16 @@
                 <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
               </button>
             </div>
-
-            <div class="cp-server-actions" onclick="event.stopPropagation()">
-              <a href="conan.html" class="cp-join-btn">Dołącz do serwera</a>
-              <a href="conan.html" class="cp-details-link">Szczegóły →</a>
-            </div>
-
-            <div class="cp-server-foot">
-              <span>Wersja <strong>v3.0+</strong></span>
-              <span>Brak odczytu · Status live GitHub</span>
-            </div>
-
-            <details class="cp-server-details" onclick="event.stopPropagation()">
-              <summary>O rozgrywce</summary>
-              <p class="cp-server-audience-label">DLA WOJOWNIKÓW I BUDOWNICZYCH</p>
-              <ul class="cp-server-features">
-                <li>Potężne twierdze i system bóstw</li>
-                <li>Zaawansowane rzemiosło i niewolnicy</li>
-                <li>Klimatyczne, mroczne fantasy</li>
-              </ul>
-              <div class="cp-gameplay-tags">
-                <span class="cp-gameplay-tag">Twierdze</span>
-                <span class="cp-gameplay-sep">/</span>
-                <span class="cp-gameplay-tag">Bóstwa</span>
-                <span class="cp-gameplay-sep">/</span>
-                <span class="cp-gameplay-tag">Rzemiosło</span>
-              </div>
-            </details>
           </div>
         </article>
 
         <!-- KARTA 3: ENSHROUDED -->
         <article class="cp-server-card card-enshrouded" data-category="survival" onclick="openServerPage('enshrouded.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
-            <span class="cp-server-badge badge-enshrouded">ENSHROUDED PVE</span>
+            <span class="cp-server-badge badge-enshrouded">PVE SURVIVAL</span>
             <div class="cp-server-title-wrap">
               <h3>ENSHROUDED</h3>
-              <p>Przetrwaj w spowitej zgubną mgle krainie. Odbuduj dawną świetność królestwa Embervale.</p>
+              <p>Przetrwaj w mgle.</p>
             </div>
           </div>
 
@@ -326,6 +276,12 @@
               </span>
             </div>
 
+            <ul class="cp-card-bullet-list">
+              <li>Walka ze skażeniem w spowitej mgle</li>
+              <li>W pełni zniszczalne otoczenie i voxelowe budowanie</li>
+              <li>Eksploracja z użyciem szybowca i haka</li>
+            </ul>
+
             <div class="cp-server-ip-panel" onclick="copyIP('51.83.239.219:28710', this, event)">
               <span class="copy-tooltip">Kliknij, aby skopiować IP</span>
               <div>
@@ -336,33 +292,6 @@
                 <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
               </button>
             </div>
-
-            <div class="cp-server-actions" onclick="event.stopPropagation()">
-              <a href="enshrouded.html" class="cp-join-btn">Wejdź do Enshrouded</a>
-              <a href="enshrouded.html" class="cp-details-link">Szczegóły →</a>
-            </div>
-
-            <div class="cp-server-foot">
-              <span>Wersja <strong>v1.0+</strong></span>
-              <span>Serwer PVE</span>
-            </div>
-
-            <details class="cp-server-details" onclick="event.stopPropagation()">
-              <summary>O rozgrywce</summary>
-              <p class="cp-server-audience-label">DLA ODKRYWCÓW</p>
-              <ul class="cp-server-features">
-                <li>Walka ze skażeniem w spowitej mgle</li>
-                <li>W pełni zniszczalne otoczenie i voxelowe budowanie</li>
-                <li>Eksploracja z użyciem szybowca i haka</li>
-              </ul>
-              <div class="cp-gameplay-tags">
-                <span class="cp-gameplay-tag">Mgła</span>
-                <span class="cp-gameplay-sep">/</span>
-                <span class="cp-gameplay-tag">Budowanie</span>
-                <span class="cp-gameplay-sep">/</span>
-                <span class="cp-gameplay-tag">Eksploracja</span>
-              </div>
-            </details>
           </div>
         </article>
 
@@ -439,7 +368,7 @@
 
     function openServerPage(url, event) {
       if (!url) return;
-      if (event && event.target && event.target.closest('a, button, summary, details, .cp-server-ip-panel')) {
+      if (event && event.target && event.target.closest('a, button, .cp-server-ip-panel')) {
         return;
       }
       window.location.href = url;
