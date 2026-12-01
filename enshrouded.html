@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <title>Enshrouded — Cywilizacja Polska</title>
   
-  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,12 +178,167 @@
       margin: 0;
     }
 
+    /* PARAMETRY ŚWIATA */
+    .params-section {
+      margin-top: 3.25rem;
+    }
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 768px) {
+      .params-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .params-grid { grid-template-columns: 1fr; }
+    }
+    .param-tile {
+      background: linear-gradient(155deg, rgba(16, 23, 38, 0.92), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .param-tile:hover {
+      border-color: var(--game-accent-border);
+      transform: translateY(-2px);
+    }
+    .param-tile-head {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #94a3b8;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .param-tile-head i {
+      width: 15px;
+      height: 15px;
+      color: var(--game-accent);
+    }
+    .param-tile strong {
+      display: block;
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+    .param-tile small {
+      display: block;
+      color: #64748b;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    /* LISTA MODÓW I KONFIGURACJI */
+    .mods-box {
+      margin-top: 3.25rem;
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.92), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .mods-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .mods-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .mod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      background: rgba(6, 10, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .mod-row:hover {
+      border-color: var(--game-accent-border);
+      background: rgba(12, 18, 30, 0.92);
+    }
+    .mod-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+    .mod-title-line strong {
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .mod-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .mod-tag--server {
+      background: rgba(56, 176, 120, 0.14);
+      border: 1px solid rgba(56, 176, 120, 0.45);
+      color: #86efac;
+    }
+    .mod-tag--qol {
+      background: rgba(77, 163, 255, 0.14);
+      border: 1px solid rgba(77, 163, 255, 0.45);
+      color: #93c5fd;
+    }
+    .mod-tag--workshop {
+      background: rgba(217, 119, 36, 0.16);
+      border: 1px solid rgba(217, 119, 36, 0.5);
+      color: #fdba74;
+    }
+    .mod-row-main p {
+      color: #94a3b8;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .mod-req {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .mod-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
     .sidebar-box {
       background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
       border: 1px solid var(--game-accent-border);
       border-radius: 14px;
       padding: 1.85rem;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 18px var(--game-accent-soft);
+      position: sticky;
+      top: 96px;
     }
     .sidebar-box h3 {
       font-family: 'Cinzel', serif;
@@ -300,6 +455,57 @@
       font-size: 0.88rem;
       font-weight: 500;
     }
+  
+    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-header .brand {
+      flex: 0 0 auto;
+      z-index: 2;
+    }
+    @media (min-width: 981px) {
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 0.75rem !important;
+      }
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+        margin: 0 auto !important;
+      }
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.86rem !important;
+        padding: 0.45rem 0.68rem !important;
+      }
+      .site-header .nav-live-wrap {
+        position: relative !important;
+        margin-left: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.55rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -334,10 +540,12 @@
         <i data-lucide="menu"></i>
       </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
-          <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol"></i> Strona główna</a>
+          <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html" class="active"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
+          <a href="wydarzenia.html"><i data-lucide="calendar" class="nav-symbol"></i> Wydarzenia</a>
+          <a href="galeria.html"><i data-lucide="image" class="nav-symbol"></i> Galeria</a>
           <a href="ekipa.html"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
           <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
         </div>
@@ -411,6 +619,117 @@
             </div>
           </div>
 
+          <!-- PARAMETRY ŚWIATA -->
+          <div class="params-section" id="parametry">
+            <div class="eyebrow">Konfiguracja rozgrywki</div>
+            <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.6rem; margin: 0 0 0.4rem;">Parametry <span class="gold">serwera i świata.</span></h3>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">Sprawdź najważniejsze ustawienia balansu przed wejściem do gry.</p>
+            <div class="params-grid">
+              <div class="param-tile">
+              <div class="param-tile-head">
+                <i data-lucide="users"></i>
+                <span>Maksymalna liczba graczy</span>
+              </div>
+              <strong>16 slotów</strong>
+              <small>Wspólna kooperacja na jednym świecie Embervale</small>
+            </div>
+<div class="param-tile">
+              <div class="param-tile-head">
+                <i data-lucide="flame"></i>
+                <span>Ołtarze Płomienia</span>
+              </div>
+              <strong>Współdzielone + Prywatne</strong>
+              <small>Dedykowane strefy pod bazy graczy i osadę główną</small>
+            </div>
+<div class="param-tile">
+              <div class="param-tile-head">
+                <i data-lucide="pickaxe"></i>
+                <span>Odnowa zasobów</span>
+              </div>
+              <strong>Co 30 min</strong>
+              <small>Skrzynie i złoża poza zasięgiem ołtarzy odnawiają się</small>
+            </div>
+<div class="param-tile">
+              <div class="param-tile-head">
+                <i data-lucide="swords"></i>
+                <span>Balans walki</span>
+              </div>
+              <strong>Hard Survival</strong>
+              <small>Wzmocnieni bossowie i przeciwnicy w strefach Mgły</small>
+            </div>
+<div class="param-tile">
+              <div class="param-tile-head">
+                <i data-lucide="shield-check"></i>
+                <span>Ochrona ekwipunku</span>
+              </div>
+              <strong>Zatrzymanie ekwipunku</strong>
+              <small>Po śmierci upuszczasz jedynie zebrane materiały</small>
+            </div>
+<div class="param-tile">
+              <div class="param-tile-head">
+                <i data-lucide="refresh-cw"></i>
+                <span>Zapis świata</span>
+              </div>
+              <strong>Automatyczny</strong>
+              <small>Ciągła synchronizacja postępów i architektury</small>
+            </div>
+            </div>
+          </div>
+
+          <!-- LISTA MODÓW I USTAWIEŃ -->
+          <div class="mods-box" id="mody">
+            <div class="mods-box-header">
+              <div>
+                <div class="eyebrow" style="margin-bottom: 0.25rem;">Modyfikacje i dodatki</div>
+                <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.45rem; margin: 0;">Lista modów i pakiet startowy</h3>
+              </div>
+              <span class="mod-req" style="border-color: var(--game-accent-border); color: var(--game-accent-text); background: var(--game-accent-soft);">
+                Czysta wersja gry (Bez instalowania modów)
+              </span>
+            </div>
+            <div class="mods-list">
+              <div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Vanilla+ Server Config</strong>
+                  <span class="mod-tag mod-tag--server">Serwer</span>
+                </div>
+                <p>Dedykowane ustawienia balansu przeciwników, regeneracji zasobów oraz limitów ołtarzy.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Po stronie serwera</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Brak wymogu modów klienta</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Wchodzisz na serwer bezpośrednio z czystej instalacji Steam bez pobierania dodatków.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Gotowe do gry</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Rezerwacja stref budowy</strong>
+                  <span class="mod-tag mod-tag--server">Ochrona</span>
+                </div>
+                <p>Każdy gracz lub ekipa otrzymuje przydział ołtarza na własną posiadłość voxelową.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Zasada osady</span>
+              </div>
+            </div>
+            </div>
+            <p style="color: #94a3b8; font-size: 0.82rem; margin: 1.1rem 0 0; line-height: 1.5;">
+              💡 Aktualną paczkę modów, ewentualne hasło dostępu oraz instrukcję instalacji jednym kliknięciem znajdziesz na naszym <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-weight: 700; text-decoration: none;">Discordzie ↗</a>.
+            </p>
+          </div>
+
           <div id="kroki" style="margin-top: 3.5rem;">
             <div class="eyebrow">Pierwsze kroki</div>
             <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.6rem; margin: 0 0 1.25rem;">Zacznij w <span class="gold">trzech krokach.</span></h3>
@@ -456,9 +775,18 @@
               <span class="copy-tooltip">Skopiowano IP!</span>
             </div>
 
-            <a href="steam://connect/51.83.239.219:28710" class="game-join-btn" style="margin-bottom: 1.5rem;">
+            <a href="steam://connect/51.83.239.219:28710" class="game-join-btn" style="margin-bottom: 1.25rem;">
               <span>Połącz przez Steam</span> <span>→</span>
             </a>
+
+            <div style="background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 1.35rem;">
+              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); font-weight: 800; margin-bottom: 0.45rem;">Szybka nawigacja</div>
+              <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem;">
+                <a href="#parametry" style="color: #cbd5e1; text-decoration: none;">• Parametry świata</a>
+                <a href="#mody" style="color: #cbd5e1; text-decoration: none;">• Lista modów</a>
+                <a href="#kroki" style="color: #cbd5e1; text-decoration: none;">• Jak dołączyć krok po kroku</a>
+              </div>
+            </div>
 
             <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem;">
               <h4 style="color: #fff; font-size: 0.95rem; margin: 0 0 0.85rem; font-family: 'Cinzel', serif;">Odkryj pozostałe światy</h4>
@@ -481,7 +809,7 @@
             <div class="eyebrow">Z życia naszych graczy</div>
             <h2 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.9rem; margin: 0.2rem 0 0;">Tak wygląda <span class="gold">wspólna gra.</span></h2>
           </div>
-          <a href="serwery.html" style="color: var(--gold); text-decoration: none; font-weight: 700; font-size: 0.9rem;">Wszystkie serwery →</a>
+          <a href="galeria.html" style="color: var(--gold); text-decoration: none; font-weight: 700; font-size: 0.9rem;">Zobacz pełną galerię →</a>
         </div>
 
         <div class="gallery-grid">
@@ -522,11 +850,16 @@
       <div>
         <h2>Odkrywaj</h2>
         <a href="serwery.html">Nasze serwery</a>
+        <a href="wydarzenia.html">Wydarzenia</a>
+        <a href="galeria.html">Galeria</a>
         <a href="ekipa.html">Społeczność</a>
       </div>
       <div>
         <h2>Cywilizacja Polska</h2>
         <a href="https://cywilizacjapolska.github.io/#kroki">Jak zacząć</a>
+        <a href="valheim.html">Valheim</a>
+        <a href="conan.html">Conan Exiles</a>
+        <a href="enshrouded.html">Enshrouded</a>
       </div>
       <div>
         <h2>Gramy fair</h2>

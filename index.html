@@ -367,6 +367,57 @@
         padding-top: 0.35rem;
       }
     }
+  
+    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-header .brand {
+      flex: 0 0 auto;
+      z-index: 2;
+    }
+    @media (min-width: 981px) {
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 0.75rem !important;
+      }
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+        margin: 0 auto !important;
+      }
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.86rem !important;
+        padding: 0.45rem 0.68rem !important;
+      }
+      .site-header .nav-live-wrap {
+        position: relative !important;
+        margin-left: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.55rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -401,14 +452,15 @@
         <i data-lucide="menu"></i>
       </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
-          <a href="https://cywilizacjapolska.github.io/" class="active nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
+          <a href="https://cywilizacjapolska.github.io/" class="nav-item--home active"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
+          <a href="wydarzenia.html"><i data-lucide="calendar" class="nav-symbol"></i> Wydarzenia</a>
+          <a href="galeria.html"><i data-lucide="image" class="nav-symbol"></i> Galeria</a>
           <a href="ekipa.html"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
           <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
         </div>
-
         <div class="nav-live-wrap" id="nav-live-wrap">
           <span class="nav-live-caption" id="nav-live-caption">TRANSMISJA</span>
           <a href="#live" class="nav-live-badge is-offline" id="nav-live-badge" aria-label="Status transmisji na żywo">

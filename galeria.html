@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Galeria Graczy — Cywilizacja Polska</title>
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <style>
+    .subpage-hero {
+      position: relative;
+      padding: 8.5rem 0 4.5rem;
+      overflow: hidden;
+    }
+    .subpage-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: brightness(0.88) contrast(1.06) saturate(1.1);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      z-index: -2;
+    }
+    .subpage-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 18, 0.86) 0%, rgba(6, 10, 18, 0.56) 55%, rgba(6, 10, 18, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 10, 18, 0.42) 0%, rgba(6, 10, 18, 0.25) 55%, rgba(9, 13, 22, 0.92) 88%, #090d16 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .subpage-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      margin: 0.35rem 0 0.85rem;
+      line-height: 1.1;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
+    }
+    .subpage-hero h1 .hero-gold-word {
+      color: #e5b94e;
+      text-shadow: 0 0 24px rgba(212, 160, 23, 0.35), 0 6px 24px rgba(0, 0, 0, 0.85);
+    }
+    .subpage-hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.62;
+      max-width: 620px;
+      margin: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+    }
+    .breadcrumb {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: rgba(13, 19, 31, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .breadcrumb a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold, #d4a017); }
+    .gallery-hero {
+      text-align: center;
+    }
+    .gallery-hero p {
+      margin: 0 auto 1.75rem;
+    }
+    .gal-filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .gal-filter-btn {
+      background: rgba(15, 22, 36, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .gal-filter-btn:hover {
+      border-color: rgba(212, 160, 23, 0.5);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .gal-filter-btn.active {
+      background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
+      color: #090d16;
+      border-color: rgba(253, 224, 71, 0.65);
+      box-shadow: 0 6px 20px rgba(212, 160, 23, 0.3);
+    }
+
+    /* Wyróżniona budowla miesiąca */
+    .showcase-spot {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.96), rgba(9, 13, 22, 0.99));
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    @media (max-width: 900px) {
+      .showcase-spot { grid-template-columns: 1fr; }
+    }
+    .showcase-img {
+      min-height: 290px;
+      background-size: cover;
+      background-position: center;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .showcase-body {
+      padding: 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .showcase-body h2 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      font-size: 1.7rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+    .showcase-body p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin: 0 0 1.25rem;
+    }
+
+    /* Siatka galerii */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+    @media (max-width: 960px) {
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+
+    .photo-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .photo-card.is-hidden {
+      display: none;
+    }
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 160, 23, 0.48);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58);
+    }
+    .photo-thumb {
+      position: relative;
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .photo-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 12, 20, 0.1) 50%, rgba(8, 12, 20, 0.85) 100%);
+    }
+    .photo-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.62rem;
+      border-radius: 5px;
+      backdrop-filter: blur(6px);
+    }
+    .badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
+    .badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
+    .badge-e { background: rgba(11, 25, 46, 0.9); border: 1px solid #4da3ff; color: #dbeafe; }
+
+    .photo-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      z-index: 2;
+      color: #e2e8f0;
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .photo-body {
+      padding: 1.15rem 1.3rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .photo-body h3 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      font-size: 1.12rem;
+      margin: 0 0 0.4rem;
+    }
+    .photo-body p {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0 0 1rem;
+    }
+    .photo-author {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* Lightbox */
+    .cp-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .cp-lightbox.is-open {
+      display: flex;
+    }
+    .cp-lightbox-inner {
+      max-width: 1040px;
+      width: 100%;
+      background: #0d1320;
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+    .cp-lightbox-img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: cover;
+      display: block;
+    }
+    .cp-lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.4rem;
+    }
+    .cp-lightbox-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  
+    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-header .brand {
+      flex: 0 0 auto;
+      z-index: 2;
+    }
+    @media (min-width: 981px) {
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 0.75rem !important;
+      }
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+        margin: 0 auto !important;
+      }
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.86rem !important;
+        padding: 0.45rem 0.68rem !important;
+      }
+      .site-header .nav-live-wrap {
+        position: relative !important;
+        margin-left: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.55rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+      }
+    }
+
+  </style>
+</head>
+<body class="cywilizacja-world-site">
+
+  <!-- PŁYWAJĄCY PRZYCISK DISCORDA -->
+  <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="floating-discord-btn" aria-label="Dołącz na Discord">
+    <i data-lucide="gamepad-2"></i>
+    <span class="tooltip">Dołącz na Discord ↗</span>
+  </a>
+
+  <!-- GÓRNA NAWIGACJA -->
+  <header class="site-header site-header--hero" id="site-header">
+    <div class="header-inner">
+      <a href="https://cywilizacjapolska.github.io/" class="brand">
+        <div class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CYWILIZACJA</span>
+          <span class="brand-subtitle">POLSKA</span>
+        </div>
+      </a>
+
+      <!-- PRZYCISK MENU MOBILNEGO -->
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+        <div class="nav-links-group nav-links-group--custom">
+          <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
+          <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
+          <a href="wydarzenia.html"><i data-lucide="calendar" class="nav-symbol"></i> Wydarzenia</a>
+          <a href="galeria.html" class="active"><i data-lucide="image" class="nav-symbol"></i> Galeria</a>
+          <a href="ekipa.html"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
+          <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" style="position: relative; z-index: 1;">
+    <section class="subpage-hero gallery-hero">
+      <div class="subpage-hero-bg" style="background-image: url('img/header.jpg');" aria-hidden="true"></div>
+      <div class="subpage-hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="eyebrow">Twórczość społeczności</div>
+        <h1>Galeria <span class="hero-gold-word">naszych światów.</span></h1>
+        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów i widoki prosto z serwerów Cywilizacji Polskiej. Kliknij dowolne zdjęcie, aby powiększyć.</p>
+
+        <div class="gal-filters">
+          <button type="button" class="gal-filter-btn active" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
+          <button type="button" class="gal-filter-btn" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
+          <button type="button" class="gal-filter-btn" onclick="filterGallery('conan', event)">⚔️ Conan Exiles</button>
+          <button type="button" class="gal-filter-btn" onclick="filterGallery('enshrouded', event)">🌲 Enshrouded</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="cp-hero-rift" aria-hidden="true">
+      <div class="cp-hero-rift-arc"></div>
+      <div class="cp-hero-rift-sparks"></div>
+      <div class="cp-hero-rift-emblem"><span></span></div>
+    </div>
+
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+
+        <!-- WYRÓŻNIENIE MIESIĄCA -->
+        <article class="showcase-spot">
+          <div class="showcase-img" style="background-image: url('img/valheim1.jpg');" onclick="openLightbox('img/valheim1.jpg', 'Wielka Sala Biesiadna w Valheim', 'Wspólny projekt graczy na serwerze PVE Valheim')"></div>
+          <div class="showcase-body">
+            <div class="eyebrow">🏆 Budowla miesiąca</div>
+            <h2>Wielka Sala Biesiadna Odyna</h2>
+            <p>Wzniesiona z czarnego drewna i kamienia twierdza portowa, w której zbieramy się przed każdą większą wyprawą morską. Wyposażona w pełne zaplecze kuźni, magazynów i przystań dla drakkarów.</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+              <span style="color: var(--gold); font-size: 0.85rem; font-weight: 700;">🪓 Świat: Valheim PVE</span>
+              <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="padding: 0.6rem 1.1rem; font-size: 0.84rem;">Wyślij swój screen na Discord ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SIATKA ZDJĘĆ -->
+        <div class="photo-grid" id="photo-grid">
+
+          <article class="photo-card" data-game="valheim">
+            <div class="photo-thumb" style="background-image: url('img/valheim2.jpg');" onclick="openLightbox('img/valheim2.jpg', 'Wyprawa drakkarem na nieznane wody', 'Valheim · Ekspedycja morska')">
+              <span class="photo-badge badge-v">Valheim</span>
+              <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
+            </div>
+            <div class="photo-body">
+              <h3>Wyprawa drakkarem</h3>
+              <p>Wypłynięcie w stronę odległych archipelagów podczas porannej mgły.</p>
+              <div class="photo-author">
+                <span>📸 Kronika Osady</span>
+                <span style="color: #4ade80;">PVE Survival</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-card" data-game="conan">
+            <div class="photo-thumb" style="background-image: url('img/conan1.jpg');" onclick="openLightbox('img/conan1.jpg', 'Monumentalna twierdza na klifie', 'Conan Exiles · Ziemia Wygnańców')">
+              <span class="photo-badge badge-c">Conan Exiles</span>
+              <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
+            </div>
+            <div class="photo-body">
+              <h3>Twierdza na klifie</h3>
+              <p>Kamienny bastion wykuty bezpośrednio w skalnej ścianie nad pustynią.</p>
+              <div class="photo-author">
+                <span>📸 Klan Wygnańców</span>
+                <span style="color: #f59e0b;">PVP / PVE</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-card" data-game="enshrouded">
+            <div class="photo-thumb" style="background-image: url('img/enshrouded1.jpg');" onclick="openLightbox('img/enshrouded1.jpg', 'Widok na Pustkowia i starożytne iglice', 'Enshrouded · Embervale')">
+              <span class="photo-badge badge-e">Enshrouded</span>
+              <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
+            </div>
+            <div class="photo-body">
+              <h3>Starożytne iglice Embervale</h3>
+              <p>Punkt obserwacyjny ponad gęstą warstwą skażonej mgły.</p>
+              <div class="photo-author">
+                <span>📸 Zwiadowcy Mgły</span>
+                <span style="color: #60a5fa;">PVE Survival</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-card" data-game="valheim">
+            <div class="photo-thumb" style="background-image: url('img/valheim3.jpg');" onclick="openLightbox('img/valheim3.jpg', 'Wspólna obrona osady przed najazdem', 'Valheim · Bitwa o osadę')">
+              <span class="photo-badge badge-v">Valheim</span>
+              <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
+            </div>
+            <div class="photo-body">
+              <h3>Obrona murów osady</h3>
+              <p>Odparcie nocnego najazdu przy palisadzie głównego obozu.</p>
+              <div class="photo-author">
+                <span>📸 Straż Północy</span>
+                <span style="color: #4ade80;">PVE Survival</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-card" data-game="conan">
+            <div class="photo-thumb" style="background-image: url('img/conan2.jpg');" onclick="openLightbox('img/conan2.jpg', 'Bitwa klanów na pustkowiach', 'Conan Exiles · Starcie klanowe')">
+              <span class="photo-badge badge-c">Conan Exiles</span>
+              <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
+            </div>
+            <div class="photo-body">
+              <h3>Starcie na pustkowiach</h3>
+              <p>Wyprawa wojenna przeciwko wrogim placówkom na rubieżach mapy.</p>
+              <div class="photo-author">
+                <span>📸 Kronika Wygnańców</span>
+                <span style="color: #f59e0b;">PVP / PVE</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="photo-card" data-game="enshrouded">
+            <div class="photo-thumb" style="background-image: url('img/enshrouded3.jpg');" onclick="openLightbox('img/enshrouded3.jpg', 'Odbudowa i epicka architektura', 'Enshrouded · Budownictwo voxelowe')">
+              <span class="photo-badge badge-e">Enshrouded</span>
+              <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
+            </div>
+            <div class="photo-body">
+              <h3>Odbudowa królestwa</h3>
+              <p>Detale architektury voxelowej tworzone wspólnie przy Ołtarzu Płomienia.</p>
+              <div class="photo-author">
+                <span>📸 Architekci Embervale</span>
+                <span style="color: #60a5fa;">PVE Survival</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="cp-lightbox" id="cp-lightbox" onclick="closeLightbox(event)">
+    <div class="cp-lightbox-inner" onclick="event.stopPropagation()">
+      <img src="" alt="" id="cp-lightbox-img" class="cp-lightbox-img" />
+      <div class="cp-lightbox-bar">
+        <div>
+          <strong id="cp-lightbox-title" style="display: block; color: #fff; font-family: 'Cinzel', serif; font-size: 1.15rem;"></strong>
+          <small id="cp-lightbox-sub" style="color: #94a3b8; font-size: 0.85rem;"></small>
+        </div>
+        <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="brand-shield" style="margin-bottom: 12px;" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
+      </div>
+      <div>
+        <h2>Odkrywaj</h2>
+        <a href="serwery.html">Nasze serwery</a>
+        <a href="wydarzenia.html">Wydarzenia</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="ekipa.html">Społeczność</a>
+      </div>
+      <div>
+        <h2>Cywilizacja Polska</h2>
+        <a href="https://cywilizacjapolska.github.io/#kroki">Jak zacząć</a>
+        <a href="valheim.html">Valheim</a>
+        <a href="conan.html">Conan Exiles</a>
+        <a href="enshrouded.html">Enshrouded</a>
+      </div>
+      <div>
+        <h2>Gramy fair</h2>
+        <a href="regulamin.html">Regulamin</a>
+        <a href="#">Polityka prywatności</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Cywilizacja Polska</span>
+      <span>Valheim · Conan Exiles · Enshrouded</span>
+      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    const siteHeader = document.getElementById('site-header');
+    function syncHeaderScroll() {
+      if (!siteHeader) return;
+      if (window.scrollY > 24) {
+        siteHeader.classList.add('is-scrolled');
+      } else {
+        siteHeader.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isActive = mainNav.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', String(isActive));
+      });
+
+      mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function copyServerIP(element, ip) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ip).then(() => {
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        });
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = ip;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+    }
+
+    function filterGallery(game, evt) {
+      document.querySelectorAll('.gal-filter-btn').forEach(btn => btn.classList.remove('active'));
+      if (evt && evt.target) evt.target.classList.add('active');
+
+      document.querySelectorAll('#photo-grid .photo-card').forEach(card => {
+        if (game === 'all' || card.dataset.game === game) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    }
+
+    function openLightbox(src, title, sub) {
+      const box = document.getElementById('cp-lightbox');
+      const img = document.getElementById('cp-lightbox-img');
+      const t = document.getElementById('cp-lightbox-title');
+      const s = document.getElementById('cp-lightbox-sub');
+      if (!box || !img) return;
+      img.src = src;
+      img.alt = title;
+      if (t) t.textContent = title;
+      if (s) s.textContent = sub || '';
+      box.classList.add('is-open');
+    }
+
+    function closeLightbox() {
+      const box = document.getElementById('cp-lightbox');
+      if (box) box.classList.remove('is-open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
