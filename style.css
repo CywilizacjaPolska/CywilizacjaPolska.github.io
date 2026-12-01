@@ -1405,3 +1405,39 @@ body.cywilizacja-world-site {
     gap: 1.5rem;
   }
 }
+
+/* Przejścia między sekcjami w stylu Cywilizacja Polska */
+.cp-section-divider {
+  position: relative;
+  height: 28px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--from-bg, #0b0f17);
+  pointer-events: none;
+}
+.cp-section-divider::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--to-bg, #101724);
+  clip-path: polygon(
+    0% 100%, 0% 35%, 4% 35%, 4% 0%, 8% 0%, 8% 35%,
+    12% 35%, 12% 100%, 16% 100%, 16% 35%, 20% 35%, 20% 0%,
+    24% 0%, 24% 35%, 28% 35%, 28% 100%, 32% 100%, 32% 35%,
+    36% 35%, 36% 0%, 40% 0%, 40% 35%, 44% 35%, 44% 100%,
+    48% 100%, 48% 35%, 52% 35%, 52% 0%, 56% 0%, 56% 35%,
+    60% 35%, 60% 100%, 64% 100%, 64% 35%, 68% 35%, 68% 0%,
+    72% 0%, 72% 35%, 76% 35%, 76% 100%, 80% 100%, 80% 35%,
+    84% 35%, 84% 0%, 88% 0%, 88% 35%, 92% 35%, 92% 100%,
+    96% 100%, 96% 35%, 100% 35%, 100% 100%
+  );
+}
+.cp-section-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.35), transparent);
+}
