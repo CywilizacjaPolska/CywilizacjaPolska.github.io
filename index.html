@@ -25,213 +25,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css?v=2.1.0" />
   <style>
-    /* WSKAŹNIK TRANSMISJI LIVE W NAWIGACJI */
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    @media (min-width: 981px) {
-      .header-inner {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-
-      .header-inner > .brand {
-        flex: 0 0 auto;
-        z-index: 2;
-      }
-
-      .main-nav {
-        position: static;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 1rem;
-        flex: 1 1 auto;
-      }
-
-      .nav-links-group {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        z-index: 1;
-      }
-
-      .nav-live-wrap {
-        margin-left: auto;
-        display: inline-flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.65rem;
-        z-index: 2;
-      }
-    }
-
-    .nav-live-caption {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      opacity: 0;
-      transition: opacity 0.25s ease, color 0.25s ease;
-      pointer-events: none;
-    }
-
-    .nav-live-wrap.is-live .nav-live-caption {
-      opacity: 1;
-      color: #cbd5e1;
-    }
-
-    .nav-live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.36rem 0.9rem;
-      border-radius: 999px;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.25s ease;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(20, 26, 36, 0.85);
-      color: #94a3b8;
-    }
-
-    .nav-live-badge.is-offline:hover {
-      border-color: rgba(212, 160, 23, 0.35);
-      color: #cbd5e1;
-      background: rgba(28, 36, 48, 0.92);
-    }
-
-    .nav-live-badge.is-live {
-      background: rgba(185, 28, 28, 0.22);
-      border-color: rgba(248, 113, 113, 0.55);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.32), inset 0 0 10px rgba(239, 68, 68, 0.14);
-    }
-
-    .nav-live-badge.is-live:hover {
-      background: rgba(220, 38, 38, 0.32);
-      border-color: rgba(252, 165, 165, 0.8);
-      transform: translateY(-1px);
-      box-shadow: 0 0 22px rgba(239, 68, 68, 0.48);
-    }
-
-    .nav-live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: #64748b;
-      transition: all 0.25s ease;
-    }
-
-    .nav-live-badge.is-live .nav-live-dot {
-      background: #ef4444;
-      box-shadow: 0 0 10px #ef4444, 0 0 16px rgba(239, 68, 68, 0.85);
-      animation: navLivePulse 1.6s infinite;
-    }
-
-    @keyframes navLivePulse {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.22);
-        opacity: 0.78;
-      }
-    }
-
-    @media (max-width: 980px) {
-      .header-inner {
-        flex-wrap: wrap;
-        align-items: center;
-      }
-      .main-nav {
-        display: none !important;
-        order: 3;
-        flex: 0 0 100% !important;
-        width: 100% !important;
-        margin-top: 0.65rem;
-        padding: 0.75rem 0.6rem 0.85rem;
-        border-radius: 16px;
-        background: rgba(11, 16, 26, 0.97);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-        box-sizing: border-box;
-      }
-      .main-nav.active {
-        display: flex !important;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 0.55rem;
-      }
-      .main-nav.active .nav-links-group {
-        flex: 0 0 auto;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 0.35rem;
-      }
-      .main-nav.active .nav-links-group a {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 0.75rem;
-        width: 100%;
-        max-width: 100%;
-        padding: 0.72rem 1.2rem;
-        border-radius: 14px;
-        box-sizing: border-box;
-        text-align: left;
-        background: transparent;
-        border: 1px solid transparent;
-        color: #e2e8f0;
-        font-weight: 600;
-        text-decoration: none;
-        overflow: hidden;
-      }
-      .main-nav.active .nav-links-group a:hover,
-      .main-nav.active .nav-links-group a.active {
-        background: rgba(29, 36, 49, 0.92);
-        border-color: rgba(212, 160, 23, 0.38);
-        color: #e5b94e;
-      }
-      .main-nav.active .nav-live-wrap {
-        margin-left: 0;
-        margin-top: 0.15rem;
-        padding-top: 0;
-        border-top: 0;
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .main-nav.active .nav-live-badge {
-        width: auto;
-        justify-content: flex-start;
-        padding: 0.45rem 1rem;
-      }
-    }
-
     .yt-live-stage {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -331,55 +124,50 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.15em;
-      color: #e5b94e; /* Klasyczne złoto */
-      margin-bottom: 1rem;
-      display: inline-block;
+      color: var(--gold, #d4a017);
+      margin-bottom: 0.75rem;
+      display: block;
     }
 
     .discord-banner-illustrated h2 {
       font-family: 'Cinzel', serif;
-      font-size: 2.35rem; /* Większy, bardziej kinowy nagłówek */
-      font-weight: 700;
-      line-height: 1.25;
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.2;
       color: #ffffff;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
     .discord-banner-illustrated p {
       font-family: 'Manrope', sans-serif;
-      font-size: 1rem;
+      font-size: 1.05rem;
       line-height: 1.65;
-      color: #94a3b8; /* Łagodny szary/niebieskawy */
+      color: #cbd5e1;
       margin-bottom: 2rem;
     }
 
-    /* Przycisk Discord z motywu */
-    .discord-banner-illustrated .button-discord {
-      background: #e5b94e !important;
-      color: #0b0c10 !important;
-      font-weight: 700;
-      border: none;
-      padding: 0.9rem 1.8rem;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      display-inline: flex;
+    /* Złoty przycisk o podwyższonym połysku */
+    .discord-banner-illustrated .btn-discord-gold {
+      display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      box-shadow: 0 4px 15px rgba(229, 185, 78, 0.25);
-      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #e5b324 0%, #c8910e 100%);
+      color: #090c10;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 8px;
       text-decoration: none;
+      box-shadow: 0 8px 20px rgba(212, 160, 23, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
     }
 
-    .discord-banner-illustrated .button-discord:hover {
-      background: #f1ca6a !important;
+    .discord-banner-illustrated .btn-discord-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(229, 185, 78, 0.4);
-    }
-
-    .discord-banner-illustrated .button-discord i {
-      width: 19px;
-      height: 19px;
+      box-shadow: 0 12px 28px rgba(212, 160, 23, 0.4);
+      filter: brightness(1.06);
     }
 
     /* RWD dla urządzeń mobilnych */
@@ -400,6 +188,176 @@
       .discord-banner-illustrated p {
         font-size: 0.95rem;
         margin-bottom: 1.5rem;
+      }
+    }
+
+    /* WSKAŹNIK TRANSMISJI LIVE CAŁKOWICIE PO PRAWEJ STRONIE NAVBARU */
+    @media (min-width: 981px) {
+      .site-header .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .site-header .header-inner > .brand {
+        flex: 0 0 auto;
+        z-index: 2;
+      }
+
+      .site-header .main-nav {
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        flex: 1 1 auto !important;
+        min-width: 0;
+        gap: 1rem;
+      }
+
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.35rem;
+      }
+
+      .site-header .nav-live-wrap {
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.65rem;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 3;
+      }
+    }
+
+    .nav-live-caption {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      opacity: 0;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      pointer-events: none;
+    }
+
+    .nav-live-wrap.is-live .nav-live-caption {
+      opacity: 1;
+      color: #fca5a5;
+    }
+
+    .nav-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .nav-live-badge.is-offline {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      color: #94a3b8;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-live-badge.is-offline:hover {
+      border-color: rgba(212, 160, 23, 0.45);
+      color: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    .nav-live-badge.is-live {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(153, 27, 27, 0.42));
+      border: 1px solid rgba(248, 113, 113, 0.75);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 10px rgba(248, 113, 113, 0.22);
+    }
+
+    .nav-live-badge.is-live:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.68), inset 0 0 12px rgba(248, 113, 113, 0.32);
+    }
+
+    .nav-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-live-badge.is-offline .nav-live-dot {
+      background: #64748b;
+      box-shadow: none;
+    }
+
+    .nav-live-badge.is-live .nav-live-dot {
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+      animation: navLivePulse 1.6s infinite;
+    }
+
+    @keyframes navLivePulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+      }
+      70% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .site-header .main-nav:not(.active) .nav-live-wrap {
+        display: none;
+      }
+
+      .site-header .main-nav.active {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+
+      .site-header .main-nav.active .nav-live-wrap {
+        display: flex;
+        justify-content: center;
+        margin-left: 0;
+        padding-top: 0.35rem;
       }
     }
   </style>
@@ -466,481 +424,371 @@
         <!-- LEWA KOLUMNA: NAGŁÓWEK -->
         <div class="hero-content">
           <h1><span class="hero-gold-word">TWÓJ</span> ŚWIAT.<br>TWOJA <span class="hero-gold-word">EKIPA.</span></h1>
-          <p>Wysokiej jakości serwery Valheim, Conan Exiles oraz Enshrouded. Surowy klimat, epickie fortece i zgrana społeczność, do której chce się wracać.</p>
-          <div class="button-row">
-            <a class="button button-discord" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">
-              <i data-lucide="gamepad-2"></i> Dołącz na Discord <span>↗</span>
+          <p class="hero-lead">
+            Wysokiej jakości serwery Valheim, Conan Exiles oraz Enshrouded. Surowy klimat, epickie fortece i zgrana społeczność, do której chce się wracać.
+          </p>
+          <div class="hero-actions">
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i data-lucide="gamepad-2"></i> Dołącz na Discord ↗
             </a>
-            <a class="button button-secondary" href="#serwery">Wybierz serwer <span>→</span></a>
+            <a href="#serwery" class="btn btn-secondary">
+              Wybierz serwer <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <div class="hero-foot">
-            <div class="hero-foot-item">
-              <i data-lucide="axe"></i>
+          <div class="hero-pills">
+            <div class="hero-pill">
+              <i data-lucide="hammer" class="pill-icon"></i>
               <span>Buduj i odkrywaj</span>
             </div>
-            <div class="hero-foot-item">
-              <i data-lucide="shield-check"></i>
+            <div class="hero-pill">
+              <i data-lucide="shield-check" class="pill-icon"></i>
               <span>Graj fair</span>
             </div>
-            <div class="hero-foot-item">
-              <i data-lucide="users"></i>
+            <div class="hero-pill">
+              <i data-lucide="users" class="pill-icon"></i>
               <span>Znajdź ekipę</span>
             </div>
           </div>
         </div>
 
-        <!-- PRAWA KOLUMNA: KONTAKT I WIDGET DISCORDA -->
-        <aside class="hero-discord-box" id="lanyard-status">
-          <div class="hero-discord-header">
-            <h3><i data-lucide="message-square" style="color: var(--gold, #d4a017); width: 20px; height: 20px;"></i> Kontakt i Discord</h3>
-            <span style="font-size: 0.75rem; color: #22c55e; background: rgba(34, 197, 94, 0.12); padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid rgba(34, 197, 94, 0.3);">24/7 Live</span>
+        <!-- PRAWA KOLUMNA: KARTA KONTAKT I DISCORD -->
+        <aside class="hero-widget-card" aria-label="Kontakt i Discord">
+          <div class="widget-top">
+            <div class="widget-title">
+              <i data-lucide="message-square"></i>
+              <span>KONTAKT I DISCORD</span>
+            </div>
+            <span class="widget-badge">24/7 Live</span>
           </div>
-
-          <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5;">
+          <p class="widget-sub">
             Masz pytanie do administracji lub szukasz ekipy do gry? Zobacz kto jest online i dołącz bezpośrednio na nasz serwer głosowy.
           </p>
 
-          <!-- WIDGET DISCORDA (DWÓCH UŻYTKOWNIKÓW) -->
-          <div class="discord-widget-slot" id="discord-widgets-container" style="background: transparent; border: none; padding: 0;">
-            <div class="discord-banners-grid">
-
-              <!-- GÓRA: EJ-DŻEJ (ID: 879347951506440222) - ZŁOTA OBRAMÓWKA (.custom-card1) -->
-              <div class="custom-card1 discord-custom-banner lanyard-user-box" data-user-id="879347951506440222">
-                <div class="dcb-avatar-wrap">
-                  <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
-                  <span class="dcb-status-dot"></span>
-                </div>
-                <div class="dcb-info">
-                  <div class="dcb-top-row">
-                    <span class="dcb-username">Ej-dżej</span>
-                    <span class="dcb-tag">🛡️ ADMIN</span>
-                  </div>
-                  <div class="dcb-activity">Pobieranie statusu...</div>
-                </div>
+          <div class="discord-members-list" id="discord-members-list">
+            <div class="member-row">
+              <div class="member-avatar-wrap">
+                <img src="https://cdn.discordapp.com/avatars/831922059417018418/a_0d3330aa95b5da3b497c143c21057007.gif?size=128" alt="Ej-dżej" class="member-avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+                <span class="status-dot status-offline"></span>
               </div>
-
-              <!-- DÓŁ: PSYCHO (ID: 634884694248259584) - BRĄZOWA OBRAMÓWKA (.custom-card) -->
-              <div class="custom-card discord-custom-banner lanyard-user-box" data-user-id="634884694248259584">
-                <div class="dcb-avatar-wrap">
-                  <img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
-                  <span class="dcb-status-dot"></span>
+              <div class="member-info">
+                <div class="member-name-line">
+                  <span class="member-name">Ej-dżej</span>
+                  <span class="role-pill role-admin"><i data-lucide="shield"></i> ADMIN</span>
                 </div>
-                <div class="dcb-info">
-                  <div class="dcb-top-row">
-                    <span class="dcb-username">Psycho1425</span>
-                    <span class="dcb-tag">💀 GOAT</span>
-                  </div>
-                  <div class="dcb-activity">Pobieranie statusu...</div>
-                </div>
+                <div class="member-status">Offline</div>
               </div>
+            </div>
 
+            <div class="member-row">
+              <div class="member-avatar-wrap">
+                <img src="https://cdn.discordapp.com/avatars/705161077240872990/a_4e2599a0cb318fc07d5563557a82026f.gif?size=128" alt="Psycho1425" class="member-avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/1.png'">
+                <span class="status-dot status-online"></span>
+              </div>
+              <div class="member-info">
+                <div class="member-name-line">
+                  <span class="member-name">Psycho1425</span>
+                  <span class="role-pill role-goat"><i data-lucide="skull"></i> GOAT</span>
+                </div>
+                <div class="member-activity">Gra w Visual Studio Code</div>
+              </div>
             </div>
           </div>
 
-          <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 1rem; box-sizing: border-box;">
-            Otwórz zaproszenie Discord <span>↗</span>
+          <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="btn btn-primary widget-cta">
+            Otwórz zaproszenie Discord ↗
           </a>
         </aside>
 
       </div>
     </section>
 
-    <div class="cp-hero-rift" aria-hidden="true">
-      <div class="cp-hero-rift-arc"></div>
-      <div class="cp-hero-rift-sparks"></div>
-      <div class="cp-hero-rift-emblem"><span></span></div>
-    </div>
-
-    <!-- PASEK SZYBKIEGO WYBORU -->
-    <section class="world-selector container">
-      <div class="world-strip">
-        <a class="world-tile" href="#serwery">
-          <span class="cube" aria-hidden="true"><i data-lucide="axe"></i></span>
-          <div><h2>Valheim</h2><p>Nordycki survival · Adres i status serwera</p></div>
-          <span class="arrow">↗</span>
-        </a>
-        <a class="world-tile" href="#serwery">
-          <span class="cube" aria-hidden="true"><i data-lucide="sword"></i></span>
-          <div><h2>Conan Exiles</h2><p>Ziemia wygnańców · Adres i status serwera</p></div>
-          <span class="arrow">↗</span>
-        </a>
-        <a class="world-tile" href="#serwery">
-          <span class="cube" aria-hidden="true"><i data-lucide="compass"></i></span>
-          <div><h2>Enshrouded</h2><p>Przetrwaj w mgle · Adres i status serwera</p></div>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- GŁÓWNA SIATKA SERWERÓW -->
-    <section class="section home-worlds" id="serwery">
+    <!-- SEKCJA WYBORU ŚWIATA / SERWERÓW -->
+    <section class="section-block worlds-section" id="serwery">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Wybierz swoją przygodę</div>
-            <h2>Wybierz swoją<br><span class="gold">następną przygodę.</span></h2>
-            <p>Buduj, walcz lub przetrwaj w mgle. Wybierz klimat, do którego chce się wracać.</p>
-          </div>
+        <div class="section-head-center">
+          <span class="section-eyebrow">AKTYWNE ŚWIATY</span>
+          <h2>Wybierz swój <span class="gold">świat.</span></h2>
+          <p>Każdy z naszych serwerów ma własny charakter, balans i społeczność. Sprawdź szczegóły i wejdź do gry.</p>
         </div>
 
-        <div class="cp-servers-grid">
-
+        <div class="worlds-grid">
           <!-- KARTA 1: VALHEIM -->
-          <article class="cp-server-card card-valheim" style="--cp-bg: url('img/valheim.jpg');">
-            <div class="cp-server-banner">
-              <span class="cp-server-badge badge-valheim" id="valheim-badge">PVE SURVIVAL</span>
-              <div class="cp-server-title-wrap">
-                <h3>VALHEIM</h3>
-                <p>Dziedzictwo Odyna w Twoich rękach.</p>
-              </div>
+          <article class="world-card">
+            <div class="world-card-media">
+              <img src="img/valheim-banner.jpg" alt="Valheim" loading="lazy">
+              <span class="world-badge badge-valheim">VALHEIM</span>
             </div>
-            <div class="cp-divider"></div>
-            <div class="cp-server-body">
-              <div class="cp-server-top-meta">
-                <span class="cp-players-wrap">
-                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                  Gracze: <strong id="valheim-players">brak odczytu</strong>
-                </span>
-                <span id="valheim-status" class="status offline"><span class="dot"></span> Offline</span>
-              </div>
-              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28700')" title="Kliknij, aby skopiować IP">
-                <div>
-                  <small>Adres serwera</small>
-                  <strong>51.83.239.219:28700</strong>
+            <div class="world-card-body">
+              <h3>Valheim</h3>
+              <p class="world-desc">
+                Surowy nordycki survival, budowanie długich łodzi i twierdz oraz wspólne wyprawy na bossów w zgranej ekipie.
+              </p>
+              <div class="world-meta">
+                <div class="meta-line">
+                  <span class="meta-label">IP / ADRES</span>
+                  <span class="meta-value meta-gold">valheim.cywilizacjapolska.pl</span>
                 </div>
-                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28700')">
-                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
+                <div class="meta-line">
+                  <span class="meta-label">TRYB</span>
+                  <span class="meta-value">PVE / Co-op</span>
+                </div>
+                <div class="meta-line">
+                  <span class="meta-label">STATUS</span>
+                  <span class="meta-status"><span class="dot-green"></span> Online</span>
+                </div>
+              </div>
+              <div class="world-card-actions">
+                <a href="serwery.html#valheim" class="btn btn-secondary btn-sm">Szczegóły serwera</a>
+                <button type="button" class="btn-copy-ip" onclick="copyServerIP(this, 'valheim.cywilizacjapolska.pl')">
+                  <i data-lucide="copy"></i> Kopiuj IP
                 </button>
-                <span class="copy-tooltip">Skopiowano IP!</span>
-              </div>
-              <div class="cp-server-actions">
-                <a class="cp-join-btn" href="steam://connect/51.83.239.219:28700">Wejdź do Valheim</a>
-                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-              </div>
-              <div>
-                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                <div class="cp-server-foot">
-                  <span>Wersja <strong id="valheim-version">Deep North</strong></span>
-                  <span id="valheim-meta-note">Serwer PVE</span>
-                </div>
-                <details class="cp-server-details">
-                  <summary>O rozgrywce</summary>
-                  <div class="cp-gameplay-tags">
-                    <span class="cp-gameplay-tag">Drakkary</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Rytuały</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Bossowie</span>
-                  </div>
-                </details>
               </div>
             </div>
           </article>
 
           <!-- KARTA 2: CONAN EXILES -->
-          <article class="cp-server-card card-conan" style="--cp-bg: url('img/conan.jpg');">
-            <div class="cp-server-banner">
-              <span class="cp-server-badge badge-conan" id="conan-badge">PVP / PVE</span>
-              <div class="cp-server-title-wrap">
-                <h3>CONAN EXILES</h3>
-                <p>Zostaw ślad na wygnaniu.</p>
-              </div>
+          <article class="world-card">
+            <div class="world-card-media">
+              <img src="img/conan-banner.jpg" alt="Conan Exiles" loading="lazy">
+              <span class="world-badge badge-conan">CONAN EXILES</span>
             </div>
-            <div class="cp-divider"></div>
-            <div class="cp-server-body">
-              <div class="cp-server-top-meta">
-                <span class="cp-players-wrap">
-                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                  Gracze: <strong id="conan-players">brak odczytu</strong>
-                </span>
-                <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
-              </div>
-              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij, aby skopiować IP">
-                <div>
-                  <small>Adres serwera</small>
-                  <strong>146.59.1.3:20810</strong>
+            <div class="world-card-body">
+              <h3>Conan Exiles</h3>
+              <p class="world-desc">
+                Bezlitosne pustkowia, rozbudowana architektura, niewolnicy, lochy oraz wydarzenia fabularne dla graczy.
+              </p>
+              <div class="world-meta">
+                <div class="meta-line">
+                  <span class="meta-label">IP / ADRES</span>
+                  <span class="meta-value meta-gold">conan.cywilizacjapolska.pl</span>
                 </div>
-                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '146.59.1.3:20810')">
-                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
+                <div class="meta-line">
+                  <span class="meta-label">TRYB</span>
+                  <span class="meta-value">PVE / Eventy</span>
+                </div>
+                <div class="meta-line">
+                  <span class="meta-label">STATUS</span>
+                  <span class="meta-status"><span class="dot-green"></span> Online</span>
+                </div>
+              </div>
+              <div class="world-card-actions">
+                <a href="serwery.html#conan" class="btn btn-secondary btn-sm">Szczegóły serwera</a>
+                <button type="button" class="btn-copy-ip" onclick="copyServerIP(this, 'conan.cywilizacjapolska.pl')">
+                  <i data-lucide="copy"></i> Kopiuj IP
                 </button>
-                <span class="copy-tooltip">Skopiowano IP!</span>
-              </div>
-              <div class="cp-server-actions">
-                <a class="cp-join-btn" href="steam://connect/146.59.1.3:20810">Dołącz do serwera</a>
-                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-              </div>
-              <div>
-                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                <div class="cp-server-foot">
-                  <span>Wersja <strong id="conan-version">Enhanced</strong></span>
-                  <span id="conan-meta-note">Status live GitHub</span>
-                </div>
-                <details class="cp-server-details">
-                  <summary>O rozgrywce</summary>
-                  <div class="cp-gameplay-tags">
-                    <span class="cp-gameplay-tag">Twierdze</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Bóstwa</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Rzemiosło</span>
-                  </div>
-                </details>
               </div>
             </div>
           </article>
 
           <!-- KARTA 3: ENSHROUDED -->
-          <article class="cp-server-card card-enshrouded" style="--cp-bg: url('img/enshrouded.jpg');">
-            <div class="cp-server-banner">
-              <span class="cp-server-badge badge-enshrouded" id="enshrouded-badge">PVE SURVIVAL</span>
-              <div class="cp-server-title-wrap">
-                <h3>ENSHROUDED</h3>
-                <p>Przetrwaj w mgle.</p>
-              </div>
+          <article class="world-card">
+            <div class="world-card-media">
+              <img src="img/enshrouded-banner.jpg" alt="Enshrouded" loading="lazy">
+              <span class="world-badge badge-enshrouded">ENSHROUDED</span>
             </div>
-            <div class="cp-divider"></div>
-            <div class="cp-server-body">
-              <div class="cp-server-top-meta">
-                <span class="cp-players-wrap">
-                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                  Gracze: <strong id="enshrouded-players">brak odczytu</strong>
-                </span>
-                <span id="enshrouded-status" class="status offline"><span class="dot"></span> Offline</span>
-              </div>
-              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28710')" title="Kliknij, aby skopiować IP">
-                <div>
-                  <small>Adres serwera</small>
-                  <strong>51.83.239.219:28710</strong>
+            <div class="world-card-body">
+              <h3>Enshrouded</h3>
+              <p class="world-desc">
+                Eksploracja skażonego Całunu, walka w dynamicznym systemie RPG, odbudowa baz i wspólny rozwój postaci.
+              </p>
+              <div class="world-meta">
+                <div class="meta-line">
+                  <span class="meta-label">IP / ADRES</span>
+                  <span class="meta-value meta-gold">enshrouded.cywilizacjapolska.pl</span>
                 </div>
-                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28710')">
-                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
+                <div class="meta-line">
+                  <span class="meta-label">TRYB</span>
+                  <span class="meta-value">Survival RPG</span>
+                </div>
+                <div class="meta-line">
+                  <span class="meta-label">STATUS</span>
+                  <span class="meta-status"><span class="dot-green"></span> Online</span>
+                </div>
+              </div>
+              <div class="world-card-actions">
+                <a href="serwery.html#enshrouded" class="btn btn-secondary btn-sm">Szczegóły serwera</a>
+                <button type="button" class="btn-copy-ip" onclick="copyServerIP(this, 'enshrouded.cywilizacjapolska.pl')">
+                  <i data-lucide="copy"></i> Kopiuj IP
                 </button>
-                <span class="copy-tooltip">Skopiowano IP!</span>
-              </div>
-              <div class="cp-server-actions">
-                <a class="cp-join-btn" href="steam://connect/51.83.239.219:28710">Wejdź do Enshrouded</a>
-                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-              </div>
-              <div>
-                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                <div class="cp-server-foot">
-                  <span>Wersja <strong id="enshrouded-version">v1.0+</strong></span>
-                  <span id="enshrouded-meta-note">Serwer PVE</span>
-                </div>
-                <details class="cp-server-details">
-                  <summary>O rozgrywce</summary>
-                  <div class="cp-gameplay-tags">
-                    <span class="cp-gameplay-tag">Mgła</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Budowanie</span>
-                    <span class="cp-gameplay-sep">/</span>
-                    <span class="cp-gameplay-tag">Eksploracja</span>
-                  </div>
-                </details>
               </div>
             </div>
           </article>
+        </div>
 
+        <div class="section-bottom-cta">
+          <a href="serwery.html" class="btn btn-secondary">
+            Pełne zestawienie serwerów i modów <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- PASEK ODŚWIEŻANIA STATUSÓW -->
-    <div class="container" style="margin-top: 1.5rem; margin-bottom: 3rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: linear-gradient(145deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8)); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.2rem 1.8rem;">
-        <div>
-          <p style="color: #94a3b8; font-size: 0.85rem; margin: 0 0 0.2rem 0;">Odczyt integracji może być opóźniony. Brak danych nie oznacza wyłączonego serwera.</p>
-          <small id="last-checked" style="color: var(--gold, #d4a017); font-size: 0.8rem;">Sprawdzono przed chwilą</small>
-        </div>
-        <button id="refresh-btn" type="button" onclick="manualRefresh()" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; font-family: 'Manrope', sans-serif; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: 0.2s; white-space: nowrap;">
-          Odśwież statusy 🔄
-        </button>
-      </div>
-    </div>
-    <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
-
-    <!-- SEKCJA YOUTUBE LIVE -->
-    <section class="section" id="live">
+    <!-- SEKCJA DLACZEGO MY -->
+    <section class="section-block why-section">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Relacja z serwera</div>
-            <h2>Oglądaj<br><span class="gold">transmisję na żywo.</span></h2>
-            <p>Wpadnij na stream z naszych światów, zobacz budowę fortec i wspólne wyprawy.</p>
+        <div class="why-layout">
+          <div class="why-left">
+            <span class="section-eyebrow">DLACZEGO CYWILIZACJA POLSKA</span>
+            <h2>Stabilność, klimat i <span class="gold">ludzie</span>, którzy tworzą ten świat.</h2>
+            <p class="why-desc">
+              Nie stawiamy na przypadkowe serwery na dwa tygodnie. Budujemy miejsce z jasnymi zasadami, aktywną administracją i klimatem, do którego chce się wracać po pracy czy szkole.
+            </p>
+            <div class="why-stats">
+              <div class="stat-box">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Główne tytuły gier</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">24/7</div>
+                <div class="stat-label">Dostępność serwerów</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">PL</div>
+                <div class="stat-label">Polska społeczność</div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="yt-live-card">
-          <div class="yt-live-badge" id="yt-badge-container" style="background: rgba(212, 160, 23, 0.1); border: 1px solid rgba(212, 160, 23, 0.3); color: var(--gold, #d4a017);">
-            <span class="yt-live-dot" id="yt-dot" style="display: none; background: #22c55e; box-shadow: 0 0 8px #22c55e;"></span>
-            <span id="yt-badge-text">Sprawdzanie statusu streamu...</span>
-          </div>
+          <div class="why-right">
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="cpu"></i></div>
+              <div>
+                <h3>Wydajne maszyny i niski ping</h3>
+                <p>Stabilne działanie nawet przy większych budowlach, wyprawach i aktywnych graczach na serwerze.</p>
+              </div>
+            </div>
 
-          <div class="yt-live-stage" id="yt-live-stage">
-            <div class="yt-live-frame-wrap" id="youtube-frame-container"></div>
-            <div class="yt-live-chat-wrap" id="youtube-chat-container"></div>
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="shield"></i></div>
+              <div>
+                <h3>Przejrzysty regulamin i fair play</h3>
+                <p>Jasne zasady chroniące budowle, ekwipunek i komfort wspólnej gry bez toksycznej atmosfery.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+              <div>
+                <h3>Wspólne wyprawy i wydarzenia</h3>
+                <p>Regularne akcje na Discordzie, pomoc nowym graczom oraz wspólne budowanie większych projektów.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="headphones"></i></div>
+              <div>
+                <h3>Kontakt z administracją bez czekania</h3>
+                <p>Szybka pomoc na Discordzie przy konfiguracji, problemach z połączeniem czy doborze ekipy.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SPOŁECZNOŚĆ -->
-    <div class="cp-step-edge cp-step-edge--enter-light" aria-hidden="true"></div>
-    <section class="section home-people home-people-epic cp-light-band" id="spolecznosc">
-      <div class="container home-crew-layout">
-        <div class="home-people-copy">
-          <div class="eyebrow">Cywilizacja to my</div>
-          <h2>Jedna ekipa.<br><span class="gold">Setki historii.</span></h2>
-          <p>Wspólna gra zaczyna się od ludzi. Poznaj ekipę, znajdź swój świat i dopisz własną historię na serwerze.</p>
-
-          <div class="community-features-grid">
-            <div class="comm-feature-card">
-              <i data-lucide="shield-check"></i>
-              <div>
-                <strong>Bezpieczna baza</strong>
-                <small>Ochrona pracy i surowców przed griefingiem</small>
-              </div>
+    <!-- SEKCJA TRANSMISJI NA ŻYWO YOUTUBE -->
+    <section class="section-block yt-live-section" id="live">
+      <div class="container">
+        <div class="yt-live-card">
+          <div class="yt-live-header">
+            <div>
+              <span class="section-eyebrow">TRANSMISJA YOUTUBE</span>
+              <h2>Oglądaj<br><span class="gold">transmisję na żywo.</span></h2>
+              <p class="yt-live-sub">
+                Gdy kanał jest na żywo, odtwarzacz uruchamia się automatycznie poniżej. Gdy transmisji nie ma, wyświetlamy podgląd kanału i skrót do YouTube.
+              </p>
             </div>
-            <div class="comm-feature-card">
-              <i data-lucide="heart-handshake"></i>
-              <div>
-                <strong>Zgrana ekipa</strong>
-                <small>Pomocni gracze i zero toksyczności</small>
-              </div>
-            </div>
-            <div class="comm-feature-card">
-              <i data-lucide="trophy"></i>
-              <div>
-                <strong>Epickie eventy</strong>
-                <small>Rajdy na bossów i wspólne budowanie</small>
-              </div>
+            <div class="yt-live-badge" id="yt-badge-container" style="background: rgba(212, 160, 23, 0.1); border: 1px solid rgba(212, 160, 23, 0.3); color: var(--gold, #d4a017);">
+              <span class="yt-live-dot" id="yt-badge-dot" style="background: var(--gold, #d4a017);"></span>
+              <span id="yt-badge-text">SPRAWDZANIE STATUSU...</span>
             </div>
           </div>
-        </div>
 
-        <!-- STREFA GŁOSOWA -->
-        <div class="voice-zone-box">
-          <div class="voice-zone-header">
-            <h3><i data-lucide="message-square" style="color: var(--gold, #d4a017); width: 18px; height: 18px;"></i> Strefa Głosowa</h3>
-            <span class="voice-online-badge"><span class="dot"></span> Online</span>
-          </div>
-          <div class="voice-zone-content">
-            <div class="voice-icon-circle">
-              <i data-lucide="mic" style="width: 28px; height: 28px; color: var(--gold, #d4a017);"></i>
+          <div id="yt-live-content">
+            <div class="yt-live-stage" id="yt-live-stage">
+              <div class="yt-live-frame" id="yt-player-frame">
+                <div class="yt-live-placeholder" id="yt-placeholder">
+                  <div class="yt-placeholder-icon"><i data-lucide="youtube"></i></div>
+                  <h3>Kanał YouTube — Cywilizacja Polska</h3>
+                  <p>Sprawdzamy status transmisji na żywo lub możesz przejść bezpośrednio na kanał w serwisie YouTube.</p>
+                  <div class="yt-placeholder-actions">
+                    <a href="https://www.youtube.com/@CywilizacjaPolska" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                      Przejdź na YouTube ↗
+                    </a>
+                    <button type="button" class="btn btn-secondary" onclick="updateYouTubeLive()">
+                      Odśwież status
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <aside class="yt-live-chat-wrap" id="yt-live-chat-wrap" aria-label="Czat na żywo YouTube">
+                <div class="yt-live-chat-head">
+                  <span class="yt-live-chat-title"><i data-lucide="message-square"></i> Czat na żywo</span>
+                  <span class="yt-live-chat-sub">YouTube Live</span>
+                </div>
+                <div class="yt-live-chat-frame" id="yt-live-chat-frame"></div>
+              </aside>
             </div>
-            <h3>Dołącz do kanału głosowego</h3>
-            <p>Rozmawiaj podczas zbierania surowców, walki z bossami i planowania wielkich fortyfikacji.</p>
-            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 0.5rem; box-sizing: border-box;">
-              <i data-lucide="gamepad-2"></i> Wejdź na kanał Discord <span>↗</span>
+          </div>
+
+          <div class="yt-live-footer">
+            <span id="yt-status-note">Kanał: @CywilizacjaPolska • Automatyczne wykrywanie transmisji na żywo</span>
+            <a href="https://www.youtube.com/@CywilizacjaPolska" target="_blank" rel="noopener noreferrer" class="yt-channel-link">
+              Otwórz kanał YouTube ↗
             </a>
           </div>
         </div>
-
       </div>
     </section>
-    <div class="cp-step-edge cp-step-edge--exit-light" aria-hidden="true"></div>
 
-    <!-- 3 KROKI -->
-    <section class="section" id="kroki">
+    <!-- SEKCJA WSPARCIA / BANERU DISCORD -->
+    <section class="section-block support-section" id="wsparcie">
       <div class="container">
-        <div class="section-heading steps-heading">
-          <div>
-            <div class="eyebrow">Pierwszy raz u nas?</div>
-            <h2>Zacznij od <span class="gold">trzech kroków.</span></h2>
-            <p>Wybierz świat, poznaj zasady i ruszaj z ekipą do walki.</p>
-          </div>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <span class="step-number">01</span>
-            <h3>Wybierz świat</h3>
-            <p>Sprawdź grę, wersję i adres IP serwera. Wybierz przygodę dla siebie.</p>
-            <a href="serwery.html">Zobacz serwery →</a>
-          </article>
-          <article class="step">
-            <span class="step-number">02</span>
-            <h3>Poznaj zasady</h3>
-            <p>Gramy uczciwie i szanujemy pracę innych graczy. Przeczytaj regulamin.</p>
-            <a href="regulamin.html">Przeczytaj regulamin →</a>
-          </article>
-          <article class="step">
-            <span class="step-number">03</span>
-            <h3>Przywitaj się z ekipą</h3>
-            <p>Wpadnij na Discorda. Zapytaj o pomoc, znajdź klan i ruszaj w nieznane.</p>
-            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" style="color: var(--gold, #d4a017); font-weight: 600; text-decoration: none;">Dołącz na Discord ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-    <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
-
-    <!-- BANER DISCORD (NOWY WYGLĄD Z GRAFIKĄ W TLE footer.jpg) -->
-    <section class="section" id="wsparcie">
-      <div class="container">
-        <div class="discord-banner discord-banner-illustrated">
+        <div class="discord-banner-illustrated">
           <div class="discord-copy">
-            <div class="eyebrow">Tu spotyka się Cywilizacja</div>
-            <h2>Twoja następna ekipa<br>jest o jedną rozmowę stąd.</h2>
-            <p>Wpadnij na Discorda. Poznaj ludzi, podziel się pomysłem na bazę i dołącz do wspólnej gry.</p>
-            <div class="button-row">
-              <a class="button button-discord" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">
-                <i data-lucide="gamepad-2"></i> Dołącz do Cywilizacji Polska <span>↗</span>
-              </a>
-            </div>
+            <span class="eyebrow">SPOŁECZNOŚĆ I WSPARCIE</span>
+            <h2>Masz ekipę albo szukasz ludzi do wspólnej gry?</h2>
+            <p>
+              Wbij na nasz Discord, odbierz role pod wybrane gry, sprawdź ogłoszenia serwerowe i dołącz do rozmów głosowych z resztą społeczności.
+            </p>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="btn-discord-gold">
+              <i data-lucide="message-circle"></i> Dołącz do serwera Discord ↗
+            </a>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- FOOTER -->
+  <!-- STOPKA -->
   <footer class="site-footer">
-    <div class="container footer-top">
+    <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="brand-shield" style="margin-bottom: 12px;" aria-hidden="true">
-          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
-            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
-            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
-            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
+        <span class="footer-title">CYWILIZACJA POLSKA</span>
+        <span class="footer-copy">Serwery gier • Valheim • Conan Exiles • Enshrouded</span>
       </div>
-      <div>
-        <h2>Odkrywaj</h2>
-        <a href="serwery.html">Nasze serwery</a>
+
+      <nav class="footer-nav" aria-label="Nawigacja w stopce">
+        <a href="https://cywilizacjapolska.github.io/">Strona główna</a>
+        <a href="serwery.html">Serwery</a>
         <a href="ekipa.html">Społeczność</a>
-      </div>
-      <div>
-        <h2>Cywilizacja Polska</h2>
-        <a href="https://cywilizacjapolska.github.io/#kroki">Jak zacząć</a>
-      </div>
-      <div>
-        <h2>Gramy fair</h2>
         <a href="regulamin.html">Regulamin</a>
-        <a href="#">Polityka prywatności</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Cywilizacja Polska</span>
-      <span>Valheim · Conan Exiles · Enshrouded</span>
-      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
+        <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- SKRYPTY -->
   <script>
     lucide.createIcons();
 
-    const siteHeader = document.getElementById('site-header');
+    const headerEl = document.getElementById('site-header');
     function syncHeaderScroll() {
-      if (!siteHeader) return;
+      if (!headerEl) return;
       if (window.scrollY > 24) {
-        siteHeader.classList.add('is-scrolled');
+        headerEl.classList.add('is-scrolled');
       } else {
-        siteHeader.classList.remove('is-scrolled');
+        headerEl.classList.remove('is-scrolled');
       }
     }
     window.addEventListener('scroll', syncHeaderScroll, { passive: true });
@@ -987,17 +835,138 @@
             element.classList.remove('copied');
           }, 1500);
         } catch (err) {
-          console.error('Nie udało się skopiować IP:', err);
+          console.error('Błąd kopiowania:', err);
         } finally {
           document.body.removeChild(textarea);
         }
       }
     }
 
+    const DISCORD_API_URL = "https://discord.com/api/guilds/1090337371223257118/widget.json";
+    const FALLBACK_AVATAR = "https://cdn.discordapp.com/embed/avatars/0.png";
+
+    const TRACKED_MEMBERS = [
+      {
+        matchNames: ["ej-dżej", "ej-dzej", "ejdzej"],
+        displayName: "Ej-dżej",
+        roleLabel: "ADMIN",
+        roleClass: "role-admin",
+        roleIcon: "shield",
+        fallbackAvatar: "https://cdn.discordapp.com/avatars/831922059417018418/a_0d3330aa95b5da3b497c143c21057007.gif?size=128"
+      },
+      {
+        matchNames: ["psycho1425", "psycho"],
+        displayName: "Psycho1425",
+        roleLabel: "GOAT",
+        roleClass: "role-goat",
+        roleIcon: "skull",
+        fallbackAvatar: "https://cdn.discordapp.com/avatars/705161077240872990/a_4e2599a0cb318fc07d5563557a82026f.gif?size=128"
+      }
+    ];
+
+    function normalizeName(str) {
+      return (str || "").trim().toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getActivityText(member) {
+      if (!member) return "Offline";
+      if (member.game && member.game.name) {
+        return `Gra w ${member.game.name}`;
+      }
+      if (member.status === "online") return "Online na Discordzie";
+      if (member.status === "idle") return "Zaraz wracam";
+      if (member.status === "dnd") return "Nie przeszkadzać";
+      return "Offline";
+    }
+
+    function getStatusDotClass(member) {
+      if (!member || !member.status) return "status-offline";
+      if (member.status === "online") return "status-online";
+      if (member.status === "idle") return "status-idle";
+      if (member.status === "dnd") return "status-dnd";
+      return "status-offline";
+    }
+
+    function renderDiscordMembers(membersFromApi = []) {
+      const container = document.getElementById("discord-members-list");
+      if (!container) return;
+
+      const html = TRACKED_MEMBERS.map(cfg => {
+        const found = membersFromApi.find(m =>
+          cfg.matchNames.includes(normalizeName(m.username))
+        );
+
+        const avatarUrl = (found && found.avatar_url) ? found.avatar_url : cfg.fallbackAvatar || FALLBACK_AVATAR;
+        const dotClass = getStatusDotClass(found);
+        const isOnline = Boolean(found && found.status && found.status !== "offline");
+        const statusText = getActivityText(found);
+
+        return `
+          <div class="member-row">
+            <div class="member-avatar-wrap">
+              <img
+                src="${escapeHtml(avatarUrl)}"
+                alt="${escapeHtml(cfg.displayName)}"
+                class="member-avatar"
+                onerror="this.onerror=null;this.src='${FALLBACK_AVATAR}';"
+              >
+              <span class="status-dot ${dotClass}"></span>
+            </div>
+            <div class="member-info">
+              <div class="member-name-line">
+                <span class="member-name">${escapeHtml(cfg.displayName)}</span>
+                <span class="role-pill ${cfg.roleClass}">
+                  <i data-lucide="${cfg.roleIcon}"></i> ${escapeHtml(cfg.roleLabel)}
+                </span>
+              </div>
+              <div class="${isOnline ? "member-activity" : "member-status"}">${escapeHtml(statusText)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = html;
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function loadDiscordWidget() {
+      try {
+        const res = await fetch(`${DISCORD_API_URL}?_=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderDiscordMembers(Array.isArray(data.members) ? data.members : []);
+      } catch (err) {
+        renderDiscordMembers([]);
+      }
+    }
+
+    renderDiscordMembers([]);
+    loadDiscordWidget();
+    setInterval(loadDiscordWidget, 30000);
+
+    const YT_LIVE_STATUS_URL = "https://cywilizacjapolska.github.io/yt-live/live-status.json";
+
     function decodeHtmlEntities(str) {
-      if (typeof str !== 'string' || !str) return '';
-      const doc = new DOMParser().parseFromString(str, 'text/html');
-      return doc.documentElement.textContent || str;
+      if (!str) return "";
+      const txt = document.createElement("textarea");
+      txt.innerHTML = str;
+      return txt.value;
+    }
+
+    function buildYouTubeChatUrl(videoId) {
+      const embedDomain = window.location.hostname || "cywilizacjapolska.github.io";
+      return `https://www.youtube.com/live_chat?v=${encodeURIComponent(videoId)}&embed_domain=${encodeURIComponent(embedDomain)}`;
     }
 
     function syncNavLiveIndicator(isLive, streamTitle = '') {
@@ -1024,100 +993,95 @@
 
     async function updateYouTubeLive() {
       try {
-        const res = await fetch('./youtube_live.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error();
+        const response = await fetch(`${YT_LIVE_STATUS_URL}?t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Błąd sieci");
+        const data = await response.json();
 
-        const data = await res.json();
-        const stageEl = document.getElementById('yt-live-stage');
-        const frameContainer = document.getElementById('youtube-frame-container');
-        const chatContainer = document.getElementById('youtube-chat-container');
-        const badgeText = document.getElementById('yt-badge-text');
-        const ytDot = document.getElementById('yt-dot');
-        const ytBadgeContainer = document.getElementById('yt-badge-container');
+        const stageEl = document.getElementById("yt-live-stage");
+        const playerFrame = document.getElementById("yt-player-frame");
+        const chatContainer = document.getElementById("yt-live-chat-frame");
+        const ytBadgeContainer = document.getElementById("yt-badge-container");
+        const ytBadgeDot = document.getElementById("yt-badge-dot");
+        const badgeText = document.getElementById("yt-badge-text");
+        const statusNote = document.getElementById("yt-status-note");
 
         if (data.is_live && data.video_id) {
           const cleanTitle = decodeHtmlEntities(data.title);
           syncNavLiveIndicator(true, cleanTitle);
           if (ytBadgeContainer) {
             ytBadgeContainer.style.background = "rgba(239, 68, 68, 0.15)";
-            ytBadgeContainer.style.borderColor = "rgba(239, 68, 68, 0.35)";
-            ytBadgeContainer.style.color = "#ef4444";
+            ytBadgeContainer.style.border = "1px solid rgba(239, 68, 68, 0.45)";
+            ytBadgeContainer.style.color = "#f87171";
           }
-          if (ytDot) ytDot.style.display = "inline-block";
+          if (ytBadgeDot) {
+            ytBadgeDot.style.background = "#ef4444";
+          }
           if (badgeText) badgeText.textContent = cleanTitle ? `Transmisja: ${cleanTitle}` : "Transmisja na żywo";
+          if (statusNote) statusNote.textContent = `Nadajemy na żywo: ${cleanTitle || data.video_id}`;
 
-          if (stageEl) stageEl.classList.add('has-chat');
-
-          const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(data.video_id)}`;
-          const existingIframe = frameContainer ? frameContainer.querySelector('iframe') : null;
-
-          if (frameContainer && (!existingIframe || existingIframe.getAttribute('src') !== expectedSrc)) {
-            frameContainer.innerHTML = `
+          if (playerFrame && !playerFrame.querySelector("iframe")) {
+            playerFrame.innerHTML = `
               <iframe
-                src="${expectedSrc}"
-                title="YouTube Live"
-                frameborder="0"
-                loading="lazy"
+                src="https://www.youtube.com/embed/${encodeURIComponent(data.video_id)}?autoplay=1&mute=0"
+                title="${escapeHtml(cleanTitle || "Transmisja na żywo YouTube")}"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
               </iframe>
             `;
           }
 
-          const embedDomain = window.location.hostname || 'cywilizacjapolska.github.io';
-          const expectedChatSrc = `https://www.youtube.com/live_chat?v=${encodeURIComponent(data.video_id)}&embed_domain=${encodeURIComponent(embedDomain)}&dark_theme=1`;
-
-          if (chatContainer) {
-            let chatFrameWrap = chatContainer.querySelector('.yt-live-chat-frame');
-
-            if (!chatFrameWrap) {
-              chatContainer.innerHTML = `<div class="yt-live-chat-frame"></div>`;
-              chatFrameWrap = chatContainer.querySelector('.yt-live-chat-frame');
-            }
-
-            const existingChatIframe = chatFrameWrap ? chatFrameWrap.querySelector('iframe') : null;
-            if (chatFrameWrap && (!existingChatIframe || existingChatIframe.getAttribute('src') !== expectedChatSrc)) {
-              chatFrameWrap.innerHTML = `
+          if (stageEl && chatContainer) {
+            const chatUrl = buildYouTubeChatUrl(data.video_id);
+            const existingChatIframe = chatContainer.querySelector("iframe");
+            stageEl.classList.add("has-chat");
+            if (!existingChatIframe) {
+              chatContainer.innerHTML = `
                 <iframe
-                  src="${expectedChatSrc}"
+                  src="${escapeHtml(chatUrl)}"
                   title="Czat transmisji na żywo YouTube"
-                  referrerpolicy="origin">
+                  referrerpolicy="strict-origin-when-cross-origin">
                 </iframe>
               `;
+            } else if (existingChatIframe.src !== chatUrl) {
+              existingChatIframe.src = chatUrl;
             }
           }
         } else {
           syncNavLiveIndicator(false);
           if (stageEl) stageEl.classList.remove('has-chat');
           if (chatContainer) chatContainer.innerHTML = "";
-
           if (ytBadgeContainer) {
             ytBadgeContainer.style.background = "rgba(212, 160, 23, 0.1)";
-            ytBadgeContainer.style.borderColor = "rgba(212, 160, 23, 0.3)";
+            ytBadgeContainer.style.border = "1px solid rgba(212, 160, 23, 0.3)";
             ytBadgeContainer.style.color = "var(--gold, #d4a017)";
           }
-          if (ytDot) ytDot.style.display = "none";
-          if (badgeText) badgeText.textContent = "Stream offline";
+          if (ytBadgeDot) {
+            ytBadgeDot.style.background = "var(--gold, #d4a017)";
+          }
+          if (badgeText) badgeText.textContent = "BRAK AKTYWNEJ TRANSMISJI";
+          if (statusNote) statusNote.textContent = "Kanał: @CywilizacjaPolska • Automatyczne wykrywanie transmisji na żywo";
 
-          if (frameContainer) {
-            frameContainer.innerHTML = `
-              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(15, 20, 30, 0.95), rgba(8, 12, 18, 0.98)); text-align: center; padding: 2rem; box-sizing: border-box;">
-                <div style="width: 60px; height: 60px; background: rgba(212, 160, 23, 0.1); border: 1px solid rgba(212, 160, 23, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--gold, #d4a017);">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"></path>
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                  </svg>
+          if (playerFrame && !document.getElementById("yt-placeholder")) {
+            playerFrame.innerHTML = `
+              <div class="yt-live-placeholder" id="yt-placeholder">
+                <div class="yt-placeholder-icon"><i data-lucide="youtube"></i></div>
+                <h3>Kanał YouTube — Cywilizacja Polska</h3>
+                <p>Aktualnie nie trwa żadna transmisja na żywo. Odwiedź nasz kanał, aby zobaczyć materiały i powtórki.</p>
+                <div class="yt-placeholder-actions">
+                  <a href="https://www.youtube.com/@CywilizacjaPolska" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Przejdź na YouTube ↗
+                  </a>
+                  <button type="button" class="btn btn-secondary" onclick="updateYouTubeLive()">
+                    Odśwież status
+                  </button>
                 </div>
-                <h3 style="font-family: 'Cinzel', serif; color: #fff; font-size: 1.25rem; margin: 0 0 0.5rem 0;">Aktualnie nie jest prowadzony żaden live</h3>
-                <p style="color: var(--text-muted, #94a3b8); font-size: 0.9rem; max-width: 400px; margin: 0 0 1.5rem 0; line-height: 1.5;">Obserwuj nasz kanał Discord, aby dowiedzieć się, kiedy ruszy kolejna wyprawa lub budowa fortecy.</p>
-                <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">
-                  <i data-lucide="gamepad-2"></i> Sprawdź Discord <span>↗</span>
-                </a>
               </div>
             `;
-            if (typeof lucide !== 'undefined') {
-              lucide.createIcons();
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+              window.lucide.createIcons();
             }
           }
         }
@@ -1126,153 +1090,8 @@
       }
     }
 
-    async function updateAllHomeStatuses() {
-      try {
-        const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error();
-
-        const data = await res.json();
-
-        ['valheim', 'conan', 'enshrouded'].forEach(game => {
-          const info = data[game];
-          if (!info) return;
-
-          const statusEl = document.getElementById(game + "-status");
-          const playersEl = document.getElementById(game + "-players");
-          const badgeEl = document.getElementById(game + "-badge");
-          const noteEl = document.getElementById(game + "-meta-note");
-
-          if (statusEl) {
-            statusEl.className = info.online ? "status online" : "status offline";
-            statusEl.innerHTML = `<span class="dot"></span> ${info.online ? 'Online' : 'Offline'}`;
-          }
-
-          if (playersEl) {
-            playersEl.textContent = info.online ? (info.players ?? '0') : 'brak odczytu';
-          }
-
-          if (badgeEl && info.badge) {
-            badgeEl.textContent = info.badge;
-          }
-
-          if (noteEl && info.ping) {
-            noteEl.textContent = `Ping serwera gry · ${info.ping}`;
-          }
-        });
-      } catch (e) {}
-    }
-
-    async function manualRefresh() {
-      const btn = document.getElementById("refresh-btn");
-      const timeEl = document.getElementById("last-checked");
-
-      if (btn) {
-        btn.style.opacity = "0.7";
-        btn.textContent = "Odświeżanie...";
-      }
-
-      await Promise.all([updateAllHomeStatuses(), updateYouTubeLive()]);
-
-      const now = new Date();
-      const timeString = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-
-      if (timeEl) {
-        timeEl.textContent = `Sprawdzono o ${timeString}`;
-      }
-
-      if (btn) {
-        setTimeout(() => {
-          btn.style.opacity = "1";
-          btn.textContent = "Odśwież statusy 🔄";
-        }, 400);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      window.scrollTo(0, 0);
-      updateAllHomeStatuses();
-      updateYouTubeLive();
-      setInterval(() => {
-        updateAllHomeStatuses();
-        updateYouTubeLive();
-      }, 30000);
-    });
+    updateYouTubeLive();
+    setInterval(updateYouTubeLive, 60000);
   </script>
-
-  <!-- SKRYPT API LANYARD DLA DWÓCH UŻYTKOWNIKÓW -->
-  <script>
-    async function updateSingleLanyardUser(cardElement) {
-      const userId = cardElement.getAttribute("data-user-id");
-      if (!userId) return;
-
-      try {
-        const response = await fetch(`https://api.lanyard.rest/v1/users/${encodeURIComponent(userId)}`);
-        const data = await response.json();
-
-        if (!data.success) return;
-
-        const user = data.data;
-
-        const usernameEl = cardElement.querySelector(".dcb-username");
-        if (usernameEl) {
-          usernameEl.textContent = user.discord_user.global_name || user.discord_user.username;
-        }
-
-        const avatarImg = cardElement.querySelector(".dcb-avatar-img");
-        if (avatarImg && user.discord_user.avatar) {
-          const avatarUrl = `https://cdn.discordapp.com/avatars/${encodeURIComponent(userId)}/${encodeURIComponent(user.discord_user.avatar)}.png?size=128`;
-          if (avatarImg.src !== avatarUrl) avatarImg.src = avatarUrl;
-        }
-
-        const statusDot = cardElement.querySelector(".dcb-status-dot");
-        const statusColors = {
-          online: "#22c55e",
-          idle: "#eab308",
-          dnd: "#ef4444",
-          offline: "#64748b"
-        };
-        if (statusDot) {
-          statusDot.style.backgroundColor = statusColors[user.discord_status] || "#64748b";
-        }
-
-        const activityEl = cardElement.querySelector(".dcb-activity");
-        if (activityEl) {
-          if (user.activities && user.activities.length > 0) {
-            const mainActivity = user.activities.find(act => act.type === 0 || act.type === 1) || user.activities[0];
-
-            if (mainActivity.type === 0) {
-              activityEl.textContent = `Gra w ${mainActivity.name}`;
-            } else if (mainActivity.type === 4 && mainActivity.state) {
-              activityEl.textContent = mainActivity.state;
-            } else {
-              activityEl.textContent = mainActivity.name;
-            }
-          } else {
-            const statusText = {
-              online: "Aktywny na Discordzie",
-              idle: "Zaraz wracam",
-              dnd: "Nie przeszkadzać",
-              offline: "Offline"
-            };
-            activityEl.textContent = statusText[user.discord_status] || "Online";
-          }
-        }
-
-      } catch (e) {
-        console.error("Błąd Lanyard dla ID:", userId, e);
-      }
-    }
-
-    function updateAllLanyardUsers() {
-      const cards = document.querySelectorAll(".lanyard-user-box");
-      cards.forEach(card => updateSingleLanyardUser(card));
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      updateAllLanyardUsers();
-      setInterval(updateAllLanyardUsers, 15000);
-    });
-  </script>
-
 </body>
 </html>
