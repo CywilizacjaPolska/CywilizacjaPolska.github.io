@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style1.css" />
   <style>
     /* Style dla dedykowanej podstrony serwerów */
     .servers-hero {
@@ -74,7 +74,7 @@
       box-shadow: 0 4px 15px rgba(212, 160, 23, 0.25);
     }
 
-    /* Dopasowanie siatki podstrony serwerów do stylu index.html */
+    /* Siatka kart spójna z index.html */
     .servers-page-section {
       padding-top: 3.5rem;
     }
@@ -87,46 +87,6 @@
     }
     .cp-server-card.is-hidden {
       display: none;
-    }
-    .cp-server-world-code {
-      color: #cbd5e1;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      background: rgba(9, 13, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.22rem 0.58rem;
-      border-radius: 5px;
-      backdrop-filter: blur(6px);
-    }
-    .cp-server-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      width: 100%;
-    }
-    .cp-server-highlights {
-      list-style: none;
-      margin: 0;
-      padding: 0.65rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-    .cp-server-highlights li {
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .cp-server-highlights li::before {
-      content: "•";
-      color: var(--gold, #d4a017);
-      font-weight: 700;
     }
   </style>
 </head>
@@ -176,17 +136,14 @@
       </div>
     </section>
 
-    <!-- GŁÓWNA SEKCJA KART SERWERÓW (SPÓJNA Z INDEX.HTML) -->
+    <!-- GŁÓWNA SEKCJA KART SERWERÓW (TYLKO ELEMENTY ZE SCREENU) -->
     <section class="section container servers-page-section home-worlds">
       <div class="cp-servers-grid servers-page-grid" id="servers-grid">
 
         <!-- KARTA 1: VALHEIM -->
         <article class="cp-server-card card-valheim" data-category="survival combat" data-url="valheim.html" onclick="openServerPage('valheim.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');">
-            <div class="cp-server-top-row">
-              <span class="cp-server-badge badge-valheim">PVE SURVIVAL</span>
-              <span class="cp-server-world-code">ŚWIAT / 01</span>
-            </div>
+            <span class="cp-server-badge badge-valheim">PVE SURVIVAL</span>
             <div class="cp-server-title-wrap">
               <h3>VALHEIM</h3>
               <p>Dziedzictwo Odyna w Twoich rękach.</p>
@@ -217,12 +174,6 @@
               </button>
             </div>
 
-            <ul class="cp-server-highlights">
-              <li>Budowanie monumentalnych osad i hal</li>
-              <li>Eksploracja proceduralnie generowanego świata</li>
-              <li>Wspólne rajdy i polowania na bossów</li>
-            </ul>
-
             <div class="cp-server-actions" onclick="event.stopPropagation()">
               <a href="valheim.html" class="cp-join-btn">Wejdź do Valheim</a>
               <a href="valheim.html" class="cp-details-link">Szczegóły →</a>
@@ -249,10 +200,7 @@
         <!-- KARTA 2: CONAN EXILES -->
         <article class="cp-server-card card-conan" data-category="combat" data-url="conan.html" onclick="openServerPage('conan.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');">
-            <div class="cp-server-top-row">
-              <span class="cp-server-badge badge-conan">PVP / PVE</span>
-              <span class="cp-server-world-code">ŚWIAT / 02</span>
-            </div>
+            <span class="cp-server-badge badge-conan">PVP / PVE</span>
             <div class="cp-server-title-wrap">
               <h3>CONAN EXILES</h3>
               <p>Zostaw ślad na wygnaniu.</p>
@@ -283,12 +231,6 @@
               </button>
             </div>
 
-            <ul class="cp-server-highlights">
-              <li>Potężne twierdze i system bóstw</li>
-              <li>Zaawansowane rzemiosło i towarzysze</li>
-              <li>Klimatyczne, mroczne fantasy</li>
-            </ul>
-
             <div class="cp-server-actions" onclick="event.stopPropagation()">
               <a href="conan.html" class="cp-join-btn">Dołącz do serwera</a>
               <a href="conan.html" class="cp-details-link">Szczegóły →</a>
@@ -315,10 +257,7 @@
         <!-- KARTA 3: ENSHROUDED -->
         <article class="cp-server-card card-enshrouded" data-category="survival" data-url="enshrouded.html" onclick="openServerPage('enshrouded.html', event)">
           <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
-            <div class="cp-server-top-row">
-              <span class="cp-server-badge badge-enshrouded">PVE SURVIVAL</span>
-              <span class="cp-server-world-code">ŚWIAT / 03</span>
-            </div>
+            <span class="cp-server-badge badge-enshrouded">PVE SURVIVAL</span>
             <div class="cp-server-title-wrap">
               <h3>ENSHROUDED</h3>
               <p>Przetrwaj w mgle.</p>
@@ -348,12 +287,6 @@
                 <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
               </button>
             </div>
-
-            <ul class="cp-server-highlights">
-              <li>Walka ze skażeniem w spowitej mgle</li>
-              <li>W pełni zniszczalne otoczenie i budowanie</li>
-              <li>Eksploracja z użyciem szybowca i haka</li>
-            </ul>
 
             <div class="cp-server-actions" onclick="event.stopPropagation()">
               <a href="enshrouded.html" class="cp-join-btn">Wejdź do Enshrouded</a>
