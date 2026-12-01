@@ -8,6 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <title>Nasze Serwery — Cywilizacja Polska</title>
 
+  <!-- FAVICON -->
   <link rel="icon" type="image/png" href="favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,12 +17,13 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style1.css" />
   <style>
+    /* Style dla dedykowanej podstrony serwerów */
     .servers-hero {
       position: relative;
       padding: 8rem 0 4rem;
       text-align: center;
       background:
-        linear-gradient(180deg, rgba(11, 15, 23, 0.85) 0%, rgba(11, 15, 23, 0.96) 100%),
+        linear-gradient(180deg, rgba(11, 15, 23, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%),
         url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       border-bottom: 1px solid rgba(212, 160, 23, 0.2);
     }
@@ -44,6 +46,7 @@
       line-height: 1.6;
     }
 
+    /* Pasek filtrów kategorii */
     .category-filters {
       display: flex;
       justify-content: center;
@@ -71,273 +74,60 @@
       box-shadow: 0 4px 15px rgba(212, 160, 23, 0.25);
     }
 
-    .servers-screen-section {
-      padding: 3.5rem 0 6rem;
-      background: radial-gradient(ellipse at 50% 0%, rgba(212, 160, 23, 0.12) 0%, rgba(212, 160, 23, 0.02) 40%, transparent 72%);
+    /* Siatka kart jak na screenie z index.html */
+    .servers-page-section {
+      padding-top: 3.5rem;
     }
-    .screen-servers-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .cp-servers-grid.servers-page-grid {
       gap: 1.5rem;
       align-items: stretch;
     }
-
-    .screen-server-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(16, 22, 34, 0.96) 0%, rgba(9, 13, 21, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+    .cp-server-card {
       cursor: pointer;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .screen-server-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(180deg, rgba(11, 15, 23, 0.78) 0%, rgba(11, 15, 23, 0.95) 68%, rgba(9, 13, 21, 0.99) 100%),
-        var(--cp-bg);
-      background-size: cover;
-      background-position: center;
-      opacity: 0.42;
-      z-index: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.35s ease;
-    }
-    .screen-server-card:hover::before {
-      opacity: 0.58;
-      transform: scale(1.03);
-    }
-    .screen-server-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .screen-server-card.is-hidden {
+    .cp-server-card.is-hidden {
       display: none;
     }
-    .screen-server-card:hover {
-      transform: translateY(-4px);
+    .cp-server-details-copy {
+      color: #94a3b8;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin: 0.55rem 0 0.65rem;
     }
-
-    .screen-server-card.card-valheim {
-      border-color: rgba(56, 176, 120, 0.45);
-    }
-    .screen-server-card.card-valheim:hover {
-      border-color: #4ade80;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 22px rgba(56, 176, 120, 0.22);
-    }
-
-    .screen-server-card.card-conan {
-      border-color: rgba(217, 119, 36, 0.48);
-    }
-    .screen-server-card.card-conan:hover {
-      border-color: #f59e0b;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 22px rgba(217, 119, 36, 0.24);
-    }
-
-    .screen-server-card.card-enshrouded {
-      border-color: rgba(77, 163, 255, 0.45);
-    }
-    .screen-server-card.card-enshrouded:hover {
-      border-color: #60a5fa;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 22px rgba(77, 163, 255, 0.22);
-    }
-
-    .screen-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.68rem;
-      border-radius: 5px;
-      margin-bottom: 1.35rem;
-      backdrop-filter: blur(6px);
-    }
-    .screen-badge.badge-valheim {
-      color: #e2c26d;
-      background: rgba(88, 72, 24, 0.45);
-      border: 1px solid rgba(212, 160, 23, 0.4);
-    }
-    .screen-badge.badge-conan {
-      color: #f87171;
-      background: rgba(127, 29, 29, 0.45);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-    .screen-badge.badge-enshrouded {
-      color: #60a5fa;
-      background: rgba(30, 58, 138, 0.48);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-    }
-
-    .screen-server-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.7rem;
-      color: #ffffff;
-      margin: 0 0 0.85rem;
-      line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-    }
-    .screen-server-desc {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      margin: 0 0 1.45rem;
-    }
-    .screen-audience {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .cp-server-audience-label {
       color: var(--gold, #d4a017);
-      margin: 0 0 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.45rem;
     }
-    .screen-features {
+    .cp-server-features {
       list-style: none;
-      margin: 0 0 1.75rem;
+      margin: 0 0 0.7rem;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.35rem;
     }
-    .screen-features li {
-      color: #e2e8f0;
-      font-size: 0.88rem;
-      line-height: 1.45;
+    .cp-server-features li {
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      line-height: 1.4;
       display: flex;
       align-items: flex-start;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
-    .screen-features li::before {
+    .cp-server-features li::before {
       content: "•";
       color: var(--gold, #d4a017);
       font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .screen-ip-box {
-      background: rgba(6, 10, 18, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 0.8rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9rem;
-      color: #f8fafc;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .screen-server-card.card-valheim .screen-ip-box:hover {
-      border-color: rgba(56, 176, 120, 0.72);
-      background: rgba(12, 34, 24, 0.65);
-    }
-    .screen-server-card.card-conan .screen-ip-box:hover {
-      border-color: rgba(217, 119, 36, 0.75);
-      background: rgba(42, 20, 9, 0.68);
-    }
-    .screen-server-card.card-enshrouded .screen-ip-box:hover {
-      border-color: rgba(77, 163, 255, 0.72);
-      background: rgba(11, 25, 46, 0.68);
-    }
-
-    .screen-copy-btn {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      cursor: pointer;
-      padding: 0.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-    .screen-server-card.card-valheim .screen-copy-btn:hover {
-      color: #4ade80;
-    }
-    .screen-server-card.card-conan .screen-copy-btn:hover {
-      color: #f59e0b;
-    }
-    .screen-server-card.card-enshrouded .screen-copy-btn:hover {
-      color: #60a5fa;
-    }
-
-    .mobile-menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.25rem;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (max-width: 1024px) {
-      .screen-servers-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (min-width: 961px) {
-      .site-header .header-inner {
-        position: relative;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .main-nav {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-      }
-    }
-
-    @media (max-width: 960px) {
-      .mobile-menu-toggle {
-        display: flex;
-      }
-      .main-nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(11, 15, 23, 0.98);
-        backdrop-filter: blur(16px);
-        flex-direction: column;
-        padding: 1.25rem;
-        border-bottom: 1px solid rgba(212, 160, 23, 0.2);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-        gap: 0.75rem;
-        z-index: 1000;
-      }
-      .main-nav.active {
-        display: flex;
-      }
-      .site-header .header-inner {
-        position: relative;
-        flex-wrap: wrap;
-      }
     }
   </style>
 </head>
 <body class="cywilizacja-world-site">
 
+  <!-- GÓRNA NAWIGACJA -->
   <header class="site-header">
     <div class="header-inner">
       <a href="https://cywilizacjapolska.github.io/" class="brand">
@@ -348,6 +138,7 @@
         </div>
       </a>
 
+      <!-- PRZYCISK MENU MOBILNEGO -->
       <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu">
         <i data-lucide="menu"></i>
       </button>
@@ -363,12 +154,15 @@
   </header>
 
   <main id="main">
+
+    <!-- HERO PODSTRONY SERWERÓW -->
     <section class="servers-hero">
       <div class="container">
         <div class="eyebrow">Trzy gry. Wspólna przygoda.</div>
         <h1>Jaki świat <br><span>wybierasz dzisiaj?</span></h1>
         <p>Własne miasto, twierdza na wygnaniu czy dziki nordycki survival? W Cywilizacji Polska każda historia zaczyna się inaczej.</p>
 
+        <!-- Pasek filtrów -->
         <div class="category-filters">
           <button type="button" class="cat-btn active" onclick="filterServers('all', event)">Wszystkie światy</button>
           <button type="button" class="cat-btn" onclick="filterServers('survival', event)">Budowanie i przetrwanie</button>
@@ -377,76 +171,255 @@
       </div>
     </section>
 
-    <section class="servers-screen-section container">
-      <div class="screen-servers-grid" id="servers-grid">
+    <!-- GŁÓWNA SEKCJA KART SERWERÓW -->
+    <section class="section container servers-page-section home-worlds">
+      <div class="cp-servers-grid servers-page-grid" id="servers-grid">
 
-        <article class="screen-server-card card-valheim" style="--cp-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');" data-category="survival combat" onclick="openServerPage('valheim.html', event)">
-          <div>
-            <span class="screen-badge badge-valheim">VALHEIM PVE</span>
-            <h3>Valheim</h3>
-            <p class="screen-server-desc">Dziedzictwo Odyna w Twoich rękach. Buduj drakkary i rzuć wyzwanie mitycznym bossom.</p>
-            <p class="screen-audience">DLA TWÓRCÓW I ODKRYWCÓW</p>
-            <ul class="screen-features">
-              <li>Budowanie monumentalnych osad i hal</li>
-              <li>Eksploracja proceduralnie generowanego świata</li>
-              <li>Wspólne rajdy i polowania na bossów</li>
-            </ul>
+        <!-- KARTA 1: VALHEIM -->
+        <article class="cp-server-card card-valheim" data-category="survival combat" onclick="openServerPage('valheim.html', event)">
+          <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80');">
+            <span class="cp-server-badge badge-valheim">PVE SURVIVAL</span>
+            <div class="cp-server-title-wrap">
+              <h3>VALHEIM</h3>
+              <p>Dziedzictwo Odyna w Twoich rękach.</p>
+            </div>
           </div>
 
-          <div class="screen-ip-box" onclick="copyIP('51.83.239.219:28700', this, event)">
-            <span>51.83.239.219:28700</span>
-            <button type="button" class="screen-copy-btn" onclick="copyIP('51.83.239.219:28700', this, event)" title="Kopiuj IP" aria-label="Kopiuj IP">
-              <i data-lucide="copy" style="width:16px;height:16px;"></i>
-            </button>
+          <div class="cp-divider"></div>
+
+          <div class="cp-server-body">
+            <div class="cp-server-top-meta">
+              <span class="cp-players-wrap">
+                <i data-lucide="users" style="width:15px;height:15px;"></i>
+                Gracze: <strong id="valheim-players">brak odczytu</strong>
+              </span>
+              <span id="valheim-status" class="status offline">
+                <span class="dot"></span> Offline
+              </span>
+            </div>
+
+            <div class="cp-server-ip-panel" onclick="copyIP('51.83.239.219:28700', this, event)">
+              <span class="copy-tooltip">Kliknij, aby skopiować IP</span>
+              <div>
+                <small>Adres serwera</small>
+                <strong>51.83.239.219:28700</strong>
+              </div>
+              <button type="button" class="cp-copy-btn" onclick="copyIP('51.83.239.219:28700', this.closest('.cp-server-ip-panel'), event)">
+                <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
+              </button>
+            </div>
+
+            <div class="cp-server-actions" onclick="event.stopPropagation()">
+              <a href="valheim.html" class="cp-join-btn">Wejdź do Valheim</a>
+              <a href="valheim.html" class="cp-details-link">Szczegóły →</a>
+            </div>
+
+            <div class="cp-server-foot">
+              <span>Wersja <strong>v0.217.46</strong></span>
+              <span>Serwer PVE</span>
+            </div>
+
+            <details class="cp-server-details" onclick="event.stopPropagation()">
+              <summary>O rozgrywce</summary>
+              <p class="cp-server-details-copy">Buduj drakkary i rzuć wyzwanie mitycznym bossom.</p>
+              <p class="cp-server-audience-label">DLA TWÓRCÓW I ODKRYWCÓW</p>
+              <ul class="cp-server-features">
+                <li>Budowanie monumentalnych osad i hal</li>
+                <li>Eksploracja proceduralnie generowanego świata</li>
+                <li>Wspólne rajdy i polowania na bossów</li>
+              </ul>
+              <div class="cp-gameplay-tags">
+                <span class="cp-gameplay-tag">Drakkary</span>
+                <span class="cp-gameplay-sep">/</span>
+                <span class="cp-gameplay-tag">Rytuały</span>
+                <span class="cp-gameplay-sep">/</span>
+                <span class="cp-gameplay-tag">Bossowie</span>
+              </div>
+            </details>
           </div>
         </article>
 
-        <article class="screen-server-card card-conan" style="--cp-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');" data-category="combat" onclick="openServerPage('conan.html', event)">
-          <div>
-            <span class="screen-badge badge-conan">CONAN EXILES</span>
-            <h3>Conan Exiles</h3>
-            <p class="screen-server-desc">Zostaw trwały ślad na ziemi wygnańców. Surowy świat pełen niebezpieczeństw.</p>
-            <p class="screen-audience">DLA WOJOWNIKÓW I BUDOWNICZYCH</p>
-            <ul class="screen-features">
-              <li>Potężne twierdze i system bóstw</li>
-              <li>Zaawansowane rzemiosło i niewolnicy</li>
-              <li>Klimatyczne, mroczne fantasy</li>
-            </ul>
+        <!-- KARTA 2: CONAN EXILES -->
+        <article class="cp-server-card card-conan" data-category="combat" onclick="openServerPage('conan.html', event)">
+          <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80');">
+            <span class="cp-server-badge badge-conan">PVP / PVE</span>
+            <div class="cp-server-title-wrap">
+              <h3>CONAN EXILES</h3>
+              <p>Zostaw ślad na wygnaniu.</p>
+            </div>
           </div>
 
-          <div class="screen-ip-box" onclick="copyIP('146.59.1.3:20800', this, event)">
-            <span>146.59.1.3:20800</span>
-            <button type="button" class="screen-copy-btn" onclick="copyIP('146.59.1.3:20800', this, event)" title="Kopiuj IP" aria-label="Kopiuj IP">
-              <i data-lucide="copy" style="width:16px;height:16px;"></i>
-            </button>
+          <div class="cp-divider"></div>
+
+          <div class="cp-server-body">
+            <div class="cp-server-top-meta">
+              <span class="cp-players-wrap">
+                <i data-lucide="users" style="width:15px;height:15px;"></i>
+                Gracze: <strong id="conan-players">brak odczytu</strong>
+              </span>
+              <span id="conan-status" class="status offline">
+                <span class="dot"></span> Offline
+              </span>
+            </div>
+
+            <div class="cp-server-ip-panel" onclick="copyIP('146.59.1.3:20800', this, event)">
+              <span class="copy-tooltip">Kliknij, aby skopiować IP</span>
+              <div>
+                <small>Adres serwera</small>
+                <strong>146.59.1.3:20800</strong>
+              </div>
+              <button type="button" class="cp-copy-btn" onclick="copyIP('146.59.1.3:20800', this.closest('.cp-server-ip-panel'), event)">
+                <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
+              </button>
+            </div>
+
+            <div class="cp-server-actions" onclick="event.stopPropagation()">
+              <a href="conan.html" class="cp-join-btn">Dołącz do serwera</a>
+              <a href="conan.html" class="cp-details-link">Szczegóły →</a>
+            </div>
+
+            <div class="cp-server-foot">
+              <span>Wersja <strong>v3.0+</strong></span>
+              <span>Brak odczytu · Status live GitHub</span>
+            </div>
+
+            <details class="cp-server-details" onclick="event.stopPropagation()">
+              <summary>O rozgrywce</summary>
+              <p class="cp-server-details-copy">Zostaw trwały ślad na ziemi wygnańców. Surowy świat pełen niebezpieczeństw.</p>
+              <p class="cp-server-audience-label">DLA WOJOWNIKÓW I BUDOWNICZYCH</p>
+              <ul class="cp-server-features">
+                <li>Potężne twierdze i system bóstw</li>
+                <li>Zaawansowane rzemiosło i niewolnicy</li>
+                <li>Klimatyczne, mroczne fantasy</li>
+              </ul>
+              <div class="cp-gameplay-tags">
+                <span class="cp-gameplay-tag">Twierdze</span>
+                <span class="cp-gameplay-sep">/</span>
+                <span class="cp-gameplay-tag">Bóstwa</span>
+                <span class="cp-gameplay-sep">/</span>
+                <span class="cp-gameplay-tag">Rzemiosło</span>
+              </div>
+            </details>
           </div>
         </article>
 
-        <article class="screen-server-card card-enshrouded" style="--cp-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');" data-category="survival" onclick="openServerPage('enshrouded.html', event)">
-          <div>
-            <span class="screen-badge badge-enshrouded">ENSHROUDED PVE</span>
-            <h3>Enshrouded</h3>
-            <p class="screen-server-desc">Przetrwaj w spowitej zgubną mgle krainie. Odbuduj dawną świetność królestwa Embervale.</p>
-            <p class="screen-audience">DLA ODKRYWCÓW</p>
-            <ul class="screen-features">
-              <li>Walka ze skażeniem w spowitej mgle</li>
-              <li>W pełni zniszczalne otoczenie i voxelowe budowanie</li>
-              <li>Eksploracja z użyciem szybowca i haka</li>
-            </ul>
+        <!-- KARTA 3: ENSHROUDED -->
+        <article class="cp-server-card card-enshrouded" data-category="survival" onclick="openServerPage('enshrouded.html', event)">
+          <div class="cp-server-banner" style="--cp-bg: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
+            <span class="cp-server-badge badge-enshrouded">PVE SURVIVAL</span>
+            <div class="cp-server-title-wrap">
+              <h3>ENSHROUDED</h3>
+              <p>Przetrwaj w mgle.</p>
+            </div>
           </div>
 
-          <div class="screen-ip-box" onclick="copyIP('51.83.239.219:28710', this, event)">
-            <span>51.83.239.219:28710</span>
-            <button type="button" class="screen-copy-btn" onclick="copyIP('51.83.239.219:28710', this, event)" title="Kopiuj IP" aria-label="Kopiuj IP">
-              <i data-lucide="copy" style="width:16px;height:16px;"></i>
-            </button>
+          <div class="cp-divider"></div>
+
+          <div class="cp-server-body">
+            <div class="cp-server-top-meta">
+              <span class="cp-players-wrap">
+                <i data-lucide="users" style="width:15px;height:15px;"></i>
+                Gracze: <strong id="enshrouded-players">brak odczytu</strong>
+              </span>
+              <span id="enshrouded-status" class="status offline">
+                <span class="dot"></span> Offline
+              </span>
+            </div>
+
+            <div class="cp-server-ip-panel" onclick="copyIP('51.83.239.219:28710', this, event)">
+              <span class="copy-tooltip">Kliknij, aby skopiować IP</span>
+              <div>
+                <small>Adres serwera</small>
+                <strong>51.83.239.219:28710</strong>
+              </div>
+              <button type="button" class="cp-copy-btn" onclick="copyIP('51.83.239.219:28710', this.closest('.cp-server-ip-panel'), event)">
+                <i data-lucide="copy" style="width:14px;height:14px;"></i> Kopiuj
+              </button>
+            </div>
+
+            <div class="cp-server-actions" onclick="event.stopPropagation()">
+              <a href="enshrouded.html" class="cp-join-btn">Wejdź do Enshrouded</a>
+              <a href="enshrouded.html" class="cp-details-link">Szczegóły →</a>
+            </div>
+
+            <div class="cp-server-foot">
+              <span>Wersja <strong>v1.0+</strong></span>
+              <span>Serwer PVE</span>
+            </div>
+
+            <details class="cp-server-details" onclick="event.stopPropagation()">
+              <summary>O rozgrywce</summary>
+              <p class="cp-server-details-copy">Przetrwaj w spowitej zgubną mgle krainie. Odbuduj dawną świetność królestwa Embervale.</p>
+              <p class="cp-server-audience-label">DLA ODKRYWCÓW</p>
+              <ul class="cp-server-features">
+                <li>Walka ze skażeniem w spowitej mgle</li>
+                <li>W pełni zniszczalne otoczenie i voxelowe budowanie</li>
+                <li>Eksploracja z użyciem szybowca i haka</li>
+              </ul>
+              <div class="cp-gameplay-tags">
+                <span class="cp-gameplay-tag">Mgła</span>
+                <span class="cp-gameplay-sep">/</span>
+                <span class="cp-gameplay-tag">Budowanie</span>
+                <span class="cp-gameplay-sep">/</span>
+                <span class="cp-gameplay-tag">Eksploracja</span>
+              </div>
+            </details>
           </div>
         </article>
 
       </div>
+
+      <!-- PASEK ODŚWIEŻANIA STATUSÓW -->
+      <div style="background: linear-gradient(145deg, rgba(18, 24, 36, 0.92), rgba(10, 14, 22, 0.96)); border: 1px solid rgba(212, 160, 23, 0.22); border-radius: 12px; padding: 1.2rem 1.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 3rem;">
+        <div>
+          <p style="color: #94a3b8; font-size: 0.85rem; margin: 0 0 0.2rem 0;">Odczyt integracji może być opóźniony. Brak danych nie oznacza wyłączonego serwera.</p>
+          <small id="last-checked" style="color: var(--gold, #d4a017); font-size: 0.8rem;">Sprawdzono przed chwilą</small>
+        </div>
+        <button id="refresh-btn" type="button" onclick="manualRefresh()" class="button button-secondary" style="margin:0; padding: 0.6rem 1.2rem; font-size: 0.88rem;">
+          Odśwież statusy 🔄
+        </button>
+      </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="brand-shield" style="margin-bottom: 12px;"><i data-lucide="shield"></i></div>
+        <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
+      </div>
+      <div>
+        <h2>Odkrywaj</h2>
+        <a href="serwery.html">Nasze serwery</a>
+        <a href="ekipa.html">Społeczność</a>
+      </div>
+      <div>
+        <h2>Cywilizacja Polska</h2>
+        <a href="https://cywilizacjapolska.github.io/#kroki">Jak zacząć</a>
+      </div>
+      <div>
+        <h2>Gramy fair</h2>
+        <a href="regulamin.html">Regulamin</a>
+        <a href="#">Polityka prywatności</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Cywilizacja Polska</span>
+      <span>Valheim · Conan Exiles · Enshrouded</span>
+      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank">Spotkajmy się na Discordzie ↗</a>
+    </div>
+  </footer>
+
+  <!-- PŁYWAJĄCY PRZYCISK DISCORDA -->
+  <a href="https://discord.gg/jmFhmU2VWR" target="_blank" class="floating-discord-btn" aria-label="Dołącz na Discord">
+    <i data-lucide="gamepad-2"></i>
+    <span class="tooltip">Dołącz na Discord ↗</span>
+  </a>
+
+  <!-- SKRYPTY STATUSÓW ORAZ FILTRÓW -->
   <script>
     lucide.createIcons();
 
@@ -467,29 +440,63 @@
 
     function openServerPage(url, event) {
       if (!url) return;
-      if (event && event.target && event.target.closest('button, .screen-ip-box')) {
+      if (event && event.target && event.target.closest('a, button, summary, details, .cp-server-ip-panel')) {
         return;
       }
       window.location.href = url;
     }
 
-    function copyIP(text, triggerEl, event) {
+    function copyIP(text, panelOrBtn, event) {
       if (event) event.stopPropagation();
-      const btn = triggerEl && triggerEl.classList && triggerEl.classList.contains('screen-copy-btn')
-        ? triggerEl
-        : triggerEl && triggerEl.querySelector ? triggerEl.querySelector('.screen-copy-btn') : null;
+      const panel = panelOrBtn && panelOrBtn.classList && panelOrBtn.classList.contains('cp-server-ip-panel')
+        ? panelOrBtn
+        : panelOrBtn && panelOrBtn.closest ? panelOrBtn.closest('.cp-server-ip-panel') : null;
 
       navigator.clipboard.writeText(text).then(() => {
-        if (btn) {
-          const prevHTML = btn.innerHTML;
-          btn.innerHTML = '<i data-lucide="check" style="width:16px;height:16px;color:#22c55e;"></i>';
-          lucide.createIcons();
+        if (panel) {
+          const tooltip = panel.querySelector('.copy-tooltip');
+          const prevText = tooltip ? tooltip.textContent : 'Kliknij, aby skopiować IP';
+          if (tooltip) tooltip.textContent = 'Skopiowano IP!';
+          panel.classList.add('copied');
           setTimeout(() => {
-            btn.innerHTML = prevHTML;
-            lucide.createIcons();
+            panel.classList.remove('copied');
+            if (tooltip) tooltip.textContent = prevText;
           }, 1500);
         }
       });
+    }
+
+    function applyServerData(prefix, info) {
+      const statusEl = document.getElementById(`${prefix}-status`);
+      const playersEl = document.getElementById(`${prefix}-players`);
+      if (!info) return;
+
+      if (playersEl) {
+        playersEl.textContent = info.players || 'brak odczytu';
+      }
+      if (statusEl) {
+        if (info.online) {
+          statusEl.className = 'status online';
+          statusEl.innerHTML = `<span class="dot"></span> Online`;
+        } else {
+          statusEl.className = 'status offline';
+          statusEl.innerHTML = `<span class="dot"></span> Offline`;
+        }
+      }
+    }
+
+    async function updateAllServersStatus() {
+      try {
+        const res = await fetch('./status.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Błąd pliku statusu');
+        const data = await res.json();
+
+        applyServerData('valheim', data.valheim);
+        applyServerData('conan', data.conan);
+        applyServerData('enshrouded', data.enshrouded);
+      } catch (e) {
+        console.error('Błąd odczytu statusu:', e);
+      }
     }
 
     function filterServers(category, evt) {
@@ -499,7 +506,7 @@
         evt.target.classList.add('active');
       }
 
-      const cards = document.querySelectorAll('#servers-grid .screen-server-card');
+      const cards = document.querySelectorAll('#servers-grid .cp-server-card');
       cards.forEach(card => {
         const categories = card.dataset.category || '';
         if (category === 'all' || categories.includes(category)) {
@@ -509,6 +516,37 @@
         }
       });
     }
+
+    async function manualRefresh() {
+      const btn = document.getElementById('refresh-btn');
+      const timeEl = document.getElementById('last-checked');
+
+      if (btn) {
+        btn.style.opacity = '0.7';
+        btn.textContent = 'Odświeżanie...';
+      }
+
+      await updateAllServersStatus();
+
+      const now = new Date();
+      const timeString = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+
+      if (timeEl) {
+        timeEl.textContent = `Sprawdzono o ${timeString}`;
+      }
+
+      if (btn) {
+        setTimeout(() => {
+          btn.style.opacity = '1';
+          btn.textContent = 'Odśwież statusy 🔄';
+        }, 400);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAllServersStatus();
+      setInterval(updateAllServersStatus, 30000);
+    });
   </script>
 </body>
 </html>
