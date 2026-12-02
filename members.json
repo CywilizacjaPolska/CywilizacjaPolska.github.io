@@ -21,7 +21,7 @@
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 30,
-      "Microsoft Visual Studio": 39,
+      "Microsoft Visual Studio": 40,
       "Bellwright with Medal": 1
     },
     "game_icons": {
@@ -32,7 +32,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-02T18:24:56.547067+00:00",
+        "timestamp": "2026-12-02T20:34:49.341140+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -40,7 +40,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-01T20:21:51.405833+00:00",
-        "time": "22 godz. temu",
+        "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -54,7 +54,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-11-29T19:17:33.775807+00:00",
-        "time": "2 d. temu",
+        "time": "3 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -68,7 +68,7 @@
     ],
     "custom_status": "",
     "joined": "08.07.2022",
-    "joined_days": 1607,
+    "joined_days": 1608,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -193,7 +193,7 @@
     ],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 189,
+    "joined_days": 190,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -557,7 +557,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 189,
+    "joined_days": 190,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -572,7 +572,7 @@
     "name": "SoCoCold",
     "handle": "@sococold",
     "avatar": "https://cdn.discordapp.com/avatars/391135232029360130/8a3d3e9afd5f0da8239dd4f4edcef012.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -585,7 +585,7 @@
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -627,7 +627,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 189,
+    "joined_days": 190,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
