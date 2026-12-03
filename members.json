@@ -21,7 +21,7 @@
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 30,
-      "Microsoft Visual Studio": 41,
+      "Microsoft Visual Studio": 42,
       "Bellwright with Medal": 1
     },
     "game_icons": {
@@ -32,7 +32,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-02T22:26:29.059803+00:00",
+        "timestamp": "2026-12-03T00:28:36.277349+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -118,7 +118,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -132,7 +132,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -158,7 +158,7 @@
       {
         "game": "Kenshi",
         "timestamp": "2026-11-30T23:40:06.486575+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333"
       },
@@ -298,7 +298,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 134,
+    "joined_days": 135,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -389,7 +389,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-11-26T22:50:40.158643+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -417,7 +417,7 @@
     ],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 134,
+    "joined_days": 135,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
