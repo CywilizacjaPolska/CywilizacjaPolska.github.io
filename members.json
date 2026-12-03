@@ -21,7 +21,7 @@
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 30,
-      "Microsoft Visual Studio": 42,
+      "Microsoft Visual Studio": 43,
       "Bellwright with Medal": 1
     },
     "game_icons": {
@@ -32,7 +32,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-03T00:28:36.277349+00:00",
+        "timestamp": "2026-12-03T03:07:59.232522+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -607,7 +607,7 @@
     "name": "𝖂𝖎𝖙𝖈𝖍 𝕭𝖑𝖆𝖈𝖐",
     "handle": "@witchblack",
     "avatar": "https://cdn.discordapp.com/avatars/330743441199857675/dd40fe6b600c9e4dc616bf070ec8646d.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -620,7 +620,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
