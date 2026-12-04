@@ -33,7 +33,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-03T21:50:05.853173+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -143,7 +143,7 @@
       "The Elder Scrolls Online": 7,
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
-      "Mount & Blade II: Bannerlord": 2
+      "Mount & Blade II: Bannerlord": 3
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -159,7 +159,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-04T21:02:31.278652+00:00",
+        "timestamp": "2026-12-04T22:03:23.007020+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
@@ -350,7 +350,7 @@
     "name": "Kamil",
     "handle": "@kamil9165",
     "avatar": "https://cdn.discordapp.com/avatars/328538759085817859/407d57d79d24ceabf2618d86c7bcadef.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -363,7 +363,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Fortnite",
     "game_counts": {
       "Walk of Life": 5,
