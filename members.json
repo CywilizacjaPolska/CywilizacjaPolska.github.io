@@ -33,7 +33,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-03T21:50:05.853173+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -54,7 +54,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-11-29T19:17:33.775807+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -68,7 +68,7 @@
     ],
     "custom_status": "",
     "joined": "08.07.2022",
-    "joined_days": 1609,
+    "joined_days": 1610,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -132,7 +132,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Mount & Blade II: Bannerlord",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -142,7 +142,8 @@
       "Mark of the Deep  ": 1,
       "The Elder Scrolls Online": 7,
       "RuneScape: Dragonwilds": 2,
-      "Kenshi": 2
+      "Kenshi": 2,
+      "Mount & Blade II: Bannerlord": 1
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -152,9 +153,17 @@
       "The Ascent": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/979690/capsule_231x87.jpg?t=1795056640",
       "The Elder Scrolls Online": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/6fab2d1598b64e2b39ce9b5693e2fb96182af88f/capsule_231x87.jpg?t=1792607369",
       "RuneScape: Dragonwilds": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1374490/f58347a40fdb989309b2b738c1176f67447aec11/capsule_231x87.jpg?t=1794565381",
-      "Kenshi": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333"
+      "Kenshi": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333",
+      "Mount & Blade II: Bannerlord": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
     },
     "activity_log": [
+      {
+        "game": "Mount & Blade II: Bannerlord",
+        "timestamp": "2026-12-04T20:10:17.599842+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
+      },
       {
         "game": "Kenshi",
         "timestamp": "2026-11-30T23:40:06.486575+00:00",
@@ -182,13 +191,6 @@
         "time": "1 tyg. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185"
-      },
-      {
-        "game": "The Elder Scrolls Online",
-        "timestamp": "2026-11-26T16:38:32.459451+00:00",
-        "time": "1 tyg. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/6fab2d1598b64e2b39ce9b5693e2fb96182af88f/capsule_231x87.jpg?t=1792607369"
       }
     ],
     "custom_status": "",
