@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <link rel="stylesheet" href="style.css?v=3.0.0" />
   <style>
     .yt-live-stage {
       display: grid;
@@ -79,19 +79,18 @@
       background: url('img/footer.jpg') no-repeat center center / cover !important;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(212, 160, 23, 0.15); /* Subtelna złota ramka */
+      border: 1px solid rgba(212, 160, 23, 0.15);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      padding: 4.5rem 4rem; /* Duży, epicki padding */
+      padding: 4.5rem 4rem;
       margin-bottom: 2rem;
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
     
     .discord-banner-illustrated:hover {
-      border-color: rgba(212, 160, 23, 0.35); /* Rozświetlenie ramki przy hoverze */
+      border-color: rgba(212, 160, 23, 0.35);
       box-shadow: 0 25px 60px rgba(212, 160, 23, 0.05);
     }
 
-    /* Przyciemniający i kolorujący overlay, by napisy były mega czytelne na tle grafiki */
     .discord-banner-illustrated::before {
       content: '';
       position: absolute;
@@ -100,7 +99,6 @@
       z-index: 1;
     }
 
-    /* Osobny lekki fioletowo-niebieski filtr z prawej strony dla spójności artystycznej */
     .discord-banner-illustrated::after {
       content: '';
       position: absolute;
@@ -110,29 +108,27 @@
       pointer-events: none;
     }
 
-    /* Wymuszenie pozycji nad overlay'ami */
     .discord-banner-illustrated .discord-copy {
       position: relative;
       z-index: 3;
-      max-width: 580px; /* Nie pozwala tekstowi zasłonić ilustracji z prawej strony */
+      max-width: 580px;
       text-align: left;
     }
 
-    /* Dostosowanie tekstów pod design */
     .discord-banner-illustrated .eyebrow {
       font-family: 'Manrope', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.15em;
-      color: #e5b94e; /* Klasyczne złoto */
+      color: #e5b94e;
       margin-bottom: 1rem;
       display: inline-block;
     }
 
     .discord-banner-illustrated h2 {
       font-family: 'Cinzel', serif;
-      font-size: 2.35rem; /* Większy, bardziej kinowy nagłówek */
+      font-size: 2.35rem;
       font-weight: 700;
       line-height: 1.25;
       color: #ffffff;
@@ -144,11 +140,10 @@
       font-family: 'Manrope', sans-serif;
       font-size: 1rem;
       line-height: 1.65;
-      color: #94a3b8; /* Łagodny szary/niebieskawy */
+      color: #94a3b8;
       margin-bottom: 2rem;
     }
 
-    /* Przycisk Discord z motywu */
     .discord-banner-illustrated .button-discord {
       background: #e5b94e !important;
       color: #0b0c10 !important;
@@ -157,7 +152,7 @@
       padding: 0.9rem 1.8rem;
       font-size: 0.95rem;
       border-radius: 8px;
-      display-inline: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.65rem;
       box-shadow: 0 4px 15px rgba(229, 185, 78, 0.25);
@@ -176,11 +171,10 @@
       height: 19px;
     }
 
-    /* RWD dla urządzeń mobilnych */
     @media (max-width: 768px) {
       .discord-banner-illustrated {
         padding: 3rem 2rem;
-        background-position: 35% center !important; /* Przesunięcie kadru dla lepszego tła na pionowych ekranach */
+        background-position: 35% center !important;
       }
       
       .discord-banner-illustrated::before {
@@ -367,8 +361,8 @@
         padding-top: 0.35rem;
       }
     }
-  
-    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
+
+    /* Ujednolicony układ paska nawigacji (navbar) */
     .site-header .header-inner {
       display: flex;
       align-items: center;
@@ -407,7 +401,7 @@
       }
       .site-header .nav-live-wrap {
         position: relative !important;
-        margin-left: 90% !important;
+        margin-left: auto !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: flex-end !important;
@@ -418,8 +412,7 @@
       }
     }
 
-  
-    /* Spójna stopka zgodna z układem z grafiki */
+    /* Spójna stopka */
     .site-footer {
       background: #07090e;
       color: #94a3b8;
@@ -500,6 +493,967 @@
       }
     }
 
+    /* NOWY STYL KART SERWERÓW WG SCREENSHOTU */
+    .cp-servers-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .cp-servers-showcase {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    .cp-forge-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 430px;
+      padding: 1.25rem 1.2rem 1.15rem;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #0b0f18;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(9, 13, 22, 0.14) 0%,
+          rgba(9, 13, 22, 0.34) 36%,
+          rgba(8, 11, 19, 0.86) 64%,
+          rgba(7, 10, 17, 0.98) 100%
+        ),
+        var(--cp-bg);
+      background-size: cover;
+      background-position: center 22%;
+      border: 1.5px solid rgba(212, 160, 23, 0.45);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(253, 224, 71, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cp-forge-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 196, 56, 0.85);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(212, 160, 23, 0.2);
+    }
+
+    .cp-forge-card.is-online {
+      border-color: rgba(245, 196, 56, 0.72);
+    }
+
+    .cp-forge-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 4;
+      border-color: #eab308;
+      border-style: solid;
+      opacity: 0.92;
+    }
+
+    .cp-forge-corner.tl {
+      top: 0;
+      left: 0;
+      border-width: 2.5px 0 0 2.5px;
+      border-top-left-radius: 10px;
+    }
+
+    .cp-forge-corner.tr {
+      top: 0;
+      right: 0;
+      border-width: 2.5px 2.5px 0 0;
+      border-top-right-radius: 10px;
+    }
+
+    .cp-forge-corner.bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 2.5px 2.5px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .cp-forge-corner.br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 2.5px 2.5px 0;
+      border-bottom-right-radius: 10px;
+    }
+
+    /* Plakietki PVE / PVP w lewym górnym rogu w kolorystyce stylu */
+    .cp-forge-mode-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.26rem 0.64rem;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .cp-forge-mode-badge--valheim {
+      color: #dcfce7;
+      background: rgba(12, 34, 24, 0.92);
+      border: 1.5px solid #38b078;
+      box-shadow: 0 0 12px rgba(56, 176, 120, 0.3);
+    }
+
+    .cp-forge-mode-badge--conan {
+      color: #ffedd5;
+      background: rgba(42, 20, 9, 0.92);
+      border: 1.5px solid #d97724;
+      box-shadow: 0 0 12px rgba(217, 119, 36, 0.3);
+    }
+
+    .cp-forge-mode-badge--enshrouded {
+      color: #dbeafe;
+      background: rgba(11, 25, 46, 0.92);
+      border: 1.5px solid #4da3ff;
+      box-shadow: 0 0 12px rgba(77, 163, 255, 0.3);
+    }
+
+    .cp-forge-info-link {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 15, 24, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.45);
+      color: #e2e8f0;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cp-forge-info-link svg,
+    .cp-forge-info-link i {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+    }
+
+    .cp-forge-info-link:hover {
+      background: rgba(229, 185, 78, 0.22);
+      border-color: #facc15;
+      color: #fef08a;
+      transform: scale(1.06);
+    }
+
+    .cp-forge-hero {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .cp-forge-crest {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      background: radial-gradient(circle at 35% 30%, rgba(28, 36, 54, 0.94), rgba(10, 14, 23, 0.98));
+      border: 1.5px solid rgba(229, 185, 78, 0.68);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.7),
+        0 0 16px rgba(212, 160, 23, 0.22);
+      color: #f3c64f;
+    }
+
+    .cp-forge-crest svg,
+    .cp-forge-crest i {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.9;
+    }
+
+    .cp-forge-title-block h3 {
+      margin: 0 0 0.2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.92);
+    }
+
+    .cp-forge-title-block p {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .cp-forge-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .cp-forge-ip-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0.62rem 0.82rem;
+      border-radius: 8px;
+      background: rgba(9, 13, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cp-forge-ip-bar:hover {
+      border-color: rgba(229, 185, 78, 0.65);
+      background: rgba(14, 20, 33, 0.96);
+    }
+
+    .cp-forge-ip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .cp-forge-ip-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cp-forge-copy-icon {
+      width: 14px;
+      height: 14px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .cp-forge-ip-bar:hover .cp-forge-copy-icon {
+      color: #f3c64f;
+    }
+
+    .cp-forge-status-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      font-size: 0.76rem;
+    }
+
+    .cp-forge-players {
+      color: #94a3b8;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .cp-forge-ip-bar .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cp-forge-ip-bar .status.offline {
+      color: #ef4444;
+    }
+
+    .cp-forge-ip-bar .status.online {
+      color: #22c55e;
+    }
+
+    .cp-forge-ip-bar .status .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .cp-forge-ip-bar .copy-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #0b0f18;
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+    }
+
+    .cp-forge-ip-bar.copied .copy-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cp-forge-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.74rem 1rem;
+      border-radius: 7px;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #161106;
+      background: linear-gradient(180deg, #f0c95c 0%, #d5a22c 52%, #b48216 100%);
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cp-forge-cta svg,
+    .cp-forge-cta i {
+      width: 16px;
+      height: 16px;
+      color: #161106;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    .cp-forge-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+      box-shadow:
+        0 8px 22px rgba(212, 160, 23, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+
+
+
+    /* Ciemne, stonowane przyciski jak "Wejdź do Valheim" z obramowaniem pod kolor karty */
+    .cp-forge-card.card-valheim .cp-forge-cta {
+      color: #e2e8f0;
+      background: linear-gradient(180deg, rgba(16, 34, 28, 0.94) 0%, rgba(10, 22, 18, 0.98) 100%);
+      border: 1.5px solid rgba(56, 176, 120, 0.75);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(74, 222, 128, 0.14);
+    }
+
+    .cp-forge-card.card-valheim .cp-forge-cta svg,
+    .cp-forge-card.card-valheim .cp-forge-cta i {
+      color: #4ade80;
+    }
+
+    .cp-forge-card.card-valheim .cp-forge-cta:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(22, 48, 39, 0.96) 0%, rgba(12, 28, 22, 0.99) 100%);
+      border-color: #4ade80;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(56, 176, 120, 0.22);
+    }
+
+    .cp-forge-card.card-conan .cp-forge-cta {
+      color: #e2e8f0;
+      background: linear-gradient(180deg, rgba(36, 22, 12, 0.94) 0%, rgba(22, 13, 7, 0.98) 100%);
+      border: 1.5px solid rgba(217, 119, 36, 0.78);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(245, 158, 11, 0.14);
+    }
+
+    .cp-forge-card.card-conan .cp-forge-cta svg,
+    .cp-forge-card.card-conan .cp-forge-cta i {
+      color: #f59e0b;
+    }
+
+    .cp-forge-card.card-conan .cp-forge-cta:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(48, 29, 15, 0.96) 0%, rgba(28, 17, 9, 0.99) 100%);
+      border-color: #f59e0b;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(217, 119, 36, 0.24);
+    }
+
+    .cp-forge-card.card-enshrouded .cp-forge-cta {
+      color: #e2e8f0;
+      background: linear-gradient(180deg, rgba(15, 28, 46, 0.94) 0%, rgba(9, 18, 31, 0.98) 100%);
+      border: 1.5px solid rgba(77, 163, 255, 0.75);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(96, 165, 250, 0.14);
+    }
+
+    .cp-forge-card.card-enshrouded .cp-forge-cta svg,
+    .cp-forge-card.card-enshrouded .cp-forge-cta i {
+      color: #60a5fa;
+    }
+
+    .cp-forge-card.card-enshrouded .cp-forge-cta:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(20, 38, 62, 0.96) 0%, rgba(12, 23, 39, 0.99) 100%);
+      border-color: #60a5fa;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(77, 163, 255, 0.22);
+    }
+
+    /* Tagi rozgrywki na dole nowego stylu (jak w sekcji "O rozgrywce" starego wyglądu) */
+    .cp-forge-gameplay-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      margin-top: 0.05rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    /* PRZEŁĄCZNIK STYLU KART SERWERÓW (NOWY / STARY) */
+    .cp-style-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem;
+      border-radius: 10px;
+      background: rgba(11, 15, 24, 0.9);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .cp-style-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cp-style-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .cp-style-btn.is-active {
+      background: linear-gradient(180deg, #f0c95c 0%, #d5a22c 60%, #b48216 100%);
+      color: #161106;
+      border-color: rgba(254, 240, 138, 0.65);
+      box-shadow: 0 3px 12px rgba(212, 160, 23, 0.28);
+    }
+
+    .cp-style-btn svg,
+    .cp-style-btn i {
+      width: 14px;
+      height: 14px;
+    }
+
+    .cp-servers-variant {
+      display: none;
+    }
+
+    .cp-servers-variant.is-visible {
+      display: block;
+    }
+
+    /* STYL KLASYCZNY (STARY WYGLĄD KART SERWERÓW) */
+    .cp-classic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .cp-classic-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    .cp-classic-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 390px;
+      padding: 1.35rem;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(18, 24, 38, 0.96), rgba(9, 13, 21, 0.99));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cp-classic-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 160, 23, 0.55);
+    }
+
+    .cp-classic-card.is-online {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .cp-classic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cp-classic-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #f3c64f;
+      background: rgba(212, 160, 23, 0.14);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+    }
+
+    .cp-classic-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .cp-classic-link:hover {
+      color: #f3c64f;
+    }
+
+    .cp-classic-body h3 {
+      margin: 0 0 0.45rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cp-classic-body p {
+      margin: 0 0 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #94a3b8;
+    }
+
+    .cp-classic-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cp-classic-ip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(7, 10, 17, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .cp-classic-ip:hover {
+      border-color: rgba(212, 160, 23, 0.6);
+    }
+
+    .cp-classic-ip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .cp-classic-ip .copy-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #0b0f18;
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+    }
+
+    .cp-classic-ip.copied .copy-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cp-classic-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 0 0.15rem;
+    }
+
+    .cp-classic-status-row .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+    }
+
+    .cp-classic-status-row .status.offline {
+      color: #ef4444;
+    }
+
+    .cp-classic-status-row .status.online {
+      color: #22c55e;
+    }
+
+    .cp-classic-status-row .status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .cp-classic-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 0.55rem;
+    }
+
+    /* ==========================================================
+       KOLOROWE OBRAMÓWKI I AKCENTY DLA OBU STYLÓW KART SERWERÓW
+       ========================================================== */
+    .cp-forge-card.card-valheim,
+    .cp-classic-card.card-valheim {
+      border-color: rgba(56, 176, 120, 0.58);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(56, 176, 120, 0.14);
+    }
+    .cp-forge-card.card-valheim:hover,
+    .cp-classic-card.card-valheim:hover {
+      border-color: #4ade80;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(56, 176, 120, 0.28);
+    }
+    .cp-forge-card.card-valheim .cp-forge-corner {
+      border-color: #4ade80;
+    }
+    .cp-forge-card.card-valheim .cp-forge-crest {
+      border-color: rgba(74, 222, 128, 0.7);
+      color: #4ade80;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(56, 176, 120, 0.25);
+    }
+    .cp-forge-card.card-valheim .cp-forge-ip-bar:hover,
+    .cp-classic-card.card-valheim .cp-classic-ip:hover {
+      border-color: rgba(74, 222, 128, 0.72);
+    }
+
+    .cp-forge-card.card-conan,
+    .cp-classic-card.card-conan {
+      border-color: rgba(217, 119, 36, 0.6);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(217, 119, 36, 0.15);
+    }
+    .cp-forge-card.card-conan:hover,
+    .cp-classic-card.card-conan:hover {
+      border-color: #f59e0b;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(217, 119, 36, 0.3);
+    }
+    .cp-forge-card.card-conan .cp-forge-corner {
+      border-color: #f59e0b;
+    }
+    .cp-forge-card.card-conan .cp-forge-crest {
+      border-color: rgba(245, 158, 11, 0.72);
+      color: #f59e0b;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(217, 119, 36, 0.26);
+    }
+    .cp-forge-card.card-conan .cp-forge-ip-bar:hover,
+    .cp-classic-card.card-conan .cp-classic-ip:hover {
+      border-color: rgba(245, 158, 11, 0.75);
+    }
+
+    .cp-forge-card.card-enshrouded,
+    .cp-classic-card.card-enshrouded {
+      border-color: rgba(77, 163, 255, 0.58);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(77, 163, 255, 0.14);
+    }
+    .cp-forge-card.card-enshrouded:hover,
+    .cp-classic-card.card-enshrouded:hover {
+      border-color: #60a5fa;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(77, 163, 255, 0.28);
+    }
+    .cp-forge-card.card-enshrouded .cp-forge-corner {
+      border-color: #60a5fa;
+    }
+    .cp-forge-card.card-enshrouded .cp-forge-crest {
+      border-color: rgba(96, 165, 250, 0.7);
+      color: #60a5fa;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(77, 163, 255, 0.25);
+    }
+    .cp-forge-card.card-enshrouded .cp-forge-ip-bar:hover,
+    .cp-classic-card.card-enshrouded .cp-classic-ip:hover {
+      border-color: rgba(96, 165, 250, 0.72);
+    }
+
+
+
+    /* ==========================================================
+       NAPISY GIER I KOLORYSTYKA JAK NA SCREENIE (image_5e396f.jpg)
+       ========================================================== */
+    .cp-forge-title-block h3.cp-game-wordmark--valheim {
+      font-family: 'Cinzel', serif;
+      font-size: 1.56rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant: normal;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #f3d27a;
+      color: #f3d27a;
+      filter: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 14px rgba(234, 179, 8, 0.22);
+      margin-bottom: 0.22rem;
+    }
+
+    .cp-forge-title-block h3.cp-game-wordmark--conan {
+      font-family: 'Cinzel', serif;
+      font-size: 1.56rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant: normal;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #f8fafc;
+      color: #f8fafc;
+      filter: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      margin-bottom: 0.22rem;
+    }
+
+    .cp-forge-title-block h3.cp-game-wordmark--enshrouded {
+      font-family: 'Cinzel', serif;
+      font-size: 1.52rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-variant: normal;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #f1f5f9;
+      color: #f1f5f9;
+      filter: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+      margin-bottom: 0.22rem;
+    }
+
+    .cp-forge-card.card-valheim .cp-forge-title-block p,
+    .cp-forge-card.card-conan .cp-forge-title-block p,
+    .cp-forge-card.card-enshrouded .cp-forge-title-block p {
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+
+    /* ==========================================================
+       EPICKIE DETALE KART SERWERÓW — GŁĘBIA, MEDALIONY, HOVER I STAN ONLINE
+       ========================================================== */
+    .cp-forge-card {
+      background-image:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.06) 0%, transparent 56%),
+        linear-gradient(
+          180deg,
+          rgba(8, 12, 20, 0.08) 0%,
+          rgba(8, 12, 20, 0.24) 34%,
+          rgba(7, 10, 18, 0.84) 64%,
+          rgba(6, 9, 16, 0.98) 100%
+        ),
+        var(--cp-bg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .cp-forge-card:hover {
+      transform: translateY(-6px) scale(1.01);
+    }
+
+    /* Podwójny pierścień i głębia medalionu */
+    .cp-forge-crest {
+      position: relative;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+
+    .cp-forge-crest::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .cp-forge-card:hover .cp-forge-crest {
+      transform: scale(1.07);
+    }
+
+    /* Subtelna linia zanikająca pod podtytułem gry */
+    .cp-forge-title-block p::after {
+      content: "";
+      display: block;
+      width: 64%;
+      height: 1px;
+      margin: 0.55rem auto 0;
+      background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28), transparent);
+    }
+
+    /* Płynniejszy połysk przycisku GRAJ TERAZ przy najechaniu */
+    .cp-forge-cta {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cp-forge-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .cp-forge-cta:hover::after {
+      left: 155%;
+    }
+
+    .cp-forge-cta:hover svg:first-of-type,
+    .cp-forge-cta:hover i:first-of-type {
+      transform: translateX(-2px) rotate(-6deg);
+      transition: transform 0.2s ease;
+    }
+
+    .cp-forge-cta:hover svg:last-of-type,
+    .cp-forge-cta:hover i:last-of-type {
+      transform: translateX(2px) rotate(6deg);
+      transition: transform 0.2s ease;
+    }
+
+    /* Akcent poświaty, gdy serwer ma status Online */
+    .cp-forge-card.card-valheim.is-online {
+      border-color: #4ade80;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(56, 176, 120, 0.28);
+    }
+
+    .cp-forge-card.card-conan.is-online {
+      border-color: #f59e0b;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(217, 119, 36, 0.3);
+    }
+
+    .cp-forge-card.card-enshrouded.is-online {
+      border-color: #60a5fa;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(77, 163, 255, 0.28);
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -534,7 +1488,7 @@
         <i data-lucide="menu"></i>
       </button>
 
-            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
           <a href="https://cywilizacjapolska.github.io/" class="nav-item--home active"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
@@ -603,7 +1557,7 @@
           <div class="discord-widget-slot" id="discord-widgets-container" style="background: transparent; border: none; padding: 0;">
             <div class="discord-banners-grid">
 
-              <!-- GÓRA: EJ-DŻEJ (ID: 879347951506440222) - ZŁOTA OBRAMÓWKA (.custom-card1) -->
+              <!-- GÓRA: EJ-DŻEJ (ID: 879347951506440222) -->
               <div class="custom-card1 discord-custom-banner lanyard-user-box" data-user-id="879347951506440222">
                 <div class="dcb-avatar-wrap">
                   <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
@@ -618,7 +1572,7 @@
                 </div>
               </div>
 
-              <!-- DÓŁ: PSYCHO (ID: 634884694248259584) - BRĄZOWA OBRAMÓWKA (.custom-card) -->
+              <!-- DÓŁ: PSYCHO (ID: 634884694248259584) -->
               <div class="custom-card discord-custom-banner lanyard-user-box" data-user-id="634884694248259584">
                 <div class="dcb-avatar-wrap">
                   <img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
@@ -671,18 +1625,193 @@
       </div>
     </section>
 
-    <!-- GŁÓWNA SIATKA SERWERÓW -->
+    <!-- GŁÓWNA SIATKA SERWERÓW + PRZEŁĄCZNIK NOWY / STARY STYL -->
     <section class="section home-worlds" id="serwery">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem;">
           <div>
             <div class="eyebrow">Wybierz swoją przygodę</div>
             <h2>Wybierz swoją<br><span class="gold">następną przygodę.</span></h2>
             <p>Buduj, walcz lub przetrwaj w mgle. Wybierz klimat, do którego chce się wracać.</p>
           </div>
+          <div class="cp-style-switcher" role="group" aria-label="Przełącznik wyglądu kart serwerów">
+            <button type="button" class="cp-style-btn is-active" id="btn-style-new" data-style-mode="new" onclick="setServerCardStyle('new')">
+              <i data-lucide="sparkles"></i>
+              <span>Nowy styl</span>
+            </button>
+            <button type="button" class="cp-style-btn" id="btn-style-old" data-style-mode="old" onclick="setServerCardStyle('old')">
+              <i data-lucide="layout-grid"></i>
+              <span>Stary styl</span>
+            </button>
+          </div>
         </div>
 
-        <div class="cp-servers-grid">
+        <!-- WARIANT 1: NOWY STYL KART SERWERÓW -->
+        <div class="cp-servers-variant cp-servers-variant--new is-visible" id="servers-variant-new">
+          <div class="cp-servers-showcase">
+
+            <!-- KARTA 1: VALHEIM -->
+            <article class="cp-forge-card card-valheim" style="--cp-bg: url('img/valheim.jpg');">
+              <div class="cp-forge-corner tl" aria-hidden="true"></div>
+              <div class="cp-forge-corner tr" aria-hidden="true"></div>
+              <div class="cp-forge-corner bl" aria-hidden="true"></div>
+              <div class="cp-forge-corner br" aria-hidden="true"></div>
+
+              <span class="cp-forge-mode-badge cp-forge-mode-badge--valheim" id="valheim-badge">PVE SURVIVAL</span>
+
+              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Valheim" aria-label="Szczegóły serwera Valheim">
+                <i data-lucide="info"></i>
+              </a>
+
+              <div class="cp-forge-hero">
+                <div class="cp-forge-crest" aria-hidden="true">
+                  <i data-lucide="axe"></i>
+                </div>
+                <div class="cp-forge-title-block">
+                  <h3 class="cp-game-wordmark--valheim">VALHEIM</h3>
+                  <p>Dziedzictwo Odyna w Twoich rękach.</p>
+                </div>
+              </div>
+
+              <div class="cp-forge-content">
+                <div class="cp-forge-ip-bar" onclick="copyServerIP(this, '51.83.239.219:28700')" title="Kliknij w pasek, aby skopiować IP">
+                  <div class="cp-forge-ip-left">
+                    <strong class="cp-forge-ip-text">51.83.239.219:28700</strong>
+                    <i data-lucide="copy" class="cp-forge-copy-icon"></i>
+                  </div>
+                  <div class="cp-forge-status-right">
+                    <span class="cp-forge-players" id="valheim-players">brak odczytu</span>
+                    <span id="valheim-status" class="status offline"><span class="dot"></span> Offline</span>
+                  </div>
+                  <span class="copy-tooltip">Skopiowano IP!</span>
+                </div>
+
+                <a class="cp-forge-cta" href="steam://connect/51.83.239.219:28700">
+                  <i data-lucide="swords"></i>
+                  <span>GRAJ TERAZ</span>
+                  <i data-lucide="shield"></i>
+                </a>
+
+                <div class="cp-forge-gameplay-row" aria-label="O rozgrywce">
+                  <span class="cp-gameplay-tag">Drakkary</span>
+                  <span class="cp-gameplay-sep">/</span>
+                  <span class="cp-gameplay-tag">Rytuały</span>
+                  <span class="cp-gameplay-sep">/</span>
+                  <span class="cp-gameplay-tag">Bossowie</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA 2: CONAN EXILES -->
+            <article class="cp-forge-card card-conan" style="--cp-bg: url('img/conan.jpg');">
+              <div class="cp-forge-corner tl" aria-hidden="true"></div>
+              <div class="cp-forge-corner tr" aria-hidden="true"></div>
+              <div class="cp-forge-corner bl" aria-hidden="true"></div>
+              <div class="cp-forge-corner br" aria-hidden="true"></div>
+
+              <span class="cp-forge-mode-badge cp-forge-mode-badge--conan" id="conan-badge">PVP / PVE</span>
+
+              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Conan Exiles" aria-label="Szczegóły serwera Conan Exiles">
+                <i data-lucide="info"></i>
+              </a>
+
+              <div class="cp-forge-hero">
+                <div class="cp-forge-crest" aria-hidden="true">
+                  <i data-lucide="sword"></i>
+                </div>
+                <div class="cp-forge-title-block">
+                  <h3 class="cp-game-wordmark--conan">CONAN EXILES</h3>
+                  <p>Zostaw ślad na wygnaniu.</p>
+                </div>
+              </div>
+
+              <div class="cp-forge-content">
+                <div class="cp-forge-ip-bar" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij w pasek, aby skopiować IP">
+                  <div class="cp-forge-ip-left">
+                    <strong class="cp-forge-ip-text">146.59.1.3:20810</strong>
+                    <i data-lucide="copy" class="cp-forge-copy-icon"></i>
+                  </div>
+                  <div class="cp-forge-status-right">
+                    <span class="cp-forge-players" id="conan-players">brak odczytu</span>
+                    <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
+                  </div>
+                  <span class="copy-tooltip">Skopiowano IP!</span>
+                </div>
+
+                <a class="cp-forge-cta" href="steam://connect/146.59.1.3:20810">
+                  <i data-lucide="swords"></i>
+                  <span>GRAJ TERAZ</span>
+                  <i data-lucide="flame"></i>
+                </a>
+
+                <div class="cp-forge-gameplay-row" aria-label="O rozgrywce">
+                  <span class="cp-gameplay-tag">Twierdze</span>
+                  <span class="cp-gameplay-sep">/</span>
+                  <span class="cp-gameplay-tag">Bóstwa</span>
+                  <span class="cp-gameplay-sep">/</span>
+                  <span class="cp-gameplay-tag">Rzemiosło</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA 3: ENSHROUDED -->
+            <article class="cp-forge-card card-enshrouded" style="--cp-bg: url('img/enshrouded.jpg');">
+              <div class="cp-forge-corner tl" aria-hidden="true"></div>
+              <div class="cp-forge-corner tr" aria-hidden="true"></div>
+              <div class="cp-forge-corner bl" aria-hidden="true"></div>
+              <div class="cp-forge-corner br" aria-hidden="true"></div>
+
+              <span class="cp-forge-mode-badge cp-forge-mode-badge--enshrouded" id="enshrouded-badge">PVE SURVIVAL</span>
+
+              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Enshrouded" aria-label="Szczegóły serwera Enshrouded">
+                <i data-lucide="info"></i>
+              </a>
+
+              <div class="cp-forge-hero">
+                <div class="cp-forge-crest" aria-hidden="true">
+                  <i data-lucide="compass"></i>
+                </div>
+                <div class="cp-forge-title-block">
+                  <h3 class="cp-game-wordmark--enshrouded">ENSHROUDED</h3>
+                  <p>Przetrwaj w mgle.</p>
+                </div>
+              </div>
+
+              <div class="cp-forge-content">
+                <div class="cp-forge-ip-bar" onclick="copyServerIP(this, '51.83.239.219:28710')" title="Kliknij w pasek, aby skopiować IP">
+                  <div class="cp-forge-ip-left">
+                    <strong class="cp-forge-ip-text">51.83.239.219:28710</strong>
+                    <i data-lucide="copy" class="cp-forge-copy-icon"></i>
+                  </div>
+                  <div class="cp-forge-status-right">
+                    <span class="cp-forge-players" id="enshrouded-players">brak odczytu</span>
+                    <span id="enshrouded-status" class="status offline"><span class="dot"></span> Offline</span>
+                  </div>
+                  <span class="copy-tooltip">Skopiowano IP!</span>
+                </div>
+
+                <a class="cp-forge-cta" href="steam://connect/51.83.239.219:28710">
+                  <i data-lucide="wand-2"></i>
+                  <span>GRAJ TERAZ</span>
+                  <i data-lucide="sparkles"></i>
+                </a>
+
+                <div class="cp-forge-gameplay-row" aria-label="O rozgrywce">
+                  <span class="cp-gameplay-tag">Mgła</span>
+                  <span class="cp-gameplay-sep">/</span>
+                  <span class="cp-gameplay-tag">Budowanie</span>
+                  <span class="cp-gameplay-sep">/</span>
+                  <span class="cp-gameplay-tag">Eksploracja</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- WARIANT 2: STARY STYL KART SERWERÓW -->
+        <div class="cp-servers-variant cp-servers-variant--classic" id="servers-variant-old">
+          <div class="cp-servers-grid">
 
           <!-- KARTA 1: VALHEIM -->
           <article class="cp-server-card card-valheim" style="--cp-bg: url('img/valheim.jpg');">
@@ -840,7 +1969,9 @@
             </div>
           </article>
 
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -973,7 +2104,7 @@
     </section>
     <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
-    <!-- BANER DISCORD (NOWY WYGLĄD Z GRAFIKĄ W TLE footer.jpg) -->
+    <!-- BANER DISCORD -->
     <section class="section" id="wsparcie">
       <div class="container">
         <div class="discord-banner discord-banner-illustrated">
@@ -992,7 +2123,7 @@
     </section>
   </main>
 
-    <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
@@ -1037,6 +2168,34 @@
   <!-- SKRYPTY -->
   <script>
     lucide.createIcons();
+
+    const CP_STYLE_STORAGE_KEY = 'cp_server_card_style';
+
+    function setServerCardStyle(mode) {
+      const normalized = mode === 'old' ? 'old' : 'new';
+      const newWrap = document.getElementById('servers-variant-new');
+      const oldWrap = document.getElementById('servers-variant-old');
+      const btnNew = document.getElementById('btn-style-new');
+      const btnOld = document.getElementById('btn-style-old');
+
+      if (newWrap && oldWrap) {
+        newWrap.classList.toggle('is-visible', normalized === 'new');
+        oldWrap.classList.toggle('is-visible', normalized === 'old');
+      }
+
+      if (btnNew && btnOld) {
+        btnNew.classList.toggle('is-active', normalized === 'new');
+        btnOld.classList.toggle('is-active', normalized === 'old');
+      }
+
+      try {
+        localStorage.setItem(CP_STYLE_STORAGE_KEY, normalized);
+      } catch (e) {}
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    }
 
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
@@ -1241,27 +2400,26 @@
           const info = data[game];
           if (!info) return;
 
-          const statusEl = document.getElementById(game + "-status");
-          const playersEl = document.getElementById(game + "-players");
-          const badgeEl = document.getElementById(game + "-badge");
-          const noteEl = document.getElementById(game + "-meta-note");
+          document.querySelectorAll(`.cp-forge-card.card-${game}, .cp-classic-card.card-${game}`).forEach(cardEl => {
+            cardEl.classList.toggle('is-online', Boolean(info.online));
+          });
 
-          if (statusEl) {
+          document.querySelectorAll(`[id="${game}-status"]`).forEach(statusEl => {
             statusEl.className = info.online ? "status online" : "status offline";
             statusEl.innerHTML = `<span class="dot"></span> ${info.online ? 'Online' : 'Offline'}`;
-          }
+          });
 
-          if (playersEl) {
-            playersEl.textContent = info.online ? (info.players ?? '0') : 'brak odczytu';
-          }
+          document.querySelectorAll(`[id="${game}-players"]`).forEach(playersEl => {
+            playersEl.textContent = info.online ? `${info.players ?? '0'} graczy` : 'brak odczytu';
+          });
 
-          if (badgeEl && info.badge) {
-            badgeEl.textContent = info.badge;
-          }
+          document.querySelectorAll(`[id="${game}-badge"]`).forEach(badgeEl => {
+            if (info.badge) badgeEl.textContent = info.badge;
+          });
 
-          if (noteEl && info.ping) {
-            noteEl.textContent = `Ping serwera gry · ${info.ping}`;
-          }
+          document.querySelectorAll(`[id="${game}-meta-note"]`).forEach(noteEl => {
+            if (info.ping) noteEl.textContent = `Ping: ${info.ping}`;
+          });
         });
       } catch (e) {}
     }
@@ -1294,6 +2452,15 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       window.scrollTo(0, 0);
+      let savedStyle = 'new';
+      try {
+        const stored = localStorage.getItem(CP_STYLE_STORAGE_KEY);
+        if (stored === 'old' || stored === 'new') {
+          savedStyle = stored;
+        }
+      } catch (e) {}
+      setServerCardStyle(savedStyle);
+
       updateAllHomeStatuses();
       updateYouTubeLive();
       setInterval(() => {
