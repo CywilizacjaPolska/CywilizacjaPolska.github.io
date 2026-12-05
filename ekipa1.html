@@ -787,7 +787,13 @@
         <div class="cp-hero-rift-emblem"><span></span></div>
       </div>
 
-      <section class="section container" style="padding-top: 2rem;">
+            <!-- DELIKATNE TŁO Z RUNAMI I ZŁOTĄ MGŁĄ (PARALLAX) ZA SIATKĄ KART GRACZY -->
+      <div class="cp-crew-parallax-backdrop" id="cp-crew-parallax-backdrop" aria-hidden="true">
+        <div class="cp-crew-mist-layer cp-crew-mist-layer--gold"></div>
+        <div class="cp-crew-mist-layer cp-crew-mist-layer--ember"></div>
+        <div class="cp-crew-runes-layer"></div>
+      </div>
+      <section class="section container" style="padding-top: 2rem; position: relative;">
         <div class="filter-bar">
           <div class="filter-buttons">
             <button class="filter-btn active" data-filter="all">Wszyscy gracze <span class="filter-count" id="count-all">0</span></button>
@@ -913,6 +919,67 @@
       }
     }
 
+    
+    function calculateMemberScore(member) {
+      const days = Math.max(0, Number(member.joined_days) || 0);
+      const gameCounts = (member.game_counts && typeof member.game_counts === "object") ? member.game_counts : {};
+      const gameValues = Object.values(gameCounts).map(v => Math.max(0, Number(v) || 0));
+      const totalSessions = gameValues.reduce((acc, val) => acc + val, 0);
+      const distinctGames = Object.keys(gameCounts).length;
+
+      const isOnline = member.status === "online";
+      const mainGame = String(member.main_game || "").trim();
+      const hasActiveMainGame = Boolean(mainGame) && !["brak", "spoczynek w obozie"].includes(mainGame.toLowerCase());
+
+      let rankTierBonus = 0;
+      if (days >= 365) rankTierBonus = 200;
+      else if (days >= 180) rankTierBonus = 100;
+      else if (days >= 60) rankTierBonus = 50;
+      else if (days >= 14) rankTierBonus = 20;
+
+      const pointsFromDays = days;
+      const pointsFromGames = totalSessions * 5 + distinctGames * 10;
+      const pointsFromPresence = (isOnline ? 15 : 0) + (hasActiveMainGame ? 10 : 0) + rankTierBonus;
+      const totalPoints = pointsFromDays + pointsFromGames + pointsFromPresence;
+
+      return {
+        totalPoints,
+        pointsFromDays,
+        pointsFromGames,
+        pointsFromPresence,
+        totalSessions,
+        distinctGames,
+        isOnlineBonus: isOnline ? 15 : 0,
+        activeGameBonus: hasActiveMainGame ? 10 : 0,
+        rankTierBonus
+      };
+    }
+
+    function enrichAndRankMembers(membersList) {
+      const scored = membersList.map(m => {
+        const score = calculateMemberScore(m);
+        return {
+          ...m,
+          _score: score,
+          points: score.totalPoints
+        };
+      });
+
+      scored.sort((a, b) => {
+        if (b._score.totalPoints !== a._score.totalPoints) {
+          return b._score.totalPoints - a._score.totalPoints;
+        }
+        const daysDiff = (Number(b.joined_days) || 0) - (Number(a.joined_days) || 0);
+        if (daysDiff !== 0) return daysDiff;
+        return String(a.name || "").localeCompare(String(b.name || ""), "pl");
+      });
+
+      return scored.map((m, index) => ({
+        ...m,
+        computed_rank: index + 1
+      }));
+    }
+
     let allMembers = [];
     let currentFilter = "all";
     let activeProfileId = null;
@@ -926,11 +993,13 @@
         if (!response.ok) throw new Error("Brak pliku members.json");
         const rawData = await response.json();
         
+        let parsedList = [];
         if (Array.isArray(rawData)) {
-          allMembers = rawData;
+          parsedList = rawData;
         } else {
-          allMembers = Object.keys(rawData).map(key => ({ id: key, ...rawData[key] }));
+          parsedList = Object.keys(rawData).map(key => ({ id: key, ...rawData[key] }));
         }
+        allMembers = enrichAndRankMembers(parsedList);
 
         applyFilters();
 
@@ -981,7 +1050,7 @@
           <div class="member-stats">
             <div class="member-stat-cell"><small>W osadzie</small><strong>${member.joined_days || 0} dni</strong></div>
             <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${faction}</strong></div>
-            <div class="member-stat-cell"><small>Ranking</small><strong>#${member.rank || '-'}</strong></div>
+            <div class="member-stat-cell"><small>Ranking</small><strong title="Punkty Osady: ${member.points ?? 0} pkt">#${member.computed_rank || member.rank || '-'} · ${member.points ?? 0} pkt</strong></div>
           </div>
         `;
 
@@ -1016,7 +1085,8 @@
       const days = member.joined_days || 0;
       const joinedDate = member.joined || "Brak danych";
       const currentActivity = member.main_game || "Spoczynek w obozie";
-      const memberRank = member.rank || "-";
+      const memberScore = member._score || calculateMemberScore(member);
+      const memberRank = member.computed_rank || member.rank || "-";
       const faction = member.faction || member.main_game || "Wędrowiec";
 
       const ranksConfig = [
@@ -1146,7 +1216,7 @@
 
               <div class="rpg-stat-pill">
                 <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
-                <strong style="color: var(--gold);">#${memberRank}</strong>
+                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span></strong>
               </div>
             </div>
           </div>
@@ -1212,6 +1282,36 @@
               <h3 style="margin-bottom: 1rem; font-family: 'Cinzel', serif;">Przypisane Rangi Discord</h3>
               <div style="display: flex; flex-direction: column;">
                 ${allRolesHtml}
+              </div>
+            </div>
+
+            <div class="p-box">
+              <h3 style="margin-bottom: 0.6rem; font-family: 'Cinzel', serif; color: var(--gold);">Punktacja i Ranking</h3>
+              <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.9rem;">
+                Punkty liczą się automatycznie na podstawie stażu w osadzie, aktywności w grach oraz obecności i progów rang.
+              </p>
+              <div class="achieve-list">
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">⏳ Staż w osadzie</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">1 pkt za każdy dzień (${days} dni)</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.pointsFromDays} pkt</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">🎮 Aktywność w grach</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">${memberScore.totalSessions} sesji × 5 pkt + ${memberScore.distinctGames} tytułów × 10 pkt</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.pointsFromGames} pkt</span>
+                </div>
+                <div class="achieve-item" style="border-bottom: none;">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">✨ Obecność i próg rangi</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">Online (+${memberScore.isOnlineBonus}), aktywność (+${memberScore.activeGameBonus}), próg rangi (+${memberScore.rankTierBonus})</small>
+                  </div>
+                  <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
+                </div>
               </div>
             </div>
           </div>
