@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Strefa Gracza i Społeczność — Cywilizacja Polska</title>
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <link rel="stylesheet" href="ekipa.css?v=2.1.0" />
+  <style>
+    .subpage-hero {
+      position: relative;
+      padding: 8.5rem 0 4.5rem;
+      overflow: hidden;
+    }
+    .subpage-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: brightness(0.88) contrast(1.06) saturate(1.1);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      z-index: -2;
+    }
+    .subpage-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 18, 0.86) 0%, rgba(6, 10, 18, 0.56) 55%, rgba(6, 10, 18, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 10, 18, 0.42) 0%, rgba(6, 10, 18, 0.25) 55%, rgba(9, 13, 22, 0.92) 88%, #090d16 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .subpage-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      margin: 0.35rem 0 0.85rem;
+      line-height: 1.1;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
+    }
+    .subpage-hero h1 .hero-gold-word {
+      color: #e5b94e;
+      text-shadow: 0 0 24px rgba(212, 160, 23, 0.35), 0 6px 24px rgba(0, 0, 0, 0.85);
+    }
+    .subpage-hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.62;
+      max-width: 620px;
+      margin: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+    }
+    .breadcrumb {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: rgba(13, 19, 31, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .breadcrumb a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold, #d4a017); }
+    .crew-hero {
+      text-align: center;
+    }
+    .crew-hero p {
+      margin: 0 auto;
+    }
+
+    /* Pasek filtrów i wyszukiwarka spójne ze style.css */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .filter-btn {
+      background: rgba(15, 22, 36, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 0.56rem 1.15rem;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: rgba(212, 160, 23, 0.5);
+      color: #fff;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
+      color: #090d16;
+      border-color: rgba(253, 224, 71, 0.65);
+      box-shadow: 0 6px 18px rgba(212, 160, 23, 0.28);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(6, 10, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 0.52rem 0.9rem;
+      min-width: 240px;
+      transition: border-color 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: rgba(212, 160, 23, 0.55);
+    }
+    .search-box i {
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .profile-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(15, 22, 36, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin: 7.5rem 0 1.5rem;
+      transition: all 0.2s ease;
+    }
+    .profile-back-btn:hover {
+      border-color: rgba(212, 160, 23, 0.5);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Estetyczne dopasowanie kafelków listy graczy */
+    .member-card {
+      position: relative;
+      padding-top: 48px !important;
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 179, 8, 0.5);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58), 0 0 20px rgba(234, 179, 8, 0.14);
+    }
+    .member-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    /* Kompaktowy, zbalansowany panel profilu */
+    .rpg-profile-banner-card {
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
+      border: 1px solid rgba(212, 160, 23, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+    .rpg-banner-cover {
+      height: 96px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .rpg-banner-body {
+      padding: 0 24px 22px 24px;
+      position: relative;
+    }
+    .rpg-avatar-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: -48px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .rpg-avatar-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rpg-center-avatar {
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0f141e;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 2;
+    }
+    .avatar-status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #0f141e;
+      z-index: 4;
+    }
+    .avatar-status-dot.online { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+    .avatar-status-dot.offline { background: #64748b; }
+
+    .discord-thought-bubble {
+      position: absolute;
+      top: -6px;
+      left: 84px;
+      background: rgba(15, 20, 30, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 14px;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      z-index: 5;
+    }
+    .discord-thought-dot-lg {
+      position: absolute;
+      bottom: -4px;
+      left: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0f141e;
+    }
+    .discord-thought-dot-sm {
+      position: absolute;
+      bottom: -9px;
+      left: 2px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #0f141e;
+    }
+
+    .rpg-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .rpg-stat-pill {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: center;
+      min-width: 130px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rpg-stat-pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 160, 23, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .rpg-stat-pill small {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #94a3b8;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+    .rpg-stat-pill strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .rpg-center-identity {
+      text-align: center;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .p-box {
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .discord-activity-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0 0.6rem 0;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+    }
+    .discord-activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .discord-activity-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 9px 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .discord-activity-card:hover {
+      transform: translateX(3px);
+      border-color: rgba(212, 160, 23, 0.35);
+      background: rgba(255, 255, 255, 0.045);
+    }
+    .discord-game-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #151c2c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+    .discord-game-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .discord-game-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .discord-game-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      font-size: 0.74rem;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+    .discord-game-tag {
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+    }
+  
+    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-header .brand {
+      flex: 0 0 auto;
+      z-index: 2;
+    }
+    @media (min-width: 981px) {
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 0.75rem !important;
+      }
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+        margin: 0 auto !important;
+      }
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.86rem !important;
+        padding: 0.45rem 0.68rem !important;
+      }
+      .site-header .nav-live-wrap {
+        position: relative !important;
+        margin-left: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.55rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+      }
+    }
+
+  
+    /* Spójna stopka zgodna z układem z grafiki */
+    .site-footer {
+      background: #07090e;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .site-footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding: 3.5rem 0 2.5rem;
+      align-items: start;
+    }
+    .site-footer .footer-brand p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .site-footer .footer-top > div:not(.footer-brand) h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #f8fafc;
+      margin: 0 0 1rem;
+    }
+    .site-footer .footer-top > div:not(.footer-brand) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+    }
+    .site-footer .footer-top > div:not(.footer-brand) a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: color 0.2s ease;
+      width: fit-content;
+    }
+    .site-footer .footer-top > div:not(.footer-brand) a:hover {
+      color: #e5b94e;
+    }
+    .site-footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .site-footer .footer-bottom .discord-link {
+      color: #e5b94e;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-footer .footer-bottom .discord-link:hover {
+      color: #f3d06b;
+    }
+    @media (max-width: 900px) {
+      .site-footer .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 560px) {
+      .site-footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .site-footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+
+    /* ==========================================================
+       ULEPSZENIA WIZUALNE PODSTRONY SPOŁECZNOŚĆ (ekipa.html)
+       ========================================================== */
+    .filter-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.42rem;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    .filter-btn.active .filter-count {
+      background: rgba(9, 13, 22, 0.22);
+      color: #090d16;
+    }
+
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--member-accent, #d4a017) 14%, transparent) 0%, transparent 62%),
+        linear-gradient(180deg, rgba(16, 23, 38, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%) !important;
+      border-color: color-mix(in srgb, var(--member-accent, #d4a017) 26%, rgba(255, 255, 255, 0.08)) !important;
+    }
+    .member-card--staff {
+      border-color: color-mix(in srgb, var(--member-accent, #eab308) 52%, rgba(255, 255, 255, 0.12)) !important;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.56),
+        0 0 22px color-mix(in srgb, var(--member-accent, #eab308) 18%, transparent);
+    }
+    .member-card:hover {
+      transform: translateY(-5px) !important;
+      border-color: color-mix(in srgb, var(--member-accent, #eab308) 78%, #ffffff 10%) !important;
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.65),
+        0 0 26px color-mix(in srgb, var(--member-accent, #eab308) 26%, transparent) !important;
+    }
+
+    .member-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.2rem 0 0.65rem;
+    }
+    .member-avatar-wrap::before {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--member-accent, #d4a017) 32%, transparent) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .member-avatar {
+      position: relative;
+      z-index: 1;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0d1320;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .member-name {
+      margin: 0.1rem 0 0.18rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+    .member-handle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .member-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .member-status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .member-status.online {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.28);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .member-status.online .dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+    }
+    .member-status.offline {
+      color: #94a3b8;
+    }
+    .member-status.offline .dot {
+      background: #64748b;
+    }
+
+    .member-stats {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 0.72rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: grid;
+      grid-template-columns: 0.82fr 1.36fr 0.72fr;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .member-stat-cell {
+      min-width: 0;
+    }
+    .member-stat-cell small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.16rem;
+    }
+    .member-stat-cell strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-stat-cell--wide strong {
+      font-size: 0.77rem;
+      color: #e2e8f0;
+    }
+
+  </style>
+</head>
+<body class="cywilizacja-world-site">
+
+  <!-- PŁYWAJĄCY PRZYCISK DISCORDA -->
+  <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="floating-discord-btn" aria-label="Dołącz na Discord">
+    <i data-lucide="gamepad-2"></i>
+    <span class="tooltip">Dołącz na Discord ↗</span>
+  </a>
+
+  <!-- GÓRNA NAWIGACJA -->
+  <header class="site-header site-header--hero" id="site-header">
+    <div class="header-inner">
+      <a href="https://cywilizacjapolska.github.io/" class="brand">
+        <div class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CYWILIZACJA</span>
+          <span class="brand-subtitle">POLSKA</span>
+        </div>
+      </a>
+
+      <!-- PRZYCISK MENU MOBILNEGO -->
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+        <div class="nav-links-group nav-links-group--custom">
+          <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
+          <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
+          <a href="wydarzenia.html"><i data-lucide="calendar" class="nav-symbol"></i> Wydarzenia</a>
+          <a href="galeria.html"><i data-lucide="image" class="nav-symbol"></i> Galeria</a>
+          <a href="ekipa.html" class="active"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
+          <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" style="position: relative; z-index: 1;">
+    
+    <!-- WIDOK 1: LISTA GRACZY -->
+    <div id="list-view">
+      <section class="subpage-hero crew-hero">
+        <div class="subpage-hero-bg" style="background-image: url('img/header.jpg');" aria-hidden="true"></div>
+        <div class="subpage-hero-overlay" aria-hidden="true"></div>
+        <div class="container">
+          <div class="eyebrow">Cywilizacja to my</div>
+          <h1>Poznaj swoją <span class="hero-gold-word">ekipę.</span></h1>
+          <p>Wspólna gra buduje relacje. Kliknij na gracza, aby zobaczyć jego profil i postępy.</p>
+        </div>
+      </section>
+
+      <div class="cp-hero-rift" aria-hidden="true">
+        <div class="cp-hero-rift-arc"></div>
+        <div class="cp-hero-rift-sparks"></div>
+        <div class="cp-hero-rift-emblem"><span></span></div>
+      </div>
+
+      <section class="section container" style="padding-top: 2rem;">
+        <div class="filter-bar">
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Wszyscy gracze <span class="filter-count" id="count-all">0</span></button>
+            <button class="filter-btn" data-filter="online">Online <span class="filter-count" id="count-online">0</span></button>
+            <button class="filter-btn" data-filter="admin">Admini i Moderatorzy <span class="filter-count" id="count-admin">0</span></button>
+          </div>
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" placeholder="Szukaj gracza..." />
+          </div>
+        </div>
+
+        <div id="members-container" class="members-grid"></div>
+      </section>
+    </div>
+
+    <!-- WIDOK 2: SZCZEGÓŁOWY PROFIL GRACZA -->
+    <div id="profile-view" class="container" style="display: none; padding-bottom: 4rem;">
+      <button class="profile-back-btn" onclick="showListView()">
+        <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i> Wróć do społeczności
+      </button>
+
+      <div id="profile-content"></div>
+    </div>
+
+  </main>
+
+  <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
+
+    <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="brand-shield" style="margin-bottom: 12px;" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
+      </div>
+      <div>
+        <h2>Odkrywaj</h2>
+        <a href="serwery.html">Nasze serwery</a>
+        <a href="wydarzenia.html">Wydarzenia</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="ekipa.html">Społeczność</a>
+      </div>
+      <div>
+        <h2>Cywilizacja Polska</h2>
+        <a href="https://cywilizacjapolska.github.io/#kroki">Jak zacząć</a>
+        <a href="valheim.html">Valheim</a>
+        <a href="conan.html">Conan Exiles</a>
+        <a href="enshrouded.html">Enshrouded</a>
+      </div>
+      <div>
+        <h2>Gramy fair</h2>
+        <a href="regulamin.html">Regulamin</a>
+        <a href="#">Polityka prywatności</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Cywilizacja Polska</span>
+      <span>Valheim · Conan Exiles · Enshrouded</span>
+      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    const siteHeader = document.getElementById('site-header');
+    function syncHeaderScroll() {
+      if (!siteHeader) return;
+      if (window.scrollY > 24) {
+        siteHeader.classList.add('is-scrolled');
+      } else {
+        siteHeader.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isActive = mainNav.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', String(isActive));
+      });
+
+      mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function copyServerIP(element, ip) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ip).then(() => {
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        });
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = ip;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+    }
+
+    let allMembers = [];
+    let currentFilter = "all";
+    let activeProfileId = null;
+
+    async function loadMembers() {
+      try {
+        const response = await fetch('./members.json?t=' + Date.now(), {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' }
+        });
+        if (!response.ok) throw new Error("Brak pliku members.json");
+        const rawData = await response.json();
+        
+        if (Array.isArray(rawData)) {
+          allMembers = rawData;
+        } else {
+          allMembers = Object.keys(rawData).map(key => ({ id: key, ...rawData[key] }));
+        }
+
+        applyFilters();
+
+        if (activeProfileId) {
+          const updatedMember = allMembers.find(m => (m.id === activeProfileId || m.name.toLowerCase().replace(/\s+/g, '-') === activeProfileId));
+          if (updatedMember) renderProfileContent(updatedMember);
+        } else {
+          checkHashRoute();
+        }
+      } catch (error) {
+        console.warn("Używanie danych zastępczych:", error);
+      }
+    }
+
+    function displayMembers(members) {
+      const container = document.getElementById("members-container");
+      container.innerHTML = "";
+
+      if (members.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">Nie znaleziono graczy spełniających kryteria.</p>`;
+        return;
+      }
+
+      members.forEach(member => {
+        const card = document.createElement("article");
+        const isStaff = isAdminOrMod(member);
+        card.className = isStaff ? "member-card member-card--staff" : "member-card";
+
+        const isOnline = member.status === "online";
+        const statusClass = isOnline ? "online" : "offline";
+        const statusText = isOnline ? "Online" : "Offline";
+        const memberId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
+        const roleColor = member.role_color || '#d4a017';
+        const faction = member.faction || member.main_game || 'Brak';
+
+        card.style.setProperty("--member-accent", roleColor);
+
+        card.innerHTML = `
+          <div class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</div>
+          <div class="member-avatar-wrap">
+            <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
+          </div>
+          <h3 class="member-name">${member.name}</h3>
+          <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
+          <div class="member-status ${statusClass}">
+            <span class="dot"></span> ${statusText}
+          </div>
+          <div class="member-stats">
+            <div class="member-stat-cell"><small>W osadzie</small><strong>${member.joined_days || 0} dni</strong></div>
+            <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${faction}</strong></div>
+            <div class="member-stat-cell"><small>Ranking</small><strong>#${member.rank || '-'}</strong></div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          window.location.hash = memberId;
+          showProfile(member);
+        });
+
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function showProfile(member) {
+      activeProfileId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
+      document.getElementById("list-view").style.display = "none";
+      document.getElementById("profile-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderProfileContent(member);
+    }
+
+    function renderProfileContent(member) {
+      const content = document.getElementById("profile-content");
+      
+      const isOnline = member.status === "online";
+      const statusClass = isOnline ? "online" : "offline";
+      
+      const customStatus = member.custom_status ? member.custom_status : null;
+      const mainRole = member.role || "Obywatel";
+      const roleColor = member.role_color || '#d4a017';
+      const currentTitle = member.veteran_title || "Podróżnik";
+      const days = member.joined_days || 0;
+      const joinedDate = member.joined || "Brak danych";
+      const currentActivity = member.main_game || "Spoczynek w obozie";
+      const memberRank = member.rank || "-";
+      const faction = member.faction || member.main_game || "Wędrowiec";
+
+      const ranksConfig = [
+        { name: "Świeżak", days: 0 },
+        { name: "Zwiadowca", days: 14 },
+        { name: "Obywatel w Sieci", days: 60 },
+        { name: "Weteran Survivalu", days: 180 },
+        { name: "Legenda Osady", days: 365 }
+      ];
+
+      let ranksListHtml = "";
+      ranksConfig.forEach((r) => {
+        let isUnlocked = days >= r.days;
+        let isCurrent = r.name === currentTitle;
+        let dotColor = isUnlocked ? roleColor : "#475569";
+        let weight = isCurrent ? "700" : "400";
+        let badgeStyle = isCurrent ? `border: 1px solid ${roleColor}; background: rgba(212,160,23,0.1); color: ${roleColor};` : `color: ${isUnlocked ? '#cbd5e1' : '#64748b'};`;
+
+        ranksListHtml += `
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(255,255,255,0.02); border: 1px solid ${isCurrent ? roleColor : 'rgba(255,255,255,0.05)'}; border-radius: 6px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: ${dotColor}; box-shadow: 0 0 ${isCurrent ? '8px' : '0px'} ${roleColor};"></span>
+              <span style="font-size: 0.9rem; font-weight: ${weight}; color: #fff;">${r.name}</span>
+            </div>
+            <span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; ${badgeStyle}">
+              ${isUnlocked ? 'Odblokowano' : `Wymaga: ${r.days} dni`}
+            </span>
+          </div>
+        `;
+      });
+
+      const rolesArray = (member.all_roles && member.all_roles.length > 0) ? member.all_roles : [mainRole];
+      const allRolesHtml = rolesArray.map(role => `
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 8px;">
+          <span style="display: flex; align-items: center; gap: 8px; color: #fff; font-size: 0.95rem;">
+            <i data-lucide="shield" style="width: 14px; height: 14px; color: ${roleColor};"></i> ${role}
+          </span>
+          <span style="font-size: 0.75rem; color: ${roleColor}; background: rgba(212,160,23,0.1); padding: 2px 8px; border-radius: 4px;">Ranga</span>
+        </div>
+      `).join('');
+
+      let avatarBubbleHtml = customStatus ? `
+        <div class="discord-thought-bubble" style="border: 1px solid ${roleColor};">
+          <div class="discord-thought-dot-lg" style="border: 1px solid ${roleColor};"></div>
+          <div class="discord-thought-dot-sm" style="border: 1px solid ${roleColor};"></div>
+          <span>„${customStatus}”</span>
+        </div>
+      ` : '';
+
+      const activityLog = Array.isArray(member.activity_log) ? member.activity_log : [];
+      let activityHistoryHtml = "";
+
+      if (activityLog.length > 0) {
+        const cardsHtml = activityLog.map(item => {
+          const thumbHtml = item.icon
+            ? `<img src="${item.icon}" alt="${item.game}" class="discord-game-thumb" onerror="this.outerHTML='<div class=\'discord-game-thumb\'><i data-lucide=\'gamepad-2\' style=\'width: 18px; height: 18px;\'></i></div>'" />`
+            : `<div class="discord-game-thumb"><i data-lucide="gamepad-2" style="width: 18px; height: 18px;"></i></div>`;
+
+          return `
+            <div class="discord-activity-card">
+              ${thumbHtml}
+              <div class="discord-game-info">
+                <div class="discord-game-title">${item.game}</div>
+                <div class="discord-game-meta">
+                  <span><i data-lucide="gamepad-2" style="width: 12px; height: 12px; vertical-align: -2px;"></i> ${item.time || 'Niedawno'}</span>
+                  ${item.tag ? `<span class="discord-game-tag">🎖️ ${item.tag}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        activityHistoryHtml = `
+          <div class="discord-activity-section-title">
+            <span>Ostatnia aktywność</span>
+            <span style="font-weight: 500; text-transform: none; font-size: 0.7rem;">Ostatnich 5 aktywności</span>
+          </div>
+          <div class="discord-activity-list">
+            ${cardsHtml}
+          </div>
+        `;
+      } else {
+        activityHistoryHtml = `
+          <div class="discord-activity-section-title">
+            <span>Ostatnia aktywność</span>
+            <span style="font-weight: 500; text-transform: none; font-size: 0.7rem;">Z ostatnich 30 dni</span>
+          </div>
+          <div style="text-align: center; padding: 14px; color: #64748b; font-size: 0.8rem; background: rgba(255,255,255,0.015); border-radius: 8px; border: 1px dashed rgba(255,255,255,0.06);">
+            Brak zarejestrowanych gier w ostatnim czasie.
+          </div>
+        `;
+      }
+
+      content.innerHTML = `
+        <div class="rpg-profile-banner-card">
+          <div class="rpg-banner-cover" style="background: linear-gradient(135deg, ${roleColor}33 0%, #151c2c 55%, #0b0f19 100%);"></div>
+
+          <div class="rpg-banner-body">
+            <div class="rpg-avatar-wrapper">
+              <div class="rpg-avatar-anchor">
+                <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="rpg-center-avatar" style="border: 3px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
+                <span class="avatar-status-dot ${statusClass}" title="${statusClass}"></span>
+                ${avatarBubbleHtml}
+              </div>
+            </div>
+
+            <div class="rpg-stats-row">
+              <div class="rpg-stat-pill">
+                <small><i data-lucide="calendar" style="width: 12px; height: 12px; color: ${roleColor};"></i> W osadzie</small>
+                <strong>${days} dni</strong>
+              </div>
+
+              <div class="rpg-center-identity">
+                <h2 style="font-family: 'Cinzel', serif; font-size: 1.7rem; color: #fff; margin: 0; line-height: 1.1; letter-spacing: 0.5px;">
+                  ${member.name}
+                </h2>
+
+                <div style="margin-top: 8px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge-pill" style="border-color: ${roleColor}; color: ${roleColor}; background: ${roleColor}14; font-size: 0.75rem; padding: 2px 10px;">
+                    <i data-lucide="shield" style="width: 11px; height: 11px;"></i> ${mainRole}
+                  </span>
+                  <span class="badge-pill" style="background: rgba(212,160,23,0.1); border-color: rgba(212,160,23,0.3); color: var(--gold); font-size: 0.75rem; padding: 2px 10px;">
+                    ⭐ ${currentTitle}
+                  </span>
+                </div>
+              </div>
+
+              <div class="rpg-stat-pill">
+                <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
+                <strong style="color: var(--gold);">#${memberRank}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-col">
+            <div class="p-box">
+              <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Aktywność na Discordzie</h3>
+              <p style="color: #cbd5e1; font-size: 0.90rem; line-height: 1.5; margin-bottom: 1rem;">
+                Aktualny stan w sieci, uruchomione gry lub odtwarzana muzyka.
+              </p>
+              <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); text-align: center;">
+                <small style="color: #94a3b8; display: block; font-size: 0.7rem; margin-bottom: 3px;">AKTUALNA AKTYWNOŚĆ</small>
+                <strong style="color: var(--gold); font-size: 1rem;">🎮 ${currentActivity}</strong>
+              </div>
+
+              ${activityHistoryHtml}
+            </div>
+
+            <div class="p-box grow">
+              <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Czas w Osadzie</h3>
+              <div class="achieve-list">
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.92rem;">⏳ Przeżyte dni</strong>
+                    <small style="color: #94a3b8; font-size: 0.8rem;">Automatyczny licznik stażu</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">${days} dni</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.92rem;">🛡️ Data dołączenia</strong>
+                    <small style="color: #94a3b8; font-size: 0.8rem;">Zarejestrowane przez serwer</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">${joinedDate}</span>
+                </div>
+                <div class="achieve-item" style="border-bottom: none;">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.92rem; display: flex; align-items: center; gap: 6px;">
+                      <i data-lucide="gamepad-2" style="width: 14px; height: 14px; color: #22c55e;"></i> Najczęściej grane
+                    </strong>
+                    <small style="color: #94a3b8; font-size: 0.8rem;">Główna specjalizacja</small>
+                  </div>
+                  <span style="color: #22c55e; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">${faction}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-col">
+            <div class="p-box">
+              <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Drzewko Rang i Postępy</h3>
+              <p style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem;">
+                Tytuły weterana przyznawane automatycznie na podstawie stażu przetrwania w osadzie.
+              </p>
+              <div style="display: flex; flex-direction: column;">
+                ${ranksListHtml}
+              </div>
+            </div>
+
+            <div class="p-box grow">
+              <h3 style="margin-bottom: 1rem; font-family: 'Cinzel', serif;">Przypisane Rangi Discord</h3>
+              <div style="display: flex; flex-direction: column;">
+                ${allRolesHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function showListView() {
+      activeProfileId = null;
+      document.getElementById("profile-view").style.display = "none";
+      document.getElementById("list-view").style.display = "block";
+      window.location.hash = "";
+    }
+
+    function checkHashRoute() {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && allMembers.length > 0) {
+        const found = allMembers.find(m => (m.id === hash || m.name.toLowerCase().replace(/\s+/g, '-') === hash));
+        if (found) {
+          showProfile(found);
+        }
+      }
+    }
+
+    function isAdminOrMod(member) {
+      const role = (member.role || "").toLowerCase();
+      return role.includes("wódz") || role.includes("admin") || role.includes("moderator") || role.includes("właściciel") || role.includes("👑");
+    }
+
+    function updateFilterCounts() {
+      const totalEl = document.getElementById("count-all");
+      const onlineEl = document.getElementById("count-online");
+      const adminEl = document.getElementById("count-admin");
+
+      if (totalEl) totalEl.textContent = String(allMembers.length);
+      if (onlineEl) onlineEl.textContent = String(allMembers.filter(m => m.status === "online").length);
+      if (adminEl) adminEl.textContent = String(allMembers.filter(m => isAdminOrMod(m)).length);
+    }
+
+    function applyFilters() {
+      updateFilterCounts();
+      let filtered = allMembers;
+
+      if (currentFilter === "online") {
+        filtered = filtered.filter(m => m.status === "online");
+      } else if (currentFilter === "admin") {
+        filtered = filtered.filter(m => isAdminOrMod(m));
+      }
+
+      const searchInput = document.getElementById("search-input");
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+      if (query) {
+        filtered = filtered.filter(m =>
+          m.name.toLowerCase().includes(query) ||
+          (m.role || "").toLowerCase().includes(query) ||
+          (m.faction || "").toLowerCase().includes(query) ||
+          (m.main_game || "").toLowerCase().includes(query)
+        );
+      }
+
+      displayMembers(filtered);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadMembers();
+
+      setInterval(() => {
+        loadMembers();
+      }, 30000);
+
+      const searchInput = document.getElementById("search-input");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilters);
+      }
+    });
+  </script>
+</body>
+</html>
