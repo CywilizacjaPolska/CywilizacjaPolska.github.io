@@ -744,6 +744,87 @@
       line-height: 1;
     }
 
+
+    /* ==========================================================
+       DOPRACOWANY ROZKŁAD KARTY GRACZA (PUNKTY W GÓRNYM PASKU)
+       ========================================================== */
+    .member-card {
+      padding-top: 14px !important;
+    }
+    .member-card-badge {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.25;
+      max-width: 62%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+      min-height: 22px;
+      z-index: 2;
+    }
+    .member-points-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #f3d06b;
+      background: rgba(212, 160, 23, 0.12);
+      border: 1px solid rgba(229, 185, 78, 0.3);
+      border-radius: 6px;
+      padding: 3px 8px;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .member-points-star {
+      color: #e5b94e;
+      font-size: 0.68rem;
+      line-height: 1;
+    }
+    .member-identity {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 0.35rem;
+    }
+    .member-name {
+      margin: 0 0 0.15rem !important;
+      line-height: 1.2;
+    }
+    .member-handle {
+      margin-bottom: 0 !important;
+      line-height: 1.25;
+    }
+    .member-status {
+      margin-top: 0.1rem;
+      margin-bottom: 0.85rem !important;
+    }
+    .member-points-pill {
+      display: none !important;
+    }
+    .member-rank-val {
+      color: var(--gold, #e5b94e);
+    }
+    .member-rank-val.is-top3 {
+      color: #fde047;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1062,24 +1143,30 @@
 
         card.style.setProperty("--member-accent", roleColor);
 
+        const rankNum = member.computed_rank || member.rank || '-';
+        const isTop3 = Number(rankNum) >= 1 && Number(rankNum) <= 3;
+
         card.innerHTML = `
-          <div class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</div>
+          <div class="member-card-top">
+            <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
+            <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
+              <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
+            </span>
+          </div>
           <div class="member-avatar-wrap">
             <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
           </div>
-          <h3 class="member-name">${member.name}</h3>
-          <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
+          <div class="member-identity">
+            <h3 class="member-name">${member.name}</h3>
+            <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
+          </div>
           <div class="member-status ${statusClass}">
             <span class="dot"></span> ${statusText}
-          </div>
-          <div class="member-points-pill" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
-            <span class="member-points-star">✦</span>
-            <span>${member.points ?? 0} pkt</span>
           </div>
           <div class="member-stats">
             <div class="member-stat-cell"><small>W osadzie</small><strong>${member.joined_days || 0} dni</strong></div>
             <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanFactionLabel}</strong></div>
-            <div class="member-stat-cell"><small>Ranking</small><strong style="color: var(--gold, #e5b94e);">#${member.computed_rank || member.rank || '-'}</strong></div>
+            <div class="member-stat-cell"><small>Ranking</small><strong class="member-rank-val ${isTop3 ? 'is-top3' : ''}">#${rankNum}</strong></div>
           </div>
         `;
 
