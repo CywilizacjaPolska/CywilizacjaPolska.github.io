@@ -825,6 +825,103 @@
       text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
     }
 
+
+    /* ==========================================================
+       EPICKIE DOPRACOWANIE SIATKI KART (PODIUM, POŁYSK, WEJŚCIE)
+       ========================================================== */
+    @keyframes cpCardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .member-card {
+      animation: cpCardEntrance 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: min(calc(var(--card-index, 0) * 32ms), 360ms);
+    }
+
+    .member-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(
+        125deg,
+        transparent 0%,
+        rgba(253, 224, 71, 0.04) 45%,
+        rgba(253, 224, 71, 0.11) 50%,
+        transparent 56%
+      );
+      opacity: 0;
+      transform: translateX(-35%);
+      transition: opacity 0.35s ease, transform 0.55s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .member-card:hover::after {
+      opacity: 1;
+      transform: translateX(25%);
+    }
+
+    .member-card--podium-1 {
+      border-color: rgba(250, 204, 21, 0.62) !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.62),
+        0 0 26px rgba(234, 179, 8, 0.22) !important;
+    }
+
+    .member-card--podium-2 {
+      border-color: rgba(226, 232, 240, 0.42) !important;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.58),
+        0 0 20px rgba(203, 213, 225, 0.14) !important;
+    }
+
+    .member-card--podium-3 {
+      border-color: rgba(217, 119, 36, 0.48) !important;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.58),
+        0 0 20px rgba(217, 119, 36, 0.16) !important;
+    }
+
+    .member-podium-crown {
+      margin-left: 0.25rem;
+      font-size: 0.78rem;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .member-progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      margin-bottom: 0.72rem;
+    }
+
+    .member-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212, 160, 23, 0.55), #facc15);
+      transition: width 0.45s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .member-card {
+        animation: none !important;
+      }
+      .member-card::after {
+        display: none !important;
+      }
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1135,10 +1232,14 @@
         return;
       }
 
-      members.forEach(member => {
+      members.forEach((member, idx) => {
         const card = document.createElement("article");
         const isStaff = isAdminOrMod(member);
-        card.className = isStaff ? "member-card member-card--staff" : "member-card";
+        const rankNum = member.computed_rank || member.rank || '-';
+        const numericRank = Number(rankNum);
+        const podiumClass = numericRank === 1 ? " member-card--podium-1" : (numericRank === 2 ? " member-card--podium-2" : (numericRank === 3 ? " member-card--podium-3" : ""));
+        card.className = (isStaff ? "member-card member-card--staff" : "member-card") + podiumClass;
+        card.style.setProperty("--card-index", String(idx));
 
         const isOnline = member.status === "online";
         const statusClass = isOnline ? "online" : "offline";
@@ -1150,8 +1251,10 @@
 
         card.style.setProperty("--member-accent", roleColor);
 
-        const rankNum = member.computed_rank || member.rank || '-';
-        const isTop3 = Number(rankNum) >= 1 && Number(rankNum) <= 3;
+        const isTop3 = numericRank >= 1 && numericRank <= 3;
+        const podiumIcon = numericRank === 1 ? '<span class="member-podium-crown" title="1. miejsce w rankingu">👑</span>' : (numericRank === 2 ? '<span class="member-podium-crown" title="2. miejsce w rankingu">🥈</span>' : (numericRank === 3 ? '<span class="member-podium-crown" title="3. miejsce w rankingu">🥉</span>' : ''));
+        const joinedDaysVal = Math.max(0, Number(member.joined_days) || 0);
+        const progressPct = Math.min(100, Math.max(6, Math.round((joinedDaysVal / 365) * 100)));
 
         card.innerHTML = `
           <div class="member-card-top">
@@ -1170,10 +1273,13 @@
           <div class="member-status ${statusClass}">
             <span class="dot"></span> ${statusText}
           </div>
+          <div class="member-progress-track" title="Postęp stażu do progu 365 dni (${joinedDaysVal}/365 dni)">
+            <div class="member-progress-fill" style="width: ${progressPct}%;"></div>
+          </div>
           <div class="member-stats">
-            <div class="member-stat-cell"><small>W osadzie</small><strong>${member.joined_days || 0} dni</strong></div>
+            <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
             <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanDisplayGameTitle(faction)}</strong></div>
-            <div class="member-stat-cell"><small>Ranking</small><strong class="member-rank-val ${isTop3 ? 'is-top3' : ''}">#${rankNum}</strong></div>
+            <div class="member-stat-cell"><small>Ranking</small><strong class="member-rank-val ${isTop3 ? 'is-top3' : ''}">#${rankNum}${podiumIcon}</strong></div>
           </div>
         `;
 
