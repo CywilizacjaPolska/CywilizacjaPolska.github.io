@@ -1501,51 +1501,47 @@
     
 
 
+    
+
+
     /* ==========================================================
-       UKŁAD NA TELEFONIE: WYŚRODKOWANE BOXY W DOLNYCH ROGACH
+       UKŁAD MOBILNY: DWA BOXY OBOK SIEBIE NA DOLE + CENTROWANIE
        ========================================================== */
-    @media (max-width: 720px) {
+    @media (max-width: 768px) {
       .rpg-stats-row {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: stretch !important;
-        justify-content: space-between !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 0.75rem !important;
-        margin-top: 0.35rem !important;
+        align-items: stretch !important;
+        margin-top: 0.4rem !important;
       }
       .rpg-center-identity {
-        order: 1 !important;
-        flex: 0 0 100% !important;
+        grid-column: 1 / -1 !important;
+        order: -1 !important;
         width: 100% !important;
         min-width: 0 !important;
-        margin-bottom: 0.25rem !important;
         text-align: center !important;
+        margin-bottom: 0.15rem !important;
       }
       .rpg-stats-row > .rpg-stat-pill {
-        flex: 1 1 calc(50% - 0.38rem) !important;
-        max-width: calc(50% - 0.38rem) !important;
+        width: 100% !important;
+        max-width: 100% !important;
         min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0.72rem 0.65rem !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
         text-align: center !important;
-        padding: 0.72rem 0.65rem !important;
-        margin: 0 !important;
         border-radius: 12px !important;
         background:
-          radial-gradient(circle at 50% 0%, rgba(229, 185, 78, 0.11), transparent 70%),
-          linear-gradient(165deg, rgba(18, 25, 42, 0.92), rgba(8, 12, 22, 0.98)) !important;
-        border: 1px solid rgba(229, 185, 78, 0.24) !important;
+          radial-gradient(circle at 50% 0%, rgba(229, 185, 78, 0.12), transparent 70%),
+          linear-gradient(165deg, rgba(18, 25, 42, 0.94), rgba(8, 12, 22, 0.99)) !important;
+        border: 1px solid rgba(229, 185, 78, 0.25) !important;
         box-shadow:
           0 8px 20px rgba(0, 0, 0, 0.42),
           inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-      }
-      .rpg-stats-row > .rpg-stat-pill:first-of-type {
-        order: 2 !important;
-      }
-      .rpg-stats-row > .rpg-stat-pill:last-of-type {
-        order: 3 !important;
       }
       .rpg-stats-row > .rpg-stat-pill small {
         display: flex !important;
@@ -1557,13 +1553,13 @@
         font-size: 0.66rem !important;
         letter-spacing: 0.08em !important;
         color: #9fb0c7 !important;
-        margin-bottom: 0.25rem !important;
+        margin-bottom: 0.24rem !important;
       }
       .rpg-stats-row > .rpg-stat-pill strong {
         display: block !important;
         width: 100% !important;
         text-align: center !important;
-        font-size: 1rem !important;
+        font-size: 0.98rem !important;
         line-height: 1.25 !important;
         color: #f8fafc !important;
       }
