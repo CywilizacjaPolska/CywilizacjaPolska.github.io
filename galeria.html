@@ -986,10 +986,40 @@
       };
     }
 
+    async function fetchMedalRemoteThumbnail(clip) {
+      if (!clip || !isSafeHttpUrl(clip.url)) return '';
+      try {
+        const u = new URL(clip.url);
+        if (!u.hostname.toLowerCase().endsWith('medal.tv')) return '';
+        const clipId = extractMedalClipId(clip.url);
+        const targetUrl = clipId ? `https://medal.tv/clip/${clipId}` : clip.url;
+
+        // 1. Próba przez oficjalny endpoint oEmbed Medala (często zwraca thumbnail_url / poster)
+        const oembedUrl = `https://medal.tv/api/oembed?url=${encodeURIComponent(targetUrl)}`;
+        const res = await fetch(oembedUrl);
+        if (res.ok) {
+          const data = await res.json();
+          const candidate = String(data.thumbnail_url || data.poster || data.image || '').trim();
+          if (isSafeThumbUrl(candidate)) {
+            return candidate;
+          }
+        }
+      } catch {
+        // Brak CORS lub błąd sieci — przechodzimy do kolejnego fallbacku
+      }
+
+      if (clip.clipId) {
+        return `https://cdn.medal.tv/assets/thumbnails/${encodeURIComponent(clip.clipId)}.jpg`;
+      }
+      return '';
+    }
+
     async function resolveClipThumbnail(clip) {
       const normalized = normalizeClipData(clip);
       if (normalized.thumb) return normalized.thumb;
       if (normalized.posterUrl) return normalized.posterUrl;
+      const remoteThumb = await fetchMedalRemoteThumbnail(normalized);
+      if (remoteThumb) return remoteThumb;
       return getGameThumbFallback(normalized.game);
     }
 
@@ -1067,6 +1097,7 @@
           const fallbackChain = [
             clip.posterUrl,
             clip.thumb,
+            clip._resolvedThumb,
             GAME_THUMB_FALLBACKS[gameKey],
             EMBEDDED_CLIP_FALLBACK
           ].filter((u, idx, arr) => isSafeThumbUrl(u) && arr.indexOf(u) === idx);
