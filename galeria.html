@@ -1015,7 +1015,7 @@ const siteHeader = document.getElementById('site-header');
       const remoteThumb = await fetchMedalOEmbedThumbnail(normalized.url);
       if (remoteThumb) return remoteThumb;
 
-      return GAME_THUMB_FALLBACKS[normalized.game] || 'img/header.jpg';
+      return '';
     }
 
     async function loadMedalClips() {
@@ -1072,9 +1072,8 @@ const siteHeader = document.getElementById('site-header');
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || 'Medal.tv');
           const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
-          const gameFallback = GAME_THUMB_FALLBACKS[gameKey] || 'img/header.jpg';
           const hasThumb = isSafeThumbUrl(clip._resolvedThumb);
-          const thumbSrc = hasThumb ? clip._resolvedThumb : gameFallback;
+          const thumbSrc = hasThumb ? clip._resolvedThumb : '';
 
           const card = document.createElement('article');
           card.className = 'photo-card';
@@ -1084,8 +1083,8 @@ const siteHeader = document.getElementById('site-header');
           card.innerHTML = `
             <div class="photo-thumb photo-thumb--clip">
               <span class="photo-badge badge-m">Medal · Clip</span>
-              <div class="medal-discord-frame" style="background-image: url('${escapeHtml(gameFallback)}'); background-size: cover; background-position: center;">
-                <img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
+              <div class="medal-discord-frame">
+                ${hasThumb ? `<img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />` : ''}
               </div>
               <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
               <span class="photo-zoom-hint">▶ Odtwórz</span>
@@ -1104,10 +1103,8 @@ const siteHeader = document.getElementById('site-header');
           const fallbackChain = [
             clip.posterUrl,
             clip.thumb,
-            clip._resolvedThumb,
-            gameFallback,
-            'img/header.jpg'
-          ].filter((u, idx, arr) => Boolean(u) && !String(u).startsWith('data:') && arr.indexOf(u) === idx);
+            clip._resolvedThumb
+          ].filter((u, idx, arr) => isSafeThumbUrl(u) && !String(u).startsWith('data:') && arr.indexOf(u) === idx);
 
           imgEl?.addEventListener('error', () => {
             const idx = Number(imgEl.dataset.fallbackIdx || '0');
