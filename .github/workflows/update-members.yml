@@ -37,43 +37,64 @@ jobs:
           INACTIVE_GAMES = {"", "brak", "spoczynek w obozie", "aktywny na discordzie"}
 
           DEFAULT_ROLE_COLOR = "#94a3b8"
+          DEFAULT_TOP_ROLE_COLOR = "#d4a017"
+
+          def is_valid_hex_color(val: str) -> bool:
+              if not isinstance(val, str):
+                  return False
+              s = val.strip()
+              if not s.startswith("#"):
+                  return False
+              hex_part = s[1:]
+              if len(hex_part) not in (3, 6):
+                  return False
+              return all(c in "0123456789abcdefABCDEF" for c in hex_part)
 
           def format_role_color(role: discord.Role) -> str:
-              if not role or role.color.value == 0:
+              if not role or getattr(getattr(role, "color", None), "value", 0) == 0:
                   return DEFAULT_ROLE_COLOR
-              return str(role.color)
+              col = str(role.color).strip().lower()
+              return col if is_valid_hex_color(col) else DEFAULT_ROLE_COLOR
 
           def normalize_role_entry(raw_role, fallback_color: str = DEFAULT_ROLE_COLOR):
               if isinstance(raw_role, dict):
                   name = " ".join(str(raw_role.get("name") or "").strip().split())
-                  color = str(raw_role.get("color") or "").strip()
+                  color = str(raw_role.get("color") or raw_role.get("hex") or "").strip().lower()
               else:
                   name = " ".join(str(raw_role or "").strip().split())
                   color = ""
               if not name:
                   return None
               mapped_name = ROLE_ALIASES.get(name, name)
-              if not color.startswith("#") or len(color) not in (4, 7):
-                  color = fallback_color or DEFAULT_ROLE_COLOR
-              return {"name": mapped_name, "color": color}
+              resolved_fallback = fallback_color if is_valid_hex_color(fallback_color) else DEFAULT_ROLE_COLOR
+              resolved_color = color if is_valid_hex_color(color) else resolved_fallback
+              return {"name": mapped_name, "color": resolved_color}
 
           def dedupe_roles(primary_roles: list, secondary_roles: list) -> list[dict]:
               ignored_names = set()
               for r in IGNORED_ROLES:
                   entry = normalize_role_entry(r)
                   if entry:
-                      ignored_names.add(entry["name"])
+                      ignored_names.add(entry["name"].lower())
+
               merged: list[dict] = []
-              seen_names: set[str] = set()
-              for raw in [*primary_roles, *secondary_roles]:
+              index_by_name: dict[str, int] = {}
+
+              for raw in [*(primary_roles or []), *(secondary_roles or [])]:
                   entry = normalize_role_entry(raw)
                   if not entry:
                       continue
-                  norm_name = entry["name"]
-                  if norm_name in ignored_names or norm_name in seen_names:
+                  key = entry["name"].lower()
+                  if key in ignored_names:
                       continue
-                  seen_names.add(norm_name)
-                  merged.append(entry)
+                  if key in index_by_name:
+                      idx = index_by_name[key]
+                      # Aktualizuj kolor, jeśli nowy wpis posiada własny kolor inny niż domyślny szary
+                      if entry["color"] != DEFAULT_ROLE_COLOR:
+                          merged[idx]["color"] = entry["color"]
+                  else:
+                      index_by_name[key] = len(merged)
+                      merged.append(entry)
               return merged
 
           def fetch_statbot_for_guild(gid: str) -> dict:
@@ -132,11 +153,17 @@ jobs:
           def extract_member_snapshot(member: discord.Member, now_dt: datetime.datetime) -> dict:
               top_role = member.top_role
               role_name = top_role.name if top_role and top_role.name != "@everyone" else "Gracz"
-              role_color = str(top_role.color) if top_role and top_role.color.value != 0 else "#d4a017"
+              role_color = format_role_color(top_role) if top_role and top_role.color.value != 0 else DEFAULT_TOP_ROLE_COLOR
+
+              # Sortujemy role od najwyższej pozycji na serwerze (oprócz @everyone)
+              sorted_roles = sorted(
+                  [r for r in member.roles if r.name != "@everyone"],
+                  key=lambda r: r.position,
+                  reverse=True,
+              )
               raw_roles = [
                   {"name": r.name, "color": format_role_color(r)}
-                  for r in member.roles
-                  if r.name != "@everyone"
+                  for r in sorted_roles
               ]
               all_roles = dedupe_roles(raw_roles, [])
 
@@ -253,21 +280,21 @@ jobs:
                   s_snap = secondary_map.get(uid)
                   old_member = existing_data.get(uid, {})
 
-                  # Priorytet ma Cywilizacja Polska (p_snap)
+                  # Priorytet ma serwer główny (p_snap), potem serwer dodatkowy (s_snap)
                   merged_roles = dedupe_roles(
                       p_snap["all_roles"] if p_snap else [],
                       s_snap["all_roles"] if s_snap else [],
                   )
                   if not merged_roles:
                       fallback_r = (p_snap or s_snap or {}).get("role") or old_member.get("role", "Gracz")
-                      fallback_c = (p_snap or s_snap or {}).get("role_color") or old_member.get("role_color", "#d4a017")
+                      fallback_c = (p_snap or s_snap or {}).get("role_color") or old_member.get("role_color", DEFAULT_TOP_ROLE_COLOR)
                       merged_roles = [{"name": fallback_r, "color": fallback_c}]
 
                   role_name = p_snap["role"] if p_snap else (s_snap["role"] if s_snap else merged_roles[0]["name"])
                   role_color = (
                       p_snap["role_color"]
-                      if (p_snap and p_snap.get("role_color") and p_snap.get("role_color") != "#d4a017")
-                      else (s_snap["role_color"] if s_snap else (p_snap["role_color"] if p_snap else "#d4a017"))
+                      if (p_snap and p_snap.get("role_color") and p_snap.get("role_color") != DEFAULT_TOP_ROLE_COLOR)
+                      else (s_snap["role_color"] if s_snap else (p_snap["role_color"] if p_snap else DEFAULT_TOP_ROLE_COLOR))
                   )
 
                   p_days = p_snap["joined_days"] if p_snap else 0
