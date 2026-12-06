@@ -216,12 +216,28 @@
       margin-bottom: 1.5rem;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
     }
+    .rpg-profile-banner-card {
+      background: #090d16 !important;
+      overflow: hidden;
+    }
     .rpg-banner-cover {
-      height: 96px;
+      height: 156px !important;
       position: relative;
-      background-size: cover;
-      background-position: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      background-color: #090d16 !important;
+      background-size: cover !important;
+      background-position: center 42% !important;
+      background-repeat: no-repeat !important;
+      transition: background-image 0.25s ease, background 0.25s ease;
+    }
+    .rpg-banner-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 35%, rgba(250, 204, 21, 0.12), transparent 55%),
+        linear-gradient(180deg, rgba(9, 13, 22, 0.08) 0%, rgba(9, 13, 22, 0.25) 45%, rgba(9, 13, 22, 0.96) 85%, #090d16 100%);
+      pointer-events: none;
     }
     .rpg-banner-body {
       padding: 0 24px 22px 24px;
@@ -1351,12 +1367,12 @@
       const key = (selectedKey && PROFILE_BANNER_THEMES[selectedKey]) ? selectedKey : "auto";
       const effectiveKey = key === "auto" ? getDefaultBannerKeyForMember(member) : key;
       const themeObj = PROFILE_BANNER_THEMES[effectiveKey];
-      const overlay = "linear-gradient(180deg, rgba(9, 13, 22, 0.22) 0%, rgba(9, 13, 22, 0.42) 55%, rgba(9, 13, 22, 0.88) 100%)";
+      const overlay = "linear-gradient(180deg, rgba(9, 13, 22, 0.14) 0%, rgba(9, 13, 22, 0.28) 48%, rgba(9, 13, 22, 0.94) 86%, #090d16 100%)";
       if (themeObj && themeObj.image) {
         return `${overlay}, url('${themeObj.image}')`;
       }
       const col = fallbackRoleColor || "#d4a017";
-      return `${overlay}, linear-gradient(135deg, ${col}55 0%, #151c2c 55%, #0b0f19 100%)`;
+      return `${overlay}, linear-gradient(135deg, ${col}55 0%, #151c2c 55%, #090d16 100%)`;
     }
 
     const inMemoryBannerStore = {};
@@ -1573,27 +1589,6 @@
 
         container.appendChild(card);
       });
-      content.querySelectorAll(".rpg-banner-chip").forEach(btn => {
-        btn.addEventListener("click", (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          const chosenKey = btn.dataset.bannerTheme || "auto";
-          saveBannerTheme(storageBannerKey, chosenKey);
-
-          const coverEl = content.querySelector("#rpg-banner-cover");
-          const nextBg = resolveBannerBackground(member, chosenKey, roleColor);
-          if (coverEl) {
-            coverEl.style.background = nextBg;
-            coverEl.style.backgroundSize = "cover";
-            coverEl.style.backgroundPosition = "center 42%";
-          }
-
-          content.querySelectorAll(".rpg-banner-chip").forEach(chip => {
-            chip.classList.toggle("is-active", chip.dataset.bannerTheme === chosenKey);
-          });
-        });
-      });
-
       lucide.createIcons();
     }
 
@@ -1713,24 +1708,12 @@
         `;
       }
 
-      const memberIdForBanner = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
-      const storageBannerKey = `cp_banner_${memberIdForBanner}`;
-      const savedBannerTheme = readSavedBannerTheme(storageBannerKey);
-      const fallbackRoleGrad = `linear-gradient(135deg, ${roleColor}55 0%, #151c2c 55%, #0b0f19 100%)`;
-      const activeBannerBg = resolveBannerBackground(member, savedBannerTheme, roleColor);
-
-      const bannerButtonsHtml = Object.keys(PROFILE_BANNER_THEMES).map(key => {
-        const themeObj = PROFILE_BANNER_THEMES[key];
-        const isAct = savedBannerTheme === key;
-        return `<button type="button" class="rpg-banner-chip ${isAct ? 'is-active' : ''}" data-banner-theme="${key}">${themeObj.label}</button>`;
-      }).join("");
+      const activeBannerBg = resolveBannerBackground(member, "auto", roleColor);
 
       content.innerHTML = `
         <div class="rpg-profile-banner-card">
           <div id="rpg-banner-cover" class="rpg-banner-cover" style="background: ${activeBannerBg}; background-size: cover; background-position: center 42%;">
-            <div class="rpg-banner-switcher" onclick="event.stopPropagation();">
-              ${bannerButtonsHtml}
-            </div>
+
           </div>
 
           <div class="rpg-banner-body">
