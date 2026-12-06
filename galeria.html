@@ -1074,6 +1074,11 @@ const siteHeader = document.getElementById('site-header');
             if (imgEl) imgEl.style.display = 'none';
           }
 
+          if (!hasThumb) {
+            card.remove();
+            return;
+          }
+
           imgEl?.addEventListener('error', () => {
             const idx = Number(imgEl.dataset.fallbackIdx || '0');
             if (idx < fallbackChain.length) {
@@ -1084,7 +1089,7 @@ const siteHeader = document.getElementById('site-header');
                 return;
               }
             }
-            imgEl.style.display = 'none';
+            card.remove();
           });
 
           card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));

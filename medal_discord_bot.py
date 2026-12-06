@@ -334,24 +334,29 @@ async def sync_medal_channel() -> int:
                 title = await resolve_medal_title(msg, msg.content or "", clean_url)
                 real_thumb = await resolve_medal_thumbnail(clean_url, msg)
 
-                new_items.append({
-                    "id": f"discord-{msg.id}-{len(new_items) + 1}",
-                    "title": title,
-                    "game": game_key,
-                    "gameLabel": game_label,
-                    "author": author_name,
-                    "date": date_str,
-                    "url": clean_url,
-                    "thumb": real_thumb,
-                    "posterUrl": real_thumb
-                })
-                added_count += 1
+                if real_thumb:
+                    new_items.append({
+                        "id": f"discord-{msg.id}-{len(new_items) + 1}",
+                        "title": title,
+                        "game": game_key,
+                        "gameLabel": game_label,
+                        "author": author_name,
+                        "date": date_str,
+                        "url": clean_url,
+                        "thumb": real_thumb,
+                        "posterUrl": real_thumb
+                    })
+                    added_count += 1
 
         if new_items or updated_existing:
             deduped_merged: list[dict] = []
             merged_keys: set[str] = set()
             for entry in (new_items + existing):
                 e_url = str(entry.get("url") or "").strip()
+                e_thumb = str(entry.get("thumb") or entry.get("posterUrl") or "").strip()
+                if not e_thumb:
+                    updated_existing = True
+                    continue
                 e_key = _clip_dedup_key(e_url)
                 if e_key and e_key in merged_keys:
                     continue
