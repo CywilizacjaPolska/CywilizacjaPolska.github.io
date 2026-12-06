@@ -896,7 +896,7 @@ const siteHeader = document.getElementById('site-header');
 
       media.innerHTML = embedUrl
         ? `
-          <div class="cp-lightbox-player-box" id="cp-lightbox-player-box">
+          <div class="cp-lightbox-player-box">
             <iframe
               src="${escapeHtml(embedUrl)}"
               title="${safeTitle}"
@@ -906,11 +906,7 @@ const siteHeader = document.getElementById('site-header');
             ></iframe>
           </div>
         `
-        : `
-          <div class="cp-lightbox-player-box" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;padding:1.5rem;text-align:center;">
-            Podgląd osadzony jest niedostępny — otwórz klip bezpośrednio na Medal.tv.
-          </div>
-        `;
+        : '';
 
       if (actions) {
         actions.innerHTML = `
@@ -983,38 +979,10 @@ const siteHeader = document.getElementById('site-header');
       };
     }
 
-    async function fetchMedalOEmbedThumbnail(clipUrl) {
-      if (!isSafeHttpUrl(clipUrl)) return '';
-      const clipId = extractMedalClipId(clipUrl);
-      const targets = clipId
-        ? [`https://medal.tv/clip/${clipId}`, clipUrl]
-        : [clipUrl];
-
-      for (const target of targets) {
-        try {
-          const endpoint = `https://medal.tv/api/oembed?url=${encodeURIComponent(target)}`;
-          const resp = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
-          if (!resp.ok) continue;
-          const payload = await resp.json();
-          const candidate = String(payload.thumbnail_url || payload.poster || payload.image || '').trim();
-          if (isSafeThumbUrl(candidate)) {
-            return candidate;
-          }
-        } catch (_) {
-          // ignore network/CORS error and try next target
-        }
-      }
-      return '';
-    }
-
     async function resolveClipThumbnail(clip) {
       const normalized = normalizeClipData(clip);
       if (normalized.thumb) return normalized.thumb;
       if (normalized.posterUrl) return normalized.posterUrl;
-
-      const remoteThumb = await fetchMedalOEmbedThumbnail(normalized.url);
-      if (remoteThumb) return remoteThumb;
-
       return '';
     }
 
@@ -1043,15 +1011,11 @@ const siteHeader = document.getElementById('site-header');
         const resolvedClips = await Promise.all(
           clips.map(async (clip) => {
             if (!clip || !isSafeHttpUrl(clip.url)) return null;
-            try {
-              const parsedUrl = new URL(clip.url);
-              if (!parsedUrl.hostname.toLowerCase().endsWith('medal.tv')) return null;
-            } catch {
-              return null;
-            }
-            const clipKey = extractMedalClipId(clip.url) || String(clip.url).trim();
-            if (seenClipKeys.has(clipKey)) return null;
-            seenClipKeys.add(clipKey);
+            const clipId = extractMedalClipId(clip.url).toLowerCase();
+            const normUrl = String(clip.url).split('?')[0].replace(/\/+$/, '').toLowerCase();
+            const key = clipId ? `id:${clipId}` : `url:${normUrl}`;
+            if (seenClipKeys.has(key)) return null;
+            seenClipKeys.add(key);
 
             const resolvedThumb = await resolveClipThumbnail(clip);
             return { ...clip, _resolvedThumb: resolvedThumb };
@@ -1084,7 +1048,7 @@ const siteHeader = document.getElementById('site-header');
             <div class="photo-thumb photo-thumb--clip">
               <span class="photo-badge badge-m">Medal · Clip</span>
               <div class="medal-discord-frame">
-                ${hasThumb ? `<img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />` : ''}
+                <img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="lazy" />
               </div>
               <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
               <span class="photo-zoom-hint">▶ Odtwórz</span>
@@ -1104,7 +1068,11 @@ const siteHeader = document.getElementById('site-header');
             clip.posterUrl,
             clip.thumb,
             clip._resolvedThumb
-          ].filter((u, idx, arr) => isSafeThumbUrl(u) && !String(u).startsWith('data:') && arr.indexOf(u) === idx);
+          ].filter((u, idx, arr) => isSafeThumbUrl(u) && !u.startsWith('data:') && arr.indexOf(u) === idx);
+
+          if (!hasThumb || !thumbSrc || String(thumbSrc).startsWith('data:')) {
+            if (imgEl) imgEl.style.display = 'none';
+          }
 
           imgEl?.addEventListener('error', () => {
             const idx = Number(imgEl.dataset.fallbackIdx || '0');
