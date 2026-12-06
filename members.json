@@ -8,12 +8,30 @@
     "role": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#ff0000",
     "all_roles": [
-      "🎙️",
-      "Grand Theft Auto V",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "🎙️",
+        "color": "#ff0000"
+      },
+      {
+        "name": "Grand Theft Auto V",
+        "color": "#ff0000"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#ff0000"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#ff0000"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#ff0000"
+      },
+      {
+        "name": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
+        "color": "#ff0000"
+      }
     ],
     "level": 39,
     "xp": 750,
@@ -59,10 +77,22 @@
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
-      "🎙️",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
-      "🚬Pełnoletni",
-      "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "🎙️",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
+      }
     ],
     "level": 38,
     "xp": 750,
@@ -96,13 +126,34 @@
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
-      "7Days to die",
-      "18+",
-      "ZNAJOMY",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "Widz🎬",
-      "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "7Days to die",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "18+",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
+      }
     ],
     "level": 38,
     "xp": 750,
@@ -136,15 +187,42 @@
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
-      "18+",
-      "ZNAJOMY",
-      "🎙️",
-      "Użytkownik",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "Widz🎬",
-      "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "18+",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "Użytkownik",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
+      }
     ],
     "level": 38,
     "xp": 750,
@@ -190,10 +268,22 @@
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
+      }
     ],
     "level": 38,
     "xp": 750,
@@ -239,10 +329,22 @@
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🐺║EKIPA"
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      }
     ],
     "level": 36,
     "xp": 750,
@@ -276,10 +378,22 @@
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🐺║EKIPA"
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      }
     ],
     "level": 36,
     "xp": 750,
@@ -313,11 +427,26 @@
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🐺║EKIPA"
+      {
+        "name": "🎙️",
+        "color": "#e67e22"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      }
     ],
     "level": 36,
     "xp": 750,
@@ -363,11 +492,26 @@
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
-      "Użytkownik",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🔞Niepełnoletni",
-      "║🐺║EKIPA"
+      {
+        "name": "Użytkownik",
+        "color": "#e67e22"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🔞Niepełnoletni",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      }
     ],
     "level": 36,
     "xp": 750,
@@ -401,11 +545,26 @@
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🐺║EKIPA"
+      {
+        "name": "🎙️",
+        "color": "#e67e22"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      }
     ],
     "level": 36,
     "xp": 750,
@@ -439,11 +598,26 @@
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "║🐺║EKIPA"
+      {
+        "name": "🎙️",
+        "color": "#e67e22"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#e67e22"
+      },
+      {
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      }
     ],
     "level": 36,
     "xp": 750,
@@ -477,12 +651,30 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "18+",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "18+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "FB",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -516,11 +708,26 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
-      "🚬Pełnoletni",
-      "Widz🎬"
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -554,12 +761,30 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "18+",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "18+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "FB",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -593,15 +818,42 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "🗃️",
-      "40",
-      "30",
-      "DISCORD",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "🗃️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "40",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "30",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "FB",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -647,12 +899,30 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "18+",
-      "YOUTUBE",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "18+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -686,12 +956,30 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "25+",
-      "ZNAJOMY",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "25+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -737,12 +1025,30 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "YOUTUBE",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "Widz🎬"
+      {
+        "name": "YOUTUBE",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -776,11 +1082,26 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "Widz🎬"
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -814,14 +1135,38 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "18+",
-      "YOUTUBE",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "7Days to die",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "18+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -867,11 +1212,26 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "35",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "Widz🎬"
+      {
+        "name": "35",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "FB",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -905,14 +1265,38 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "18+",
-      "DISCORD",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "7Days to die",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "18+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -946,14 +1330,38 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "16+",
-      "YOUTUBE",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "7Days to die",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "16+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -987,12 +1395,30 @@
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
-      "18+",
-      "ZNAJOMY",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
-      "Widz🎬"
+      {
+        "name": "18+",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      }
     ],
     "level": 35,
     "xp": 750,
@@ -1038,11 +1464,26 @@
     "role": "🔞Niepełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "🔞Niepełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🔞Niepełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 33,
     "xp": 750,
@@ -1076,12 +1517,30 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "18+",
-      "KICK",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "18+",
+        "color": "#d4a017"
+      },
+      {
+        "name": "KICK",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1115,10 +1574,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1152,10 +1623,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1189,10 +1672,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1226,10 +1721,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1263,9 +1770,18 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
-      "🚬Pełnoletni"
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1299,10 +1815,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1336,10 +1864,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1373,10 +1913,22 @@
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni"
+      {
+        "name": "🎙️",
+        "color": "#d4a017"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#d4a017"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#d4a017"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#d4a017"
+      }
     ],
     "level": 32,
     "xp": 750,
@@ -1410,11 +1962,26 @@
     "role": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
     "role_color": "#9b59b6",
     "all_roles": [
-      "30",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮"
+      {
+        "name": "30",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "FB",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "🎙️",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
+      }
     ],
     "level": 31,
     "xp": 750,
@@ -1448,13 +2015,34 @@
     "role": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
     "role_color": "#9b59b6",
     "all_roles": [
-      "🗃️",
-      "45",
-      "30",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮"
+      {
+        "name": "🗃️",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "45",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "30",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "FB",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "🎙️",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
+      }
     ],
     "level": 31,
     "xp": 750,
@@ -1488,12 +2076,30 @@
     "role": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
     "role_color": "#9b59b6",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "18+",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮"
+      {
+        "name": "7Days to die",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "🗃️",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "18+",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "🎙️",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
+      }
     ],
     "level": 31,
     "xp": 750,
@@ -1527,9 +2133,18 @@
     "role": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
     "role_color": "#9b59b6",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮"
+      {
+        "name": "🎙️",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
+      }
     ],
     "level": 31,
     "xp": 750,
@@ -1563,9 +2178,18 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "7Days to die",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "7Days to die",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1599,9 +2223,18 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1635,12 +2268,30 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "🗃️",
-      "35",
-      "YOUTUBE",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#3498db"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1674,12 +2325,30 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "7Days to die",
-      "25+",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "7Days to die",
+        "color": "#3498db"
+      },
+      {
+        "name": "25+",
+        "color": "#3498db"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1713,10 +2382,22 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1771,14 +2452,38 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "16+",
-      "ZNAJOMY",
-      "DISCORD",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "7Days to die",
+        "color": "#3498db"
+      },
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "16+",
+        "color": "#3498db"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#3498db"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1812,11 +2517,26 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "30",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "30",
+        "color": "#3498db"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1850,10 +2570,22 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "🗃️",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1887,9 +2619,18 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "30",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "30",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1923,13 +2664,34 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "35",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "7Days to die",
+        "color": "#3498db"
+      },
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#3498db"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -1963,11 +2725,26 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "25+",
-      "DISCORD",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "25+",
+        "color": "#3498db"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -2001,13 +2778,34 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "7Days to die",
-      "🗃️",
-      "18+",
-      "ZNAJOMY",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "7Days to die",
+        "color": "#3498db"
+      },
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "18+",
+        "color": "#3498db"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -2041,12 +2839,30 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "🗃️",
-      "35",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#3498db"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -2080,11 +2896,26 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "🗃️",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "🗃️",
+        "color": "#3498db"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "🎙️",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -2118,10 +2949,22 @@
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
-      "25+",
-      "ZNAJOMY",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "25+",
+        "color": "#3498db"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#3498db"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      }
     ],
     "level": 30,
     "xp": 750,
@@ -2155,7 +2998,10 @@
     "role": "Zweryfikowany/a✅",
     "role_color": "#9aff9a",
     "all_roles": [
-      "Zweryfikowany/a✅"
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      }
     ],
     "level": 29,
     "xp": 750,
@@ -2189,7 +3035,10 @@
     "role": "Zweryfikowany/a✅",
     "role_color": "#9aff9a",
     "all_roles": [
-      "Zweryfikowany/a✅"
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      }
     ],
     "level": 29,
     "xp": 750,
@@ -2223,15 +3072,42 @@
     "role": "║👑║𝗪ł𝗮𝘀́𝗰𝗶𝗰𝗶𝗲𝗹",
     "role_color": "#f1c40f",
     "all_roles": [
-      "║🥴║Gracz",
-      "║👑║𝗪ł𝗮𝘀́𝗰𝗶𝗰𝗶𝗲𝗹",
-      "7Days to die",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "🚬Pełnoletni",
-      "Widz🎬"
+      {
+        "name": "║🥴║Gracz",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "║👑║𝗪ł𝗮𝘀́𝗰𝗶𝗰𝗶𝗲𝗹",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "FB",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "🎙️",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#f1c40f"
+      }
     ],
     "level": 7,
     "xp": 1073,
@@ -2309,15 +3185,42 @@
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
-      "✅Good✅",
-      "║💼║Moderator",
-      "25+",
-      "YOUTUBE",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬",
-      "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "✅Good✅",
+        "color": "#a84300"
+      },
+      {
+        "name": "║💼║Moderator",
+        "color": "#a84300"
+      },
+      {
+        "name": "25+",
+        "color": "#a84300"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#a84300"
+      },
+      {
+        "name": "🎙️",
+        "color": "#a84300"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#a84300"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#a84300"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#a84300"
+      },
+      {
+        "name": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
+        "color": "#a84300"
+      }
     ],
     "level": 6,
     "xp": 900,
@@ -2351,16 +3254,46 @@
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz",
-      "║💼║Moderator",
-      "🗃️",
-      "25+",
-      "ZNAJOMY",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮"
+      {
+        "name": "✅Good✅",
+        "color": "#a84300"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#a84300"
+      },
+      {
+        "name": "║💼║Moderator",
+        "color": "#a84300"
+      },
+      {
+        "name": "🗃️",
+        "color": "#a84300"
+      },
+      {
+        "name": "25+",
+        "color": "#a84300"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#a84300"
+      },
+      {
+        "name": "🎙️",
+        "color": "#a84300"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#a84300"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#a84300"
+      },
+      {
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#a84300"
+      }
     ],
     "level": 6,
     "xp": 944,
@@ -2450,8 +3383,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2485,8 +3424,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2520,8 +3465,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2555,15 +3506,42 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz",
-      "40",
-      "ZNAJOMY",
-      "DISCORD",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-      "Widz🎬"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "40",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2597,8 +3575,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2681,15 +3665,42 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz",
-      "7Days to die",
-      "🗃️",
-      "35",
-      "FB",
-      "🎙️",
-      "Zweryfikowany/a✅",
-      "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "35",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "FB",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🎙️",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 793,
@@ -2758,8 +3769,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2793,8 +3810,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
@@ -2828,8 +3851,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 789,
@@ -2863,8 +3892,14 @@
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
-      "✅Good✅",
-      "║🥴║Gracz"
+      {
+        "name": "✅Good✅",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      }
     ],
     "level": 5,
     "xp": 750,
