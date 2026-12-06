@@ -987,7 +987,7 @@ const siteHeader = document.getElementById('site-header');
       const normalized = normalizeClipData(clip);
       if (normalized.thumb) return normalized.thumb;
       if (normalized.posterUrl) return normalized.posterUrl;
-      return '';
+      return GAME_THUMB_FALLBACKS[normalized.game] || 'img/header.jpg';
     }
 
     async function loadMedalClips() {
@@ -1072,11 +1072,13 @@ const siteHeader = document.getElementById('site-header');
           `;
 
           const imgEl = card.querySelector('.medal-discord-cover');
+          const gameFallback = GAME_THUMB_FALLBACKS[gameKey] || 'img/header.jpg';
           const fallbackChain = [
             clip.posterUrl,
             clip.thumb,
-            clip._resolvedThumb
-          ].filter((u, idx, arr) => isSafeThumbUrl(u) && !u.startsWith('data:') && arr.indexOf(u) === idx);
+            clip._resolvedThumb,
+            gameFallback
+          ].filter((u, idx, arr) => Boolean(u) && !String(u).startsWith('data:') && arr.indexOf(u) === idx);
 
           if (!hasThumb || !thumbSrc || String(thumbSrc).startsWith('data:')) {
             if (imgEl) imgEl.style.display = 'none';
