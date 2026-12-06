@@ -29,13 +29,14 @@ jobs:
           secondary_guild_id = str(os.environ.get("SECOND_GUILD_ID") or "1016310238141481010").strip()
           primary_token = str(os.environ.get("TOKEN") or "").strip()
 
-          DEFAULT_ROLE_COLOR = "#94a3b8"
           # Opcjonalne mapowanie rang-odpowiedników (np. "Admin": "║💼║Moderator")
           ROLE_ALIASES = {}
           # Opcjonalne rangi ignorowane przy łączeniu ról
           IGNORED_ROLES = set()
           IGNORED_GAMES = {"Visual Studio Code", "Spotify", "Custom Status"}
           INACTIVE_GAMES = {"", "brak", "spoczynek w obozie", "aktywny na discordzie"}
+
+          DEFAULT_ROLE_COLOR = "#94a3b8"
 
           def format_role_color(role: discord.Role) -> str:
               if not role or role.color.value == 0:
@@ -131,7 +132,7 @@ jobs:
           def extract_member_snapshot(member: discord.Member, now_dt: datetime.datetime) -> dict:
               top_role = member.top_role
               role_name = top_role.name if top_role and top_role.name != "@everyone" else "Gracz"
-              role_color = format_role_color(top_role) if top_role and top_role.color.value != 0 else "#d4a017"
+              role_color = str(top_role.color) if top_role and top_role.color.value != 0 else "#d4a017"
               raw_roles = [
                   {"name": r.name, "color": format_role_color(r)}
                   for r in member.roles
