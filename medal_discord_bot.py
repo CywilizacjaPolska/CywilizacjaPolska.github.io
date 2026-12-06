@@ -9,7 +9,6 @@ from urllib.parse import urlparse
 import discord
 from discord.ext import tasks
 
-# Konfiguracja przez zmienne środowiskowe (lub wpisz wartości bezpośrednio)
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "0"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))

@@ -175,42 +175,48 @@
       height: 210px;
       background-size: cover;
       background-position: center;
-      cursor: pointer;
+      cursor: zoom-in;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .photo-thumb--video {
-      cursor: pointer;
-      background: radial-gradient(circle at 50% 35%, rgba(229, 185, 78, 0.16), rgba(9, 13, 22, 0.98) 75%);
+    .photo-thumb--clip {
+      background-color: #090d16;
+    }
+    .medal-card-play-badge {
+      position: relative;
+      z-index: 2;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1.5px solid rgba(250, 204, 21, 0.75);
+      color: #facc15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      padding-left: 2px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .photo-thumb--clip:hover .medal-card-play-badge {
+      transform: scale(1.08);
+      background: rgba(229, 185, 78, 0.24);
     }
     .photo-thumb::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(8, 12, 20, 0.1) 50%, rgba(8, 12, 20, 0.85) 100%);
-    }
-    .medal-play-icon {
-      position: relative;
-      z-index: 2;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: rgba(229, 185, 78, 0.18);
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      color: #facc15;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
     }
     .photo-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      z-index: 2;
+      z-index: 3;
       font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -218,6 +224,7 @@
       padding: 0.25rem 0.62rem;
       border-radius: 5px;
       backdrop-filter: blur(6px);
+      pointer-events: none;
     }
     .badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
     .badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
@@ -228,7 +235,7 @@
       position: absolute;
       bottom: 10px;
       right: 12px;
-      z-index: 2;
+      z-index: 3;
       color: #e2e8f0;
       background: rgba(9, 13, 22, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -303,23 +310,37 @@
       object-fit: cover;
       display: block;
     }
-    .cp-lightbox-embed-wrap {
-      padding: 2rem 1.5rem;
-      text-align: center;
-      background: radial-gradient(circle at 50% 25%, rgba(229, 185, 78, 0.14), rgba(9, 13, 22, 0.98) 70%);
+    .cp-lightbox-player-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 70vh;
+      background: #05080f;
+      position: relative;
     }
-    .cp-lightbox-external-btn {
+    .cp-lightbox-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .cp-lightbox-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+    .cp-lightbox-open-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      margin-top: 1rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 10px;
+      gap: 0.35rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
       background: linear-gradient(135deg, #facc15 0%, #d4a017 70%, #b8860b 100%);
       color: #090d16;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       text-decoration: none;
+      white-space: nowrap;
     }
     .cp-lightbox-bar {
       display: flex;
@@ -511,7 +532,7 @@
       <div class="container">
         <div class="eyebrow">Twórczość społeczności</div>
         <h1>Galeria <span class="hero-gold-word">naszych światów.</span></h1>
-        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej.</p>
+        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej. Kliknij dowolne zdjęcie lub klip, aby powiększyć.</p>
 
         <div class="gal-filters">
           <button type="button" class="gal-filter-btn active" data-filter="all" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
@@ -644,7 +665,7 @@
     </section>
   </main>
 
-  <!-- LIGHTBOX -->
+  <!-- LIGHTBOX (POWIĘKSZENIE ZDJĘCIA ORAZ ODTWARZACZ KLIPU MEDAL) -->
   <div class="cp-lightbox" id="cp-lightbox" onclick="closeLightbox(event)">
     <div class="cp-lightbox-inner" onclick="event.stopPropagation()">
       <div id="cp-lightbox-media" class="cp-lightbox-media"></div>
@@ -653,7 +674,9 @@
           <strong id="cp-lightbox-title" style="display: block; color: #fff; font-family: 'Cinzel', serif; font-size: 1.15rem;"></strong>
           <small id="cp-lightbox-sub" style="color: #94a3b8; font-size: 0.85rem;"></small>
         </div>
-        <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        <div class="cp-lightbox-footer-actions" id="cp-lightbox-actions">
+          <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        </div>
       </div>
     </div>
   </div>
@@ -750,6 +773,38 @@
       }
     }
 
+    function extractMedalClipId(rawUrl) {
+      if (!isSafeHttpUrl(rawUrl)) return '';
+      try {
+        const u = new URL(rawUrl);
+        const parts = u.pathname.split('/').filter(Boolean);
+        const clipsIdx = parts.findIndex(p => p === 'clips' || p === 'clip');
+        if (clipsIdx !== -1 && parts[clipsIdx + 1]) {
+          return parts[clipsIdx + 1].replace(/[^a-zA-Z0-9_-]/g, '');
+        }
+        if (parts.length > 0) {
+          return parts[parts.length - 1].replace(/[^a-zA-Z0-9_-]/g, '');
+        }
+      } catch {
+        return '';
+      }
+      return '';
+    }
+
+    function buildMedalEmbedUrl(rawUrl) {
+      if (!isSafeHttpUrl(rawUrl)) return '';
+      try {
+        const u = new URL(rawUrl);
+        if (!u.hostname.toLowerCase().endsWith('medal.tv')) return '';
+        const clipId = extractMedalClipId(rawUrl);
+        const embedUrl = new URL(clipId ? `https://medal.tv/clip/${clipId}` : rawUrl);
+        embedUrl.searchParams.set('autoplay', '1');
+        return embedUrl.toString();
+      } catch {
+        return '';
+      }
+    }
+
     function applyGalleryFilterToCards() {
       document.querySelectorAll('#photo-grid .photo-card').forEach(card => {
         const cardGame = (card.dataset.game || '').toLowerCase();
@@ -778,11 +833,15 @@
     function openLightbox(src, title, sub) {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
+      const actions = document.getElementById('cp-lightbox-actions');
       const t = document.getElementById('cp-lightbox-title');
       const s = document.getElementById('cp-lightbox-sub');
       if (!box || !media) return;
 
       media.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" class="cp-lightbox-img" />`;
+      if (actions) {
+        actions.innerHTML = `<button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>`;
+      }
       if (t) t.textContent = title || '';
       if (s) s.textContent = sub || '';
       box.classList.add('is-open');
@@ -791,26 +850,37 @@
     function openMedalClipModal(clip) {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
+      const actions = document.getElementById('cp-lightbox-actions');
       const t = document.getElementById('cp-lightbox-title');
       const s = document.getElementById('cp-lightbox-sub');
       if (!box || !media || !clip) return;
 
       const safeUrl = isSafeHttpUrl(clip.url) ? clip.url : 'https://medal.tv';
+      const embedUrl = buildMedalEmbedUrl(safeUrl);
       const safeTitle = escapeHtml(clip.title || 'Klip Medal');
       const safeAuthor = escapeHtml(clip.author || 'Gracz');
       const safeDate = escapeHtml(clip.date || 'Medal.tv');
 
-      media.innerHTML = `
-        <div class="cp-lightbox-embed-wrap">
-          <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎬</div>
-          <p style="color: #e2e8f0; max-width: 520px; margin: 0 auto; font-size: 0.92rem;">
-            Materiał wideo pochodzi z kanału <strong>#medal</strong> na Discordzie i otwiera się bezpośrednio w serwisie Medal.tv.
-          </p>
-          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="cp-lightbox-external-btn">
-            Otwórz klip na Medal.tv ↗
-          </a>
-        </div>
-      `;
+      media.innerHTML = embedUrl
+        ? `
+          <div class="cp-lightbox-player-box">
+            <iframe
+              src="${escapeHtml(embedUrl)}"
+              title="${safeTitle}"
+              class="cp-lightbox-iframe"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `
+        : '';
+
+      if (actions) {
+        actions.innerHTML = `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="cp-lightbox-open-btn">Otwórz na Medal.tv ↗</a>
+          <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        `;
+      }
       if (t) t.textContent = safeTitle;
       if (s) s.textContent = `Autor: ${safeAuthor} · ${safeDate}`;
       box.classList.add('is-open');
@@ -861,22 +931,20 @@
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || 'Medal.tv');
           const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
-          const hasThumb = Boolean(clip.thumb) && isSafeHttpUrl(clip.thumb) || String(clip.thumb || '').startsWith('img/');
+          const hasThumb = Boolean(clip.thumb) && (isSafeHttpUrl(clip.thumb) || String(clip.thumb || '').startsWith('img/'));
 
           const card = document.createElement('article');
           card.className = 'photo-card';
           card.dataset.game = gameKey;
           card.dataset.type = 'medal';
 
-          const thumbStyle = hasThumb
-            ? `style="background-image: url('${escapeHtml(clip.thumb)}');"`
-            : '';
+          const thumbStyle = hasThumb ? `style="background-image: url('${escapeHtml(clip.thumb)}');"` : '';
 
           card.innerHTML = `
-            <div class="photo-thumb ${hasThumb ? '' : 'photo-thumb--video'}" ${thumbStyle}>
+            <div class="photo-thumb photo-thumb--clip" ${thumbStyle}>
               <span class="photo-badge ${badgeClass}">Medal · ${safeGameLabel}</span>
-              ${hasThumb ? '' : '<span class="medal-play-icon" aria-hidden="true">▶</span>'}
-              <span class="photo-zoom-hint">▶ Oglądaj</span>
+              <span class="medal-card-play-badge" aria-hidden="true">▶</span>
+              <span class="photo-zoom-hint">▶ Odtwórz</span>
             </div>
             <div class="photo-body">
               <h3>${safeTitle}</h3>
