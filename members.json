@@ -17,11 +17,11 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Mount & Blade II with Medal",
+    "main_game": "Microsoft Visual Studio",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 34,
-      "Microsoft Visual Studio": 52,
+      "Microsoft Visual Studio": 53,
       "Bellwright with Medal": 1
     },
     "game_icons": {
@@ -31,39 +31,39 @@
     },
     "activity_log": [
       {
+        "game": "Microsoft Visual Studio",
+        "timestamp": "2026-12-06T15:30:26.075144+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
+      {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-06T14:48:39.495010+00:00",
-        "time": "Teraz",
+        "time": "41 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T14:44:20.545752+00:00",
-        "time": "Przed chwilą",
+        "time": "46 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-05T22:15:26.081873+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-05T19:17:14.517129+00:00",
-        "time": "19 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
-      },
-      {
-        "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-05T18:13:57.979764+00:00",
         "time": "20 godz. temu",
         "tag": "Ostatnio grane",
-        "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
+        "icon": null
       }
     ],
     "custom_status": "",
@@ -369,7 +369,7 @@
       "Walk of Life": 5,
       "Counter-Strike 2": 1,
       "CurseForge": 3,
-      "World of Warcraft: Forever": 10,
+      "World of Warcraft: Forever": 11,
       "Fortnite": 16,
       "Dead by Daylight": 1
     },
@@ -383,7 +383,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-06T14:48:39.495010+00:00",
+        "timestamp": "2026-12-06T15:30:26.075144+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
