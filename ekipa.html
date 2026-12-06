@@ -2170,6 +2170,31 @@
       };
     }
 
+    function enrichAndRankMembers(membersList) {
+      const scored = membersList.map(m => {
+        const score = calculateMemberScore(m);
+        return {
+          ...m,
+          _score: score,
+          points: score.totalPoints
+        };
+      });
+
+      scored.sort((a, b) => {
+        if (b._score.totalPoints !== a._score.totalPoints) {
+          return b._score.totalPoints - a._score.totalPoints;
+        }
+        const daysDiff = (Number(b.joined_days) || 0) - (Number(a.joined_days) || 0);
+        if (daysDiff !== 0) return daysDiff;
+        return String(a.name || "").localeCompare(String(b.name || ""), "pl");
+      });
+
+      return scored.map((m, index) => ({
+        ...m,
+        computed_rank: index + 1
+      }));
+    }
+
     let allMembers = [];
     let currentFilter = "all";
     let activeProfileId = null;
@@ -2219,7 +2244,13 @@
           checkHashRoute();
         }
       } catch (error) {
-        console.warn("Używanie danych zastępczych:", error);
+        console.warn("Błąd ładowania members.json:", error);
+        if (!allMembers.length) {
+          const container = document.getElementById("members-container");
+          if (container) {
+            container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">Nie udało się wczytać listy graczy (<code>members.json</code>).</p>`;
+          }
+        }
       }
     }
 
