@@ -1051,17 +1051,22 @@
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
-      margin-left: 0.35rem;
-      padding: 0.14rem 0.48rem;
+      margin-left: 0.42rem;
+      padding: 0.16rem 0.56rem;
       border-radius: 999px;
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #fde047;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.34);
+      line-height: 1.15;
       vertical-align: middle;
+      white-space: nowrap;
+    }
+    .member-live-tag--game {
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(202, 138, 4, 0.16));
+      border: 1px solid rgba(250, 204, 21, 0.58);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.16);
     }
 
     .rpg-banner-cover {
@@ -1573,7 +1578,7 @@
           </div>
           <div class="member-status ${statusClass}">
             <span class="dot"></span> ${statusText}
-            ${liveState.hasGame ? `<span class="member-live-tag" title="Aktywny w grze: ${faction}">⚔️ W grze</span>` : (liveState.isOnline ? `<span class="member-live-tag" style="color:#4ade80;background:rgba(34,197,94,0.12);border-color:rgba(74,222,128,0.32);">✦ Aktywny</span>` : '')}
+            ${liveState.hasGame ? `<span class="member-live-tag member-live-tag--game" title="W grze: ${faction}">⚔️ W grze</span>` : ''}
           </div>
           <div class="member-stats">
             <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
