@@ -1495,6 +1495,9 @@
     }
 
 
+    
+
+
     /* ==========================================================
        UKŁAD NA TELEFONIE: CZAS W OSADZIE (LEWY DÓŁ) I RANKING (PRAWY DÓŁ)
        ========================================================== */
@@ -1511,32 +1514,51 @@
         flex: 0 0 100% !important;
         width: 100% !important;
         min-width: 0 !important;
-        margin-bottom: 0.15rem;
+        margin-bottom: 0.2rem;
       }
       .rpg-stats-row > .rpg-stat-pill:first-of-type {
         order: 2 !important;
         flex: 1 1 calc(50% - 0.38rem) !important;
+        max-width: calc(50% - 0.38rem) !important;
         min-width: 0 !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: flex-start !important;
-        justify-content: center !important;
+        justify-content: space-between !important;
         text-align: left !important;
-        padding: 0.55rem 0.75rem !important;
+        padding: 0.6rem 0.75rem !important;
+        margin: 0 !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill:first-of-type small {
+        justify-content: flex-start !important;
+        width: 100% !important;
+        text-align: left !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill:first-of-type strong {
+        width: 100% !important;
+        text-align: left !important;
       }
       .rpg-stats-row > .rpg-stat-pill:last-of-type {
         order: 3 !important;
         flex: 1 1 calc(50% - 0.38rem) !important;
+        max-width: calc(50% - 0.38rem) !important;
         min-width: 0 !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: flex-end !important;
-        justify-content: center !important;
+        justify-content: space-between !important;
         text-align: right !important;
-        padding: 0.55rem 0.75rem !important;
+        padding: 0.6rem 0.75rem !important;
+        margin: 0 !important;
       }
-      .rpg-stats-row > .rpg-stat-pill small {
-        justify-content: inherit !important;
+      .rpg-stats-row > .rpg-stat-pill:last-of-type small {
+        justify-content: flex-end !important;
+        width: 100% !important;
+        text-align: right !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill:last-of-type strong {
+        width: 100% !important;
+        text-align: right !important;
       }
     }
 
