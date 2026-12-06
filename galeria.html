@@ -993,14 +993,20 @@
         const clipId = extractMedalClipId(clip.url);
         const targetUrl = clipId ? `https://medal.tv/clip/${clipId}` : clip.url;
 
-        // 1. Próba przez oficjalny endpoint oEmbed Medala (często zwraca thumbnail_url / poster)
+        // 1. Próba przez oficjalny endpoint oEmbed Medala (thumbnail_url / poster / html)
         const oembedUrl = `https://medal.tv/api/oembed?url=${encodeURIComponent(targetUrl)}`;
         const res = await fetch(oembedUrl);
         if (res.ok) {
           const data = await res.json();
           const candidate = String(data.thumbnail_url || data.poster || data.image || '').trim();
-          if (isSafeThumbUrl(candidate)) {
+          if (isSafeThumbUrl(candidate) && !candidate.startsWith('data:')) {
             return candidate;
+          }
+          if (typeof data.html === 'string' && data.html) {
+            const posterMatch = data.html.match(/(?:poster|data-poster|src)=["'](https?:\/\/[^"']+(?:\.(?:jpg|jpeg|png|webp)|thumbnail|thumb|poster)[^"']*)["']/i);
+            if (posterMatch && posterMatch[1] && isSafeThumbUrl(posterMatch[1])) {
+              return posterMatch[1];
+            }
           }
         }
       } catch {
@@ -1106,17 +1112,24 @@
           const fallbackChain = [
             clip.posterUrl,
             clip.thumb,
-            clip._resolvedThumb,
-            EMBEDDED_CLIP_FALLBACK
-          ].filter((u, idx, arr) => isSafeThumbUrl(u) && arr.indexOf(u) === idx);
+            clip._resolvedThumb
+          ].filter((u, idx, arr) => isSafeThumbUrl(u) && !u.startsWith('data:') && arr.indexOf(u) === idx);
+
+          if (!hasThumb || String(thumbSrc).startsWith('data:')) {
+            if (imgEl) imgEl.style.display = 'none';
+          }
 
           imgEl?.addEventListener('error', () => {
             const currentIdx = Number(imgEl.dataset.fallbackIdx || '0');
-            const nextSrc = fallbackChain[currentIdx];
-            if (nextSrc && imgEl.src !== nextSrc) {
+            while (currentIdx < fallbackChain.length) {
+              const candidate = fallbackChain[currentIdx];
               imgEl.dataset.fallbackIdx = String(currentIdx + 1);
-              imgEl.src = nextSrc;
+              if (candidate && imgEl.getAttribute('src') !== candidate) {
+                imgEl.src = candidate;
+                return;
+              }
             }
+            imgEl.style.display = 'none';
           });
 
           card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));
