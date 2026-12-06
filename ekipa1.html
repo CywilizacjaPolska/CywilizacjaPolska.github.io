@@ -1459,18 +1459,16 @@
 
 
     /* ==========================================================
-       ODZNAKA LEVELU W PRAWYM GÓRNYM ROGU BANERA PROFILU
+       POZIOM W PRAWYM GÓRNYM ROGU BANERA PROFILU
        ========================================================== */
-    .rpg-profile-banner,
-    .profile-banner,
-    .rpg-banner-hero {
+    .rpg-banner-cover {
       position: relative !important;
     }
     .profile-banner-level-badge {
       position: absolute;
-      top: 0.95rem;
-      right: 0.95rem;
-      z-index: 6;
+      top: 0.9rem;
+      right: 1rem;
+      z-index: 4;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -1485,7 +1483,6 @@
       border: 1px solid rgba(250, 204, 21, 0.48);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(234, 179, 8, 0.14);
       backdrop-filter: blur(6px);
-      pointer-events: auto;
       white-space: nowrap;
     }
     @media (max-width: 640px) {
@@ -2028,6 +2025,7 @@
             <h3 class="member-name">${member.name}</h3>
             <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
           </div>
+          <div class="member-role-level-line">${renderLevelPillHtml(member.points ?? 0, false)}</div>
           <div class="member-status ${statusClass}">
             <span class="dot"></span> ${statusText}
             ${liveState.hasGame ? `<span class="member-live-tag member-live-tag--game" title="W grze: ${faction}">⚔️ W grze</span>` : ''}
@@ -2169,8 +2167,8 @@
 
       content.innerHTML = `
         <div class="rpg-profile-banner-card">
-          <span class="profile-banner-level-badge" title="${getMemberLevelInfo(memberScore.totalPoints).title} — ${getMemberLevelInfo(memberScore.totalPoints).isMaxLevel ? 'Maksymalny poziom' : `brakuje ${getMemberLevelInfo(memberScore.totalPoints).pointsToNext} pkt do Lv.${getMemberLevelInfo(memberScore.totalPoints).level + 1}`}">✦ Lv.${getMemberLevelInfo(memberScore.totalPoints).level} · ${getMemberLevelInfo(memberScore.totalPoints).title}</span>
           <div id="rpg-banner-cover" class="rpg-banner-cover" style="background: ${activeBannerBg}; background-size: cover; background-position: center 42%;">
+            <span class="profile-banner-level-badge" title="${getMemberLevelInfo(memberScore.totalPoints).title} — ${getMemberLevelInfo(memberScore.totalPoints).isMaxLevel ? 'Maksymalny poziom' : `brakuje ${getMemberLevelInfo(memberScore.totalPoints).pointsToNext} pkt do Lv.${getMemberLevelInfo(memberScore.totalPoints).level + 1}`}">✦ Lv.${getMemberLevelInfo(memberScore.totalPoints).level} · ${getMemberLevelInfo(memberScore.totalPoints).title}</span>
 
           </div>
 
