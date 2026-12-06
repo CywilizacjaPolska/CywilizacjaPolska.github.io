@@ -175,42 +175,73 @@
       height: 210px;
       background-size: cover;
       background-position: center;
-      cursor: pointer;
+      cursor: zoom-in;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .photo-thumb--video {
+    .photo-thumb--clip {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      background-color: #090d16;
       cursor: pointer;
-      background: radial-gradient(circle at 50% 35%, rgba(229, 185, 78, 0.16), rgba(9, 13, 22, 0.98) 75%);
+    }
+    .medal-discord-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 28% 25%, rgba(56, 176, 120, 0.14), transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(229, 185, 78, 0.14), transparent 55%),
+        linear-gradient(155deg, #111827 0%, #0a0f1a 60%, #060911 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .medal-discord-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .medal-discord-play {
+      position: absolute;
+      z-index: 3;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(15, 19, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      padding-left: 3px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .photo-thumb--clip:hover .medal-discord-play {
+      transform: scale(1.08);
+      background: rgba(24, 29, 42, 0.94);
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #facc15;
     }
     .photo-thumb::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 12, 20, 0.1) 50%, rgba(8, 12, 20, 0.85) 100%);
-    }
-    .medal-play-icon {
-      position: relative;
+      background: linear-gradient(180deg, rgba(8, 12, 20, 0.05) 60%, rgba(8, 12, 20, 0.75) 100%);
+      pointer-events: none;
       z-index: 2;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: rgba(229, 185, 78, 0.18);
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      color: #facc15;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
     .photo-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      z-index: 2;
+      z-index: 4;
       font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -218,6 +249,7 @@
       padding: 0.25rem 0.62rem;
       border-radius: 5px;
       backdrop-filter: blur(6px);
+      pointer-events: none;
     }
     .badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
     .badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
@@ -228,9 +260,9 @@
       position: absolute;
       bottom: 10px;
       right: 12px;
-      z-index: 2;
+      z-index: 4;
       color: #e2e8f0;
-      background: rgba(9, 13, 22, 0.75);
+      background: rgba(9, 13, 22, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px 8px;
       border-radius: 6px;
@@ -249,8 +281,9 @@
     .photo-body h3 {
       font-family: 'Cinzel', serif;
       color: #fff;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       margin: 0 0 0.4rem;
+      line-height: 1.35;
     }
     .photo-body p {
       color: #94a3b8;
@@ -303,23 +336,37 @@
       object-fit: cover;
       display: block;
     }
-    .cp-lightbox-embed-wrap {
-      padding: 2rem 1.5rem;
-      text-align: center;
-      background: radial-gradient(circle at 50% 25%, rgba(229, 185, 78, 0.14), rgba(9, 13, 22, 0.98) 70%);
+    .cp-lightbox-player-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 70vh;
+      background: #05080f;
+      position: relative;
     }
-    .cp-lightbox-external-btn {
+    .cp-lightbox-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .cp-lightbox-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+    .cp-lightbox-open-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      margin-top: 1rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 10px;
+      gap: 0.35rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
       background: linear-gradient(135deg, #facc15 0%, #d4a017 70%, #b8860b 100%);
       color: #090d16;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       text-decoration: none;
+      white-space: nowrap;
     }
     .cp-lightbox-bar {
       display: flex;
@@ -511,7 +558,7 @@
       <div class="container">
         <div class="eyebrow">Twórczość społeczności</div>
         <h1>Galeria <span class="hero-gold-word">naszych światów.</span></h1>
-        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej.</p>
+        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej. Kliknij dowolne zdjęcie lub klip, aby powiększyć.</p>
 
         <div class="gal-filters">
           <button type="button" class="gal-filter-btn active" data-filter="all" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
@@ -644,7 +691,7 @@
     </section>
   </main>
 
-  <!-- LIGHTBOX -->
+  <!-- LIGHTBOX (POWIĘKSZENIE ZDJĘCIA ORAZ ODTWARZACZ KLIPU MEDAL) -->
   <div class="cp-lightbox" id="cp-lightbox" onclick="closeLightbox(event)">
     <div class="cp-lightbox-inner" onclick="event.stopPropagation()">
       <div id="cp-lightbox-media" class="cp-lightbox-media"></div>
@@ -653,7 +700,9 @@
           <strong id="cp-lightbox-title" style="display: block; color: #fff; font-family: 'Cinzel', serif; font-size: 1.15rem;"></strong>
           <small id="cp-lightbox-sub" style="color: #94a3b8; font-size: 0.85rem;"></small>
         </div>
-        <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        <div class="cp-lightbox-footer-actions" id="cp-lightbox-actions">
+          <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        </div>
       </div>
     </div>
   </div>
@@ -750,6 +799,45 @@
       }
     }
 
+    function isSafeThumbUrl(thumb) {
+      const raw = String(thumb || '').trim();
+      if (!raw) return false;
+      if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(raw)) return true;
+      return isSafeHttpUrl(raw);
+    }
+
+    function extractMedalClipId(rawUrl) {
+      if (!isSafeHttpUrl(rawUrl)) return '';
+      try {
+        const u = new URL(rawUrl);
+        const match = u.pathname.match(/\/(?:clips?|v)\/([A-Za-z0-9_-]+)/i);
+        if (match && match[1]) {
+          return match[1];
+        }
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (parts.length > 0) {
+          return parts[parts.length - 1].replace(/[^a-zA-Z0-9_-]/g, '');
+        }
+      } catch {
+        return '';
+      }
+      return '';
+    }
+
+    function buildMedalEmbedUrl(rawUrl) {
+      if (!isSafeHttpUrl(rawUrl)) return '';
+      try {
+        const u = new URL(rawUrl);
+        if (!u.hostname.toLowerCase().endsWith('medal.tv')) return '';
+        const clipId = extractMedalClipId(rawUrl);
+        const embedUrl = new URL(clipId ? `https://medal.tv/clip/${clipId}` : rawUrl);
+        embedUrl.searchParams.set('autoplay', '1');
+        return embedUrl.toString();
+      } catch {
+        return '';
+      }
+    }
+
     function applyGalleryFilterToCards() {
       document.querySelectorAll('#photo-grid .photo-card').forEach(card => {
         const cardGame = (card.dataset.game || '').toLowerCase();
@@ -778,11 +866,15 @@
     function openLightbox(src, title, sub) {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
+      const actions = document.getElementById('cp-lightbox-actions');
       const t = document.getElementById('cp-lightbox-title');
       const s = document.getElementById('cp-lightbox-sub');
       if (!box || !media) return;
 
       media.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" class="cp-lightbox-img" />`;
+      if (actions) {
+        actions.innerHTML = `<button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>`;
+      }
       if (t) t.textContent = title || '';
       if (s) s.textContent = sub || '';
       box.classList.add('is-open');
@@ -791,26 +883,37 @@
     function openMedalClipModal(clip) {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
+      const actions = document.getElementById('cp-lightbox-actions');
       const t = document.getElementById('cp-lightbox-title');
       const s = document.getElementById('cp-lightbox-sub');
       if (!box || !media || !clip) return;
 
       const safeUrl = isSafeHttpUrl(clip.url) ? clip.url : 'https://medal.tv';
+      const embedUrl = buildMedalEmbedUrl(safeUrl);
       const safeTitle = escapeHtml(clip.title || 'Klip Medal');
       const safeAuthor = escapeHtml(clip.author || 'Gracz');
       const safeDate = escapeHtml(clip.date || 'Medal.tv');
 
-      media.innerHTML = `
-        <div class="cp-lightbox-embed-wrap">
-          <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎬</div>
-          <p style="color: #e2e8f0; max-width: 520px; margin: 0 auto; font-size: 0.92rem;">
-            Materiał wideo pochodzi z kanału <strong>#medal</strong> na Discordzie i otwiera się bezpośrednio w serwisie Medal.tv.
-          </p>
-          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="cp-lightbox-external-btn">
-            Otwórz klip na Medal.tv ↗
-          </a>
-        </div>
-      `;
+      media.innerHTML = embedUrl
+        ? `
+          <div class="cp-lightbox-player-box">
+            <iframe
+              src="${escapeHtml(embedUrl)}"
+              title="${safeTitle}"
+              class="cp-lightbox-iframe"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `
+        : '';
+
+      if (actions) {
+        actions.innerHTML = `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="cp-lightbox-open-btn">Otwórz na Medal.tv ↗</a>
+          <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        `;
+      }
       if (t) t.textContent = safeTitle;
       if (s) s.textContent = `Autor: ${safeAuthor} · ${safeDate}`;
       box.classList.add('is-open');
@@ -826,6 +929,108 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
+
+        const EMBEDDED_CLIP_FALLBACK = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFoAoADASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAECAwQI/8QAORAAAQICBAkMAwEBAQEBAAAAAAECAxExM4GhEiEyUlNicXKRBCIjQUJRVGFjkrHwQ4LBRBPRohT/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAQME/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/APm5EmskpOqsZCrOc7NRaNoYv/Jn/TtOxN8vM5IiqqIlKnUydP8A9D0yUazdSk6I7lCpNXI1O90kMKqQcTcb0pd3bDkqq5cc1VQPThxdPD4oMOLp4fFDl/yRuW9Gr3UjofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcOh9S4DrhxdPD4oMOLp4fFDl0PqXDofUuA64cXTw+KDDi6eHxQ5dD6lw6H1LgOuHF08Pigw4unh8UOXQ+pcP+bXZD0Ve5UkB0V3KJTa9HJ3tkYXlEScnojvJyHNUVjpLNFQ2j0ic2JTQju4CojIyyRMB68FObmq1VRUkqB7VY5WrSh0n/1hyXKYmLzQCcoxPRua1En3iHzIbonXkp5DlNc6z4D8UGH5zVQOaJNZIdFd/wAUwW5Spzl7vIkFJKrl7KTSfeYVZrNQKxivdJDU2MoTDd3rQV/Rt/5pSuN3/hhrVeskA1/3elCo1O5ENo6OtE7UQxhozEzGucqGZuespqoHafKPshPlH2Rz/wCcspzU8usYLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuGCzSXAdJ8o+yE+UfZHPBZpLhgs0lwHSfKPshPlH2RzwWaS4YLNJcB0nyj7IT5R9kc8FmkuH/ADRcl7V24gNq6OnfYiGf+0ShV2oqGOcxetqmkejpJExp39aAMJj8puCve0y9isXH10KnWHsVq96LQveahrPo1od19ygVj0eiMeuLqXuObkVqqipJUCoqKqLSh0ic5jH9dCgMuDPrZisJAdgxmr5yLBxpETqwFUzCrWbyAa5TXOs+A+phW/I5TXOs+A+phW/IBlTEs+TMJJxGp5zNMqYlnySBWtAy5cJyr3rM0vMYidp2Ndhg3GxPl1IiIgGGorlRE6zbnI3mstd3hvNhq7rVcEwiK5UROsCtarqCzY3qV3nQHO7LaEvI1uEvcnWoF/6ajOBUcq0Q28CYSNyUtCK9y4lUC4TtG32jCdo2+0Y0picFmJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKJ+ooDCdo2+0YTtG32ifqKKaInEBhO0bfaT/pqM4BVe3rXiMOeUk/PrATY6luD5oRzVbjpRaFDmyxos07wx2DiXG1aUArX4sF2NPgjm4Kyp8w5uCsqfM0nOhLqriAM56KxaaWmDUNZRGy7yPSTlRKEUDUbG9HZyIpf8/7/AMJF7G6hf8/7/wAAQfybimYVazeQ1B/JuKZhVrN5ANcprnWfAfUwrfkcprnWfAfUwrfkAypiWfJIFa0rKmJZ8kgVrQMG41a4wbjVrgDqtlpGYkc7uQrqtlpG1b7AMmnLgpgJbtENJvQyqzVV7wK1JrjxIlIV08SYk7iuxNRLTKJNQCIq/wDpeaneoc6eJKO4iJPYBZtzbxNubeJolCcQjnKAm3NvE25t5Zu70E1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTXOQCTbm3ibc28s1zkE1zkAk25t4m3NvLNc5BNc5AJNubeJtzbyzXOQTdnIBJtzbxNubeFc5BhTpRAHNXqVArZY6UCpimlBEWQFa6XmncHIkkVKFuDkljShSsxqre8AxeytCmVSSyUGolKL3pMA7HDavdiLD7e6pPxfsWH291QMsy27UD8t21QzLbtQPy3bVA1F7G6hf8/7/AMJF7G6hf8/7/wAAQfybimYVazeQ1B/JuKZhVrN5ANcprnWfAfUwrfkcprnWfAfUwrfkAypiWfJIFa0rKmJZ8kgVrQMG41a4wbjVrgDqtlpG1b7Cuq2WkbVvsAQstDJqFloZA1Ey1JQzapYmWpFyW2gREmsiqs8XUgbQqkAInWtAVeAWmXcEASGIKswAxeYxeYEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGLzGLzExMBi8xi8xMTAYvMYvMTEwGISAoAIsiqmKaEXvCLJQCLJQqSUKklKuSnkATG1UtDcpNob17A3KTaAdlLtK/s7qEdlLtK/s7qAPxfsWH291Sfi/YsPt7qgZZlt2oH5btqhmW3agflu2qBqL2N1C/wCf9/4SL2N1C/5/3/gCD+TcUzCrWbyGoP5NxTMKtZvIBrlNc6z4D6mFb8jlNc6z4D6mFb8gGVMSz5JArWlZUxLPkkCtaBg3GrXGDcatcAdVstI2rfYV1Wy0jat9gCFloZNQstDIGomWpFyW2liZakXJbaATJUNpCZKhtIEC9wC0gAOoAACAAUk+4ABLzEvNQAJi77xi77wKCYu+8Yu+8CgmLvvGLvvAoJi77xi77wKCYu+8Yu+8CgmLvvGLvvAoJi77xi77wKCYu+8Yu+8CgmLvvGLvvAoJi77xi77wKCYu+8Yu+8CgmLvvGLvvAoJi77xi77wKCYu+8Yu+8CgmLvvGLvvAoJi77xi77wKBLzEvMABOVJQAIUAAACAJSFpArurYOxaHdWwdi0A3r2BuUm0N69gblJtAOyl2lf2d1COyl2lf2d1AH4v2LD7e6pPxfsWH291QMsy27UD8t21QzLbtQPy3bVA1F7G6hf8AP+/8JF7G6hf8/wC/8AQfybimYVazeQ1B/JuKZhVrN5ANcprnWfAfUwrfkcprnWfAfUwrfkAypiWfJIFa0rKmJZ8kgVrQMG41a4wbjVrgDqtlpG1b7Cuq2WkbVvsAQstDJqFloZA1Ey1IuS20sTLUi5LbQCZKhtITJUNpAgWkBaQAAAEClAi48RSIF7gE50cRgoKCgSSdyCSdyFBRJJ3IJJ3IUASSdyCSdyFAEkncgknchQBJJ3IJJ3IUASSdyCSdyFAEkncgknchQBJJ3IJJ3IUASSdyCSdyFAEkncgknchQBJJ3IJJ3IUASSdyCSdyFAEkncgknchQBJJ3IJJ3IUASSdyCSdyFAEkncgknchQBMFBjTzQoIBKAmJZBaAKQpEAoQBACUhaQlIWkCu6tg7Fod1bB2LQDevYG5SbQ3r2BuUm0A7KXaV/Z3UI7KXaV/Z3UAfi/YsPt7qk/F+xYfb3VAyzLbtQPy3bVDMtu1A/LdtUDUXsbqF/z/AL/wkXsbqF/z/v8AwBB/JuKZhVrN5DUH8m4pmFWs3kA1ymudZ8B9TCt+RymudZ8B9TCt+QDKmJZ8kgVrSsqYlnySBWtAwbjVrjBuNWuAOq2WkbVvsK6rZaRtW+wBCy0MmoWWhkDUTLUi5LbSxMtSLkttAJkqG0hMlQ2kCBaQFpAAACKUilAiUBMpQlASlQKACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAi0oFoDuraFoICUBAlAQChAEAJSFpCUhaQK7q2DsWh3VsHYtAN69gblJtDevYG5SbQDspdpX9ndQjspdpX9ndQB+L9iw+3uqT8X7Fh9vdUDLMtu1A/LdtUMy27UD8t21QNRexuoX/P+/8ACRexuoX/AD/v/AEH8m4pmFWs3kNQfybimYVazeQDXKa51nwH1MK35HKa51nwH1MK35AMqYlnySBWtKypiWfJIFa0DBuNWuMG41a4A6rZaRtW+wrqtlpG1b7AELLQyahZaGQNRMtSLkttLEy1IuS20AmSobSEyVDaQIFpAWkAAAIpSKUCJQEpUJQEpUCgAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI7q2haA7q2haCAlAQJQEAoQBACUhaQlIWkCu6tg7Fod1bB2LQDevYG5SbQ3r2BuUm0A7KXaV/Z3UI7KXaV/Z3UAfi/YsPt7qk/F+xYfb3VAyzLbtQPy3bVDMtu1A/LdtUDUXsbqF/z/v/AAkXsbqF/wA/7/wBB/JuKZhVrN5DUH8m4pmFWs3kA1ymudZ8B9TCt+RymudZ8B9TCt+QDKmJZ8kgVrSsqYlnySBWtAwbjVrjBuNWuAOq2WkbVvsK6rZaRtW+wBCy0MmoWWhkDUTLUi5LbSxMtSLkttAJkqG0hMlQ2kCBaQFpAAACKUilAiUBKVCUBKVAoAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACO6toWgO6toWggJQECUBAKEAQAlIWkJSFpArurYOxaHdWwdi0A3r2BuUm0N69gblJtAOyl2lf2d1COyl2lf2d1AH4v2LD7e6pPxfsWH291QMsy27UD8t21QzLbtQPy3bVA1F7G6hf8/7/wAJF7G6hf8AP+/8AQfybimYVazeQ1B/JuKZhVrN5ANcprnWfAfUwrfkcprnWfAfUwrfkAypiWfJIFa0rKmJZ8kgVrQMG41a4wbjVrgDqtlpG1b7Cuq2WkbVvsAQstDJqFloZA1Ey1IuS20sTLUi5LbQCZKhtITJUNpAgWkBaQAAAilIpQIlASlQlASlQKACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjuraFoDuraFoICUBAlAQChAEAJSFpCUhaQK7q2DsWh3VsHYtAN69gblJtDevYG5SbQDspdpX9ndQjspdpX9ndQB+L9iw+3uqT8X7Fh9vdUDLMtu1A/LdtUMy27UD8t21QNRexuoX/P+/8ACRexuoX/AD/v/AEH8m4pmFWs3kNQfybimYVazeQDXKa51nwH1MK35HKa51nwH1MK35AMqYlnySBWtKypiWfJIFa0DBuNWuMG41a4A6rZaRtW+wrqtlpG1b7AELLQyahZaGQNRMtSLkttLEy1IuS20AmSobSEyVDaQIFpAWkAAAIpSKUCJQEpUJQEpUCgAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI7q2haA7q2haCAlAQJQEAoQBACUhaQlIWkCu6tg7Fod1bB2LQDevYG5SbQ3r2BuUm0A7KXaV/Z3UI7KXaV/Z3UAfi/YsPt7qk/F+xYfb3VAyzLbtQPy3bVDMtu1A/LdtUDUXsbqF/z/v/AAkXsbqF/wA/7/wBB/JuKZhVrN5DUH8m4pmFWs3kA1ymudZ8B9TCt+RymudZ8B9TCt+QDKmJZ8kgVrSsqYlnySBWtAwbjVrjBuNWuAOq2WkbVvsK6rZaRtW+wBCy0MmoWWhkDUTLUi5LbSxMtSLkttAJkqG0hMlQ2kCBaQFpAAACKUilAiUBKVCUBKVAoAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACO6toWgO6toWggJQECUBAKEAQAlIWkJSFpArurYOxaHdWwdi0A3r2BuUm0N69gblJtAOyl2lf2d1COyl2lf2d1AH4v2LD7e6pPxfsWH291QMsy27UD8t21QzLbtQPy3bVA1F7G6hf8/7/wAJF7G6hf8AP+/8AQfybimYVazeQ1B/JuKZhVrN5ANcprnWfAfUwrfkcprnWfAfUwrfkAypiWfJIFa0rKmJZ8kgVrQMG41a4wbjVrgDqtlpG1b7Cuq2WkbVvsAQstDJqFloZA1Ey1IuS20sTLUi5LbQCZKhtITJUNpAgWkBaQAAAilIpQIlASlQlASlQKACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjuraFoDuraFoICUBAlAQChAEAJSFpCUhaQK7q2DsWh3VsHYtAN69gblJtDevYG5SbQDspdpX9ndQjspdpX9ndQB+L9iw+3uqT8X7Fh9vdUDLMtu1A/LdtUMy27UD8t21QNRexuoX/P+/8ACRexuoX/AD/v/AEH8m4pmFWs3kNQfybimYVazeQDXKa51nwH1MK35HKa51nwH1MK35AMqYlnySBWtKypiWfJIFa0DBuNWuMG41a4A6rZaRtW+wrqtlpG1b7AELLQyahZaGQNRMtSLkttLEy1IuS20AmSobSEyVDaQIFpAWkAAAIpSKUCJQEpUJQEpUCgAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI7q2haA7q2haCAlAQJQEAoQBACUhaQlIWkCu6tg7Fod1bB2LQDevYG5SbQ3r2BuUm0A7KXaV/Z3UI7KXaV/Z3UAfi/YsPt7qk/F+xYfb3VAyzLbtQPy3bVDMtu1A/LdtUDUXsbqF/z/v/AAkXsbqF/wA/7/wBB/JuKZhVrN5DUH8m4pmFWs3kA1ymudZ8B9TCt+RymudZ8B9TCt+QDKmJZ8kgVrSsqYlnySBWtAwbjVrjBuNWuAOq2WkbVvsK6rZaRtW+wBCy0MmoWWhkDUTLUi5LbSxMtSLkttAJkqG0hMlQ2kCBaQFpAAACKUilAiUBMpQgXEswKACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAi9W0LQKVmFoICUBAEAoQBACUhaQlIWkCu6tg7Fod1bB2LQDevYG5SbQ3r2BuUm0A7KXaV/Z3UI7KXaV/Z3UAfi/YsPt7qk/F+xYfb3VAyzLbtQPy3bVDMtu1A/LdtUDUXsbqF/z/v8AwkXsbqF/z/v/AABB/JuKZhVrN5DUH8m4pmFWs3kA1ymudZ8B9TCt+RymudZ8B9TCt+QDKmJZ8kgVrSsqYlnySBWtAwbjVrjBuNWuAOq2WkbVvsK6rZaRtW+wBCy0MmoWWhkDUTLUi5LbSxMtSLkttAJkqG0hMlQ2kCBaQFpAAdQAEKQBQsyglFACjYJovWJkWSgaBmTRJoo0DMmiTRRoGZNEmijQMyaJNFGgZk0SaKNAzJok0UaBmTRJoo0DMmiTRRoGZNEmijQMyaJNFGgZk0SaKNAzJok0UaBmTRJoo0DMmiTRRoGZNEmijQMyaJNFFmiCnYTmoWYCgUqKSgCCkoAIAASkLSEpC0gV3VsHYtDurYOxaAb17A3KTaG9ewNyk2gHZS7Sv7O6hHZS7Sv7O6gD8X7Fh9vdUn4v2LD7e6oGWZbdqB+W7aoZlt2oH5btqgai9jdQv+f9/wCEi9jdQv8An/f+AIP5NxTMKtZvIag/k3FMwq1m8gGuU1zrPgPqYVvyOU1zrPgPqYVvyAZUxLPkkCtaVlTEs+SQK1oGDcatcYNxq1wB1Wy0jat9hXVbLSNq32AIWWhk1Cy0MgaiZakXJbaWJlqRcltoBMlQ2kJQqESkAFC0hO4ABQAAEgBAUATGMZQBMYxlAExjGUATGMZQBMYxlAExjGUATGMZQBMYxlAExjGUATGMZQBMYxlAExjGUATGMZQBMYxlAExjGUATGMZQBMYxlAExjGUATGCgAAJAAAASkCjEESagV3VsHYtIqzUvZTzUA3r2BuUm0N69gblJtAOyl2lf2d1COyl2lf2d1AH4v2LD7e6pPxfsWH291QMsy27UD8t21QzLbtQPy3bVA1F7G6hf8/7/AMJF7G6hf8/7/wAAQfybimYVazeQ1B/JuKZhVrN5ANcprnWfAfUwrfkcprnWfAfUwrfkAypiWfJIFa0rKmJZ8kgVrQMG41a4wbjVrgDqtlpG1b7Cuq2WkbVvsAQstDJqGsnoZVJLIDUTLUlLNildjRF8pEasqaFAiLJQqS2BUkpUXqXGgBMeJSKki4M6MYTCTqUCTGIv6iWqoExd4tLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAlotLLVUS1VAloxd5ZaqiWqoExd4n3FlqqJaqgSUy0JIc7ukMFevEBESayQqrOihAqySScSIiqskArcTVWwNyk2hy9SUIVlM1oQCOyl2lf2d1DJqJSidaJIB+L9iw+3uqT8X7Fh9vdUDLMtu1A/LdtUMy27UD8t21QNRexuoX/AD/v/CRexuoX/P8Av/AEH8m4pmFWs3kNQfybimYVazeQDXKa51nwH1MK35HKa51nwH1MK35AMqYlnySBWtKypiWfJIFa0DBuNWuMG41Yq9SgHVbLSMxtenlMqc6EqdbVnYZa7Bci9wERZLM09J85KF+SPbKSpQtAa6WJcaLSgBqpQtChzVbSVWTxtxpeRFVuK5QCOkklxoJNWh3Es2L1KmwczWAmDrN4lkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04iS56cRzNYczWASXPTiJLnpxHM1hzNYBJc9OIkuenEczWHM1gElz04kwdZvEvM1hzNYCYKJS7gFdikmJC8zWE2J1Ku0DKIrlkhXKiJgpb5hXKuJEknchUYtK81PMCNSa46EpDlwlVSucksFuJPkjW4Syo71Aq4oaJ3rMsPt7qmXuwlxUJiQ0nNhuXOxIBlmW3agflu2qWHje3aR+N7toGovY3UL/AJ/3/hIvY3UL/n/f+AIP5NxTMKtZvIag/k3FMwq1m8gGuU1zrPgPqYVvyOU1zrPgPqYVvyAZUxLPkkFZRWrYWDjwmZyYk8znRjQAqYKqi9WI27nsa7rbiUREwk/6ImJafJTLH4CzlPqVO8A12Cs/qlczFhNyfgqw544c3Jehlrlas0WSgGvVs0pReouA12S5E8nFwmLlMl5oOi17gCQnpQl5USKn1CdFr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUo32QlG+yM9Fr3Dote4DUov2RlYcRaUnaOi17h0WvcBMBEynJsSkOfiwUxN+S9Fr3DCYlDVXzVQIxmFjXE1KVI92EuLEiUIHOV1PVQhWw+07mt7wLD5s391Hmpg09+FJESTUoLDb23JzW0gI2JyN62tRFL/n/f8Ahhzlc5VWlTb+bCY3rXnL/AEH8m4pmFWs3kNQfybimYVazeQDXKMcTC6nIioG8+C5qUtXC2lRP+0NETG9l6HNrlY5HJSgERVRUVKUOj24af8ARv7J3KHMSImHDtalKGGuVqzaqooBj1YtE0WlF6zWAj8bFx5q0lwobsbmq1dUYEPS/wDyoGf+cRq5Lp+RvCirlMwtrQmCiSSOqJsUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQE36FvtE36FvtE2+IdwUTb4h3BQGFETJh4K96NMqyI9cbXKvmhqbfEO4KOauJY7uCgZ/5YOOIuD5UqpHvwsSJgtTqQ1gQ9L/APKicJtCOcvnQBGMSWG+aMS8y5yvcrlpUOer1x2J1IaZDSWE9cFvd1uAqcyAs+2uKwkFMKKxE75ke/DdOUu5O421P+TFeuJzkk3/ANA5tcrVRUWSodFwIuNJQ3d3Uv8A4ABFgxWKi4LkXyNTiOy4OF3rgyUAgSTwzuKiSeGdxUAoSTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAEk8M7ioknhncVAASTwzuKiSeGdxUABJPDO4qJJ4Z3FQAE3NyIEvNUVVM/8AONEdNWuVfPEAQVGshLN6o5ydlP6c3vV6zXh3AFH/2Q==";
+
+    const GAME_THUMB_FALLBACKS = {
+      valheim: 'img/valheim1.jpg',
+      conan: 'img/conanforte.png',
+      enshrouded: 'img/enshgaler.jpg'
+    };
+
+    function getGameThumbFallback(gameKey) {
+      return EMBEDDED_CLIP_FALLBACK;
+    }
+
+    function normalizeClipData(clip) {
+      const rawThumb = String(
+        clip.thumb ||
+        clip.thumbnail ||
+        clip.posterUrl ||
+        clip.poster ||
+        clip.image ||
+        ''
+      ).trim();
+
+      const rawPoster = String(
+        clip.posterUrl ||
+        clip.poster ||
+        clip.thumbnail ||
+        clip.thumb ||
+        ''
+      ).trim();
+
+      const clipId = extractMedalClipId(clip.url);
+      const inferredGame = String(clip.game || '').trim().toLowerCase() || (
+        /valheim/i.test(String(clip.title || '') + ' ' + String(clip.url || '')) ? 'valheim' :
+        /conan/i.test(String(clip.title || '') + ' ' + String(clip.url || '')) ? 'conan' :
+        /enshrouded/i.test(String(clip.title || '') + ' ' + String(clip.url || '')) ? 'enshrouded' :
+        'medal'
+      );
+
+      const gameLabelMap = {
+        valheim: 'Valheim',
+        conan: 'Conan Exiles',
+        enshrouded: 'Enshrouded',
+        medal: 'Medal'
+      };
+
+      return {
+        ...clip,
+        clipId,
+        game: inferredGame,
+        gameLabel: clip.gameLabel || gameLabelMap[inferredGame] || 'Medal',
+        thumb: isSafeThumbUrl(rawThumb) ? rawThumb : '',
+        posterUrl: isSafeThumbUrl(rawPoster) ? rawPoster : ''
+      };
+    }
+
+    async function fetchMedalRemoteThumbnail(clip) {
+      if (!clip || !isSafeHttpUrl(clip.url)) return '';
+      try {
+        const u = new URL(clip.url);
+        if (!u.hostname.toLowerCase().endsWith('medal.tv')) return '';
+        const clipId = extractMedalClipId(clip.url);
+        const targetUrl = clipId ? `https://medal.tv/clip/${clipId}` : clip.url;
+
+        // 1. Próba przez oficjalny endpoint oEmbed Medala (często zwraca thumbnail_url / poster)
+        const oembedUrl = `https://medal.tv/api/oembed?url=${encodeURIComponent(targetUrl)}`;
+        const res = await fetch(oembedUrl);
+        if (res.ok) {
+          const data = await res.json();
+          const candidate = String(data.thumbnail_url || data.poster || data.image || '').trim();
+          if (isSafeThumbUrl(candidate)) {
+            return candidate;
+          }
+        }
+      } catch {
+        // Brak CORS lub błąd sieci — przechodzimy do kolejnego fallbacku
+      }
+
+      if (clip.clipId) {
+        return `https://cdn.medal.tv/assets/thumbnails/${encodeURIComponent(clip.clipId)}.jpg`;
+      }
+      return '';
+    }
+
+    async function resolveClipThumbnail(clip) {
+      const normalized = normalizeClipData(clip);
+      const isMedalUrl = isSafeHttpUrl(normalized.url) &&
+        new URL(normalized.url).hostname.toLowerCase().endsWith('medal.tv');
+      const isGenericLocalGameImg = /^img\/(valheim|conan|enshrouded|ekipa|header)/i.test(normalized.thumb);
+
+      if (normalized.thumb && !(isMedalUrl && isGenericLocalGameImg)) {
+        return normalized.thumb;
+      }
+      if (normalized.posterUrl && !(isMedalUrl && /^img\/(valheim|conan|enshrouded|ekipa|header)/i.test(normalized.posterUrl))) {
+        return normalized.posterUrl;
+      }
+      const remoteThumb = await fetchMedalRemoteThumbnail(normalized);
+      if (remoteThumb) return remoteThumb;
+      if (normalized.thumb) return normalized.thumb;
+      if (normalized.posterUrl) return normalized.posterUrl;
+      return getGameThumbFallback(normalized.game);
+    }
 
     async function loadMedalClips() {
       const grid = document.getElementById('photo-grid');
@@ -848,8 +1053,17 @@
         grid.querySelectorAll('.photo-card[data-type="medal"]').forEach(el => el.remove());
 
         const fragment = document.createDocumentFragment();
-        clips.forEach(clip => {
-          if (!clip || !isSafeHttpUrl(clip.url)) return;
+        const resolvedClips = await Promise.all(
+          clips.map(async (clip) => {
+            if (!clip || !isSafeHttpUrl(clip.url)) return null;
+            const resolvedThumb = await resolveClipThumbnail(clip);
+            return { ...clip, _resolvedThumb: resolvedThumb };
+          })
+        );
+
+        resolvedClips.forEach(rawClip => {
+          if (!rawClip) return;
+          const clip = normalizeClipData(rawClip);
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
           const badgeClass =
@@ -861,22 +1075,22 @@
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || 'Medal.tv');
           const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
-          const hasThumb = Boolean(clip.thumb) && isSafeHttpUrl(clip.thumb) || String(clip.thumb || '').startsWith('img/');
+          const hasThumb = isSafeThumbUrl(clip._resolvedThumb);
+          const thumbSrc = hasThumb ? clip._resolvedThumb : getGameThumbFallback(gameKey);
 
           const card = document.createElement('article');
           card.className = 'photo-card';
           card.dataset.game = gameKey;
           card.dataset.type = 'medal';
 
-          const thumbStyle = hasThumb
-            ? `style="background-image: url('${escapeHtml(clip.thumb)}');"`
-            : '';
-
           card.innerHTML = `
-            <div class="photo-thumb ${hasThumb ? '' : 'photo-thumb--video'}" ${thumbStyle}>
+            <div class="photo-thumb photo-thumb--clip">
               <span class="photo-badge ${badgeClass}">Medal · ${safeGameLabel}</span>
-              ${hasThumb ? '' : '<span class="medal-play-icon" aria-hidden="true">▶</span>'}
-              <span class="photo-zoom-hint">▶ Oglądaj</span>
+              <div class="medal-discord-frame">
+                <img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="lazy" />
+              </div>
+              <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
+              <span class="photo-zoom-hint">▶ Odtwórz</span>
             </div>
             <div class="photo-body">
               <h3>${safeTitle}</h3>
@@ -887,6 +1101,23 @@
               </div>
             </div>
           `;
+
+          const imgEl = card.querySelector('.medal-discord-cover');
+          const fallbackChain = [
+            clip.posterUrl,
+            clip.thumb,
+            clip._resolvedThumb,
+            EMBEDDED_CLIP_FALLBACK
+          ].filter((u, idx, arr) => isSafeThumbUrl(u) && arr.indexOf(u) === idx);
+
+          imgEl?.addEventListener('error', () => {
+            const currentIdx = Number(imgEl.dataset.fallbackIdx || '0');
+            const nextSrc = fallbackChain[currentIdx];
+            if (nextSrc && imgEl.src !== nextSrc) {
+              imgEl.dataset.fallbackIdx = String(currentIdx + 1);
+              imgEl.src = nextSrc;
+            }
+          });
 
           card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));
           fragment.appendChild(card);

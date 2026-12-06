@@ -33,6 +33,66 @@ def detect_game(text: str) -> tuple[str, str]:
     return "medal", "Medal.tv"
 
 
+MEDAL_CLIP_ID_RE = re.compile(r"/(?:clips?|v)/([A-Za-z0-9_-]+)", re.IGNORECASE)
+
+
+def extract_medal_clip_id(url: str) -> str:
+    try:
+        parsed = urlparse(url)
+        match = MEDAL_CLIP_ID_RE.search(parsed.path or "")
+        if match:
+            return match.group(1)
+        parts = [p for p in (parsed.path or "").split("/") if p]
+        if parts:
+            return re.sub(r"[^A-Za-z0-9_-]", "", parts[-1])
+    except Exception:
+        return ""
+    return ""
+
+
+async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) -> str:
+    # 1. Sprawdź obraz/miniaturę w embedzie wiadomości Discorda
+    if msg is not None:
+        for emb in msg.embeds:
+            if getattr(emb, "thumbnail", None) and getattr(emb.thumbnail, "url", None):
+                return str(emb.thumbnail.url)
+            if getattr(emb, "image", None) and getattr(emb.image, "url", None):
+                return str(emb.image.url)
+
+    clip_id = extract_medal_clip_id(url)
+    # 2. Spróbuj pobrać rzeczywistą miniaturę z endpointu oEmbed Medal.tv
+    try:
+        import urllib.request
+        import urllib.parse
+
+        target_url = f"https://medal.tv/clip/{clip_id}" if clip_id else url
+        oembed_url = f"https://medal.tv/api/oembed?url={urllib.parse.quote(target_url, safe='')}"
+
+        def _fetch_oembed() -> str:
+            req = urllib.request.Request(
+                oembed_url,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; MedalClipSync/1.0)"}
+            )
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                if resp.status == 200:
+                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    thumb = str(payload.get("thumbnail_url") or payload.get("poster") or payload.get("image") or "").strip()
+                    if thumb.startswith(("https://", "http://")):
+                        return thumb
+            return ""
+
+        remote_thumb = await asyncio.to_thread(_fetch_oembed)
+        if remote_thumb:
+            return remote_thumb
+    except Exception:
+        pass
+
+    # 3. Bezpośredni adres miniatury CDN Medal.tv na podstawie ID klipu
+    if clip_id:
+        return f"https://cdn.medal.tv/assets/thumbnails/{clip_id}.jpg"
+    return ""
+
+
 def extract_title_from_message(content: str, url: str) -> str:
     cleaned = MEDAL_URL_RE.sub("", content or "").strip()
     cleaned = re.sub(r"\s+", " ", cleaned)
@@ -134,6 +194,7 @@ async def sync_medal_channel() -> int:
                 seen_urls.add(clean_url)
                 game_key, game_label = detect_game(combined_text)
                 title = extract_title_from_message(msg.content or "", clean_url)
+                real_thumb = await resolve_medal_thumbnail(clean_url, msg)
 
                 new_items.append({
                     "id": f"discord-{msg.id}-{len(new_items) + 1}",
@@ -143,7 +204,8 @@ async def sync_medal_channel() -> int:
                     "author": author_name,
                     "date": date_str,
                     "url": clean_url,
-                    "thumb": ""
+                    "thumb": real_thumb,
+                    "posterUrl": real_thumb
                 })
                 added_count += 1
 
