@@ -51,16 +51,16 @@ def extract_medal_clip_id(url: str) -> str:
 
 
 async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) -> str:
-    # 1. Sprawdź obraz/miniaturę w embedzie wiadomości Discorda
+    # 1. Sprawdź obraz/miniaturę w embedzie wiadomości Discorda (dokładnie to, co pokazuje Discord)
     if msg is not None:
         for emb in msg.embeds:
-            if getattr(emb, "thumbnail", None) and getattr(emb.thumbnail, "url", None):
-                return str(emb.thumbnail.url)
             if getattr(emb, "image", None) and getattr(emb.image, "url", None):
                 return str(emb.image.url)
+            if getattr(emb, "thumbnail", None) and getattr(emb.thumbnail, "url", None):
+                return str(emb.thumbnail.url)
 
     clip_id = extract_medal_clip_id(url)
-    # 2. Spróbuj pobrać rzeczywistą miniaturę z endpointu oEmbed Medal.tv
+    # 2. Pobierz miniaturę przez oEmbed Medal.tv lub tagi og:image / twitter:image ze strony klipu
     try:
         import urllib.request
         import urllib.parse
@@ -68,20 +68,48 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
         target_url = f"https://medal.tv/clip/{clip_id}" if clip_id else url
         oembed_url = f"https://medal.tv/api/oembed?url={urllib.parse.quote(target_url, safe='')}"
 
-        def _fetch_oembed() -> str:
-            req = urllib.request.Request(
-                oembed_url,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; MedalClipSync/1.0)"}
-            )
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                if resp.status == 200:
-                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-                    thumb = str(payload.get("thumbnail_url") or payload.get("poster") or payload.get("image") or "").strip()
-                    if thumb.startswith(("https://", "http://")):
-                        return thumb
+        def _fetch_remote_thumb() -> str:
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+            }
+            # 2a. oEmbed
+            try:
+                req = urllib.request.Request(oembed_url, headers=headers)
+                with urllib.request.urlopen(req, timeout=6) as resp:
+                    if resp.status == 200:
+                        payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                        thumb = str(payload.get("thumbnail_url") or payload.get("poster") or payload.get("image") or "").strip()
+                        if thumb.startswith(("https://", "http://")):
+                            return thumb
+            except Exception:
+                pass
+
+            # 2b. Meta tagi og:image / twitter:image ze strony klipu Medal.tv
+            for page_url in [url, target_url]:
+                try:
+                    req = urllib.request.Request(page_url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=7) as resp:
+                        if resp.status == 200:
+                            html_page = resp.read().decode("utf-8", errors="ignore")
+                            og_match = re.search(
+                                r'<meta[^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])[^>]+content=["'](https?://[^"']+)["']',
+                                html_page,
+                                re.IGNORECASE
+                            ) or re.search(
+                                r'<meta[^>]+content=["'](https?://[^"']+)["'][^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])',
+                                html_page,
+                                re.IGNORECASE
+                            )
+                            if og_match and og_match.group(1):
+                                candidate = og_match.group(1).replace("&amp;", "&").strip()
+                                if candidate.startswith(("https://", "http://")):
+                                    return candidate
+                except Exception:
+                    continue
+
             return ""
 
-        remote_thumb = await asyncio.to_thread(_fetch_oembed)
+        remote_thumb = await asyncio.to_thread(_fetch_remote_thumb)
         if remote_thumb:
             return remote_thumb
     except Exception:
@@ -189,6 +217,16 @@ async def sync_medal_channel() -> int:
             for raw_url in urls:
                 clean_url = raw_url.rstrip(".,!?;:")
                 if clean_url in seen_urls:
+                    # Jeśli wpis już istnieje, ale nie ma miniatury lub używa starej lokalnej grafiki, uzupełnij ją z embeda Discorda
+                    for item in existing:
+                        if str(item.get("url", "")).strip() == clean_url:
+                            cur_thumb = str(item.get("thumb") or "").strip()
+                            if not cur_thumb or cur_thumb.startswith("img/"):
+                                refreshed = await resolve_medal_thumbnail(clean_url, msg)
+                                if refreshed:
+                                    item["thumb"] = refreshed
+                                    item["posterUrl"] = refreshed
+                                    added_count += 1
                     continue
 
                 seen_urls.add(clean_url)
@@ -245,6 +283,20 @@ async def on_message(message: discord.Message):
         MEDAL_URL_RE.search(f"{e.url or ''} {e.title or ''} {e.description or ''}")
         for e in message.embeds
     ):
+        await asyncio.sleep(1.5)
+        await sync_medal_channel()
+
+
+@client.event
+async def on_message_edit(before: discord.Message, after: discord.Message):
+    if after.author.bot:
+        return
+    if after.channel.id != MEDAL_CHANNEL_ID:
+        return
+    if after.embeds and (MEDAL_URL_RE.search(after.content or "") or any(
+        MEDAL_URL_RE.search(f"{e.url or ''} {e.title or ''} {e.description or ''}")
+        for e in after.embeds
+    )):
         await sync_medal_channel()
 
 
