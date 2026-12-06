@@ -1689,6 +1689,17 @@
       };
     }
 
+    function renderLevelPillHtml(rawPoints, isProfileChip = false) {
+      const info = getMemberLevelInfo(rawPoints);
+      const nextHint = info.isMaxLevel
+        ? "Maksymalny poziom w kronice"
+        : `${info.pointsToNext} pkt do Lv.${info.level + 1}`;
+      if (isProfileChip) {
+        return `<span class="profile-level-chip" title="${info.title} (${info.pct}% · ${nextHint})">Lv.${info.level} · ${info.title}</span>`;
+      }
+      return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level}</span>`;
+    }
+
     function calculateMemberScore(member) {
       const days = Math.max(0, Number(member.joined_days) || 0);
       const gameCounts = (member.game_counts && typeof member.game_counts === "object") ? member.game_counts : {};
@@ -1823,7 +1834,7 @@
             <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
             <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
               <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
-            </span><span class="member-level-pill" title="Poziom ${getMemberLevelInfo(points).level} · ${getMemberLevelInfo(points).title} (${getMemberLevelInfo(points).pointsToNext} pkt do kolejnego)">Lv.${getMemberLevelInfo(points).level}</span>
+            </span>${renderLevelPillHtml(member.points ?? 0, false)}
           </div>
           <div class="member-avatar-wrap">
             <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
@@ -2009,7 +2020,7 @@
 
               <div class="rpg-stat-pill">
                 <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
-                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span></strong>
+                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span>${renderLevelPillHtml(memberScore.totalPoints, true)}</strong>
               </div>
             </div>
           </div>
