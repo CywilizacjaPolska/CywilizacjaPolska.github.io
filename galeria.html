@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.1.0" />
+<script defer src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css?v=2.1.0" />
   <style>
     .subpage-hero {
       position: relative;
@@ -1093,8 +1094,10 @@ const siteHeader = document.getElementById('site-header');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (_) {}
+      }
       loadMedalClips();
-      
     });
   </script>
 </body>

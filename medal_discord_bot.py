@@ -11,7 +11,8 @@ from discord.ext import tasks
 
 # Konfiguracja przez zmienne środowiskowe (lub wpisz wartości bezpośrednio)
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
-MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "0"))
+GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
+MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
 POLL_INTERVAL_SECONDS = int(os.getenv("MEDAL_POLL_INTERVAL", "300"))
 HISTORY_LIMIT = int(os.getenv("MEDAL_HISTORY_LIMIT", "50"))
@@ -267,7 +268,7 @@ async def before_periodic_sync():
 
 @client.event
 async def on_ready():
-    print(f"[BOT] Zalogowano jako {client.user} (ID: {client.user.id})")
+    print(f"[BOT] Zalogowano jako {client.user} (ID: {client.user.id}) | Serwer: {GUILD_ID} | Kanał Medal: {MEDAL_CHANNEL_ID}")
     await sync_medal_channel()
     if not periodic_sync.is_running():
         periodic_sync.start()
