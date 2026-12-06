@@ -1318,21 +1318,44 @@
       },
       legend: {
         label: "Złota Cytadela",
-        css: "radial-gradient(circle at 22% 20%, rgba(250, 204, 21, 0.36), transparent 55%), radial-gradient(circle at 82% 70%, rgba(180, 120, 18, 0.32), transparent 60%), linear-gradient(125deg, #241b08 0%, #141824 55%, #090d16 100%)"
+        css: "radial-gradient(circle at 20% 25%, rgba(250, 204, 21, 0.52), transparent 55%), radial-gradient(circle at 82% 65%, rgba(217, 119, 6, 0.42), transparent 60%), linear-gradient(120deg, #3b2806 0%, #1a1f2e 55%, #090d16 100%)"
       },
       veteran: {
         label: "Kuźnia Weterana",
-        css: "radial-gradient(circle at 25% 25%, rgba(217, 119, 36, 0.32), transparent 55%), radial-gradient(circle at 78% 75%, rgba(22, 101, 52, 0.26), transparent 60%), linear-gradient(125deg, #23140b 0%, #111827 55%, #090d16 100%)"
+        css: "radial-gradient(circle at 22% 25%, rgba(249, 115, 22, 0.48), transparent 55%), radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.32), transparent 60%), linear-gradient(120deg, #381808 0%, #121c24 55%, #090d16 100%)"
       },
       nordic: {
         label: "Mgły Północy",
-        css: "radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.22), transparent 55%), radial-gradient(circle at 80% 65%, rgba(212, 160, 23, 0.18), transparent 60%), linear-gradient(125deg, #0f1f2e 0%, #131a29 55%, #090d16 100%)"
+        css: "radial-gradient(circle at 18% 28%, rgba(56, 189, 248, 0.45), transparent 55%), radial-gradient(circle at 82% 70%, rgba(129, 140, 248, 0.32), transparent 60%), linear-gradient(120deg, #0b253a 0%, #11192c 55%, #090d16 100%)"
       },
       royal: {
         label: "Sztandar Władzy",
-        css: "radial-gradient(circle at 25% 25%, rgba(234, 179, 8, 0.34), transparent 55%), radial-gradient(circle at 80% 30%, rgba(127, 29, 29, 0.28), transparent 60%), linear-gradient(125deg, #271514 0%, #171a26 55%, #090d16 100%)"
+        css: "radial-gradient(circle at 22% 25%, rgba(244, 63, 94, 0.44), transparent 55%), radial-gradient(circle at 80% 35%, rgba(250, 204, 21, 0.36), transparent 60%), linear-gradient(120deg, #3b101b 0%, #191829 55%, #090d16 100%)"
       }
     };
+
+    const inMemoryBannerStore = {};
+
+    function readSavedBannerTheme(storageKey) {
+      if (inMemoryBannerStore[storageKey]) {
+        return inMemoryBannerStore[storageKey];
+      }
+      try {
+        const val = window.localStorage.getItem(storageKey);
+        if (val && PROFILE_BANNER_THEMES[val]) {
+          inMemoryBannerStore[storageKey] = val;
+          return val;
+        }
+      } catch (e) {}
+      return "auto";
+    }
+
+    function saveBannerTheme(storageKey, chosenKey) {
+      inMemoryBannerStore[storageKey] = chosenKey;
+      try {
+        window.localStorage.setItem(storageKey, chosenKey);
+      } catch (e) {}
+    }
 
     function getMemberLiveState(member) {
       const isOnline = member.status === "online";
@@ -1527,12 +1550,21 @@
       });
       content.querySelectorAll(".rpg-banner-chip").forEach(btn => {
         btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
           ev.stopPropagation();
           const chosenKey = btn.dataset.bannerTheme || "auto";
-          if (window.localStorage) {
-            localStorage.setItem(storageBannerKey, chosenKey);
+          saveBannerTheme(storageBannerKey, chosenKey);
+
+          const coverEl = content.querySelector("#rpg-banner-cover");
+          const nextBg = resolveBannerCss(member, chosenKey) || fallbackRoleGrad;
+          if (coverEl) {
+            coverEl.style.backgroundImage = "none";
+            coverEl.style.background = nextBg;
           }
-          renderProfileContent(member);
+
+          content.querySelectorAll(".rpg-banner-chip").forEach(chip => {
+            chip.classList.toggle("is-active", chip.dataset.bannerTheme === chosenKey);
+          });
         });
       });
 
@@ -1657,8 +1689,9 @@
 
       const memberIdForBanner = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
       const storageBannerKey = `cp_banner_${memberIdForBanner}`;
-      const savedBannerTheme = (window.localStorage && localStorage.getItem(storageBannerKey)) || "auto";
-      const activeBannerBg = resolveBannerCss(member, savedBannerTheme);
+      const savedBannerTheme = readSavedBannerTheme(storageBannerKey);
+      const fallbackRoleGrad = `linear-gradient(135deg, ${roleColor}55 0%, #151c2c 55%, #0b0f19 100%)`;
+      const activeBannerBg = resolveBannerCss(member, savedBannerTheme) || fallbackRoleGrad;
 
       const bannerButtonsHtml = Object.keys(PROFILE_BANNER_THEMES).map(key => {
         const themeObj = PROFILE_BANNER_THEMES[key];
@@ -1668,7 +1701,7 @@
 
       content.innerHTML = `
         <div class="rpg-profile-banner-card">
-          <div class="rpg-banner-cover" style="background: ${activeBannerBg};">
+          <div id="rpg-banner-cover" class="rpg-banner-cover" style="background-image: none; background: ${activeBannerBg};">
             <div class="rpg-banner-switcher" onclick="event.stopPropagation();">
               ${bannerButtonsHtml}
             </div>
