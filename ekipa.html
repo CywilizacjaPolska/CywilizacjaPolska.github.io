@@ -1981,18 +1981,37 @@
 
     
     const LEVEL_TIERS = [
-      { min: 0,    title: "Nowicjusz Osady" },
-      { min: 150,  title: "Wędrowiec" },
-      { min: 300,  title: "Osadnik" },
-      { min: 500,  title: "Tropiący" },
-      { min: 750,  title: "Obrońca" },
-      { min: 1050, title: "Weteran" },
-      { min: 1400, title: "Mistrz Przetrwania" },
-      { min: 1800, title: "Jarl Osady" },
-      { min: 2250, title: "Wielki Kronikarz" },
-      { min: 2800, title: "Legenda Cywilizacji" }
+      { min:     0, title: "Nowicjusz Osady" },
+      { min:   150, title: "Wędrowiec" },
+      { min:   300, title: "Osadnik" },
+      { min:   500, title: "Tropiący" },
+      { min:   750, title: "Obrońca" },
+      { min:  1050, title: "Weteran" },
+      { min:  1400, title: "Mistrz Przetrwania" },
+      { min:  1800, title: "Jarl Osady" },
+      { min:  2250, title: "Wielki Kronikarz" },
+      { min:  2800, title: "Legenda Cywilizacji" },
+      { min:  3400, title: "Strażnik Świtów" },
+      { min:  4100, title: "Pogromca Pustkowi" },
+      { min:  4900, title: "Architekt Imperium" },
+      { min:  5800, title: "Książę Północy" },
+      { min:  6800, title: "Nieśmiertelny Wódz" },
+      { min:  8000, title: "Bóg Osady" },
+      { min:  9500, title: "Władca Wiecznych Światów" },
+      { min: 11200, title: "Tytan Kronik" },
+      { min: 13100, title: "Kowal Losu" },
+      { min: 15200, title: "Namiestnik Świtów" },
+      { min: 17500, title: "Arcymistrz Przetrwania" },
+      { min: 20000, title: "Suweren Osady" },
+      { min: 22700, title: "Kronikarz Wieczności" },
+      { min: 25600, title: "Cesarz Pustkowi" },
+      { min: 28700, title: "Półbóg Cywilizacji" },
+      { min: 32000, title: "Strażnik Równowagi" },
+      { min: 35500, title: "Wielki Budowniczy Światów" },
+      { min: 39200, title: "Władca Gwiazd i Run" },
+      { min: 43100, title: "Nieśmiertelny Jarl" },
+      { min: 47200, title: "Absolut Cywilizacji" }
     ];
-
     function getMemberLevelInfo(rawPoints) {
       const pts = Math.max(0, Number(rawPoints) || 0);
       let idx = 0;
