@@ -1027,17 +1027,9 @@
     /* ==========================================================
        WYRÓŻNIENIE AKTYWNYCH GRACZY + KLIMATYCZNY BANER PROFILU
        ========================================================== */
-    .member-card--live {
-      border-color: rgba(74, 222, 128, 0.36) !important;
-      box-shadow:
-        0 16px 36px rgba(0, 0, 0, 0.56),
-        0 0 18px rgba(34, 197, 94, 0.11);
-    }
+    .member-card--live,
     .member-card--live.member-card--in-game {
-      border-color: rgba(250, 204, 21, 0.48) !important;
-      box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.58),
-        0 0 22px rgba(234, 179, 8, 0.15);
+      /* Bez poświaty statusu wokół ramki karty — obramowanie zostaje czyste dla rangi i podium */
     }
     .member-live-tag {
       display: inline-flex;
