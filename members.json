@@ -4,33 +4,33 @@
     "name": "johnny.006",
     "handle": "@johnny.006",
     "avatar": "https://cdn.discordapp.com/avatars/688503971748511805/c36a84effcda7d198471e206471aa8de.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#ff0000",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
+        "color": "#ff0000"
       },
       {
-        "name": "Grand Theft Auto V",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
-        "color": "#ff0000"
+        "name": "Grand Theft Auto V",
+        "color": "#94a3b8"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 39,
@@ -39,7 +39,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Tom Clancy's The Division 2",
+    "main_game": "Brak",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
       "Tom Clancy's The Division 2": 4
@@ -51,7 +51,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-06T21:19:17.370533+00:00",
-        "time": "Teraz",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       }
@@ -78,7 +78,11 @@
     "role_color": "#e74c3c",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
       },
       {
@@ -86,12 +90,8 @@
         "color": "#9b59b6"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
-      },
-      {
-        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
-        "color": "#e74c3c"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 38,
@@ -127,32 +127,32 @@
     "role_color": "#e74c3c",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
       },
       {
         "name": "Widz🎬",
         "color": "#1abc9c"
       },
       {
-        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
-        "color": "#e74c3c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 38,
@@ -183,45 +183,45 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
       {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Użytkownik",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
-      },
-      {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
-      },
-      {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
       },
       {
         "name": "Widz🎬",
         "color": "#1abc9c"
       },
       {
-        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
-        "color": "#e74c3c"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
+      },
+      {
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "Użytkownik",
+        "color": "#00ff00"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
       }
     ],
     "level": 38,
@@ -230,7 +230,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Cyberpunk 2077",
+    "main_game": "Brak",
     "faction": "Cyberpunk 2077",
     "game_counts": {
       "Cyberpunk 2077": 4
@@ -242,7 +242,7 @@
       {
         "game": "Cyberpunk 2077",
         "timestamp": "2026-12-06T21:19:17.370533+00:00",
-        "time": "Teraz",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878"
       }
@@ -269,20 +269,20 @@
     "role_color": "#e74c3c",
     "all_roles": [
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
-      },
-      {
-        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
-        "color": "#e74c3c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       }
     ],
     "level": 38,
@@ -303,7 +303,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-06T20:19:53.721674+00:00",
-        "time": "59 min. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       }
@@ -330,20 +330,20 @@
     "role_color": "#e67e22",
     "all_roles": [
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
-      },
-      {
-        "name": "║🐺║EKIPA",
-        "color": "#e67e22"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       }
     ],
     "level": 36,
@@ -379,20 +379,20 @@
     "role_color": "#e67e22",
     "all_roles": [
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
-      },
-      {
-        "name": "║🐺║EKIPA",
-        "color": "#e67e22"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       }
     ],
     "level": 36,
@@ -428,24 +428,24 @@
     "role_color": "#e67e22",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "║🐺║EKIPA",
-        "color": "#e67e22"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 36,
@@ -457,7 +457,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 5
+      "World of Warcraft: Forever": 6
     },
     "game_icons": {
       "World of Warcraft: Forever": null
@@ -465,7 +465,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-06T21:19:17.370533+00:00",
+        "timestamp": "2026-12-06T22:40:50.550031+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -473,7 +473,7 @@
     ],
     "custom_status": "",
     "joined": "22.02.2025",
-    "joined_days": 651,
+    "joined_days": 652,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -493,24 +493,24 @@
     "role_color": "#e67e22",
     "all_roles": [
       {
-        "name": "Użytkownik",
-        "color": "#94a3b8"
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🔞Niepełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🔞Niepełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "║🐺║EKIPA",
-        "color": "#e67e22"
+        "name": "Użytkownik",
+        "color": "#00ff00"
       }
     ],
     "level": 36,
@@ -526,7 +526,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "17.09.2024",
-    "joined_days": 809,
+    "joined_days": 810,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -546,24 +546,24 @@
     "role_color": "#e67e22",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "║🐺║EKIPA",
-        "color": "#e67e22"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 36,
@@ -599,24 +599,24 @@
     "role_color": "#e67e22",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║🐺║EKIPA",
+        "color": "#e67e22"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "║🐺║EKIPA",
-        "color": "#e67e22"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 36,
@@ -652,28 +652,28 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
       }
     ],
     "level": 35,
@@ -709,24 +709,24 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
         "color": "#9b59b6"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 35,
@@ -762,28 +762,28 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
       }
     ],
     "level": 35,
@@ -814,45 +814,45 @@
     "name": "EasyCyngiel",
     "handle": "@easycyngiel",
     "avatar": "https://cdn.discordapp.com/avatars/365398211000664064/a3100caa9c54df71229a811079c57bba.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "40",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "30",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "DISCORD",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#010005"
+      },
+      {
+        "name": "30",
+        "color": "#9b59b6"
+      },
+      {
+        "name": "40",
+        "color": "#e01e37"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 35,
@@ -861,7 +861,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Call of Duty®: Modern Warfare 4",
+    "main_game": "Brak",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
       "Call of Duty®: Modern Warfare 4": 2
@@ -873,7 +873,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-06T21:19:17.370533+00:00",
-        "time": "Teraz",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       }
@@ -900,28 +900,28 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "YOUTUBE",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#f00000"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
       }
     ],
     "level": 35,
@@ -957,28 +957,28 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "25+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "25+",
+        "color": "#e74c3c"
       }
     ],
     "level": 35,
@@ -999,7 +999,7 @@
       {
         "game": "Wand",
         "timestamp": "2026-12-06T19:18:58.652840+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/vbb0bkPipWPrM4urmczjaxMM3-foYSwsa3hSjdUJd5c/https/api-cdn.wemod.com/steam_community/1446780/client_icon/96.webp"
       }
@@ -1026,28 +1026,28 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "YOUTUBE",
-        "color": "#94a3b8"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#f00000"
       }
     ],
     "level": 35,
@@ -1063,7 +1063,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.03.2026",
-    "joined_days": 279,
+    "joined_days": 280,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1083,24 +1083,24 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 35,
@@ -1136,36 +1136,36 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "YOUTUBE",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#f00000"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 35,
@@ -1186,14 +1186,14 @@
       {
         "game": "Warhammer 40,000: Darktide",
         "timestamp": "2026-12-06T18:25:13.319301+00:00",
-        "time": "2 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
       }
     ],
     "custom_status": "",
     "joined": "14.03.2026",
-    "joined_days": 266,
+    "joined_days": 267,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1213,24 +1213,24 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "35",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#1f8b4c"
       }
     ],
     "level": 35,
@@ -1266,36 +1266,36 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "DISCORD",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#010005"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 35,
@@ -1331,36 +1331,36 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "16+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "YOUTUBE",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#f00000"
+      },
+      {
+        "name": "16+",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 35,
@@ -1376,7 +1376,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.02.2026",
-    "joined_days": 281,
+    "joined_days": 282,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1396,28 +1396,28 @@
     "role_color": "#1abc9c",
     "all_roles": [
       {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
         "color": "#9b59b6"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
       }
     ],
     "level": 35,
@@ -1426,7 +1426,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Unbreakable - Michael Jackson",
+    "main_game": "Słucha Spotify: Hotel California - 2013 Remaster - Eagles",
     "faction": "NARAKA: BLADEPOINT",
     "game_counts": {
       "NARAKA: BLADEPOINT": 1
@@ -1438,7 +1438,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-06T18:25:13.319301+00:00",
-        "time": "2 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
@@ -1465,24 +1465,24 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🔞Niepełnoletni",
         "color": "#94a3b8"
       },
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "🔞Niepełnoletni",
-        "color": "#d4a017"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 33,
@@ -1518,28 +1518,28 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "18+",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "KICK",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "KICK",
+        "color": "#2ecc71"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
       }
     ],
     "level": 32,
@@ -1555,7 +1555,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "23.12.2024",
-    "joined_days": 712,
+    "joined_days": 713,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1575,20 +1575,20 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1624,20 +1624,20 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1653,7 +1653,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1130,
+    "joined_days": 1131,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1673,20 +1673,20 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1702,7 +1702,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1130,
+    "joined_days": 1131,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1722,20 +1722,20 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1771,16 +1771,16 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "🚬Pełnoletni",
+        "color": "#94a3b8"
       },
       {
         "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
         "color": "#9b59b6"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       }
     ],
     "level": 32,
@@ -1796,7 +1796,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.04.2025",
-    "joined_days": 585,
+    "joined_days": 586,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1816,20 +1816,20 @@
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1860,25 +1860,25 @@
     "name": "Zukuu",
     "handle": "@.zukuu",
     "avatar": "https://cdn.discordapp.com/avatars/453484629362475028/cc7017303cab047c58372a6d97088bc0.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1887,7 +1887,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1909,25 +1909,25 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 32,
@@ -1936,7 +1936,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1963,23 +1963,23 @@
     "role_color": "#9b59b6",
     "all_roles": [
       {
-        "name": "30",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "30",
         "color": "#9b59b6"
       }
     ],
@@ -2016,32 +2016,32 @@
     "role_color": "#9b59b6",
     "all_roles": [
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "45",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "30",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "30",
         "color": "#9b59b6"
+      },
+      {
+        "name": "45",
+        "color": "#1e88e5"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 31,
@@ -2077,28 +2077,28 @@
     "role_color": "#9b59b6",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
-        "color": "#9b59b6"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 31,
@@ -2114,7 +2114,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 526,
+    "joined_days": 527,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2134,16 +2134,16 @@
     "role_color": "#9b59b6",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
+        "color": "#9b59b6"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👩‍🦰║𝗣𝗮𝗻𝗶/𝗗𝗮𝗺𝗮",
-        "color": "#9b59b6"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 31,
@@ -2179,16 +2179,16 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 30,
@@ -2224,16 +2224,16 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "🎙️",
+        "color": "#ffffff"
       }
     ],
     "level": 30,
@@ -2269,28 +2269,28 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "35",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "YOUTUBE",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#f00000"
+      },
+      {
+        "name": "35",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 30,
@@ -2326,28 +2326,28 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "25+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
+      },
+      {
+        "name": "25+",
+        "color": "#e74c3c"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 30,
@@ -2378,24 +2378,24 @@
     "name": "Kolega_Kevin",
     "handle": "@kolega_kevin",
     "avatar": "https://cdn.discordapp.com/avatars/397792352120471552/d9193c5ff32886b3af88a5cc138bd063.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
       }
     ],
@@ -2405,7 +2405,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Diablo II: Resurrected – Infernal Edition",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
@@ -2419,19 +2419,19 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-06T21:06:52.631446+00:00",
-        "time": "Przed chwilą",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Diablo II: Resurrected – Infernal Edition",
         "timestamp": "2026-12-06T20:19:53.721674+00:00",
-        "time": "59 min. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       }
     ],
-    "custom_status": "Pyka w sudoku albo pracuję",
+    "custom_status": "",
     "joined": "07.09.2025",
     "joined_days": 455,
     "veteran_title": "Legenda Osady",
@@ -2453,36 +2453,36 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "16+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "DISCORD",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#010005"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "16+",
+        "color": "#f1c40f"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 30,
@@ -2518,24 +2518,24 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "30",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
+      },
+      {
+        "name": "30",
+        "color": "#9b59b6"
       }
     ],
     "level": 30,
@@ -2571,20 +2571,20 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 30,
@@ -2620,16 +2620,16 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "30",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "30",
+        "color": "#9b59b6"
       }
     ],
     "level": 30,
@@ -2665,32 +2665,32 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "35",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 30,
@@ -2726,24 +2726,24 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "25+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "DISCORD",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#010005"
+      },
+      {
+        "name": "25+",
+        "color": "#e74c3c"
       }
     ],
     "level": 30,
@@ -2779,32 +2779,32 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "18+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "18+",
+        "color": "#e67e22"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 30,
@@ -2820,7 +2820,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 526,
+    "joined_days": 527,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2835,33 +2835,33 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "35",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 30,
@@ -2870,7 +2870,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2897,24 +2897,24 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 30,
@@ -2950,20 +2950,20 @@
     "role_color": "#3498db",
     "all_roles": [
       {
-        "name": "25+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "25+",
+        "color": "#e74c3c"
       }
     ],
     "level": 30,
@@ -3016,7 +3016,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "05.11.2026",
-    "joined_days": 30,
+    "joined_days": 31,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -3073,40 +3073,40 @@
     "role_color": "#f1c40f",
     "all_roles": [
       {
-        "name": "║🥴║Gracz",
-        "color": "#1f8b4c"
-      },
-      {
         "name": "║👑║𝗪ł𝗮𝘀́𝗰𝗶𝗰𝗶𝗲𝗹",
         "color": "#f1c40f"
       },
       {
-        "name": "7Days to die",
-        "color": "#94a3b8"
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
       },
       {
-        "name": "FB",
-        "color": "#94a3b8"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
-        "name": "🎙️",
+        "name": "🚬Pełnoletni",
         "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "🚬Pełnoletni",
-        "color": "#d4a017"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 7,
@@ -3119,7 +3119,7 @@
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 38,
-      "Microsoft Visual Studio": 58,
+      "Microsoft Visual Studio": 59,
       "Bellwright with Medal": 1
     },
     "game_icons": {
@@ -3130,7 +3130,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-06T21:19:17.370533+00:00",
+        "timestamp": "2026-12-06T22:40:50.550031+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3138,28 +3138,28 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-06T21:06:52.631446+00:00",
-        "time": "Przed chwilą",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T20:19:53.721674+00:00",
-        "time": "59 min. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-06T19:18:58.652840+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T18:14:58.916515+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -3186,40 +3186,40 @@
     "role_color": "#a84300",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║💼║Moderator",
         "color": "#a84300"
       },
       {
-        "name": "25+",
+        "name": "✅Good✅",
         "color": "#94a3b8"
       },
       {
-        "name": "YOUTUBE",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
-      },
-      {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
-        "color": "#3498db"
+        "name": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
+        "color": "#ff0000"
       },
       {
         "name": "Widz🎬",
         "color": "#1abc9c"
       },
       {
-        "name": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
-        "color": "#ff0000"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "YOUTUBE",
+        "color": "#f00000"
+      },
+      {
+        "name": "25+",
+        "color": "#e74c3c"
       }
     ],
     "level": 6,
@@ -3255,44 +3255,44 @@
     "role_color": "#a84300",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
+        "name": "║💼║Moderator",
+        "color": "#a84300"
       },
       {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
       },
       {
-        "name": "║💼║Moderator",
-        "color": "#a84300"
-      },
-      {
-        "name": "🗃️",
+        "name": "✅Good✅",
         "color": "#94a3b8"
       },
       {
-        "name": "25+",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "color": "#e74c3c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "25+",
         "color": "#e74c3c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
       }
     ],
     "level": 6,
@@ -3343,7 +3343,7 @@
       {
         "game": "RuneScape: Dragonwilds",
         "timestamp": "2026-11-29T22:18:42.006601+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1374490/f58347a40fdb989309b2b738c1176f67447aec11/capsule_231x87.jpg?t=1794565381"
       },
@@ -3384,12 +3384,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3425,12 +3425,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3466,12 +3466,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3507,40 +3507,40 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
       },
       {
-        "name": "40",
+        "name": "✅Good✅",
         "color": "#94a3b8"
       },
       {
-        "name": "ZNAJOMY",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "DISCORD",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "Zweryfikowany/a✅",
-        "color": "#9aff9a"
+        "name": "Widz🎬",
+        "color": "#1abc9c"
       },
       {
         "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
         "color": "#3498db"
       },
       {
-        "name": "Widz🎬",
-        "color": "#1abc9c"
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "DISCORD",
+        "color": "#010005"
+      },
+      {
+        "name": "ZNAJOMY",
+        "color": "#5c3b17"
+      },
+      {
+        "name": "40",
+        "color": "#e01e37"
       }
     ],
     "level": 5,
@@ -3576,12 +3576,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3611,7 +3611,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-06T19:18:58.652840+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3666,40 +3666,40 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
       },
       {
-        "name": "7Days to die",
+        "name": "✅Good✅",
         "color": "#94a3b8"
       },
       {
-        "name": "🗃️",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "35",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "FB",
-        "color": "#94a3b8"
-      },
-      {
-        "name": "🎙️",
-        "color": "#94a3b8"
+        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "color": "#3498db"
       },
       {
         "name": "Zweryfikowany/a✅",
         "color": "#9aff9a"
       },
       {
-        "name": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
         "color": "#3498db"
+      },
+      {
+        "name": "35",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
       }
     ],
     "level": 5,
@@ -3770,12 +3770,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3811,12 +3811,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3852,12 +3852,12 @@
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3888,17 +3888,17 @@
     "name": "𝖂𝖎𝖙𝖈𝖍 𝕭𝖑𝖆𝖈𝖐",
     "handle": "@witchblack",
     "avatar": "https://cdn.discordapp.com/avatars/330743441199857675/dd40fe6b600c9e4dc616bf070ec8646d.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
       {
-        "name": "✅Good✅",
-        "color": "#94a3b8"
-      },
-      {
         "name": "║🥴║Gracz",
         "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
       }
     ],
     "level": 5,
@@ -3907,7 +3907,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
