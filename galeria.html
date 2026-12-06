@@ -896,7 +896,7 @@ const siteHeader = document.getElementById('site-header');
 
       media.innerHTML = embedUrl
         ? `
-          <div class="cp-lightbox-player-box">
+          <div class="cp-lightbox-player-box" id="cp-lightbox-player-box">
             <iframe
               src="${escapeHtml(embedUrl)}"
               title="${safeTitle}"
@@ -906,7 +906,11 @@ const siteHeader = document.getElementById('site-header');
             ></iframe>
           </div>
         `
-        : '';
+        : `
+          <div class="cp-lightbox-player-box" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;padding:1.5rem;text-align:center;">
+            Podgląd osadzony jest niedostępny — otwórz klip bezpośrednio na Medal.tv.
+          </div>
+        `;
 
       if (actions) {
         actions.innerHTML = `
@@ -1007,9 +1011,20 @@ const siteHeader = document.getElementById('site-header');
         grid.querySelectorAll('.photo-card[data-type="medal"]').forEach(el => el.remove());
 
         const fragment = document.createDocumentFragment();
+        const seenClipKeys = new Set();
         const resolvedClips = await Promise.all(
           clips.map(async (clip) => {
             if (!clip || !isSafeHttpUrl(clip.url)) return null;
+            try {
+              const parsedUrl = new URL(clip.url);
+              if (!parsedUrl.hostname.toLowerCase().endsWith('medal.tv')) return null;
+            } catch {
+              return null;
+            }
+            const clipKey = extractMedalClipId(clip.url) || String(clip.url).trim();
+            if (seenClipKeys.has(clipKey)) return null;
+            seenClipKeys.add(clipKey);
+
             const resolvedThumb = await resolveClipThumbnail(clip);
             return { ...clip, _resolvedThumb: resolvedThumb };
           })

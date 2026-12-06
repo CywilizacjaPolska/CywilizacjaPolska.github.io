@@ -10,12 +10,7 @@ import discord
 from discord.ext import tasks
 
 # Konfiguracja przez zmienne środowiskowe (lub wpisz wartości bezpośrednio)
-raw_discord_token = (
-    os.getenv("DISCORD_BOT_TOKEN")
-    or os.getenv("DISCORD_TOKEN")
-    or "TWÓJ_TOKEN_BOTA_DISCORD"
-)
-DISCORD_TOKEN = raw_discord_token.strip().strip('"').strip("'")
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
 GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
@@ -237,19 +232,81 @@ def format_polish_date(dt: datetime) -> str:
     return f"{dt.day} {months.get(dt.month, '')} {dt.year}"
 
 
-
-
-def describe_token_status() -> str:
-    if not DISCORD_TOKEN or DISCORD_TOKEN == "TWÓJ_TOKEN_BOTA_DISCORD":
-        return "brak tokena (zmienna pusta lub domyślna)"
-    parts = DISCORD_TOKEN.split(".")
-    return f"token obecny (długość: {len(DISCORD_TOKEN)}, segmenty: {len(parts)})"
-
 intents = discord.Intents.default()
 intents.message_content = True
 client = discord.Client(intents=intents)
 sync_lock = asyncio.Lock()
 
+
+
+
+def check_medal_clip_available(url: str, msg: discord.Message | None = None) -> bool:
+    """Sprawdza, czy klip na Medal.tv istnieje i jest dostępny (nie został usunięty lub ukryty)."""
+    if msg is not None and getattr(msg, "embeds", None):
+        for emb in msg.embeds:
+            title_l = (getattr(emb, "title", "") or "").lower()
+            desc_l = (getattr(emb, "description", "") or "").lower()
+            if any(phrase in f"{title_l} {desc_l}" for phrase in [
+                "clip not found",
+                "page not found",
+                "this clip has been deleted",
+                "clip has been removed",
+                "private clip",
+                "404",
+            ]):
+                return False
+
+    clip_id = extract_medal_clip_id(url)
+    try:
+        import urllib.request
+        import urllib.parse
+        import urllib.error
+
+        target_url = f"https://medal.tv/clip/{clip_id}" if clip_id else url
+        oembed_url = f"https://medal.tv/api/oembed?url={urllib.parse.quote(target_url, safe='')}"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        }
+
+        try:
+            req = urllib.request.Request(oembed_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                if resp.status == 200:
+                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    if payload.get("title") or payload.get("html") or payload.get("thumbnail_url"):
+                        return True
+        except urllib.error.HTTPError as exc:
+            if exc.code in (404, 410):
+                return False
+        except Exception:
+            pass
+
+        for page_url in [url, target_url]:
+            try:
+                req = urllib.request.Request(page_url, headers=headers)
+                with urllib.request.urlopen(req, timeout=7) as resp:
+                    if resp.status in (404, 410):
+                        return False
+                    if resp.status == 200:
+                        html_page = resp.read().decode("utf-8", errors="ignore").lower()
+                        if any(dead_marker in html_page for dead_marker in [
+                            "clip not found",
+                            "this clip is private",
+                            "this clip was deleted",
+                            "404 - medal",
+                        ]):
+                            return False
+                        if "medal.tv" in html_page or "og:video" in html_page or "clip" in html_page:
+                            return True
+            except urllib.error.HTTPError as exc:
+                if exc.code in (404, 410):
+                    return False
+            except Exception:
+                continue
+    except Exception:
+        pass
+
+    return True
 
 async def sync_medal_channel() -> int:
     if MEDAL_CHANNEL_ID <= 0:
@@ -297,6 +354,14 @@ async def sync_medal_channel() -> int:
 
             for raw_url in urls:
                 clean_url = raw_url.rstrip(".,!?;:")
+                is_available = await asyncio.to_thread(check_medal_clip_available, clean_url, msg)
+                if not is_available:
+                    before_len = len(existing)
+                    existing = [it for it in existing if str(it.get("url", "")).strip() != clean_url]
+                    if len(existing) != before_len:
+                        updated_existing = True
+                    continue
+
                 if clean_url in seen_urls:
                     for item in existing:
                         if str(item.get("url", "")).strip() == clean_url:
