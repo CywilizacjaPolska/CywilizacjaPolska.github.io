@@ -17,10 +17,10 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Microsoft Visual Studio",
+    "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 34,
+      "Mount & Blade II with Medal": 35,
       "Microsoft Visual Studio": 53,
       "Bellwright with Medal": 1
     },
@@ -31,39 +31,39 @@
     },
     "activity_log": [
       {
+        "game": "Mount & Blade II with Medal",
+        "timestamp": "2026-12-06T16:28:52.491585+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
+      },
+      {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T15:30:26.075144+00:00",
-        "time": "Teraz",
+        "time": "58 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-06T14:48:39.495010+00:00",
-        "time": "41 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T14:44:20.545752+00:00",
-        "time": "46 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-05T22:15:26.081873+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
-      },
-      {
-        "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-05T19:17:14.517129+00:00",
-        "time": "20 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
       }
     ],
     "custom_status": "",
@@ -369,7 +369,7 @@
       "Walk of Life": 5,
       "Counter-Strike 2": 1,
       "CurseForge": 3,
-      "World of Warcraft: Forever": 11,
+      "World of Warcraft: Forever": 12,
       "Fortnite": 16,
       "Dead by Daylight": 1
     },
@@ -383,7 +383,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-06T15:30:26.075144+00:00",
+        "timestamp": "2026-12-06T16:28:52.491585+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -461,7 +461,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-11-30T16:04:04.329006+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
       },
@@ -489,7 +489,7 @@
     ],
     "custom_status": "",
     "joined": "30.05.2026",
-    "joined_days": 189,
+    "joined_days": 190,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
