@@ -2047,8 +2047,54 @@
       return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level} <span class="member-level-title-muted">· ${info.title}</span></span>`;
     }
 
+    function parseRelativeOrDateDaysAgo(rawStr) {
+      if (!rawStr) return null;
+      const s = String(rawStr).trim().toLowerCase();
+      if (!s || s === "teraz" || s === "dzisiaj" || s === "przed chwilą" || s === "niedawno") return 0;
+
+      const minMatch = s.match(/(\d+)\s*(min|m)\b/);
+      if (minMatch) return 0;
+
+      const hrMatch = s.match(/(\d+)\s*(godz|h)\b/);
+      if (hrMatch) return Math.floor(Number(hrMatch[1]) / 24);
+
+      const dayMatch = s.match(/(\d+)\s*(d|dni|dzień)\b/);
+      if (dayMatch) return Number(dayMatch[1]);
+
+      const wkMatch = s.match(/(\d+)\s*(tyg|w)\b/);
+      if (wkMatch) return Number(wkMatch[1]) * 7;
+
+      const parsedDate = Date.parse(rawStr);
+      if (!Number.isNaN(parsedDate)) {
+        const diffDays = Math.floor((Date.now() - parsedDate) / (1000 * 60 * 60 * 24));
+        if (diffDays >= 0 && diffDays < 3650) return diffDays;
+      }
+      return null;
+    }
+
+    function extractUniqueLogDays(activityLog) {
+      if (!Array.isArray(activityLog)) return new Set();
+      const dayKeys = new Set();
+      activityLog.forEach((item) => {
+        if (!item) return;
+        if (item.timestamp) {
+          const dt = new Date(item.timestamp);
+          if (!Number.isNaN(dt.getTime())) {
+            dayKeys.add(dt.toISOString().slice(0, 10));
+            return;
+          }
+        }
+        const dAgo = parseRelativeOrDateDaysAgo(item.time);
+        if (dAgo !== null) {
+          dayKeys.add("rel-" + dAgo);
+        }
+      });
+      return dayKeys;
+    }
+
     function calculateMemberScore(member) {
       const days = Math.max(0, Number(member.joined_days) || 0);
+
       const gameCounts = (member.game_counts && typeof member.game_counts === "object") ? member.game_counts : {};
       const gameValues = Object.values(gameCounts).map(v => Math.max(0, Number(v) || 0));
       const totalSessions = gameValues.reduce((acc, val) => acc + val, 0);
@@ -2056,7 +2102,9 @@
 
       const isOnline = member.status === "online";
       const mainGame = String(member.main_game || "").trim();
-      const hasActiveMainGame = Boolean(mainGame) && !["brak", "spoczynek w obozie"].includes(mainGame.toLowerCase());
+      const lowerMainGame = mainGame.toLowerCase();
+      const hasActiveMainGame = Boolean(mainGame) && !["brak", "spoczynek w obozie", "aktywny na discordzie"].includes(lowerMainGame);
+      const isActiveOnDiscord = isOnline || lowerMainGame === "aktywny na discordzie" || hasActiveMainGame;
 
       let rankTierBonus = 0;
       if (days >= 365) rankTierBonus = 200;
@@ -2064,9 +2112,44 @@
       else if (days >= 60) rankTierBonus = 50;
       else if (days >= 14) rankTierBonus = 20;
 
+      // Codzienne online i codzienna aktywność liczone wyłącznie z realnie działających pól
+      // (joined_days, activity_log z timestampami, game_counts, status, main_game).
+      // Sztywne pola `messages` i `voice_time` są celowo pominięte.
+      const explicitOnlineDays = Number(
+        member.online_days ?? member.daily_online_days ?? member.days_online ?? NaN
+      );
+      const explicitActiveDays = Number(
+        member.active_days ?? member.daily_active_days ?? member.activity_days ?? NaN
+      );
+
+      const uniqueLogDays = extractUniqueLogDays(member.activity_log);
+      const logDaysCount = uniqueLogDays.size;
+
+      const estimatedActiveDays = Number.isFinite(explicitActiveDays) && explicitActiveDays >= 0
+        ? Math.min(days || 3650, Math.round(explicitActiveDays))
+        : Math.min(
+            days || Math.max(1, totalSessions + logDaysCount),
+            Math.max(
+              logDaysCount,
+              totalSessions > 0 ? Math.round(totalSessions * 0.65) : 0
+            ) + (hasActiveMainGame ? 1 : 0)
+          );
+
+      const baselineOnlineDays = days > 0 ? Math.round(days * 0.45) : 0;
+      const estimatedOnlineDays = Number.isFinite(explicitOnlineDays) && explicitOnlineDays >= 0
+        ? Math.min(days || 3650, Math.round(explicitOnlineDays))
+        : Math.min(
+            days || Math.max(1, baselineOnlineDays + estimatedActiveDays),
+            Math.max(baselineOnlineDays, estimatedActiveDays) + (isActiveOnDiscord ? 1 : 0)
+          );
+
+      const dailyOnlinePoints = estimatedOnlineDays * 2;
+      const dailyActivityPoints = estimatedActiveDays * 3;
+      const liveNowBonus = (isOnline ? 5 : 0) + (hasActiveMainGame ? 5 : 0);
+
       const pointsFromDays = days;
       const pointsFromGames = totalSessions * 5 + distinctGames * 10;
-      const pointsFromPresence = (isOnline ? 15 : 0) + (hasActiveMainGame ? 10 : 0) + rankTierBonus;
+      const pointsFromPresence = dailyOnlinePoints + dailyActivityPoints + liveNowBonus + rankTierBonus;
       const totalPoints = pointsFromDays + pointsFromGames + pointsFromPresence;
 
       return {
@@ -2076,35 +2159,15 @@
         pointsFromPresence,
         totalSessions,
         distinctGames,
-        isOnlineBonus: isOnline ? 15 : 0,
-        activeGameBonus: hasActiveMainGame ? 10 : 0,
+        estimatedOnlineDays,
+        estimatedActiveDays,
+        dailyOnlinePoints,
+        dailyActivityPoints,
+        liveNowBonus,
+        isOnlineBonus: dailyOnlinePoints + (isOnline ? 5 : 0),
+        activeGameBonus: dailyActivityPoints + (hasActiveMainGame ? 5 : 0),
         rankTierBonus
       };
-    }
-
-    function enrichAndRankMembers(membersList) {
-      const scored = membersList.map(m => {
-        const score = calculateMemberScore(m);
-        return {
-          ...m,
-          _score: score,
-          points: score.totalPoints
-        };
-      });
-
-      scored.sort((a, b) => {
-        if (b._score.totalPoints !== a._score.totalPoints) {
-          return b._score.totalPoints - a._score.totalPoints;
-        }
-        const daysDiff = (Number(b.joined_days) || 0) - (Number(a.joined_days) || 0);
-        if (daysDiff !== 0) return daysDiff;
-        return String(a.name || "").localeCompare(String(b.name || ""), "pl");
-      });
-
-      return scored.map((m, index) => ({
-        ...m,
-        computed_rank: index + 1
-      }));
     }
 
     let allMembers = [];
@@ -2491,10 +2554,24 @@
                   </div>
                   <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.pointsFromGames} pkt</span>
                 </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">🟢 Codzienne online</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">${memberScore.estimatedOnlineDays} dni online × 2 pkt + ${isOnline ? '5 pkt (teraz online)' : '0 pkt (offline)'}</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.isOnlineBonus} pkt</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">⚡ Codzienna aktywność</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">${memberScore.estimatedActiveDays} dni aktywności × 3 pkt + ${memberScore.liveNowBonus - (isOnline ? 5 : 0)} pkt (aktywność na żywo)</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.activeGameBonus} pkt</span>
+                </div>
                 <div class="achieve-item" style="border-bottom: none;">
                   <div>
-                    <strong style="color: #fff; display: block; font-size: 0.9rem;">✨ Obecność i próg rangi</strong>
-                    <small style="color: #94a3b8; font-size: 0.78rem;">Online (+${memberScore.isOnlineBonus}), aktywność (+${memberScore.activeGameBonus}), próg rangi (+${memberScore.rankTierBonus})</small>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">🏅 Próg rangi i suma</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">Bonus za próg stażu (+${memberScore.rankTierBonus} pkt) · Łączny wynik w rankingu</small>
                   </div>
                   <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
                 </div>
