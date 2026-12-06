@@ -26,6 +26,7 @@ jobs:
       - name: Sync channel history into medal-clips.json
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GUILD_ID: "1016310238141481010"
           MEDAL_CHANNEL_ID: "1348464987387072585"
           MEDAL_JSON_PATH: "medal-clips.json"
@@ -35,6 +36,7 @@ jobs:
           import medal_discord_bot as bot
 
           async def run_once():
+              print("[AUTH]", bot.describe_token_status())
               await bot.client.login(bot.DISCORD_TOKEN)
               try:
                   await bot.sync_medal_channel()
