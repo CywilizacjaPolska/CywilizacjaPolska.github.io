@@ -1649,6 +1649,27 @@
       border: 1px solid rgba(255, 255, 255, 0.085) !important;
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
+    #profile-view .profile-grid {
+      column-count: 2;
+      column-gap: 1.5rem;
+      display: block !important;
+    }
+    #profile-view .profile-col {
+      display: contents !important;
+    }
+    #profile-view .p-box {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+    #profile-view .p-box.grow {
+      flex: initial !important;
+    }
+    @media (max-width: 900px) {
+      #profile-view .profile-grid {
+        column-count: 1;
+      }
+    }
     #profile-view .rpg-profile-banner-card {
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), 0 0 32px rgba(212, 160, 23, 0.08) !important;
     }
