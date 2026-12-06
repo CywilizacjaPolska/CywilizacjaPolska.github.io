@@ -1759,7 +1759,8 @@
           <div id="top3-podium" class="cp-top3-banner"></div>
         </section>
 
-        <div id="members-container" class="members-grid"></div>
+                <div id="members-container" class="members-grid"></div>
+        <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
       </section>
     </div>
 
@@ -2214,7 +2215,10 @@
       }));
     }
 
+    const MEMBERS_PER_PAGE = 24;
     let allMembers = [];
+    let currentFilteredMembers = [];
+    let currentPage = 1;
     let currentFilter = "all";
     let activeProfileId = null;
     let lastMembersSignature = "";
@@ -2273,12 +2277,104 @@
       }
     }
 
+    function renderPaginationBar(totalItems) {
+      const bar = document.getElementById("pagination-bar");
+      if (!bar) return;
+
+      const totalPages = Math.max(1, Math.ceil(totalItems / MEMBERS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      if (totalItems <= MEMBERS_PER_PAGE) {
+        bar.innerHTML = totalItems > 0
+          ? `<div class="cp-pagination-info">Wyświetlono wszystkich (${totalItems}) członków</div>`
+          : "";
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "cp-page-btn";
+      prevBtn.textContent = "‹";
+      prevBtn.setAttribute("aria-label", "Poprzednia strona");
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener("click", () => goToMemberPage(currentPage - 1, true));
+      frag.appendChild(prevBtn);
+
+      const pagesToShow = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+      let prevPrinted = 0;
+
+      for (let p = 1; p <= totalPages; p++) {
+        if (!pagesToShow.has(p)) continue;
+        if (prevPrinted && p - prevPrinted > 1) {
+          const dots = document.createElement("span");
+          dots.className = "cp-page-ellipsis";
+          dots.textContent = "…";
+          frag.appendChild(dots);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cp-page-btn" + (p === currentPage ? " is-active" : "");
+        btn.textContent = String(p);
+        btn.setAttribute("aria-label", `Strona ${p}`);
+        if (p === currentPage) btn.setAttribute("aria-current", "page");
+        btn.addEventListener("click", () => goToMemberPage(p, true));
+        frag.appendChild(btn);
+        prevPrinted = p;
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "cp-page-btn";
+      nextBtn.textContent = "›";
+      nextBtn.setAttribute("aria-label", "Następna strona");
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener("click", () => goToMemberPage(currentPage + 1, true));
+      frag.appendChild(nextBtn);
+
+      const from = (currentPage - 1) * MEMBERS_PER_PAGE + 1;
+      const to = Math.min(currentPage * MEMBERS_PER_PAGE, totalItems);
+      const info = document.createElement("div");
+      info.className = "cp-pagination-info";
+      info.textContent = `Strona ${currentPage} z ${totalPages} · Wyświetlono ${from}–${to} z ${totalItems} członków`;
+      frag.appendChild(info);
+
+      bar.innerHTML = "";
+      bar.appendChild(frag);
+    }
+
+    function goToMemberPage(page, shouldScroll = false) {
+      const totalPages = Math.max(1, Math.ceil(currentFilteredMembers.length / MEMBERS_PER_PAGE));
+      const targetPage = Math.min(Math.max(1, page), totalPages);
+      if (targetPage === currentPage && document.getElementById("members-container")?.children.length > 0) {
+        return;
+      }
+      currentPage = targetPage;
+      lastRenderedListKey = "";
+      displayMembers(currentFilteredMembers);
+      if (shouldScroll) {
+        const filterBar = document.querySelector(".filter-bar");
+        const topOffset = filterBar ? filterBar.getBoundingClientRect().top + window.scrollY - 96 : 0;
+        window.scrollTo({ top: Math.max(0, topOffset), behavior: "smooth" });
+      }
+    }
+
     function displayMembers(members) {
       const container = document.getElementById("members-container");
       if (!container) return;
 
-      const renderKey = currentFilter + "|" + (document.getElementById("sort-select")?.value || "points") + "|" + (document.getElementById("search-input")?.value.trim().toLowerCase() || "") + "|" + members.map(m => `${m.id || m.name}:${m.points}:${m.computed_rank}:${m.status}:${m.main_game || ""}`).join(";");
+      const totalItems = members.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / MEMBERS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * MEMBERS_PER_PAGE;
+      const pageMembers = members.slice(startIdx, startIdx + MEMBERS_PER_PAGE);
+
+      const renderKey = "p" + currentPage + "|" + currentFilter + "|" + (document.getElementById("sort-select")?.value || "points") + "|" + (document.getElementById("search-input")?.value.trim().toLowerCase() || "") + "|" + pageMembers.map(m => `${m.id || m.name}:${m.points}:${m.computed_rank}:${m.status}:${m.main_game || ""}`).join(";");
       if (renderKey === lastRenderedListKey && container.children.length > 0) {
+        renderPaginationBar(totalItems);
         return;
       }
       lastRenderedListKey = renderKey;
@@ -2286,12 +2382,13 @@
       container.innerHTML = "";
       const shouldAnimate = !hasPlayedInitialCardEntrance;
 
-      if (members.length === 0) {
+      if (pageMembers.length === 0) {
         container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">Nie znaleziono graczy spełniających kryteria.</p>`;
+        renderPaginationBar(0);
         return;
       }
 
-      members.forEach((member, idx) => {
+      pageMembers.forEach((member, idx) => {
         const card = document.createElement("article");
         const isStaff = isAdminOrMod(member);
         const liveState = getMemberLiveState(member);
@@ -2352,9 +2449,10 @@
 
         container.appendChild(card);
       });
-      if (members.length > 0) {
+      if (pageMembers.length > 0) {
         hasPlayedInitialCardEntrance = true;
       }
+      renderPaginationBar(totalItems);
       lucide.createIcons();
     }
 
@@ -2743,7 +2841,8 @@
         filtered.sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
       }
 
-      displayMembers(filtered);
+      currentFilteredMembers = filtered;
+      displayMembers(currentFilteredMembers);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -2761,17 +2860,24 @@
           filterButtons.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           currentFilter = btn.dataset.filter;
+          currentPage = 1;
           applyFilters();
         });
       });
 
       if (searchInput) {
-        searchInput.addEventListener("input", applyFilters);
+        searchInput.addEventListener("input", () => {
+          currentPage = 1;
+          applyFilters();
+        });
       }
 
       const sortSelect = document.getElementById("sort-select");
       if (sortSelect) {
-        sortSelect.addEventListener("change", applyFilters);
+        sortSelect.addEventListener("change", () => {
+          currentPage = 1;
+          applyFilters();
+        });
       }
     });
   </script>
