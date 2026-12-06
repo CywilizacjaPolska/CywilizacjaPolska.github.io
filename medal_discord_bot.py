@@ -10,14 +10,14 @@ import discord
 from discord.ext import tasks
 
 # Konfiguracja przez zmienne środowiskowe (lub wpisz wartości bezpośrednio)
-DISCORD_TOKEN = os.getenv("DISCORD_BOT_TOKEN") or os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
 GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
 POLL_INTERVAL_SECONDS = int(os.getenv("MEDAL_POLL_INTERVAL", "300"))
 HISTORY_LIMIT = int(os.getenv("MEDAL_HISTORY_LIMIT", "50"))
 
-MEDAL_URL_RE = re.compile(r"https?://(?:www\.)?medal\.tv/[^\s<>)"']+", re.IGNORECASE)
+MEDAL_URL_RE = re.compile(r"https?://(?:www\.)?medal\.tv/[^\s<>)\']+", re.IGNORECASE)
 
 GAME_KEYWORDS = {
     "valheim": ("Valheim", ["valheim", "drakkar", "berserk", "ashlands", "mistlands", "odin", "odyn"]),
@@ -93,11 +93,11 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
                         if resp.status == 200:
                             html_page = resp.read().decode("utf-8", errors="ignore")
                             og_match = re.search(
-                                r'<meta[^>]+(?:property=["\']og:image(?::secure_url)?["\']|name=["\']twitter:image(?::src)?["\'])[^>]+content=["\'](https?://[^"\']+)["\']',
+                                r"""<meta[^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])[^>]+content=["'](https?://[^"']+)["']""",
                                 html_page,
                                 re.IGNORECASE
                             ) or re.search(
-                                r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+(?:property=["\']og:image(?::secure_url)?["\']|name=["\']twitter:image(?::src)?["\'])',
+                                r"""<meta[^>]+content=["'](https?://[^"']+)["'][^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])""",
                                 html_page,
                                 re.IGNORECASE
                             )
@@ -216,6 +216,7 @@ async def sync_medal_channel() -> int:
             for raw_url in urls:
                 clean_url = raw_url.rstrip(".,!?;:")
                 if clean_url in seen_urls:
+                    # Jeśli wpis już istnieje, ale nie ma miniatury lub używa starej lokalnej grafiki, uzupełnij ją z embeda Discorda
                     for item in existing:
                         if str(item.get("url", "")).strip() == clean_url:
                             cur_thumb = str(item.get("thumb") or "").strip()
@@ -299,7 +300,7 @@ async def on_message_edit(before: discord.Message, after: discord.Message):
 
 def main():
     if not DISCORD_TOKEN or DISCORD_TOKEN == "TWÓJ_TOKEN_BOTA_DISCORD":
-        raise SystemExit("Ustaw zmienną środowiskową DISCORD_TOKEN lub DISCORD_BOT_TOKEN przed uruchomieniem bota.")
+        raise SystemExit("Ustaw zmienną środowiskową DISCORD_TOKEN przed uruchomieniem bota.")
     client.run(DISCORD_TOKEN)
 
 
