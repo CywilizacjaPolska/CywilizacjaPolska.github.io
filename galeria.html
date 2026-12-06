@@ -61,22 +61,6 @@
       margin: 0;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
     }
-    .breadcrumb {
-      display: inline-flex;
-      gap: 0.5rem;
-      align-items: center;
-      color: #94a3b8;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      background: rgba(13, 19, 31, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-    .breadcrumb a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
-    .breadcrumb a:hover { color: var(--gold, #d4a017); }
     .gallery-hero {
       text-align: center;
     }
@@ -191,14 +175,36 @@
       height: 210px;
       background-size: cover;
       background-position: center;
-      cursor: zoom-in;
+      cursor: pointer;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-thumb--video {
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 35%, rgba(229, 185, 78, 0.16), rgba(9, 13, 22, 0.98) 75%);
     }
     .photo-thumb::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(8, 12, 20, 0.1) 50%, rgba(8, 12, 20, 0.85) 100%);
+    }
+    .medal-play-icon {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(229, 185, 78, 0.18);
+      border: 1px solid rgba(229, 185, 78, 0.65);
+      color: #facc15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
     .photo-badge {
       position: absolute;
@@ -216,6 +222,7 @@
     .badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
     .badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
     .badge-e { background: rgba(11, 25, 46, 0.9); border: 1px solid #4da3ff; color: #dbeafe; }
+    .badge-m { background: rgba(34, 24, 6, 0.92); border: 1px solid #e5b94e; color: #fef08a; }
 
     .photo-zoom-hint {
       position: absolute;
@@ -286,11 +293,33 @@
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
+    .cp-lightbox-media {
+      width: 100%;
+      background: #070b13;
+    }
     .cp-lightbox-img {
       width: 100%;
       max-height: 72vh;
       object-fit: cover;
       display: block;
+    }
+    .cp-lightbox-embed-wrap {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 25%, rgba(229, 185, 78, 0.14), rgba(9, 13, 22, 0.98) 70%);
+    }
+    .cp-lightbox-external-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #d4a017 70%, #b8860b 100%);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
     }
     .cp-lightbox-bar {
       display: flex;
@@ -308,7 +337,7 @@
       cursor: pointer;
       font-weight: 700;
     }
-  
+
     /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
     .site-header .header-inner {
       display: flex;
@@ -346,21 +375,9 @@
         font-size: 0.86rem !important;
         padding: 0.45rem 0.68rem !important;
       }
-      .site-header .nav-live-wrap {
-        position: relative !important;
-        margin-left: auto !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: flex-end !important;
-        gap: 0.55rem !important;
-        flex: 0 0 auto !important;
-        flex-shrink: 0 !important;
-        z-index: 2 !important;
-      }
     }
 
-  
-    /* Spójna stopka zgodna z układem z grafiki */
+    /* Spójna stopka */
     .site-footer {
       background: #07090e;
       color: #94a3b8;
@@ -440,7 +457,6 @@
         align-items: flex-start;
       }
     }
-
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -475,7 +491,7 @@
         <i data-lucide="menu"></i>
       </button>
 
-            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
           <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
@@ -495,13 +511,14 @@
       <div class="container">
         <div class="eyebrow">Twórczość społeczności</div>
         <h1>Galeria <span class="hero-gold-word">naszych światów.</span></h1>
-        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów i widoki prosto z serwerów Cywilizacji Polskiej. Kliknij dowolne zdjęcie, aby powiększyć.</p>
+        <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej.</p>
 
         <div class="gal-filters">
-          <button type="button" class="gal-filter-btn active" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
-          <button type="button" class="gal-filter-btn" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
-          <button type="button" class="gal-filter-btn" onclick="filterGallery('conan', event)">⚔️ Conan Exiles</button>
-          <button type="button" class="gal-filter-btn" onclick="filterGallery('enshrouded', event)">🌲 Enshrouded</button>
+          <button type="button" class="gal-filter-btn active" data-filter="all" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
+          <button type="button" class="gal-filter-btn" data-filter="medal" onclick="filterGallery('medal', event)">🎬 Klipy Medal</button>
+          <button type="button" class="gal-filter-btn" data-filter="valheim" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
+          <button type="button" class="gal-filter-btn" data-filter="conan" onclick="filterGallery('conan', event)">⚔️ Conan Exiles</button>
+          <button type="button" class="gal-filter-btn" data-filter="enshrouded" onclick="filterGallery('enshrouded', event)">🌲 Enshrouded</button>
         </div>
       </div>
     </section>
@@ -524,15 +541,15 @@
             <p>Wzniesiona z czarnego drewna i kamienia twierdza portowa, w której zbieramy się przed każdą większą wyprawą morską. Wyposażona w pełne zaplecze kuźni, magazynów i przystań dla drakkarów.</p>
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
               <span style="color: var(--gold); font-size: 0.85rem; font-weight: 700;">🪓 Świat: Valheim PVE</span>
-              <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="padding: 0.6rem 1.1rem; font-size: 0.84rem;">Wyślij swój screen na Discord ↗</a>
+              <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="padding: 0.6rem 1.1rem; font-size: 0.84rem;">Wyślij swój screen lub klip na Discord ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- SIATKA ZDJĘĆ -->
+        <!-- SIATKA ZDJĘĆ I KLIPÓW -->
         <div class="photo-grid" id="photo-grid">
 
-          <article class="photo-card" data-game="valheim">
+          <article class="photo-card" data-game="valheim" data-type="photo">
             <div class="photo-thumb" style="background-image: url('img/valheim2.jpg');" onclick="openLightbox('img/valheim2.jpg', 'Wyprawa drakkarem na nieznane wody', 'Valheim · Ekspedycja morska')">
               <span class="photo-badge badge-v">Valheim</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
@@ -547,7 +564,7 @@
             </div>
           </article>
 
-          <article class="photo-card" data-game="conan">
+          <article class="photo-card" data-game="conan" data-type="photo">
             <div class="photo-thumb" style="background-image: url('img/conanforte.png');" onclick="openLightbox('img/conanforte.png', 'Monumentalna Twierdza pośród nocnej mgły', 'Conan Exiles · Wyspa Siptah')">
               <span class="photo-badge badge-c">Conan Exiles</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
@@ -562,7 +579,7 @@
             </div>
           </article>
 
-          <article class="photo-card" data-game="enshrouded">
+          <article class="photo-card" data-game="enshrouded" data-type="photo">
             <div class="photo-thumb" style="background-image: url('img/ekipaenh.png');" onclick="openLightbox('img/ekipaenh.png', 'Chwila oddechu przed Świątynią Słońca', 'Enshrouded · Odpoczynek przed walką')">
               <span class="photo-badge badge-e">Enshrouded</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
@@ -577,7 +594,7 @@
             </div>
           </article>
 
-          <article class="photo-card" data-game="valheim">
+          <article class="photo-card" data-game="valheim" data-type="photo">
             <div class="photo-thumb" style="background-image: url('img/valheimekip1.png');" onclick="openLightbox('img/valheimekip1.png', 'Wieczorny seans po wyprawie', 'Valheim · Odpoczynek w Bazie')">
               <span class="photo-badge badge-v">Valheim</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
@@ -592,7 +609,7 @@
             </div>
           </article>
 
-          <article class="photo-card" data-game="conan">
+          <article class="photo-card" data-game="conan" data-type="photo">
             <div class="photo-thumb" style="background-image: url('img/conan2.jpg');" onclick="openLightbox('img/conan2.jpg', 'Bitwa klanów na pustkowiach', 'Conan Exiles · Starcie klanowe')">
               <span class="photo-badge badge-c">Conan Exiles</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
@@ -607,7 +624,7 @@
             </div>
           </article>
 
-          <article class="photo-card" data-game="enshrouded">
+          <article class="photo-card" data-game="enshrouded" data-type="photo">
             <div class="photo-thumb" style="background-image: url('img/enshgaler.jpg');" onclick="openLightbox('img/enshgaler.jpg', 'Medytacja nad nocnym horyzontem', 'Enshrouded · Piękne Widoki')">
               <span class="photo-badge badge-e">Enshrouded</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
@@ -630,7 +647,7 @@
   <!-- LIGHTBOX -->
   <div class="cp-lightbox" id="cp-lightbox" onclick="closeLightbox(event)">
     <div class="cp-lightbox-inner" onclick="event.stopPropagation()">
-      <img src="" alt="" id="cp-lightbox-img" class="cp-lightbox-img" />
+      <div id="cp-lightbox-media" class="cp-lightbox-media"></div>
       <div class="cp-lightbox-bar">
         <div>
           <strong id="cp-lightbox-title" style="display: block; color: #fff; font-family: 'Cinzel', serif; font-size: 1.15rem;"></strong>
@@ -643,7 +660,7 @@
 
   <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
-    <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
@@ -690,11 +707,7 @@
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
-      if (window.scrollY > 24) {
-        siteHeader.classList.add('is-scrolled');
-      } else {
-        siteHeader.classList.remove('is-scrolled');
-      }
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
     }
     window.addEventListener('scroll', syncHeaderScroll, { passive: true });
     syncHeaderScroll();
@@ -716,62 +729,180 @@
       });
     }
 
-    function copyServerIP(element, ip) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(ip).then(() => {
-          element.classList.add('copied');
-          setTimeout(() => element.classList.remove('copied'), 1500);
-        });
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = ip;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          element.classList.add('copied');
-          setTimeout(() => element.classList.remove('copied'), 1500);
-        } finally {
-          document.body.removeChild(textarea);
-        }
+    let activeGalleryFilter = 'all';
+    let lastClipsSignature = '';
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isSafeHttpUrl(url) {
+      try {
+        const parsed = new URL(String(url || ''));
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
       }
     }
 
-    function filterGallery(game, evt) {
-      document.querySelectorAll('.gal-filter-btn').forEach(btn => btn.classList.remove('active'));
-      if (evt && evt.target) evt.target.classList.add('active');
-
+    function applyGalleryFilterToCards() {
       document.querySelectorAll('#photo-grid .photo-card').forEach(card => {
-        if (game === 'all' || card.dataset.game === game) {
-          card.classList.remove('is-hidden');
-        } else {
-          card.classList.add('is-hidden');
-        }
+        const cardGame = (card.dataset.game || '').toLowerCase();
+        const cardType = (card.dataset.type || '').toLowerCase();
+        const matches =
+          activeGalleryFilter === 'all' ||
+          (activeGalleryFilter === 'medal' && cardType === 'medal') ||
+          cardGame === activeGalleryFilter;
+
+        card.classList.toggle('is-hidden', !matches);
       });
+    }
+
+    function filterGallery(filterName, evt) {
+      activeGalleryFilter = String(filterName || 'all').toLowerCase();
+      document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === activeGalleryFilter);
+      });
+      if (evt && evt.currentTarget) {
+        document.querySelectorAll('.gal-filter-btn').forEach(btn => btn.classList.remove('active'));
+        evt.currentTarget.classList.add('active');
+      }
+      applyGalleryFilterToCards();
     }
 
     function openLightbox(src, title, sub) {
       const box = document.getElementById('cp-lightbox');
-      const img = document.getElementById('cp-lightbox-img');
+      const media = document.getElementById('cp-lightbox-media');
       const t = document.getElementById('cp-lightbox-title');
       const s = document.getElementById('cp-lightbox-sub');
-      if (!box || !img) return;
-      img.src = src;
-      img.alt = title;
-      if (t) t.textContent = title;
+      if (!box || !media) return;
+
+      media.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" class="cp-lightbox-img" />`;
+      if (t) t.textContent = title || '';
       if (s) s.textContent = sub || '';
+      box.classList.add('is-open');
+    }
+
+    function openMedalClipModal(clip) {
+      const box = document.getElementById('cp-lightbox');
+      const media = document.getElementById('cp-lightbox-media');
+      const t = document.getElementById('cp-lightbox-title');
+      const s = document.getElementById('cp-lightbox-sub');
+      if (!box || !media || !clip) return;
+
+      const safeUrl = isSafeHttpUrl(clip.url) ? clip.url : 'https://medal.tv';
+      const safeTitle = escapeHtml(clip.title || 'Klip Medal');
+      const safeAuthor = escapeHtml(clip.author || 'Gracz');
+      const safeDate = escapeHtml(clip.date || 'Medal.tv');
+
+      media.innerHTML = `
+        <div class="cp-lightbox-embed-wrap">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎬</div>
+          <p style="color: #e2e8f0; max-width: 520px; margin: 0 auto; font-size: 0.92rem;">
+            Materiał wideo pochodzi z kanału <strong>#medal</strong> na Discordzie i otwiera się bezpośrednio w serwisie Medal.tv.
+          </p>
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="cp-lightbox-external-btn">
+            Otwórz klip na Medal.tv ↗
+          </a>
+        </div>
+      `;
+      if (t) t.textContent = safeTitle;
+      if (s) s.textContent = `Autor: ${safeAuthor} · ${safeDate}`;
       box.classList.add('is-open');
     }
 
     function closeLightbox() {
       const box = document.getElementById('cp-lightbox');
+      const media = document.getElementById('cp-lightbox-media');
+      if (media) media.innerHTML = '';
       if (box) box.classList.remove('is-open');
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
+    });
+
+    async function loadMedalClips() {
+      const grid = document.getElementById('photo-grid');
+      if (!grid) return;
+
+      try {
+        const res = await fetch('./medal-clips.json?t=' + Date.now(), {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' }
+        });
+        if (!res.ok) return;
+
+        const clips = await res.json();
+        if (!Array.isArray(clips)) return;
+
+        const signature = JSON.stringify(clips);
+        if (signature === lastClipsSignature) return;
+        lastClipsSignature = signature;
+
+        grid.querySelectorAll('.photo-card[data-type="medal"]').forEach(el => el.remove());
+
+        const fragment = document.createDocumentFragment();
+        clips.forEach(clip => {
+          if (!clip || !isSafeHttpUrl(clip.url)) return;
+
+          const gameKey = String(clip.game || 'medal').toLowerCase();
+          const badgeClass =
+            gameKey === 'valheim' ? 'badge-v' :
+            gameKey === 'conan' ? 'badge-c' :
+            gameKey === 'enshrouded' ? 'badge-e' : 'badge-m';
+
+          const safeTitle = escapeHtml(clip.title || 'Klip społeczności');
+          const safeAuthor = escapeHtml(clip.author || 'Gracz');
+          const safeDate = escapeHtml(clip.date || 'Medal.tv');
+          const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
+          const hasThumb = Boolean(clip.thumb) && isSafeHttpUrl(clip.thumb) || String(clip.thumb || '').startsWith('img/');
+
+          const card = document.createElement('article');
+          card.className = 'photo-card';
+          card.dataset.game = gameKey;
+          card.dataset.type = 'medal';
+
+          const thumbStyle = hasThumb
+            ? `style="background-image: url('${escapeHtml(clip.thumb)}');"`
+            : '';
+
+          card.innerHTML = `
+            <div class="photo-thumb ${hasThumb ? '' : 'photo-thumb--video'}" ${thumbStyle}>
+              <span class="photo-badge ${badgeClass}">Medal · ${safeGameLabel}</span>
+              ${hasThumb ? '' : '<span class="medal-play-icon" aria-hidden="true">▶</span>'}
+              <span class="photo-zoom-hint">▶ Oglądaj</span>
+            </div>
+            <div class="photo-body">
+              <h3>${safeTitle}</h3>
+              <p>Klip z kanału #medal na Discordzie.</p>
+              <div class="photo-author">
+                <span>🎬 ${safeAuthor}</span>
+                <span style="color: #e5b94e;">${safeDate}</span>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));
+          fragment.appendChild(card);
+        });
+
+        grid.prepend(fragment);
+        applyGalleryFilterToCards();
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        console.warn('Nie udało się wczytać medal-clips.json:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMedalClips();
+      setInterval(loadMedalClips, 30000);
     });
   </script>
 </body>
