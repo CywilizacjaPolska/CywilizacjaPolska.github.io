@@ -1257,6 +1257,61 @@
       color: #fde047;
     }
 
+
+    /* ==========================================================
+       PROPORCJONALNA SZEROKOŚĆ POLA WYSZUKIWANIA
+       ========================================================== */
+    .search-box {
+      width: 215px !important;
+      max-width: 100% !important;
+      flex: 0 1 215px !important;
+    }
+    .search-box input,
+    #search-input {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    @media (max-width: 680px) {
+      .search-box {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+      }
+    }
+
+
+    /* ==========================================================
+       SYSTEM LEVELI ZALEŻNY OD PUNKTÓW (KARTA + PROFIL)
+       ========================================================== */
+    .member-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-left: 0.35rem;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .profile-level-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 0.45rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1577,6 +1632,63 @@
       return PROFILE_BANNER_THEMES[key].css;
     }
 
+    
+    const LEVEL_TIERS = [
+      { min: 0,    title: "Nowicjusz Osady" },
+      { min: 150,  title: "Wędrowiec" },
+      { min: 300,  title: "Osadnik" },
+      { min: 500,  title: "Tropiący" },
+      { min: 750,  title: "Obrońca" },
+      { min: 1050, title: "Weteran" },
+      { min: 1400, title: "Mistrz Przetrwania" },
+      { min: 1800, title: "Jarl Osady" },
+      { min: 2250, title: "Wielki Kronikarz" },
+      { min: 2800, title: "Legenda Cywilizacji" }
+    ];
+
+    function getMemberLevelInfo(rawPoints) {
+      const pts = Math.max(0, Number(rawPoints) || 0);
+      let idx = 0;
+      for (let i = 0; i < LEVEL_TIERS.length; i++) {
+        if (pts >= LEVEL_TIERS[i].min) {
+          idx = i;
+        } else {
+          break;
+        }
+      }
+
+      const currentTier = LEVEL_TIERS[idx];
+      const nextTier = LEVEL_TIERS[idx + 1] || null;
+      const level = idx + 1;
+
+      if (!nextTier) {
+        return {
+          level,
+          title: currentTier.title,
+          currentFloor: currentTier.min,
+          nextFloor: currentTier.min,
+          pct: 100,
+          pointsToNext: 0,
+          isMaxLevel: true
+        };
+      }
+
+      const span = Math.max(1, nextTier.min - currentTier.min);
+      const gained = Math.max(0, pts - currentTier.min);
+      const pct = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
+      const pointsToNext = Math.max(0, nextTier.min - pts);
+
+      return {
+        level,
+        title: currentTier.title,
+        currentFloor: currentTier.min,
+        nextFloor: nextTier.min,
+        pct,
+        pointsToNext,
+        isMaxLevel: false
+      };
+    }
+
     function calculateMemberScore(member) {
       const days = Math.max(0, Number(member.joined_days) || 0);
       const gameCounts = (member.game_counts && typeof member.game_counts === "object") ? member.game_counts : {};
@@ -1711,7 +1823,7 @@
             <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
             <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
               <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
-            </span>
+            </span><span class="member-level-pill" title="Poziom ${getMemberLevelInfo(points).level} · ${getMemberLevelInfo(points).title} (${getMemberLevelInfo(points).pointsToNext} pkt do kolejnego)">Lv.${getMemberLevelInfo(points).level}</span>
           </div>
           <div class="member-avatar-wrap">
             <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
