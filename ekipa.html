@@ -1510,22 +1510,19 @@
     
 
 
+    
+
+
     /* ==========================================================
        UKŁAD MOBILNY: DWA BOXY OBOK SIEBIE NA DOLE + CENTROWANIE
        ========================================================== */
     @media (max-width: 768px) {
-      .rpg-banner-body {
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-      }
       .rpg-stats-row {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 1.15rem !important;
-        width: 92% !important;
-        max-width: 360px !important;
-        margin: 0.55rem auto 0 !important;
+        gap: 0.75rem !important;
         align-items: stretch !important;
+        margin-top: 0.45rem !important;
       }
       .rpg-center-identity {
         grid-column: 1 / -1 !important;
@@ -1533,14 +1530,15 @@
         width: 100% !important;
         min-width: 0 !important;
         text-align: center !important;
-        margin-bottom: 0.1rem !important;
+        margin-bottom: 0.15rem !important;
       }
       .rpg-stats-row > .rpg-stat-pill {
-        width: 100% !important;
-        max-width: 100% !important;
+        width: 90% !important;
+        max-width: 90% !important;
         min-width: 0 !important;
+        justify-self: center !important;
         margin: 0 !important;
-        padding: 0.65rem 0.45rem !important;
+        padding: 0.68rem 0.5rem !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
@@ -1562,7 +1560,7 @@
         width: 100% !important;
         text-align: center !important;
         gap: 5px !important;
-        font-size: 0.64rem !important;
+        font-size: 0.65rem !important;
         letter-spacing: 0.08em !important;
         color: #9fb0c7 !important;
         margin-bottom: 0.22rem !important;
@@ -1571,7 +1569,7 @@
         display: block !important;
         width: 100% !important;
         text-align: center !important;
-        font-size: 0.92rem !important;
+        font-size: 0.94rem !important;
         line-height: 1.25 !important;
         color: #f8fafc !important;
       }
