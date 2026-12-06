@@ -983,10 +983,38 @@ const siteHeader = document.getElementById('site-header');
       };
     }
 
+    async function fetchMedalOEmbedThumbnail(clipUrl) {
+      if (!isSafeHttpUrl(clipUrl)) return '';
+      const clipId = extractMedalClipId(clipUrl);
+      const targets = clipId
+        ? [`https://medal.tv/clip/${clipId}`, clipUrl]
+        : [clipUrl];
+
+      for (const target of targets) {
+        try {
+          const endpoint = `https://medal.tv/api/oembed?url=${encodeURIComponent(target)}`;
+          const resp = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
+          if (!resp.ok) continue;
+          const payload = await resp.json();
+          const candidate = String(payload.thumbnail_url || payload.poster || payload.image || '').trim();
+          if (isSafeThumbUrl(candidate)) {
+            return candidate;
+          }
+        } catch (_) {
+          // ignore network/CORS error and try next target
+        }
+      }
+      return '';
+    }
+
     async function resolveClipThumbnail(clip) {
       const normalized = normalizeClipData(clip);
       if (normalized.thumb) return normalized.thumb;
       if (normalized.posterUrl) return normalized.posterUrl;
+
+      const remoteThumb = await fetchMedalOEmbedThumbnail(normalized.url);
+      if (remoteThumb) return remoteThumb;
+
       return GAME_THUMB_FALLBACKS[normalized.game] || 'img/header.jpg';
     }
 
