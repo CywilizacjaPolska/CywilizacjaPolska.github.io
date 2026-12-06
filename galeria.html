@@ -231,7 +231,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 12, 20, 0.08) 55%, rgba(8, 12, 20, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(8, 12, 20, 0.05) 60%, rgba(8, 12, 20, 0.75) 100%);
       pointer-events: none;
       z-index: 2;
     }
@@ -928,33 +928,6 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    async function hydrateMedalThumbIfNeeded(clip, card) {
-      if (!clip || !isSafeHttpUrl(clip.url)) return;
-      if (isSafeThumbUrl(clip.thumb)) return;
-
-      const frame = card.querySelector('.medal-discord-frame');
-      if (!frame || frame.querySelector('img')) return;
-
-      try {
-        const res = await fetch(clip.url, { mode: 'cors' });
-        if (!res.ok) return;
-        const html = await res.text();
-        const match = html.match(/<meta[^>]+(?:property|name)=["']og:image["'][^>]+content=["']([^"']+)["']/i);
-        const foundImg = match && match[1] ? match[1].trim() : '';
-        if (isSafeThumbUrl(foundImg)) {
-          const imgEl = document.createElement('img');
-          imgEl.src = foundImg;
-          imgEl.alt = clip.title || 'Miniatura klipu Medal';
-          imgEl.className = 'medal-discord-cover';
-          imgEl.loading = 'lazy';
-          imgEl.onerror = () => imgEl.remove();
-          frame.appendChild(imgEl);
-        }
-      } catch {
-        // Brak dostępu CORS po stronie przeglądarki — miniatura jest pobierana w medal_discord_bot.py
-      }
-    }
-
     async function loadMedalClips() {
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
@@ -1021,12 +994,16 @@
 
           if (hasThumb) {
             const imgEl = card.querySelector('.medal-discord-cover');
+            const clipSlug = extractMedalClipId(clip.url);
+            const localFallback = clipSlug ? `img/clips/${clipSlug}.jpg` : '';
             imgEl?.addEventListener('error', () => {
-              imgEl.remove();
-              hydrateMedalThumbIfNeeded(clip, card);
+              if (localFallback && !imgEl.dataset.triedLocal && imgEl.src.indexOf(localFallback) === -1) {
+                imgEl.dataset.triedLocal = '1';
+                imgEl.src = localFallback;
+              } else {
+                imgEl.remove();
+              }
             });
-          } else {
-            hydrateMedalThumbIfNeeded(clip, card);
           }
 
           card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));

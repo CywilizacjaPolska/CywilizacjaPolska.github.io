@@ -1,0 +1,31 @@
+name: Sync Medal Clips Gallery
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "medal-clips.json"
+      - "img/clips/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-clips:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate medal-clips.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          p = Path("medal-clips.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert isinstance(data, list), "medal-clips.json musi zawierać listę klipów"
+          print(f"Zweryfikowano {len(data)} klipów w medal-clips.json.")
+          EOF
