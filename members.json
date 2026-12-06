@@ -33,28 +33,28 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T03:26:46.125538+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-05T22:15:26.081873+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-05T19:17:14.517129+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-05T18:13:57.979764+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -350,7 +350,7 @@
     "name": "Kamil",
     "handle": "@kamil9165",
     "avatar": "https://cdn.discordapp.com/avatars/328538759085817859/407d57d79d24ceabf2618d86c7bcadef.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -363,13 +363,13 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "World of Warcraft: Forever",
     "faction": "Fortnite",
     "game_counts": {
       "Walk of Life": 5,
       "Counter-Strike 2": 1,
       "CurseForge": 3,
-      "World of Warcraft: Forever": 6,
+      "World of Warcraft: Forever": 7,
       "Fortnite": 16,
       "Dead by Daylight": 1
     },
@@ -383,8 +383,8 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-11-27T10:50:56.683216+00:00",
-        "time": "1 tyg. temu",
+        "timestamp": "2026-12-06T13:49:48.403798+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
       },
