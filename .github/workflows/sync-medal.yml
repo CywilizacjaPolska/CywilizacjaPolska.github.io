@@ -1,0 +1,55 @@
+name: Sync Medal Clips
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-medal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install discord.py
+        run: pip install -U discord.py
+
+      - name: Sync channel history into medal-clips.json
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GUILD_ID: "1016310238141481010"
+          MEDAL_CHANNEL_ID: "1348464987387072585"
+          MEDAL_JSON_PATH: "medal-clips.json"
+        run: |
+          python - <<'EOF'
+          import asyncio
+          import medal_discord_bot as bot
+
+          async def run_once():
+              await bot.client.login(bot.DISCORD_TOKEN)
+              try:
+                  await bot.sync_medal_channel()
+              finally:
+                  await bot.client.close()
+
+          asyncio.run(run_once())
+          EOF
+
+      - name: Commit and push medal-clips.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medal-clips.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync medal clips from Discord"
+            git push
+          fi
