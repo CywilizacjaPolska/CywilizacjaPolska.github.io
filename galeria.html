@@ -10,8 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=2.1.0" />
+<link rel="stylesheet" href="style.css?v=2.1.0" />
   <style>
     .subpage-hero {
       position: relative;
@@ -752,8 +751,8 @@
   </footer>
 
   <script>
-    lucide.createIcons();
-    const siteHeader = document.getElementById('site-header');
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
       siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -979,45 +978,11 @@
       };
     }
 
-    async function fetchMedalRemoteThumbnail(clip) {
-      if (!clip || !isSafeHttpUrl(clip.url)) return '';
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 2500);
-      try {
-        const u = new URL(clip.url);
-        if (!u.hostname.toLowerCase().endsWith('medal.tv')) return '';
-        const clipId = extractMedalClipId(clip.url);
-        const targetUrl = clipId ? `https://medal.tv/clip/${clipId}` : clip.url;
-        const oembedUrl = `https://medal.tv/api/oembed?url=${encodeURIComponent(targetUrl)}`;
-        const res = await fetch(oembedUrl, { signal: controller.signal });
-        if (res.ok) {
-          const data = await res.json();
-          const candidate = String(data.thumbnail_url || data.poster || data.image || '').trim();
-          if (isSafeThumbUrl(candidate) && !candidate.startsWith('data:')) {
-            return candidate;
-          }
-        }
-      } catch {
-        return '';
-      } finally {
-        clearTimeout(timer);
-      }
-      return '';
-    }
-
     async function resolveClipThumbnail(clip) {
       const normalized = normalizeClipData(clip);
-      const isMedalUrl = isSafeHttpUrl(normalized.url) &&
-        new URL(normalized.url).hostname.toLowerCase().endsWith('medal.tv');
-      const isGenericLocalGameImg = /^img\/(valheim|conan|enshrouded|ekipa|header)/i.test(normalized.thumb);
-
-      if (normalized.thumb && !(isMedalUrl && isGenericLocalGameImg)) {
-        return normalized.thumb;
-      }
-      if (normalized.posterUrl && !(isMedalUrl && /^img\/(valheim|conan|enshrouded|ekipa|header)/i.test(normalized.posterUrl))) {
-        return normalized.posterUrl;
-      }
-      return await fetchMedalRemoteThumbnail(normalized);
+      if (normalized.thumb) return normalized.thumb;
+      if (normalized.posterUrl) return normalized.posterUrl;
+      return '';
     }
 
     async function loadMedalClips() {
@@ -1102,10 +1067,10 @@
           }
 
           imgEl?.addEventListener('error', () => {
-            let currentIdx = Number(imgEl.dataset.fallbackIdx || '0');
-            while (currentIdx < fallbackChain.length) {
-              const candidate = fallbackChain[currentIdx];
-              imgEl.dataset.fallbackIdx = String(currentIdx + 1);
+            const idx = Number(imgEl.dataset.fallbackIdx || '0');
+            if (idx < fallbackChain.length) {
+              imgEl.dataset.fallbackIdx = String(idx + 1);
+              const candidate = fallbackChain[idx];
               if (candidate && imgEl.getAttribute('src') !== candidate) {
                 imgEl.src = candidate;
                 return;
@@ -1120,8 +1085,9 @@
 
         grid.prepend(fragment);
         applyGalleryFilterToCards();
-        if (window.lucide) lucide.createIcons();
-      } catch (err) {
+        if (window.lucide)
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+} catch (err) {
         console.warn('Nie udało się wczytać medal-clips.json:', err);
       }
     }
