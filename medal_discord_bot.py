@@ -23,6 +23,37 @@ GIT_REMOTE = os.getenv("GIT_REMOTE", "origin")
 GIT_BRANCH = os.getenv("GIT_BRANCH", "")
 
 MEDAL_URL_RE = re.compile(r"https?://(?:www\.)?medal\.tv/[^\s<>)"']+", re.IGNORECASE)
+META_VIDEO_POSTER_RE = re.compile(
+    r'<video[^>]+poster=["']([^"']+)["']',
+    re.IGNORECASE,
+)
+
+
+async def extract_first_frame_with_ffmpeg(video_url: str, dest_jpg: Path) -> bool:
+    if not video_url or not video_url.startswith(("http://", "https://")):
+        return False
+    import shutil as _shutil
+    if not _shutil.which("ffmpeg"):
+        return False
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            "ffmpeg",
+            "-y",
+            "-i",
+            video_url,
+            "-frames:v",
+            "1",
+            "-q:v",
+            "2",
+            str(dest_jpg),
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL,
+        )
+        await asyncio.wait_for(proc.wait(), timeout=20)
+        return proc.returncode == 0 and dest_jpg.exists() and dest_jpg.stat().st_size > 512
+    except Exception:
+        return False
+
 META_OG_IMAGE_RE = re.compile(
     r'<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']|'
     r'<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']',
@@ -145,6 +176,10 @@ async def fetch_medal_metadata(session: aiohttp.ClientSession, clip_url: str) ->
                         img_match = META_OG_IMAGE_RE.search(html)
                         if img_match:
                             thumb = (img_match.group(1) or img_match.group(2) or "").strip()
+                    if not thumb:
+                        poster_match = META_VIDEO_POSTER_RE.search(html)
+                        if poster_match:
+                            thumb = (poster_match.group(1) or "").strip()
                     if not og_title:
                         title_match = META_OG_TITLE_RE.search(html)
                         if title_match:
@@ -155,45 +190,11 @@ async def fetch_medal_metadata(session: aiohttp.ClientSession, clip_url: str) ->
     return thumb, og_title
 
 
-async def download_thumb_to_repo(session: aiohttp.ClientSession, thumb_url: str, clip_url: str, msg_id: int) -> str:
-    if not thumb_url or not thumb_url.startswith(("http://", "https://")):
-        return ""
-
-    CLIPS_IMG_DIR.mkdir(parents=True, exist_ok=True)
-    slug = extract_clip_slug(clip_url)
-    ext = ".jpg"
-    lower_path = urlparse(thumb_url).path.lower()
-    for candidate_ext in (".png", ".webp", ".jpeg", ".jpg"):
-        if lower_path.endswith(candidate_ext):
-            ext = ".jpg" if candidate_ext == ".jpeg" else candidate_ext
-            break
-
-    filename = f"{msg_id}-{slug}{ext}"
-    local_file = CLIPS_IMG_DIR / filename
-
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        "Referer": "https://discord.com/",
-    }
-
-    try:
-        async with session.get(thumb_url, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as resp:
-            if resp.status != 200:
-                return thumb_url
-            content_type = (resp.headers.get("Content-Type") or "").lower()
-            data = await resp.read()
-            if not data or len(data) < 512:
-                return thumb_url
-            if content_type and not content_type.startswith("image/") and "octet-stream" not in content_type:
-                return thumb_url
-
-            local_file.write_bytes(data)
-            try:
-                return local_file.relative_to(REPO_DIR).as_posix()
-            except ValueError:
-                return str(local_file)
-    except Exception:
-        return thumb_url
+def resolve_remote_thumb(thumb_url: str) -> str:
+    raw = str(thumb_url or "").strip()
+    if raw.startswith(("https://", "http://")):
+        return raw
+    return ""
 
 
 def load_existing_clips(path: Path) -> list[dict]:
@@ -225,8 +226,6 @@ def publish_to_github(added_count: int) -> None:
 
     try:
         subprocess.run(["git", "-C", str(REPO_DIR), "add", str(OUTPUT_JSON_PATH)], check=True)
-        if CLIPS_IMG_DIR.exists():
-            subprocess.run(["git", "-C", str(REPO_DIR), "add", str(CLIPS_IMG_DIR)], check=True)
 
         status = subprocess.run(
             ["git", "-C", str(REPO_DIR), "status", "--porcelain"],
@@ -325,7 +324,7 @@ async def sync_medal_channel() -> int:
                         if not og_title and fetched_title:
                             og_title = fetched_title
 
-                    local_or_url_thumb = await download_thumb_to_repo(http_session, thumb_source, clean_url, msg.id)
+                    remote_thumb = resolve_remote_thumb(thumb_source)
                     game_key, game_label = detect_game(f"{combined_text} {og_title}")
                     title = extract_title_from_message(msg.content or "", clean_url, og_title)
 
@@ -337,7 +336,7 @@ async def sync_medal_channel() -> int:
                         "author": author_name,
                         "date": date_str,
                         "url": clean_url,
-                        "thumb": local_or_url_thumb or thumb_source,
+                        "thumb": remote_thumb,
                     }
                     if thumb_source:
                         item_obj["posterUrl"] = thumb_source

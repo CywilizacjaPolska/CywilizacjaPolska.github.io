@@ -798,10 +798,7 @@
     }
 
     function isSafeThumbUrl(thumb) {
-      const raw = String(thumb || '').trim();
-      if (!raw) return false;
-      if (raw.startsWith('img/') || raw.startsWith('./img/') || raw.startsWith('/img/')) return true;
-      return isSafeHttpUrl(raw);
+      return isSafeHttpUrl(String(thumb || '').trim());
     }
 
     function extractMedalClipId(rawUrl) {
@@ -928,6 +925,29 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
+        async function resolveClipThumbnail(clip) {
+      if (isSafeThumbUrl(clip.posterUrl)) {
+        return clip.posterUrl.trim();
+      }
+      if (isSafeThumbUrl(clip.thumb)) {
+        return clip.thumb.trim();
+      }
+      if (isSafeHttpUrl(clip.url)) {
+        try {
+          const oembedRes = await fetch('https://medal.tv/oembed?url=' + encodeURIComponent(clip.url), {
+            cache: 'no-store'
+          });
+          if (oembedRes.ok) {
+            const meta = await oembedRes.json();
+            if (meta && isSafeThumbUrl(meta.thumbnail_url)) {
+              return String(meta.thumbnail_url).trim();
+            }
+          }
+        } catch (_) {}
+      }
+      return '';
+    }
+
     async function loadMedalClips() {
       const grid = document.getElementById('photo-grid');
       if (!grid) return;
@@ -949,8 +969,16 @@
         grid.querySelectorAll('.photo-card[data-type="medal"]').forEach(el => el.remove());
 
         const fragment = document.createDocumentFragment();
-        clips.forEach(clip => {
-          if (!clip || !isSafeHttpUrl(clip.url)) return;
+        const resolvedClips = await Promise.all(
+          clips.map(async (clip) => {
+            if (!clip || !isSafeHttpUrl(clip.url)) return null;
+            const resolvedThumb = await resolveClipThumbnail(clip);
+            return { ...clip, _resolvedThumb: resolvedThumb };
+          })
+        );
+
+        resolvedClips.forEach(clip => {
+          if (!clip) return;
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
           const badgeClass =
@@ -962,7 +990,8 @@
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || 'Medal.tv');
           const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
-          const hasThumb = isSafeThumbUrl(clip.thumb);
+          const hasThumb = isSafeThumbUrl(clip._resolvedThumb);
+          const thumbSrc = hasThumb ? clip._resolvedThumb : '';
 
           const card = document.createElement('article');
           card.className = 'photo-card';
@@ -970,7 +999,7 @@
           card.dataset.type = 'medal';
 
           const coverMarkup = hasThumb
-            ? `<img src="${escapeHtml(clip.thumb)}" alt="${safeTitle}" class="medal-discord-cover" loading="lazy" />`
+            ? `<img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="lazy" />`
             : '';
 
           card.innerHTML = `
@@ -994,12 +1023,11 @@
 
           if (hasThumb) {
             const imgEl = card.querySelector('.medal-discord-cover');
-            const clipSlug = extractMedalClipId(clip.url);
-            const localFallback = clipSlug ? `img/clips/${clipSlug}.jpg` : '';
+            const remoteThumb = isSafeThumbUrl(clip.thumb) ? clip.thumb : '';
             imgEl?.addEventListener('error', () => {
-              if (localFallback && !imgEl.dataset.triedLocal && imgEl.src.indexOf(localFallback) === -1) {
-                imgEl.dataset.triedLocal = '1';
-                imgEl.src = localFallback;
+              if (remoteThumb && !imgEl.dataset.triedThumb && imgEl.src !== remoteThumb) {
+                imgEl.dataset.triedThumb = '1';
+                imgEl.src = remoteThumb;
               } else {
                 imgEl.remove();
               }
