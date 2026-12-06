@@ -10,12 +10,7 @@ import discord
 from discord.ext import tasks
 
 # Konfiguracja przez zmienne środowiskowe (lub wpisz wartości bezpośrednio)
-raw_discord_token = (
-    os.getenv("DISCORD_BOT_TOKEN")
-    or os.getenv("DISCORD_TOKEN")
-    or "TWÓJ_TOKEN_BOTA_DISCORD"
-)
-DISCORD_TOKEN = raw_discord_token.strip().strip('"').strip("'")
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
 GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
@@ -124,18 +119,87 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
     return ""
 
 
-def extract_title_from_message(content: str, url: str) -> str:
-    cleaned = MEDAL_URL_RE.sub("", content or "").strip()
-    cleaned = re.sub(r"\s+", " ", cleaned)
-    if cleaned:
-        return cleaned[:110]
+def clean_medal_title(raw_title: str) -> str:
+    title = (raw_title or "").strip()
+    if not title:
+        return ""
+    title = re.sub(r"\s*-\s*Clipped(?:\s+Imported)?\s+with\s+Medal(?:\.tv)?\s*$", "", title, flags=re.IGNORECASE)
+    title = re.sub(r"\s*\|\s*Medal(?:\.tv)?\s*$", "", title, flags=re.IGNORECASE)
+    title = re.sub(r"\s+", " ", title).strip(" -|")
+    return title[:110]
 
-    path = urlparse(url).path.strip("/")
-    parts = [p for p in path.split("/") if p and p != "clips"]
-    if parts:
-        slug = parts[-1].replace("-", " ").replace("_", " ").strip()
-        if slug:
-            return slug[:110]
+
+def fetch_remote_medal_title(url: str) -> str:
+    clip_id = extract_medal_clip_id(url)
+    try:
+        import urllib.request
+        import urllib.parse
+
+        target_url = f"https://medal.tv/clip/{clip_id}" if clip_id else url
+        oembed_url = f"https://medal.tv/api/oembed?url={urllib.parse.quote(target_url, safe='')}"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        }
+
+        try:
+            req = urllib.request.Request(oembed_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                if resp.status == 200:
+                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    cleaned = clean_medal_title(str(payload.get("title") or ""))
+                    if cleaned:
+                        return cleaned
+        except Exception:
+            pass
+
+        for page_url in [url, target_url]:
+            try:
+                req = urllib.request.Request(page_url, headers=headers)
+                with urllib.request.urlopen(req, timeout=7) as resp:
+                    if resp.status == 200:
+                        html_page = resp.read().decode("utf-8", errors="ignore")
+                        og_match = re.search(
+                            r"""<meta[^>]+(?:property=["']og:title["']|name=["']twitter:title["'])[^>]+content=["']([^"']+)["']""",
+                            html_page,
+                            re.IGNORECASE
+                        ) or re.search(
+                            r"""<meta[^>]+content=["']([^"']+)["'][^>]+(?:property=["']og:title["']|name=["']twitter:title["'])""",
+                            html_page,
+                            re.IGNORECASE
+                        )
+                        if og_match and og_match.group(1):
+                            cleaned = clean_medal_title(og_match.group(1).replace("&amp;", "&"))
+                            if cleaned:
+                                return cleaned
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return ""
+
+
+async def resolve_medal_title(msg: discord.Message | None, content: str, url: str) -> str:
+    cleaned_msg = clean_medal_title(MEDAL_URL_RE.sub("", content or ""))
+    if cleaned_msg:
+        return cleaned_msg
+
+    if msg is not None:
+        for emb in getattr(msg, "embeds", []) or []:
+            emb_title = clean_medal_title(getattr(emb, "title", "") or "")
+            if emb_title and "record what just happened" not in emb_title.lower():
+                return emb_title
+
+    remote_title = await asyncio.to_thread(fetch_remote_medal_title, url)
+    if remote_title:
+        return remote_title
+
+    return "Klip społeczności Medal"
+
+
+def extract_title_from_message(content: str, url: str) -> str:
+    cleaned = clean_medal_title(MEDAL_URL_RE.sub("", content or ""))
+    if cleaned:
+        return cleaned
     return "Klip społeczności Medal"
 
 
@@ -221,7 +285,6 @@ async def sync_medal_channel() -> int:
             for raw_url in urls:
                 clean_url = raw_url.rstrip(".,!?;:")
                 if clean_url in seen_urls:
-                    # Jeśli wpis już istnieje, ale nie ma miniatury lub używa starej lokalnej grafiki, uzupełnij ją z embeda Discorda
                     for item in existing:
                         if str(item.get("url", "")).strip() == clean_url:
                             cur_thumb = str(item.get("thumb") or "").strip()
@@ -230,11 +293,20 @@ async def sync_medal_channel() -> int:
                                 item["thumb"] = refreshed
                                 item["posterUrl"] = refreshed
                                 updated_existing = True
+
+                            cur_title = str(item.get("title") or "").strip()
+                            clip_id = extract_medal_clip_id(clean_url)
+                            looks_like_id = bool(clip_id and cur_title.replace(" ", "").lower() == clip_id.replace("_", "").lower())
+                            if not cur_title or looks_like_id or cur_title == "Klip społeczności Medal":
+                                resolved_t = await resolve_medal_title(msg, msg.content or "", clean_url)
+                                if resolved_t and resolved_t != cur_title and resolved_t.replace(" ", "").lower() != (clip_id or "").replace("_", "").lower():
+                                    item["title"] = resolved_t
+                                    updated_existing = True
                     continue
 
                 seen_urls.add(clean_url)
                 game_key, game_label = detect_game(combined_text)
-                title = extract_title_from_message(msg.content or "", clean_url)
+                title = await resolve_medal_title(msg, msg.content or "", clean_url)
                 real_thumb = await resolve_medal_thumbnail(clean_url, msg)
 
                 new_items.append({
@@ -303,17 +375,9 @@ async def on_message_edit(before: discord.Message, after: discord.Message):
         await sync_medal_channel()
 
 
-def describe_token_status() -> str:
-    if not DISCORD_TOKEN or DISCORD_TOKEN == "TWÓJ_TOKEN_BOTA_DISCORD":
-        return "brak tokena (zmienna pusta lub domyślna)"
-    parts = DISCORD_TOKEN.split(".")
-    return f"token obecny (długość: {len(DISCORD_TOKEN)}, segmenty: {len(parts)})"
-
-
 def main():
     if not DISCORD_TOKEN or DISCORD_TOKEN == "TWÓJ_TOKEN_BOTA_DISCORD":
-        raise SystemExit("Ustaw zmienną środowiskową DISCORD_BOT_TOKEN lub DISCORD_TOKEN przed uruchomieniem bota.")
-    print(f"[AUTH] {describe_token_status()}")
+        raise SystemExit("Ustaw zmienną środowiskową DISCORD_TOKEN przed uruchomieniem bota.")
     client.run(DISCORD_TOKEN)
 
 
