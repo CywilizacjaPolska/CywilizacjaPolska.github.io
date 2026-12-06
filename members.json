@@ -58,7 +58,7 @@
     ],
     "custom_status": "",
     "joined": "07.02.2023",
-    "joined_days": 1397,
+    "joined_days": 1398,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -457,7 +457,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 6
+      "World of Warcraft: Forever": 7
     },
     "game_icons": {
       "World of Warcraft: Forever": null
@@ -465,7 +465,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-06T22:40:50.550031+00:00",
+        "timestamp": "2026-12-06T23:14:14.822347+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -1426,7 +1426,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Hotel California - 2013 Remaster - Eagles",
+    "main_game": "Słucha Spotify: PrzeŻyto - Echo Rodu; Paprodziad",
     "faction": "NARAKA: BLADEPOINT",
     "game_counts": {
       "NARAKA: BLADEPOINT": 1
@@ -2264,7 +2264,7 @@
     "name": "Ganbatar",
     "handle": "@kosic90",
     "avatar": "https://cdn.discordapp.com/avatars/535608291682680832/acb3d78cfeb545d6275e4a0b3f63426c.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2299,7 +2299,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2419,7 +2419,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-06T21:06:52.631446+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3115,30 +3115,37 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Microsoft Visual Studio",
+    "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 38,
+      "Mount & Blade II with Medal": 39,
       "Microsoft Visual Studio": 59,
       "Bellwright with Medal": 1
     },
     "game_icons": {
-      "Mount & Blade II with Medal": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300",
+      "Mount & Blade II with Medal": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg",
       "Microsoft Visual Studio": null,
       "Bellwright with Medal": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
     },
     "activity_log": [
       {
+        "game": "Mount & Blade II with Medal",
+        "timestamp": "2026-12-06T23:14:14.822347+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
+      },
+      {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T22:40:50.550031+00:00",
-        "time": "Teraz",
+        "time": "33 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-06T21:06:52.631446+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
       },
@@ -3155,13 +3162,6 @@
         "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
-      },
-      {
-        "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-06T18:14:58.916515+00:00",
-        "time": "4 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
       }
     ],
     "custom_status": "",
@@ -3847,7 +3847,7 @@
     "name": "SoCoCold",
     "handle": "@sococold",
     "avatar": "https://cdn.discordapp.com/avatars/391135232029360130/8a3d3e9afd5f0da8239dd4f4edcef012.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -3866,7 +3866,7 @@
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
