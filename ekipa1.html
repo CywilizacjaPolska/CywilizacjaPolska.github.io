@@ -1424,6 +1424,79 @@
       transition: width 0.3s ease;
     }
 
+
+    /* ==========================================================
+       SPÓJNE UMIEJSCOWIENIE LEVELU POD RANGĄ NA KARCIE GRACZA
+       ========================================================== */
+    .member-role-level-line {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.26rem;
+      margin-bottom: 0.38rem;
+    }
+    .member-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.14rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-level-title-muted {
+      color: #cbd5e1;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+
+    /* ==========================================================
+       ODZNAKA LEVELU W PRAWYM GÓRNYM ROGU BANERA PROFILU
+       ========================================================== */
+    .rpg-profile-banner,
+    .profile-banner,
+    .rpg-banner-hero {
+      position: relative !important;
+    }
+    .profile-banner-level-badge {
+      position: absolute;
+      top: 0.95rem;
+      right: 0.95rem;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fef08a;
+      background: rgba(8, 12, 20, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(234, 179, 8, 0.14);
+      backdrop-filter: blur(6px);
+      pointer-events: auto;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .profile-banner-level-badge {
+        top: 0.65rem;
+        right: 0.65rem;
+        font-size: 0.68rem;
+        padding: 0.24rem 0.6rem;
+      }
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1809,7 +1882,7 @@
       if (isProfileChip) {
         return ``;
       }
-      return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level}</span>`;
+      return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level} <span class="member-level-title-muted">· ${info.title}</span></span>`;
     }
 
     function calculateMemberScore(member) {
@@ -1959,7 +2032,6 @@
             <span class="dot"></span> ${statusText}
             ${liveState.hasGame ? `<span class="member-live-tag member-live-tag--game" title="W grze: ${faction}">⚔️ W grze</span>` : ''}
           </div>
-          <div class="member-card-level-row">${renderLevelPillHtml(member.points ?? 0, false)}</div>
           <div class="member-stats">
             <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
             <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanDisplayGameTitle(faction)}</strong></div>
@@ -2097,6 +2169,7 @@
 
       content.innerHTML = `
         <div class="rpg-profile-banner-card">
+          <span class="profile-banner-level-badge" title="${getMemberLevelInfo(memberScore.totalPoints).title} — ${getMemberLevelInfo(memberScore.totalPoints).isMaxLevel ? 'Maksymalny poziom' : `brakuje ${getMemberLevelInfo(memberScore.totalPoints).pointsToNext} pkt do Lv.${getMemberLevelInfo(memberScore.totalPoints).level + 1}`}">✦ Lv.${getMemberLevelInfo(memberScore.totalPoints).level} · ${getMemberLevelInfo(memberScore.totalPoints).title}</span>
           <div id="rpg-banner-cover" class="rpg-banner-cover" style="background: ${activeBannerBg}; background-size: cover; background-position: center 42%;">
 
           </div>
@@ -2229,14 +2302,6 @@
                   </div>
                   <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
                 </div>
-            <div class="profile-level-summary-box">
-              <div class="profile-level-summary-top">
-                <span class="profile-level-summary-badge">✦ Poziom ${getMemberLevelInfo(memberScore.totalPoints).level} · ${getMemberLevelInfo(memberScore.totalPoints).title}</span>
-                <span class="profile-level-summary-next">${getMemberLevelInfo(memberScore.totalPoints).isMaxLevel ? 'Maksymalny poziom osiągnięty' : `Do Lv.${getMemberLevelInfo(memberScore.totalPoints).level + 1}: ${getMemberLevelInfo(memberScore.totalPoints).pointsToNext} pkt (${getMemberLevelInfo(memberScore.totalPoints).pct}%)`}</span>
-              </div>
-              <div class="profile-level-progress-track" aria-hidden="true">
-                <div class="profile-level-progress-fill" style="width: ${getMemberLevelInfo(memberScore.totalPoints).pct}%;"></div>
-              </div>
             </div>
               </div>
             </div>
