@@ -498,9 +498,14 @@
   
     /* Spójna stopka zgodna z układem z grafiki */
     .site-footer {
-      background: #07090e;
+      position: relative;
+      z-index: 5;
+      background: #07090e !important;
       color: #94a3b8;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
     .site-footer .footer-top {
       display: grid;
@@ -1578,6 +1583,75 @@
       }
     }
 
+
+    /* ==========================================================
+       KLIMATYCZNE TŁO WIDOKU PROFILU (SPÓJNE Z RESZTĄ STRONY)
+       ========================================================== */
+    #profile-view {
+      position: relative;
+      isolation: isolate;
+      padding-top: 0.25rem;
+    }
+    #profile-view[style*="display: none"] .profile-view-backdrop,
+    #profile-view[style*="display:none"] .profile-view-backdrop {
+      display: none !important;
+    }
+    .profile-view-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 8%, rgba(212, 160, 23, 0.13) 0%, rgba(212, 160, 23, 0.03) 48%, transparent 78%),
+        radial-gradient(circle at 14% 48%, rgba(217, 119, 6, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 86% 62%, rgba(56, 189, 248, 0.045) 0%, transparent 48%),
+        linear-gradient(180deg, #070b13 0%, #090d16 45%, #060911 100%);
+    }
+    .profile-view-backdrop::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 440px;
+      background-image: url('img/header.jpg');
+      background-size: cover;
+      background-position: center 28%;
+      opacity: 0.22;
+      filter: blur(3px) saturate(1.08) contrast(1.05);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+    }
+    .profile-view-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(229, 185, 78, 0.11) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px, 24px 24px;
+      background-position: 0 0, 12px 12px;
+      opacity: 0.32;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 95%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 95%);
+    }
+    #profile-view .profile-back-btn,
+    #profile-view #profile-content {
+      position: relative;
+      z-index: 1;
+    }
+    #profile-view .p-box {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(212, 160, 23, 0.05), transparent 45%),
+        linear-gradient(155deg, rgba(16, 23, 38, 0.90), rgba(8, 12, 21, 0.95)) !important;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.085) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    #profile-view .rpg-profile-banner-card {
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), 0 0 32px rgba(212, 160, 23, 0.08) !important;
+    }
     .member-card--no-anim {
       animation: none !important;
     }
@@ -1691,6 +1765,7 @@
 
     <!-- WIDOK 2: SZCZEGÓŁOWY PROFIL GRACZA -->
     <div id="profile-view" class="container" style="display: none; padding-bottom: 4rem;">
+      <div class="profile-view-backdrop" aria-hidden="true"></div>
       <button class="profile-back-btn" onclick="showListView()">
         <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i> Wróć do społeczności
       </button>
