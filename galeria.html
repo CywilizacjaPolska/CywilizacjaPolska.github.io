@@ -1008,6 +1008,39 @@ const siteHeader = document.getElementById('site-header');
 
         const fragment = document.createDocumentFragment();
         const seenClipKeys = new Set();
+        function verifyWorkingImage(candidates) {
+          return new Promise((resolve) => {
+            const urls = candidates.filter((u, idx, arr) =>
+              isSafeThumbUrl(u) && !String(u).startsWith('data:') && arr.indexOf(u) === idx
+            );
+            if (!urls.length) {
+              resolve('');
+              return;
+            }
+            let i = 0;
+            const probe = new Image();
+            probe.referrerPolicy = 'no-referrer';
+            probe.decoding = 'async';
+            const tryNext = () => {
+              if (i >= urls.length) {
+                resolve('');
+                return;
+              }
+              const currentUrl = urls[i++];
+              probe.onload = () => {
+                if (probe.naturalWidth > 0 && probe.naturalHeight > 0) {
+                  resolve(currentUrl);
+                } else {
+                  tryNext();
+                }
+              };
+              probe.onerror = () => tryNext();
+              probe.src = currentUrl;
+            };
+            tryNext();
+          });
+        }
+
         const resolvedClips = await Promise.all(
           clips.map(async (clip) => {
             if (!clip || !isSafeHttpUrl(clip.url)) return null;
@@ -1017,27 +1050,26 @@ const siteHeader = document.getElementById('site-header');
             if (seenClipKeys.has(key)) return null;
             seenClipKeys.add(key);
 
-            const resolvedThumb = await resolveClipThumbnail(clip);
-            return { ...clip, _resolvedThumb: resolvedThumb };
+            const normalized = normalizeClipData(clip);
+            const resolvedThumb = await resolveClipThumbnail(normalized);
+            const workingThumb = await verifyWorkingImage([
+              resolvedThumb,
+              normalized.posterUrl,
+              normalized.thumb
+            ]);
+            if (!workingThumb) return null;
+            return { ...normalized, _workingThumb: workingThumb };
           })
         );
 
-        resolvedClips.forEach(rawClip => {
-          if (!rawClip) return;
-          const clip = normalizeClipData(rawClip);
+        resolvedClips.forEach(clip => {
+          if (!clip || !clip._workingThumb) return;
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
-          const badgeClass =
-            gameKey === 'valheim' ? 'badge-v' :
-            gameKey === 'conan' ? 'badge-c' :
-            gameKey === 'enshrouded' ? 'badge-e' : 'badge-m';
-
           const safeTitle = escapeHtml(clip.title || 'Klip społeczności');
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || 'Medal.tv');
-          const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
-          const hasThumb = isSafeThumbUrl(clip._resolvedThumb);
-          const thumbSrc = hasThumb ? clip._resolvedThumb : '';
+          const thumbSrc = escapeHtml(clip._workingThumb);
 
           const card = document.createElement('article');
           card.className = 'photo-card';
@@ -1048,7 +1080,7 @@ const siteHeader = document.getElementById('site-header');
             <div class="photo-thumb photo-thumb--clip">
               <span class="photo-badge badge-m">Medal · Clip</span>
               <div class="medal-discord-frame">
-                <img src="${escapeHtml(thumbSrc)}" alt="${safeTitle}" class="medal-discord-cover" loading="lazy" />
+                <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
               </div>
               <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
               <span class="photo-zoom-hint">▶ Odtwórz</span>
@@ -1064,31 +1096,7 @@ const siteHeader = document.getElementById('site-header');
           `;
 
           const imgEl = card.querySelector('.medal-discord-cover');
-          const fallbackChain = [
-            clip.posterUrl,
-            clip.thumb,
-            clip._resolvedThumb
-          ].filter((u, idx, arr) => isSafeThumbUrl(u) && !u.startsWith('data:') && arr.indexOf(u) === idx);
-
-          if (!hasThumb || !thumbSrc || String(thumbSrc).startsWith('data:')) {
-            if (imgEl) imgEl.style.display = 'none';
-          }
-
-          if (!hasThumb) {
-            card.remove();
-            return;
-          }
-
           imgEl?.addEventListener('error', () => {
-            const idx = Number(imgEl.dataset.fallbackIdx || '0');
-            if (idx < fallbackChain.length) {
-              imgEl.dataset.fallbackIdx = String(idx + 1);
-              const candidate = fallbackChain[idx];
-              if (candidate && imgEl.getAttribute('src') !== candidate) {
-                imgEl.src = candidate;
-                return;
-              }
-            }
             card.remove();
           });
 
