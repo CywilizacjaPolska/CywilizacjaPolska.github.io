@@ -217,11 +217,75 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
     }
     .rpg-banner-cover {
-      height: 96px;
+      height: 132px;
       position: relative;
       background-size: cover;
-      background-position: center;
+      background-position: center 45%;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.35s ease, background-image 0.35s ease;
+    }
+    .rpg-banner-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 10, 18, 0.36) 0%, rgba(6, 10, 18, 0.18) 45%, rgba(9, 13, 22, 0.88) 100%),
+        radial-gradient(circle at 50% 100%, rgba(9, 13, 22, 0.65) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .rpg-banner-switcher {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: calc(100% - 28px);
+    }
+    .rpg-banner-pill {
+      appearance: none;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.25;
+    }
+    .rpg-banner-pill:hover {
+      border-color: rgba(212, 160, 23, 0.55);
+      color: #ffffff;
+      background: rgba(15, 22, 36, 0.92);
+    }
+    .rpg-banner-pill.active {
+      background: rgba(212, 160, 23, 0.22);
+      border-color: #e5b94e;
+      color: #facc15;
+      box-shadow: 0 0 12px rgba(212, 160, 23, 0.28);
+    }
+    @media (max-width: 640px) {
+      .rpg-banner-cover {
+        height: 148px;
+      }
+      .rpg-banner-switcher {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        justify-content: center;
+      }
+      .rpg-banner-pill {
+        font-size: 0.66rem;
+        padding: 3px 8px;
+      }
     }
     .rpg-banner-body {
       padding: 0 24px 22px 24px;
@@ -720,380 +784,6 @@
       color: #e2e8f0;
     }
 
-
-    .member-status {
-      margin-bottom: 0.45rem !important;
-    }
-    .member-points-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #f3d06b;
-      background: rgba(212, 160, 23, 0.11);
-      border: 1px solid rgba(229, 185, 78, 0.28);
-      border-radius: 999px;
-      padding: 0.18rem 0.65rem;
-      margin-bottom: 0.85rem;
-    }
-    .member-points-star {
-      color: #e5b94e;
-      font-size: 0.72rem;
-      line-height: 1;
-    }
-
-
-    /* ==========================================================
-       DOPRACOWANY ROZKŁAD KARTY GRACZA (PUNKTY W GÓRNYM PASKU)
-       ========================================================== */
-    .member-card {
-      padding-top: 14px !important;
-    }
-    .member-card-badge {
-      position: static !important;
-      top: auto !important;
-      left: auto !important;
-      display: inline-flex;
-      align-items: center;
-      line-height: 1.25;
-      max-width: 62%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .member-card-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.45rem;
-      margin-bottom: 0.55rem;
-      min-height: 22px;
-      z-index: 2;
-    }
-    .member-points-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #f3d06b;
-      background: rgba(212, 160, 23, 0.12);
-      border: 1px solid rgba(229, 185, 78, 0.3);
-      border-radius: 6px;
-      padding: 3px 8px;
-      line-height: 1.25;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .member-points-star {
-      color: #e5b94e;
-      font-size: 0.68rem;
-      line-height: 1;
-    }
-    .member-identity {
-      width: 100%;
-      min-height: 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-bottom: 0.35rem;
-    }
-    .member-name {
-      margin: 0 0 0.15rem !important;
-      line-height: 1.2;
-    }
-    .member-handle {
-      margin-bottom: 0 !important;
-      line-height: 1.25;
-    }
-    .member-status {
-      margin-top: 0.1rem;
-      margin-bottom: 0.85rem !important;
-    }
-    .member-points-pill {
-      display: none !important;
-    }
-    .member-rank-val {
-      color: var(--gold, #e5b94e);
-    }
-    .member-rank-val.is-top3 {
-      color: #fde047;
-      text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
-    }
-
-
-    /* ==========================================================
-       EPICKIE DOPRACOWANIE SIATKI KART (PODIUM, POŁYSK, WEJŚCIE)
-       ========================================================== */
-    @keyframes cpCardEntrance {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .member-card {
-      animation: cpCardEntrance 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: min(calc(var(--card-index, 0) * 32ms), 360ms);
-    }
-
-    .member-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      background: linear-gradient(
-        125deg,
-        transparent 0%,
-        rgba(253, 224, 71, 0.04) 45%,
-        rgba(253, 224, 71, 0.11) 50%,
-        transparent 56%
-      );
-      opacity: 0;
-      transform: translateX(-35%);
-      transition: opacity 0.35s ease, transform 0.55s ease;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .member-card:hover::after {
-      opacity: 1;
-      transform: translateX(25%);
-    }
-
-    .member-card--podium-1 {
-      border-color: rgba(250, 204, 21, 0.62) !important;
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.62),
-        0 0 26px rgba(234, 179, 8, 0.22) !important;
-    }
-
-    .member-card--podium-2 {
-      border-color: rgba(226, 232, 240, 0.42) !important;
-      box-shadow:
-        0 16px 36px rgba(0, 0, 0, 0.58),
-        0 0 20px rgba(203, 213, 225, 0.14) !important;
-    }
-
-    .member-card--podium-3 {
-      border-color: rgba(217, 119, 36, 0.48) !important;
-      box-shadow:
-        0 16px 36px rgba(0, 0, 0, 0.58),
-        0 0 20px rgba(217, 119, 36, 0.16) !important;
-    }
-
-    .member-podium-crown {
-      margin-left: 0.25rem;
-      font-size: 0.78rem;
-      line-height: 1;
-      vertical-align: middle;
-    }
-
-    .member-progress-track { display: none !important; /* usunięto na życzenie */
-      width: 100%;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-      margin-bottom: 0.72rem;
-    }
-
-    .member-progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(212, 160, 23, 0.55), #facc15);
-      transition: width 0.45s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .member-card {
-        animation: none !important;
-      }
-      .member-card::after {
-        display: none !important;
-      }
-    }
-
-
-    /* ==========================================================
-       ZWARTE PODIUM TOP 3 NAD SIATKĄ GRACZY + PRZEŁĄCZNIK SORTOWANIA
-       ========================================================== */
-    .cp-top3-banner {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-    @media (max-width: 820px) {
-      .cp-top3-banner {
-        grid-template-columns: 1fr;
-      }
-    }
-    .cp-top3-card {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0.78rem 1rem;
-      border-radius: 12px;
-      background: linear-gradient(150deg, rgba(18, 25, 40, 0.94), rgba(9, 13, 22, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .cp-top3-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(229, 185, 78, 0.55);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), 0 0 16px rgba(229, 185, 78, 0.14);
-    }
-    .cp-top3-card--1 {
-      border-color: rgba(250, 204, 21, 0.48);
-      background:
-        radial-gradient(circle at 0% 50%, rgba(250, 204, 21, 0.11), transparent 65%),
-        linear-gradient(150deg, rgba(20, 27, 44, 0.96), rgba(9, 13, 22, 0.99));
-    }
-    .cp-top3-card--2 {
-      border-color: rgba(203, 213, 225, 0.32);
-    }
-    .cp-top3-card--3 {
-      border-color: rgba(217, 119, 36, 0.36);
-    }
-    .cp-top3-medal {
-      font-size: 1.25rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .cp-top3-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #0d1320;
-    }
-    .cp-top3-meta {
-      min-width: 0;
-      flex: 1;
-    }
-    .cp-top3-name {
-      font-family: 'Cinzel', serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #f8fafc;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cp-top3-sub {
-      font-size: 0.74rem;
-      color: #94a3b8;
-      margin-top: 0.12rem;
-    }
-    .cp-top3-pts {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #f3d06b;
-      background: rgba(212, 160, 23, 0.12);
-      border: 1px solid rgba(229, 185, 78, 0.28);
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .sort-select {
-      background: rgba(6, 10, 18, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 9px;
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0.5rem 0.8rem;
-      outline: none;
-      cursor: pointer;
-    }
-    .sort-select:focus {
-      border-color: rgba(212, 160, 23, 0.55);
-    }
-
-
-    /* ==========================================================
-       WYRÓŻNIENIE AKTYWNYCH GRACZY + KLIMATYCZNY BANER PROFILU
-       ========================================================== */
-    .member-card--live,
-    .member-card--live.member-card--in-game {
-      /* Bez poświaty statusu wokół ramki karty — obramowanie zostaje czyste dla rangi i podium */
-    }
-    .member-live-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      margin-left: 0.35rem;
-      padding: 0.14rem 0.48rem;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #fde047;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.34);
-      vertical-align: middle;
-    }
-
-    .rpg-banner-cover {
-      height: 112px !important;
-      position: relative;
-      overflow: hidden;
-    }
-    .rpg-banner-cover::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 35%, rgba(250, 204, 21, 0.16), transparent 55%),
-        linear-gradient(180deg, rgba(6, 10, 18, 0.12) 0%, rgba(9, 13, 22, 0.78) 100%);
-      pointer-events: none;
-    }
-    .rpg-banner-switcher {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      padding: 0.65rem 1rem 0;
-    }
-    .rpg-banner-chip {
-      background: rgba(9, 13, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #cbd5e1;
-      border-radius: 999px;
-      padding: 0.22rem 0.62rem;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: all 0.2s ease;
-    }
-    .rpg-banner-chip:hover {
-      border-color: rgba(229, 185, 78, 0.55);
-      color: #ffffff;
-    }
-    .rpg-banner-chip.is-active {
-      background: rgba(212, 160, 23, 0.24);
-      border-color: rgba(250, 204, 21, 0.72);
-      color: #fde047;
-    }
-
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1174,20 +864,11 @@
             <button class="filter-btn" data-filter="online">Online <span class="filter-count" id="count-online">0</span></button>
             <button class="filter-btn" data-filter="admin">Admini i Moderatorzy <span class="filter-count" id="count-admin">0</span></button>
           </div>
-          <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
-            <select id="sort-select" class="sort-select" aria-label="Sortowanie rankingu">
-              <option value="points">Sortuj: Punkty Osady</option>
-              <option value="days">Sortuj: Staż (dni)</option>
-              <option value="name">Sortuj: Alfabetycznie</option>
-            </select>
-            <div class="search-box">
-              <i data-lucide="search"></i>
-              <input type="text" id="search-input" placeholder="Szukaj gracza..." />
-            </div>
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" placeholder="Szukaj gracza..." />
           </div>
         </div>
-
-        <div id="top3-podium" class="cp-top3-banner" aria-label="Najlepsza trójka osady"></div>
 
         <div id="members-container" class="members-grid"></div>
       </section>
@@ -1303,90 +984,6 @@
     }
 
     
-    
-    function cleanDisplayGameTitle(rawTitle) {
-      const text = String(rawTitle || "").trim();
-      if (!text) return "";
-      return text.replace(/\s+with\s+Medal$/i, "").trim() || text;
-    }
-
-    
-    const PROFILE_BANNER_THEMES = {
-      auto: {
-        label: "Auto (Ranga)",
-        css: ""
-      },
-      legend: {
-        label: "Złota Cytadela",
-        css: "radial-gradient(circle at 20% 25%, rgba(250, 204, 21, 0.52), transparent 55%), radial-gradient(circle at 82% 65%, rgba(217, 119, 6, 0.42), transparent 60%), linear-gradient(120deg, #3b2806 0%, #1a1f2e 55%, #090d16 100%)"
-      },
-      veteran: {
-        label: "Kuźnia Weterana",
-        css: "radial-gradient(circle at 22% 25%, rgba(249, 115, 22, 0.48), transparent 55%), radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.32), transparent 60%), linear-gradient(120deg, #381808 0%, #121c24 55%, #090d16 100%)"
-      },
-      nordic: {
-        label: "Mgły Północy",
-        css: "radial-gradient(circle at 18% 28%, rgba(56, 189, 248, 0.45), transparent 55%), radial-gradient(circle at 82% 70%, rgba(129, 140, 248, 0.32), transparent 60%), linear-gradient(120deg, #0b253a 0%, #11192c 55%, #090d16 100%)"
-      },
-      royal: {
-        label: "Sztandar Władzy",
-        css: "radial-gradient(circle at 22% 25%, rgba(244, 63, 94, 0.44), transparent 55%), radial-gradient(circle at 80% 35%, rgba(250, 204, 21, 0.36), transparent 60%), linear-gradient(120deg, #3b101b 0%, #191829 55%, #090d16 100%)"
-      }
-    };
-
-    const inMemoryBannerStore = {};
-
-    function readSavedBannerTheme(storageKey) {
-      if (inMemoryBannerStore[storageKey]) {
-        return inMemoryBannerStore[storageKey];
-      }
-      try {
-        const val = window.localStorage.getItem(storageKey);
-        if (val && PROFILE_BANNER_THEMES[val]) {
-          inMemoryBannerStore[storageKey] = val;
-          return val;
-        }
-      } catch (e) {}
-      return "auto";
-    }
-
-    function saveBannerTheme(storageKey, chosenKey) {
-      inMemoryBannerStore[storageKey] = chosenKey;
-      try {
-        window.localStorage.setItem(storageKey, chosenKey);
-      } catch (e) {}
-    }
-
-    function getMemberLiveState(member) {
-      const isOnline = member.status === "online";
-      const mainGame = String(member.main_game || "").trim();
-      const lowerGame = mainGame.toLowerCase();
-      const hasGame = Boolean(mainGame) && !["brak", "spoczynek w obozie", "aktywny na discordzie"].includes(lowerGame);
-      return {
-        isOnline,
-        hasGame,
-        isLiveAny: isOnline || hasGame
-      };
-    }
-
-    function getDefaultBannerKeyForMember(member) {
-      const title = String(member.veteran_title || "").toLowerCase();
-      const role = String(member.role || "").toLowerCase();
-      if (role.includes("wódz") || role.includes("właściciel") || role.includes("admin")) return "royal";
-      if (title.includes("legenda")) return "legend";
-      if (title.includes("weteran")) return "veteran";
-      return "nordic";
-    }
-
-    function resolveBannerCss(member, selectedKey) {
-      const key = (selectedKey && PROFILE_BANNER_THEMES[selectedKey]) ? selectedKey : "auto";
-      if (key === "auto") {
-        const autoKey = getDefaultBannerKeyForMember(member);
-        return PROFILE_BANNER_THEMES[autoKey].css;
-      }
-      return PROFILE_BANNER_THEMES[key].css;
-    }
-
     function calculateMemberScore(member) {
       const days = Math.max(0, Number(member.joined_days) || 0);
       const gameCounts = (member.game_counts && typeof member.game_counts === "object") ? member.game_counts : {};
@@ -1490,16 +1087,10 @@
         return;
       }
 
-      members.forEach((member, idx) => {
+      members.forEach(member => {
         const card = document.createElement("article");
         const isStaff = isAdminOrMod(member);
-        const liveState = getMemberLiveState(member);
-        const rankNum = member.computed_rank || member.rank || '-';
-        const numericRank = Number(rankNum);
-        const podiumClass = numericRank === 1 ? " member-card--podium-1" : (numericRank === 2 ? " member-card--podium-2" : (numericRank === 3 ? " member-card--podium-3" : ""));
-        const liveClass = liveState.hasGame ? " member-card--live member-card--in-game" : (liveState.isOnline ? " member-card--live" : "");
-        card.className = (isStaff ? "member-card member-card--staff" : "member-card") + podiumClass + liveClass;
-        card.style.setProperty("--card-index", String(idx));
+        card.className = isStaff ? "member-card member-card--staff" : "member-card";
 
         const isOnline = member.status === "online";
         const statusClass = isOnline ? "online" : "offline";
@@ -1507,37 +1098,23 @@
         const memberId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
         const roleColor = member.role_color || '#d4a017';
         const faction = member.faction || member.main_game || 'Brak';
-        const cleanFactionLabel = String(faction).replace(/\s+with\s+Medal$/i, '').trim() || faction;
 
         card.style.setProperty("--member-accent", roleColor);
 
-        const isTop3 = numericRank >= 1 && numericRank <= 3;
-        const podiumIcon = numericRank === 1 ? '<span class="member-podium-crown" title="1. miejsce w rankingu">👑</span>' : (numericRank === 2 ? '<span class="member-podium-crown" title="2. miejsce w rankingu">🥈</span>' : (numericRank === 3 ? '<span class="member-podium-crown" title="3. miejsce w rankingu">🥉</span>' : ''));
-        const joinedDaysVal = Math.max(0, Number(member.joined_days) || 0);
-        const progressPct = Math.min(100, Math.max(6, Math.round((joinedDaysVal / 365) * 100)));
-
         card.innerHTML = `
-          <div class="member-card-top">
-            <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
-            <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
-              <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
-            </span>
-          </div>
+          <div class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</div>
           <div class="member-avatar-wrap">
             <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
           </div>
-          <div class="member-identity">
-            <h3 class="member-name">${member.name}</h3>
-            <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
-          </div>
+          <h3 class="member-name">${member.name}</h3>
+          <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
           <div class="member-status ${statusClass}">
             <span class="dot"></span> ${statusText}
-            ${liveState.hasGame ? `<span class="member-live-tag" title="Aktywny w grze: ${faction}">⚔️ W grze</span>` : (liveState.isOnline ? `<span class="member-live-tag" style="color:#4ade80;background:rgba(34,197,94,0.12);border-color:rgba(74,222,128,0.32);">✦ Aktywny</span>` : '')}
           </div>
           <div class="member-stats">
-            <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
-            <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanDisplayGameTitle(faction)}</strong></div>
-            <div class="member-stat-cell"><small>Ranking</small><strong class="member-rank-val ${isTop3 ? 'is-top3' : ''}">#${rankNum}${podiumIcon}</strong></div>
+            <div class="member-stat-cell"><small>W osadzie</small><strong>${member.joined_days || 0} dni</strong></div>
+            <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${faction}</strong></div>
+            <div class="member-stat-cell"><small>Ranking</small><strong title="Punkty Osady: ${member.points ?? 0} pkt">#${member.computed_rank || member.rank || '-'} · ${member.points ?? 0} pkt</strong></div>
           </div>
         `;
 
@@ -1548,26 +1125,6 @@
 
         container.appendChild(card);
       });
-      content.querySelectorAll(".rpg-banner-chip").forEach(btn => {
-        btn.addEventListener("click", (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          const chosenKey = btn.dataset.bannerTheme || "auto";
-          saveBannerTheme(storageBannerKey, chosenKey);
-
-          const coverEl = content.querySelector("#rpg-banner-cover");
-          const nextBg = resolveBannerCss(member, chosenKey) || fallbackRoleGrad;
-          if (coverEl) {
-            coverEl.style.backgroundImage = "none";
-            coverEl.style.background = nextBg;
-          }
-
-          content.querySelectorAll(".rpg-banner-chip").forEach(chip => {
-            chip.classList.toggle("is-active", chip.dataset.bannerTheme === chosenKey);
-          });
-        });
-      });
-
       lucide.createIcons();
     }
 
@@ -1656,7 +1213,7 @@
             <div class="discord-activity-card">
               ${thumbHtml}
               <div class="discord-game-info">
-                <div class="discord-game-title" title="${item.game}">${cleanDisplayGameTitle(item.game)}</div>
+                <div class="discord-game-title">${item.game}</div>
                 <div class="discord-game-meta">
                   <span><i data-lucide="gamepad-2" style="width: 12px; height: 12px; vertical-align: -2px;"></i> ${item.time || 'Niedawno'}</span>
                   ${item.tag ? `<span class="discord-game-tag">🎖️ ${item.tag}</span>` : ''}
@@ -1687,22 +1244,24 @@
         `;
       }
 
-      const memberIdForBanner = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
-      const storageBannerKey = `cp_banner_${memberIdForBanner}`;
-      const savedBannerTheme = readSavedBannerTheme(storageBannerKey);
-      const fallbackRoleGrad = `linear-gradient(135deg, ${roleColor}55 0%, #151c2c 55%, #0b0f19 100%)`;
-      const activeBannerBg = resolveBannerCss(member, savedBannerTheme) || fallbackRoleGrad;
-
-      const bannerButtonsHtml = Object.keys(PROFILE_BANNER_THEMES).map(key => {
-        const themeObj = PROFILE_BANNER_THEMES[key];
-        const isAct = savedBannerTheme === key;
-        return `<button type="button" class="rpg-banner-chip ${isAct ? 'is-active' : ''}" data-banner-theme="${key}">${themeObj.label}</button>`;
-      }).join("");
+      const memberStorageKey = "cp_profile_banner_" + (member.id || member.name.toLowerCase().replace(/\s+/g, '-'));
+      const savedBannerKey = localStorage.getItem(memberStorageKey) || member.banner || "auto";
+      const bannerThemes = [
+        { key: "auto", label: "Auto (Ranga)", bg: `linear-gradient(135deg, ${roleColor}33 0%, #151c2c 55%, #0b0f19 100%)`, pos: "center" },
+        { key: "zlota-cytadela", label: "Złota Cytadela", bg: "url('img/banners/zlota-cytadela.jpg')", pos: "center 42%" },
+        { key: "kuznia-weterana", label: "Kuźnia Weterana", bg: "url('img/banners/kuznia-weterana.jpg')", pos: "center 48%" },
+        { key: "mgly-polnocy", label: "Mgły Północy", bg: "url('img/banners/mgly-polnocy.jpg')", pos: "center 45%" },
+        { key: "sztandar-wladzy", label: "Sztandar Władzy", bg: "url('img/banners/sztandar-wladzy.jpg')", pos: "center 45%" }
+      ];
+      const activeBanner = bannerThemes.find(b => b.key === savedBannerKey) || bannerThemes[0];
+      const bannerButtonsHtml = bannerThemes.map(b => `
+        <button type="button" class="rpg-banner-pill ${b.key === activeBanner.key ? 'active' : ''}" data-banner-key="${b.key}">${b.label}</button>
+      `).join('');
 
       content.innerHTML = `
         <div class="rpg-profile-banner-card">
-          <div id="rpg-banner-cover" class="rpg-banner-cover" style="background-image: none; background: ${activeBannerBg};">
-            <div class="rpg-banner-switcher" onclick="event.stopPropagation();">
+          <div class="rpg-banner-cover" id="rpg-banner-cover" style="background-image: ${activeBanner.bg}; background-position: ${activeBanner.pos};">
+            <div class="rpg-banner-switcher" role="group" aria-label="Wybór tła profilu">
               ${bannerButtonsHtml}
             </div>
           </div>
@@ -1754,7 +1313,7 @@
               </p>
               <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); text-align: center;">
                 <small style="color: #94a3b8; display: block; font-size: 0.7rem; margin-bottom: 3px;">AKTUALNA AKTYWNOŚĆ</small>
-                <strong title="${currentActivity}" style="color: var(--gold); font-size: 1rem;">🎮 ${cleanDisplayGameTitle(currentActivity)}</strong>
+                <strong style="color: var(--gold); font-size: 1rem;">🎮 ${currentActivity}</strong>
               </div>
 
               ${activityHistoryHtml}
@@ -1784,7 +1343,7 @@
                     </strong>
                     <small style="color: #94a3b8; font-size: 0.8rem;">Główna specjalizacja</small>
                   </div>
-                  <span title="${faction}" style="color: #22c55e; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">${cleanDisplayGameTitle(faction)}</span>
+                  <span style="color: #22c55e; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">${faction}</span>
                 </div>
               </div>
             </div>
@@ -1841,6 +1400,23 @@
         </div>
       `;
 
+      const bannerCoverEl = document.getElementById("rpg-banner-cover");
+      const bannerBtns = content.querySelectorAll(".rpg-banner-pill");
+      bannerBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosenKey = btn.getAttribute("data-banner-key");
+          const chosen = bannerThemes.find(b => b.key === chosenKey);
+          if (!chosen || !bannerCoverEl) return;
+          bannerCoverEl.style.backgroundImage = chosen.bg;
+          bannerCoverEl.style.backgroundPosition = chosen.pos;
+          bannerBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          try {
+            localStorage.setItem(memberStorageKey, chosen.key);
+          } catch (e) {}
+        });
+      });
+
       lucide.createIcons();
     }
 
@@ -1876,53 +1452,9 @@
       if (adminEl) adminEl.textContent = String(allMembers.filter(m => isAdminOrMod(m)).length);
     }
 
-    function renderTop3Podium(rankedList) {
-      const podiumEl = document.getElementById("top3-podium");
-      if (!podiumEl) return;
-
-      const topThree = rankedList.slice(0, 3);
-      if (topThree.length === 0) {
-        podiumEl.innerHTML = "";
-        return;
-      }
-
-      const medals = ["👑", "🥈", "🥉"];
-      podiumEl.innerHTML = topThree.map((member, index) => {
-        const memberId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
-        const roleColor = member.role_color || '#d4a017';
-        const days = Number(member.joined_days) || 0;
-        const pts = member.points ?? 0;
-
-        return `
-          <div class="cp-top3-card cp-top3-card--${index + 1}" data-member-id="${memberId}">
-            <span class="cp-top3-medal">${medals[index]}</span>
-            <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="cp-top3-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
-            <div class="cp-top3-meta">
-              <div class="cp-top3-name">${member.name}</div>
-              <div class="cp-top3-sub">#${member.computed_rank || (index + 1)} · ${days} dni w osadzie</div>
-            </div>
-            <span class="cp-top3-pts">${pts} pkt</span>
-          </div>
-        `;
-      }).join("");
-
-      podiumEl.querySelectorAll(".cp-top3-card").forEach((cardEl, index) => {
-        cardEl.addEventListener("click", () => {
-          const target = topThree[index];
-          if (target) {
-            const mId = target.id || target.name.toLowerCase().replace(/\s+/g, '-');
-            window.location.hash = mId;
-            showProfile(target);
-          }
-        });
-      });
-    }
-
     function applyFilters() {
       updateFilterCounts();
-      renderTop3Podium(allMembers);
-
-      let filtered = [...allMembers];
+      let filtered = allMembers;
 
       if (currentFilter === "online") {
         filtered = filtered.filter(m => m.status === "online");
@@ -1939,16 +1471,6 @@
           (m.faction || "").toLowerCase().includes(query) ||
           (m.main_game || "").toLowerCase().includes(query)
         );
-      }
-
-      const sortSelect = document.getElementById("sort-select");
-      const sortMode = sortSelect ? sortSelect.value : "points";
-      if (sortMode === "days") {
-        filtered.sort((a, b) => (Number(b.joined_days) || 0) - (Number(a.joined_days) || 0));
-      } else if (sortMode === "name") {
-        filtered.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pl"));
-      } else {
-        filtered.sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
       }
 
       displayMembers(filtered);
@@ -1975,11 +1497,6 @@
 
       if (searchInput) {
         searchInput.addEventListener("input", applyFilters);
-      }
-
-      const sortSelect = document.getElementById("sort-select");
-      if (sortSelect) {
-        sortSelect.addEventListener("change", applyFilters);
       }
     });
   </script>
