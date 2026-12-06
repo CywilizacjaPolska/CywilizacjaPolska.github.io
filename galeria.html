@@ -1064,7 +1064,7 @@
           const safeDate = escapeHtml(clip.date || 'Medal.tv');
           const safeGameLabel = escapeHtml(clip.gameLabel || 'Medal');
           const hasThumb = isSafeThumbUrl(clip._resolvedThumb);
-          const thumbSrc = hasThumb ? clip._resolvedThumb : getGameThumbFallback(gameKey);
+          const thumbSrc = hasThumb ? clip._resolvedThumb : '';
 
           const card = document.createElement('article');
           card.className = 'photo-card';
@@ -1097,12 +1097,12 @@
             clip._resolvedThumb
           ].filter((u, idx, arr) => isSafeThumbUrl(u) && !u.startsWith('data:') && arr.indexOf(u) === idx);
 
-          if (!hasThumb || String(thumbSrc).startsWith('data:')) {
+          if (!hasThumb || !thumbSrc || String(thumbSrc).startsWith('data:')) {
             if (imgEl) imgEl.style.display = 'none';
           }
 
           imgEl?.addEventListener('error', () => {
-            const currentIdx = Number(imgEl.dataset.fallbackIdx || '0');
+            let currentIdx = Number(imgEl.dataset.fallbackIdx || '0');
             while (currentIdx < fallbackChain.length) {
               const candidate = fallbackChain[currentIdx];
               imgEl.dataset.fallbackIdx = String(currentIdx + 1);
