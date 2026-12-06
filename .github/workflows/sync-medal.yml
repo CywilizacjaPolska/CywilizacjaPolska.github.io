@@ -36,7 +36,8 @@ jobs:
           import medal_discord_bot as bot
 
           async def run_once():
-              print("[AUTH]", bot.describe_token_status())
+              if hasattr(bot, "describe_token_status"):
+                  print("[AUTH]", bot.describe_token_status())
               await bot.client.login(bot.DISCORD_TOKEN)
               try:
                   await bot.sync_medal_channel()

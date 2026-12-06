@@ -10,7 +10,12 @@ import discord
 from discord.ext import tasks
 
 # Konfiguracja przez zmienne środowiskowe (lub wpisz wartości bezpośrednio)
-DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "TWÓJ_TOKEN_BOTA_DISCORD")
+raw_discord_token = (
+    os.getenv("DISCORD_BOT_TOKEN")
+    or os.getenv("DISCORD_TOKEN")
+    or "TWÓJ_TOKEN_BOTA_DISCORD"
+)
+DISCORD_TOKEN = raw_discord_token.strip().strip('"').strip("'")
 GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
@@ -231,6 +236,14 @@ def format_polish_date(dt: datetime) -> str:
     }
     return f"{dt.day} {months.get(dt.month, '')} {dt.year}"
 
+
+
+
+def describe_token_status() -> str:
+    if not DISCORD_TOKEN or DISCORD_TOKEN == "TWÓJ_TOKEN_BOTA_DISCORD":
+        return "brak tokena (zmienna pusta lub domyślna)"
+    parts = DISCORD_TOKEN.split(".")
+    return f"token obecny (długość: {len(DISCORD_TOKEN)}, segmenty: {len(parts)})"
 
 intents = discord.Intents.default()
 intents.message_content = True
