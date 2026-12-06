@@ -1578,6 +1578,12 @@
       }
     }
 
+    .member-card--no-anim {
+      animation: none !important;
+    }
+    .member-card--no-anim::after {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -2029,6 +2035,10 @@
     let allMembers = [];
     let currentFilter = "all";
     let activeProfileId = null;
+    let lastMembersSignature = "";
+    let lastRenderedListKey = "";
+    let lastRenderedProfileKey = "";
+    let hasPlayedInitialCardEntrance = false;
 
     async function loadMembers() {
       try {
@@ -2045,13 +2055,28 @@
         } else {
           parsedList = Object.keys(rawData).map(key => ({ id: key, ...rawData[key] }));
         }
-        allMembers = enrichAndRankMembers(parsedList);
+        const rankedList = enrichAndRankMembers(parsedList);
+        const nextSignature = JSON.stringify(rankedList);
+
+        if (nextSignature === lastMembersSignature) {
+          return;
+        }
+
+        lastMembersSignature = nextSignature;
+        allMembers = rankedList;
+        lastRenderedListKey = "";
 
         applyFilters();
 
         if (activeProfileId) {
           const updatedMember = allMembers.find(m => (m.id === activeProfileId || m.name.toLowerCase().replace(/\s+/g, '-') === activeProfileId));
-          if (updatedMember) renderProfileContent(updatedMember);
+          if (updatedMember) {
+            const profKey = JSON.stringify(updatedMember);
+            if (profKey !== lastRenderedProfileKey) {
+              lastRenderedProfileKey = profKey;
+              renderProfileContent(updatedMember);
+            }
+          }
         } else {
           checkHashRoute();
         }
@@ -2062,7 +2087,16 @@
 
     function displayMembers(members) {
       const container = document.getElementById("members-container");
+      if (!container) return;
+
+      const renderKey = currentFilter + "|" + (document.getElementById("sort-select")?.value || "points") + "|" + (document.getElementById("search-input")?.value.trim().toLowerCase() || "") + "|" + members.map(m => `${m.id || m.name}:${m.points}:${m.computed_rank}:${m.status}:${m.main_game || ""}`).join(";");
+      if (renderKey === lastRenderedListKey && container.children.length > 0) {
+        return;
+      }
+      lastRenderedListKey = renderKey;
+
       container.innerHTML = "";
+      const shouldAnimate = !hasPlayedInitialCardEntrance;
 
       if (members.length === 0) {
         container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">Nie znaleziono graczy spełniających kryteria.</p>`;
@@ -2077,8 +2111,10 @@
         const numericRank = Number(rankNum);
         const podiumClass = numericRank === 1 ? " member-card--podium-1" : (numericRank === 2 ? " member-card--podium-2" : (numericRank === 3 ? " member-card--podium-3" : ""));
         const liveClass = liveState.hasGame ? " member-card--live member-card--in-game" : (liveState.isOnline ? " member-card--live" : "");
-        card.className = (isStaff ? "member-card member-card--staff" : "member-card") + podiumClass + liveClass;
-        card.style.setProperty("--card-index", String(idx));
+        card.className = (isStaff ? "member-card member-card--staff" : "member-card") + podiumClass + liveClass + (shouldAnimate ? "" : " member-card--no-anim");
+        if (shouldAnimate) {
+          card.style.setProperty("--card-index", String(idx));
+        }
 
         const isOnline = member.status === "online";
         const statusClass = isOnline ? "online" : "offline";
@@ -2128,6 +2164,9 @@
 
         container.appendChild(card);
       });
+      if (members.length > 0) {
+        hasPlayedInitialCardEntrance = true;
+      }
       lucide.createIcons();
     }
 
