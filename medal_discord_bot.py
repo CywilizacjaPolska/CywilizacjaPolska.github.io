@@ -188,6 +188,7 @@ async def sync_medal_channel() -> int:
         existing = load_existing_clips(OUTPUT_JSON_PATH)
         seen_urls = {str(item.get("url", "")).strip() for item in existing}
         added_count = 0
+        updated_existing = False
         new_items: list[dict] = []
 
         async for msg in channel.history(limit=HISTORY_LIMIT):
@@ -221,12 +222,11 @@ async def sync_medal_channel() -> int:
                     for item in existing:
                         if str(item.get("url", "")).strip() == clean_url:
                             cur_thumb = str(item.get("thumb") or "").strip()
-                            if not cur_thumb or cur_thumb.startswith("img/"):
-                                refreshed = await resolve_medal_thumbnail(clean_url, msg)
-                                if refreshed:
-                                    item["thumb"] = refreshed
-                                    item["posterUrl"] = refreshed
-                                    added_count += 1
+                            refreshed = await resolve_medal_thumbnail(clean_url, msg)
+                            if refreshed and refreshed != cur_thumb:
+                                item["thumb"] = refreshed
+                                item["posterUrl"] = refreshed
+                                updated_existing = True
                     continue
 
                 seen_urls.add(clean_url)
@@ -247,10 +247,10 @@ async def sync_medal_channel() -> int:
                 })
                 added_count += 1
 
-        if new_items:
+        if new_items or updated_existing:
             merged = new_items + existing
             save_clips(OUTPUT_JSON_PATH, merged)
-            print(f"[OK] Dodano {added_count} nowych klipów do {OUTPUT_JSON_PATH}")
+            print(f"[OK] Zapisano zmiany w {OUTPUT_JSON_PATH} (nowych: {added_count}, zaktualizowano istniejące: {updated_existing})")
 
         return added_count
 
