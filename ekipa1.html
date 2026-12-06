@@ -1353,6 +1353,32 @@
       white-space: nowrap;
     }
 
+
+    /* ==========================================================
+       SPÓJNE UMIEJSCOWIENIE LEVELU NA PROFILU GRACZA
+       ========================================================== */
+    .rpg-profile-level-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.45rem;
+      width: 100%;
+    }
+    .rpg-profile-level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.10);
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1736,7 +1762,7 @@
         ? "Maksymalny poziom w kronice"
         : `${info.pointsToNext} pkt do Lv.${info.level + 1}`;
       if (isProfileChip) {
-        return `<span class="profile-level-chip" title="${info.title} (${info.pct}% · ${nextHint})">Lv.${info.level} · ${info.title}</span>`;
+        return `<div class="rpg-profile-level-wrap"><span class="rpg-profile-level-badge" title="${info.title} (${info.pct}% · ${nextHint})">✦ Lv.${info.level} · ${info.title}</span></div>`;
       }
       return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level}</span>`;
     }
@@ -2061,7 +2087,7 @@
 
               <div class="rpg-stat-pill">
                 <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
-                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span><span style="display:block;margin-top:0.22rem;">${renderLevelPillHtml(memberScore.totalPoints, true)}</span></strong>
+                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span></strong>
               </div>
             </div>
           </div>
@@ -2161,7 +2187,8 @@
             </div>
           </div>
         </div>
-      `;
+      
+        ${renderLevelPillHtml(memberScore.totalPoints, true)}`;
 
       lucide.createIcons();
     }
