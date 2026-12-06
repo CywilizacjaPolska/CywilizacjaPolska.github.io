@@ -1380,42 +1380,48 @@
     }
 
 
+  
     /* ==========================================================
-       LUŹNIEJSZE UMIEJSCOWIENIE LEVELU NA KARCIE I W PROFILU
+       CZYSTE PODSUMOWANIE LEVELU W KARCIE PUNKTACJA I RANKING
        ========================================================== */
-    .member-card-level-row {
+    .profile-level-summary-box {
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+    }
+    .profile-level-summary-top {
       display: flex;
-      justify-content: center;
-      margin-top: 0.35rem;
-      margin-bottom: 0.15rem;
-    }
-    .member-level-pill {
-      display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      margin-left: 0 !important;
-      padding: 0.16rem 0.62rem;
-      border-radius: 999px;
-      font-size: 0.69rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+    .profile-level-summary-badge {
+      font-size: 0.8rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
       color: #fde68a;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      white-space: nowrap;
+      letter-spacing: 0.02em;
     }
-    .profile-inline-level {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 0.45rem;
-      padding: 0.14rem 0.55rem;
+    .profile-level-summary-next {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .profile-level-progress-track {
+      width: 100%;
+      height: 6px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #fef08a;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      vertical-align: middle;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .profile-level-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #facc15);
+      transition: width 0.3s ease;
     }
 
   </style>
@@ -1801,7 +1807,7 @@
         ? "Maksymalny poziom w kronice"
         : `${info.pointsToNext} pkt do Lv.${info.level + 1}`;
       if (isProfileChip) {
-        return `<div class="rpg-profile-level-wrap"><span class="rpg-profile-level-badge" title="${info.title} (${info.pct}% · ${nextHint})">✦ Lv.${info.level} · ${info.title}</span></div>`;
+        return ``;
       }
       return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level}</span>`;
     }
@@ -2221,8 +2227,17 @@
                     <strong style="color: #fff; display: block; font-size: 0.9rem;">✨ Obecność i próg rangi</strong>
                     <small style="color: #94a3b8; font-size: 0.78rem;">Online (+${memberScore.isOnlineBonus}), aktywność (+${memberScore.activeGameBonus}), próg rangi (+${memberScore.rankTierBonus})</small>
                   </div>
-                  <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span> <span class="profile-inline-level">${getMemberLevelInfo(memberScore.totalPoints).title} (Lv.${getMemberLevelInfo(memberScore.totalPoints).level})</span>
+                  <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
                 </div>
+            <div class="profile-level-summary-box">
+              <div class="profile-level-summary-top">
+                <span class="profile-level-summary-badge">✦ Poziom ${getMemberLevelInfo(memberScore.totalPoints).level} · ${getMemberLevelInfo(memberScore.totalPoints).title}</span>
+                <span class="profile-level-summary-next">${getMemberLevelInfo(memberScore.totalPoints).isMaxLevel ? 'Maksymalny poziom osiągnięty' : `Do Lv.${getMemberLevelInfo(memberScore.totalPoints).level + 1}: ${getMemberLevelInfo(memberScore.totalPoints).pointsToNext} pkt (${getMemberLevelInfo(memberScore.totalPoints).pct}%)`}</span>
+              </div>
+              <div class="profile-level-progress-track" aria-hidden="true">
+                <div class="profile-level-progress-fill" style="width: ${getMemberLevelInfo(memberScore.totalPoints).pct}%;"></div>
+              </div>
+            </div>
               </div>
             </div>
           </div>
