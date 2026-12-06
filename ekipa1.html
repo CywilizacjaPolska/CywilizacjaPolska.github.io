@@ -1379,6 +1379,45 @@
       box-shadow: 0 0 14px rgba(234, 179, 8, 0.10);
     }
 
+
+    /* ==========================================================
+       LUŹNIEJSZE UMIEJSCOWIENIE LEVELU NA KARCIE I W PROFILU
+       ========================================================== */
+    .member-card-level-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.35rem;
+      margin-bottom: 0.15rem;
+    }
+    .member-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0 !important;
+      padding: 0.16rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      white-space: nowrap;
+    }
+    .profile-inline-level {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.45rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      vertical-align: middle;
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1901,7 +1940,7 @@
             <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
             <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
               <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
-            </span>${renderLevelPillHtml(member.points ?? 0, false)}
+            </span>
           </div>
           <div class="member-avatar-wrap">
             <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
@@ -1914,6 +1953,7 @@
             <span class="dot"></span> ${statusText}
             ${liveState.hasGame ? `<span class="member-live-tag member-live-tag--game" title="W grze: ${faction}">⚔️ W grze</span>` : ''}
           </div>
+          <div class="member-card-level-row">${renderLevelPillHtml(member.points ?? 0, false)}</div>
           <div class="member-stats">
             <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
             <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanDisplayGameTitle(faction)}</strong></div>
@@ -2181,14 +2221,12 @@
                     <strong style="color: #fff; display: block; font-size: 0.9rem;">✨ Obecność i próg rangi</strong>
                     <small style="color: #94a3b8; font-size: 0.78rem;">Online (+${memberScore.isOnlineBonus}), aktywność (+${memberScore.activeGameBonus}), próg rangi (+${memberScore.rankTierBonus})</small>
                   </div>
-                  <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
+                  <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span> <span class="profile-inline-level">${getMemberLevelInfo(memberScore.totalPoints).title} (Lv.${getMemberLevelInfo(memberScore.totalPoints).level})</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      
-        ${renderLevelPillHtml(memberScore.totalPoints, true)}`;
+        </div>`;
 
       lucide.createIcons();
     }
