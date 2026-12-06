@@ -1312,6 +1312,47 @@
       border: 1px solid rgba(250, 204, 21, 0.42);
     }
 
+
+    /* ==========================================================
+       STABILNE CENTROWANIE NAZWY I RANG W BANERZE PROFILU
+       ========================================================== */
+    .rpg-hero-identity-row,
+    .rpg-banner-bottom,
+    .rpg-profile-hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .rpg-hero-rank-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .rpg-hero-rank-val {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.28rem;
+    }
+    .profile-level-chip {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0 !important;
+      margin-top: 0.1rem;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -2020,7 +2061,7 @@
 
               <div class="rpg-stat-pill">
                 <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
-                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span>${renderLevelPillHtml(memberScore.totalPoints, true)}</strong>
+                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span><span style="display:block;margin-top:0.22rem;">${renderLevelPillHtml(memberScore.totalPoints, true)}</span></strong>
               </div>
             </div>
           </div>
