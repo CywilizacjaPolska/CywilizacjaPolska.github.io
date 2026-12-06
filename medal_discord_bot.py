@@ -47,6 +47,18 @@ def extract_title_from_message(content: str, url: str) -> str:
     return "Klip społeczności Medal"
 
 
+def extract_thumb_from_message(message: discord.Message) -> str:
+    for emb in message.embeds:
+        if emb.thumbnail and emb.thumbnail.url:
+            return emb.thumbnail.url
+        if emb.image and emb.image.url:
+            return emb.image.url
+    for att in message.attachments:
+        if att.content_type and att.content_type.startswith("image/"):
+            return att.url
+    return ""
+
+
 def load_existing_clips(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -124,6 +136,7 @@ async def sync_medal_channel() -> int:
                 or msg.author.name
             )
             date_str = format_polish_date(msg.created_at)
+            thumb_url = extract_thumb_from_message(msg)
 
             for raw_url in urls:
                 clean_url = raw_url.rstrip(".,!?;:")
@@ -142,7 +155,7 @@ async def sync_medal_channel() -> int:
                     "author": author_name,
                     "date": date_str,
                     "url": clean_url,
-                    "thumb": ""
+                    "thumb": thumb_url
                 })
                 added_count += 1
 

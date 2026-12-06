@@ -182,34 +182,65 @@
       justify-content: center;
     }
     .photo-thumb--clip {
-      background-color: #090d16;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(229, 185, 78, 0.14), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(56, 176, 120, 0.12), transparent 55%),
+        linear-gradient(145deg, #101828 0%, #090e18 55%, #060911 100%);
+      cursor: pointer;
+    }
+    .photo-thumb--clip::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background:
+        linear-gradient(90deg, rgba(229, 185, 78, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(229, 185, 78, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .medal-poster-brand {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(229, 185, 78, 0.72);
+      pointer-events: none;
     }
     .medal-card-play-badge {
       position: relative;
       z-index: 2;
-      width: 52px;
-      height: 52px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: rgba(9, 13, 22, 0.78);
-      border: 1.5px solid rgba(250, 204, 21, 0.75);
+      background: radial-gradient(circle at 35% 30%, rgba(250, 204, 21, 0.28), rgba(9, 13, 22, 0.86) 75%);
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
       color: #facc15;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
-      padding-left: 2px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
-      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 1.25rem;
+      padding-left: 3px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), 0 0 22px rgba(250, 204, 21, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
     .photo-thumb--clip:hover .medal-card-play-badge {
       transform: scale(1.08);
-      background: rgba(229, 185, 78, 0.24);
+      background: radial-gradient(circle at 35% 30%, rgba(250, 204, 21, 0.38), rgba(15, 22, 36, 0.9) 75%);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75), 0 0 28px rgba(250, 204, 21, 0.32);
     }
     .photo-thumb::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 12, 20, 0.1) 50%, rgba(8, 12, 20, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(8, 12, 20, 0.08) 50%, rgba(8, 12, 20, 0.85) 100%);
       pointer-events: none;
     }
     .photo-badge {
@@ -943,6 +974,7 @@
           card.innerHTML = `
             <div class="photo-thumb photo-thumb--clip" ${thumbStyle}>
               <span class="photo-badge ${badgeClass}">Medal · ${safeGameLabel}</span>
+              ${hasThumb ? '' : '<span class="medal-poster-brand">MEDAL.TV</span>'}
               <span class="medal-card-play-badge" aria-hidden="true">▶</span>
               <span class="photo-zoom-hint">▶ Odtwórz</span>
             </div>
