@@ -58,7 +58,7 @@
     ],
     "custom_status": "",
     "joined": "07.02.2023",
-    "joined_days": 1398,
+    "joined_days": 1399,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -242,7 +242,7 @@
       {
         "game": "Cyberpunk 2077",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878"
       }
@@ -264,7 +264,7 @@
     "name": "you made me poco loco",
     "handle": "@pumeks.",
     "avatar": "https://cdn.discordapp.com/avatars/1096470876272197764/49c9d09cb3304c659cd9892f44b5c459.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -291,7 +291,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 5
@@ -303,7 +303,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       }
@@ -457,7 +457,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 15
+      "World of Warcraft: Forever": 16
     },
     "game_icons": {
       "World of Warcraft: Forever": null
@@ -465,7 +465,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-07T21:43:40.238763+00:00",
+        "timestamp": "2026-12-07T22:46:47.708869+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -526,7 +526,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "17.09.2024",
-    "joined_days": 810,
+    "joined_days": 811,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -628,7 +628,7 @@
     "main_game": "Hell Let Loose",
     "faction": "Hell Let Loose",
     "game_counts": {
-      "Hell Let Loose": 3
+      "Hell Let Loose": 4
     },
     "game_icons": {
       "Hell Let Loose": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
@@ -636,7 +636,7 @@
     "activity_log": [
       {
         "game": "Hell Let Loose",
-        "timestamp": "2026-12-07T21:43:40.238763+00:00",
+        "timestamp": "2026-12-07T22:46:47.708869+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
@@ -1033,7 +1033,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1068,14 +1068,14 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
     "custom_status": "",
     "joined": "01.03.2026",
-    "joined_days": 280,
+    "joined_days": 281,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1198,14 +1198,14 @@
       {
         "game": "Warhammer 40,000: Darktide",
         "timestamp": "2026-12-07T20:44:52.621893+00:00",
-        "time": "58 min. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
       }
     ],
     "custom_status": "",
     "joined": "14.03.2026",
-    "joined_days": 267,
+    "joined_days": 268,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1388,7 +1388,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.02.2026",
-    "joined_days": 282,
+    "joined_days": 283,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1438,7 +1438,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Wiła - Guzowianki",
+    "main_game": "Aktywny na Discordzie",
     "faction": "NARAKA: BLADEPOINT",
     "game_counts": {
       "NARAKA: BLADEPOINT": 5
@@ -1450,7 +1450,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-07T13:53:28.229231+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
@@ -1665,7 +1665,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1131,
+    "joined_days": 1132,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1808,7 +1808,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.04.2025",
-    "joined_days": 586,
+    "joined_days": 587,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1921,7 +1921,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -1948,7 +1948,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2126,7 +2126,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 527,
+    "joined_days": 528,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2276,7 +2276,7 @@
     "name": "Ganbatar",
     "handle": "@kosic90",
     "avatar": "https://cdn.discordapp.com/avatars/535608291682680832/36cc85d59071a58c0ae9fd7dc038d577.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2311,7 +2311,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2431,7 +2431,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -2832,7 +2832,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 527,
+    "joined_days": 528,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3006,7 +3006,7 @@
     "name": "biallywillk",
     "handle": "@biallywillk",
     "avatar": "https://cdn.discordapp.com/avatars/791656655255109633/07980fdfcdf06b68b5d895e79eee7368.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Zweryfikowany/a✅",
     "role_color": "#9aff9a",
     "all_roles": [
@@ -3041,14 +3041,14 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
     "custom_status": "",
     "joined": "05.11.2026",
-    "joined_days": 31,
+    "joined_days": 32,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -3165,28 +3165,28 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Xenstride Launcher",
         "timestamp": "2026-12-07T17:15:56.688875+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1577013767995400365/1577014493026848872.png"
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-07T16:07:53.729152+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T22:40:50.550031+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3335,7 +3335,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Bellwright",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -3346,7 +3346,8 @@
       "The Elder Scrolls Online": 7,
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
-      "Mount & Blade II: Bannerlord": 6
+      "Mount & Blade II: Bannerlord": 6,
+      "Bellwright": 1
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3357,9 +3358,17 @@
       "The Elder Scrolls Online": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/6fab2d1598b64e2b39ce9b5693e2fb96182af88f/capsule_231x87.jpg?t=1792607369",
       "RuneScape: Dragonwilds": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1374490/f58347a40fdb989309b2b738c1176f67447aec11/capsule_231x87.jpg?t=1794565381",
       "Kenshi": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333",
-      "Mount & Blade II: Bannerlord": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300"
+      "Mount & Blade II: Bannerlord": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1764252300",
+      "Bellwright": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
     },
     "activity_log": [
+      {
+        "game": "Bellwright",
+        "timestamp": "2026-12-07T22:46:47.708869+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
+      },
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-05T01:41:50.431281+00:00",
@@ -3387,13 +3396,6 @@
         "time": "1 tyg. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/6fab2d1598b64e2b39ce9b5693e2fb96182af88f/capsule_231x87.jpg?t=1792607369"
-      },
-      {
-        "game": "Tom Clancy's Ghost Recon: Wildlands",
-        "timestamp": "2026-11-26T20:48:56.789357+00:00",
-        "time": "1 tyg. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185"
       }
     ],
     "custom_status": "",
@@ -3645,7 +3647,7 @@
       {
         "game": "Walk of Life",
         "timestamp": "2026-12-07T16:07:53.729152+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1910150/18adece21a966af8989d0a7fee7eaea0d80640e9/capsule_231x87.jpg?t=1795195478"
       },
