@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=3.0.0" />
+  <link rel="stylesheet" href="style.css?v=3.0.1" />
   <style>
     .yt-live-stage {
       display: grid;
@@ -71,6 +71,27 @@
       .yt-live-chat-frame {
         min-height: 380px;
       }
+    }
+
+    /* PŁYNNY PEŁNY EKRAN DLA SEKCJI #LIVE */
+    #live .yt-live-frame-wrap,
+    #live .yt-live-frame-wrap iframe {
+      filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transform: translateZ(0);
+      will-change: transform;
+      contain: layout style paint;
+    }
+
+    #live .yt-live-frame-wrap:fullscreen,
+    #live .yt-live-frame-wrap:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      background: #000 !important;
     }
 
     /* NOWY STYL DLA SEKCJI WSPARCIA / BANERU DISCORD (img/footer.jpg) */
@@ -874,9 +895,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
-
-
-
     /* Ciemne, stonowane przyciski jak "Wejdź do Valheim" z obramowaniem pod kolor karty */
     .cp-forge-card.card-valheim .cp-forge-cta {
       color: #e2e8f0;
@@ -1282,10 +1300,8 @@
       border-color: rgba(96, 165, 250, 0.72);
     }
 
-
-
     /* ==========================================================
-       NAPISY GIER I KOLORYSTYKA JAK NA SCREENIE (image_5e396f.jpg)
+       NAPISY GIER I KOLORYSTYKA JAK NA SCREENIE
        ========================================================== */
     .cp-forge-title-block h3.cp-game-wordmark--valheim {
       font-family: 'Cinzel', serif;
@@ -1345,7 +1361,6 @@
       font-size: 0.88rem;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
-
 
     /* ==========================================================
        EPICKIE DETALE KART SERWERÓW — GŁĘBIA, MEDALIONY, HOVER I STAN ONLINE
@@ -2320,10 +2335,9 @@
                 src="${expectedSrc}"
                 title="YouTube Live"
                 frameborder="0"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                 allowfullscreen
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
               </iframe>
             `;
           }
