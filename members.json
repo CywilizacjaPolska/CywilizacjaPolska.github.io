@@ -51,7 +51,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-06T21:19:17.370533+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       }
@@ -183,7 +183,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -230,7 +230,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Cyberpunk 2077",
     "game_counts": {
       "Cyberpunk 2077": 6
@@ -242,7 +242,7 @@
       {
         "game": "Cyberpunk 2077",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878"
       }
@@ -303,7 +303,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       }
@@ -457,7 +457,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 13
+      "World of Warcraft: Forever": 14
     },
     "game_icons": {
       "World of Warcraft: Forever": null
@@ -465,7 +465,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-07T20:13:06.797451+00:00",
+        "timestamp": "2026-12-07T20:44:52.621893+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -488,7 +488,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -519,7 +519,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -628,7 +628,7 @@
     "main_game": "Hell Let Loose",
     "faction": "Hell Let Loose",
     "game_counts": {
-      "Hell Let Loose": 1
+      "Hell Let Loose": 2
     },
     "game_icons": {
       "Hell Let Loose": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
@@ -636,7 +636,7 @@
     "activity_log": [
       {
         "game": "Hell Let Loose",
-        "timestamp": "2026-12-07T20:13:06.797451+00:00",
+        "timestamp": "2026-12-07T20:44:52.621893+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
@@ -885,7 +885,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-06T21:19:17.370533+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       }
@@ -1189,7 +1189,7 @@
     "main_game": "Warhammer 40,000: Darktide",
     "faction": "Warhammer 40,000: Darktide",
     "game_counts": {
-      "Warhammer 40,000: Darktide": 3
+      "Warhammer 40,000: Darktide": 4
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
@@ -1197,7 +1197,7 @@
     "activity_log": [
       {
         "game": "Warhammer 40,000: Darktide",
-        "timestamp": "2026-12-07T20:13:06.797451+00:00",
+        "timestamp": "2026-12-07T20:44:52.621893+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
@@ -1402,7 +1402,7 @@
     "id": "327014602812555284",
     "name": "𝕊𝕒𝕝𝕚 𓃦",
     "handle": "@sali_white_wolf",
-    "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/a_ce2b2238f13eb7758efac1457ff1e3a7.gif?size=1024",
+    "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/a_a72f15fbb0d1b2d9d0cac5e0b49b6676.gif?size=1024",
     "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
@@ -1438,7 +1438,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: Give In To Me - Michael Jackson",
     "faction": "NARAKA: BLADEPOINT",
     "game_counts": {
       "NARAKA: BLADEPOINT": 5
@@ -1921,7 +1921,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -1948,7 +1948,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2431,14 +2431,14 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Diablo II: Resurrected – Infernal Edition",
         "timestamp": "2026-12-06T20:19:53.721674+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": null
       }
@@ -2612,7 +2612,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "09.09.2025",
-    "joined_days": 453,
+    "joined_days": 454,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3085,7 +3085,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "22.05.2026",
-    "joined_days": 198,
+    "joined_days": 199,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -3165,14 +3165,14 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-07T18:24:31.547469+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Xenstride Launcher",
         "timestamp": "2026-12-07T17:15:56.688875+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1577013767995400365/1577014493026848872.png"
       },
@@ -3186,7 +3186,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-06T22:40:50.550031+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
