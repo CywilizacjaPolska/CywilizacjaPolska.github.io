@@ -254,6 +254,7 @@ sync_lock = asyncio.Lock()
 
 
 IMAGE_EXT_RE = re.compile(r"\.(?:png|jpe?g|webp|gif)(?:\?.*)?$", re.IGNORECASE)
+CDN_IMG_URL_RE = re.compile(r"https?://(?:cdn\.discordapp\.com|media\.discordapp\.net)/[^\s<>)']+", re.IGNORECASE)
 
 
 def clean_screenshot_title(raw_content: str, fallback_name: str = "") -> str:
@@ -287,12 +288,20 @@ def extract_message_images(msg: discord.Message) -> list[tuple[str, str]]:
                 found.append((clean_u, att.filename or "screen.png"))
 
     for emb in getattr(msg, "embeds", []) or []:
-        emb_url = getattr(getattr(emb, "image", None), "url", None)
-        if emb_url and str(emb_url).strip():
-            clean_u = str(emb_url).strip()
-            if clean_u not in seen_local:
-                seen_local.add(clean_u)
-                found.append((clean_u, "screen.png"))
+        for sub in (getattr(emb, "image", None), getattr(emb, "thumbnail", None)):
+            sub_url = getattr(sub, "url", None)
+            if sub_url and str(sub_url).strip():
+                clean_u = str(sub_url).strip()
+                if clean_u not in seen_local:
+                    seen_local.add(clean_u)
+                    found.append((clean_u, "screen.png"))
+
+    for raw_u in CDN_IMG_URL_RE.findall(msg.content or ""):
+        clean_u = raw_u.rstrip(".,!?;:)>]").strip()
+        if clean_u and clean_u not in seen_local:
+            seen_local.add(clean_u)
+            fname = urlparse(clean_u).path.split("/")[-1] or "screen.png"
+            found.append((clean_u, fname))
 
     return found
 
@@ -423,10 +432,8 @@ async def sync_all_media() -> int:
 
         screeny_channel = await _get_channel_safe(SCREENY_CHANNEL_ID)
         if screeny_channel is not None:
+            print(f"[INFO] Skanuję kanał screenów {SCREENY_CHANNEL_ID} (limit: {HISTORY_LIMIT})")
             async for msg in screeny_channel.history(limit=HISTORY_LIMIT):
-                if msg.author.bot:
-                    continue
-
                 images = extract_message_images(msg)
                 if not images:
                     continue
@@ -434,7 +441,8 @@ async def sync_all_media() -> int:
                 author_name = (
                     getattr(msg.author, "display_name", None)
                     or getattr(msg.author, "global_name", None)
-                    or msg.author.name
+                    or getattr(msg.author, "name", None)
+                    or "Gracz"
                 )
                 date_str = format_polish_date(msg.created_at)
                 lowered = (msg.content or "").lower()
@@ -490,6 +498,8 @@ async def sync_all_media() -> int:
 
             save_clips(OUTPUT_JSON_PATH, deduped_merged)
             print(f"[OK] Zapisano zmiany w {OUTPUT_JSON_PATH} (nowych: {added_count}, zaktualizowano istniejące: {updated_existing})")
+        else:
+            print(f"[INFO] Brak nowych wpisów do zapisania (kanał screenów: {SCREENY_CHANNEL_ID})")
 
         return added_count
 
