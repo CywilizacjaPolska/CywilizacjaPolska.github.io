@@ -257,16 +257,29 @@ IMAGE_EXT_RE = re.compile(r"\.(?:png|jpe?g|webp|gif)(?:\?.*)?$", re.IGNORECASE)
 CDN_IMG_URL_RE = re.compile(r"https?://(?:cdn\.discordapp\.com|media\.discordapp\.net)/[^\s<>)']+", re.IGNORECASE)
 
 
-def clean_screenshot_title(raw_content: str, fallback_name: str = "") -> str:
-    cleaned = re.sub(r"https?://\S+", "", raw_content or "")
-    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -|")
-    if cleaned:
-        return cleaned[:110]
+def parse_screenshot_caption(raw_content: str, fallback_name: str = "") -> tuple[str, str]:
+    text = re.sub(r"https?://\S+", "", raw_content or "")
+    text = re.sub(r"\s+", " ", text).strip(" -|")
+
+    if text:
+        parts = re.split(r"\s*(?:\|\|?|\s+-\s+|\s+—\s+|\s+–\s+|\s*/\s*|\n)\s*", text, maxsplit=1)
+        if len(parts) == 2 and parts[0].strip() and parts[1].strip():
+            return parts[0].strip()[:110], parts[1].strip()[:220]
+        if len(text) > 55 and " " in text:
+            cut = text[:55].rsplit(" ", 1)[0].strip()
+            rest = text[len(cut):].strip(" -|:,")
+            if cut and rest:
+                return cut[:110], rest[:220]
+        return text[:110], f"Screen wrzucony przez społeczność na Discordzie: {text[:160]}"
+
     if fallback_name:
-        stem = Path(fallback_name).stem.replace("_", " ").replace("-", " ").strip()
-        if stem:
-            return stem[:110]
-    return "Screen ze społeczności"
+        stem = Path(fallback_name).stem
+        if not re.fullmatch(r"[0-9a-fA-F]{8}[-_ ]?[0-9a-fA-F]{4}[-_ ]?[0-9a-fA-F]{4}[-_ ]?[0-9a-fA-F]{4}[-_ ]?[0-9a-fA-F]{12}", stem):
+            readable = stem.replace("_", " ").replace("-", " ").strip()
+            if readable:
+                return readable[:110], "Screen wrzucony przez społeczność na Discordzie."
+
+    return "Screen ze społeczności", "Screen wrzucony przez społeczność na Discordzie."
 
 
 def is_image_attachment(att: discord.Attachment) -> bool:
@@ -420,6 +433,7 @@ async def sync_all_media() -> int:
                             "id": f"discord-{msg.id}-{len(new_items) + 1}",
                             "type": "medal",
                             "title": title,
+                            "description": "Klip z kanału #medal na Discordzie.",
                             "game": game_key,
                             "gameLabel": game_label,
                             "author": author_name,
@@ -441,7 +455,7 @@ async def sync_all_media() -> int:
                 author_name = (
                     getattr(msg.author, "display_name", None)
                     or getattr(msg.author, "global_name", None)
-                    or getattr(msg.author, "name", None)
+                    or msg.author.name
                     or "Gracz"
                 )
                 date_str = format_polish_date(msg.created_at)
@@ -454,19 +468,30 @@ async def sync_all_media() -> int:
                         break
 
                 for idx, (img_url, filename) in enumerate(images, start=1):
+                    title, desc = parse_screenshot_caption(msg.content or "", filename)
                     img_key = _entry_dedup_key("image", img_url)
                     if img_url in seen_urls or (img_key and img_key in seen_keys):
+                        for item in existing:
+                            if _entry_type(item) != "image":
+                                continue
+                            item_url = str(item.get("url", "")).strip()
+                            if item_url == img_url or (img_key and _entry_dedup_key("image", item_url) == img_key):
+                                if msg.content and msg.content.strip():
+                                    if item.get("title") != title or item.get("description") != desc:
+                                        item["title"] = title
+                                        item["description"] = desc
+                                        updated_existing = True
                         continue
 
                     seen_urls.add(img_url)
                     if img_key:
                         seen_keys.add(img_key)
 
-                    title = clean_screenshot_title(msg.content or "", filename)
                     new_items.append({
                         "id": f"screen-{msg.id}-{idx}",
                         "type": "image",
                         "title": title,
+                        "description": desc,
                         "game": game_key,
                         "gameLabel": game_label,
                         "author": author_name,

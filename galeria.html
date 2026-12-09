@@ -1096,6 +1096,13 @@ const siteHeader = document.getElementById('site-header');
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
           const safeTitle = escapeHtml(clip.title || (clip._itemType === 'image' ? 'Screen ze społeczności' : 'Klip społeczności'));
+          const safeDesc = escapeHtml(
+            clip.description ||
+            clip.desc ||
+            (clip._itemType === 'image'
+              ? 'Screen wrzucony przez społeczność na Discordzie.'
+              : 'Klip z kanału #medal na Discordzie.')
+          );
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || (clip._itemType === 'image' ? 'Discord' : 'Medal.tv'));
           const thumbSrc = escapeHtml(clip._workingThumb);
@@ -1119,7 +1126,7 @@ const siteHeader = document.getElementById('site-header');
               </div>
               <div class="photo-body">
                 <h3>${safeTitle}</h3>
-                <p>Screen wrzucony przez społeczność na Discordzie.</p>
+                <p>${safeDesc}</p>
                 <div class="photo-author">
                   <span>📸 ${safeAuthor}</span>
                   <span style="color: #e5b94e;">${safeDate}</span>
@@ -1128,7 +1135,7 @@ const siteHeader = document.getElementById('site-header');
             `;
 
             card.querySelector('.photo-thumb')?.addEventListener('click', () => {
-              openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `Autor: ${clip.author || 'Gracz'} · ${clip.date || 'Discord'}`);
+              openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `${clip.description || 'Screen ze społeczności'} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
             });
           } else {
             card.dataset.type = 'medal';
@@ -1143,7 +1150,7 @@ const siteHeader = document.getElementById('site-header');
               </div>
               <div class="photo-body">
                 <h3>${safeTitle}</h3>
-                <p>Klip z kanału #medal na Discordzie.</p>
+                <p>${safeDesc}</p>
                 <div class="photo-author">
                   <span>🎬 ${safeAuthor}</span>
                   <span style="color: #e5b94e;">${safeDate}</span>
