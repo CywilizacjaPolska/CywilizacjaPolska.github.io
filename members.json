@@ -164,7 +164,7 @@
     "main_game": "HELLDIVERS 2",
     "faction": "HELLDIVERS 2",
     "game_counts": {
-      "HELLDIVERS 2": 2
+      "HELLDIVERS 2": 3
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
@@ -172,7 +172,7 @@
     "activity_log": [
       {
         "game": "HELLDIVERS 2",
-        "timestamp": "2026-12-09T21:34:01.782217+00:00",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
@@ -245,7 +245,7 @@
     "main_game": "Cyberpunk 2077",
     "faction": "Cyberpunk 2077",
     "game_counts": {
-      "Cyberpunk 2077": 13
+      "Cyberpunk 2077": 14
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878"
@@ -253,7 +253,7 @@
     "activity_log": [
       {
         "game": "Cyberpunk 2077",
-        "timestamp": "2026-12-09T21:34:01.782217+00:00",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878"
@@ -306,7 +306,7 @@
     "main_game": "Project Zomboid",
     "faction": "Project Zomboid",
     "game_counts": {
-      "Project Zomboid": 18
+      "Project Zomboid": 19
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
@@ -314,7 +314,7 @@
     "activity_log": [
       {
         "game": "Project Zomboid",
-        "timestamp": "2026-12-09T21:34:01.782217+00:00",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
@@ -469,7 +469,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 33
+      "World of Warcraft: Forever": 34
     },
     "game_icons": {
       "World of Warcraft: Forever": null
@@ -477,7 +477,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-09T21:34:01.782217+00:00",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -500,7 +500,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -531,7 +531,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -888,7 +888,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Grand Theft Auto VI",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 3,
+      "Call of Duty®: Modern Warfare 4": 4,
       "Grand Theft Auto VI": 5,
       "Call of Duty": 1
     },
@@ -900,7 +900,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-09T21:34:01.782217+00:00",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1482,10 +1482,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Kir - Daj Ognia",
+    "main_game": "NARAKA: BLADEPOINT",
     "faction": "Enshrouded",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 6,
+      "NARAKA: BLADEPOINT": 7,
       "Enshrouded": 17,
       "Warframe": 1
     },
@@ -1496,23 +1496,30 @@
     },
     "activity_log": [
       {
+        "game": "NARAKA: BLADEPOINT",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
+      },
+      {
         "game": "Warframe",
         "timestamp": "2026-12-09T20:43:02.846294+00:00",
-        "time": "50 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Enshrouded",
         "timestamp": "2026-12-09T16:37:53.106113+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-09T14:49:47.656639+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -1522,13 +1529,6 @@
         "time": "17 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
-      },
-      {
-        "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2026-12-07T13:53:28.229231+00:00",
-        "time": "2 d. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
     ],
     "custom_status": "",
@@ -1741,7 +1741,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1133,
+    "joined_days": 1134,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1790,7 +1790,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1133,
+    "joined_days": 1134,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1997,7 +1997,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2024,7 +2024,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3266,7 +3266,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-09T14:49:47.656639+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3438,7 +3438,7 @@
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
-      "Borderlands 3": 1
+      "Borderlands 3": 2
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3459,7 +3459,7 @@
     "activity_log": [
       {
         "game": "Borderlands 3",
-        "timestamp": "2026-12-09T21:34:01.782217+00:00",
+        "timestamp": "2026-12-09T21:50:32.383302+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/514228311661084682/621793907222642709.png"
@@ -3467,7 +3467,7 @@
       {
         "game": "HumanitZ  ",
         "timestamp": "2026-12-09T20:43:02.846294+00:00",
-        "time": "50 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1766060/0d5e3fcaf999e6ba77e02b1058b91095e13a23b9/capsule_231x87.jpg?t=1794448485"
       },
@@ -3742,7 +3742,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-09T16:37:53.106113+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
