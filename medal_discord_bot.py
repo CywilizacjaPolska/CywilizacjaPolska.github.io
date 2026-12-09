@@ -18,11 +18,13 @@ raw_discord_token = (
 DISCORD_TOKEN = raw_discord_token.strip().strip('"').strip("'")
 GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
+SCREENY_CHANNEL_ID = int(os.getenv("SCREENY_CHANNEL_ID", "1579255713631305900"))
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
 POLL_INTERVAL_SECONDS = int(os.getenv("MEDAL_POLL_INTERVAL", "300"))
 HISTORY_LIMIT = int(os.getenv("MEDAL_HISTORY_LIMIT", "50"))
 
-MEDAL_URL_RE = re.compile(r"https?://(?:www\.)?medal\.tv/[^\s<>)\']+", re.IGNORECASE)
+MEDAL_URL_RE = re.compile(r"https?://(?:www\.)?medal\.tv/[^\s<>)']+", re.IGNORECASE)
+IMAGE_EXT_RE = re.compile(r"\.(?:png|jpe?g|webp|gif)(?:\?.*)?$", re.IGNORECASE)
 
 GAME_KEYWORDS = {
     "valheim": ("Valheim", ["valheim", "drakkar", "berserk", "ashlands", "mistlands", "odin", "odyn"]),
@@ -31,12 +33,12 @@ GAME_KEYWORDS = {
 }
 
 
-def detect_game(text: str) -> tuple[str, str]:
+def detect_game(text: str, default_key: str = "medal", default_label: str = "Medal.tv") -> tuple[str, str]:
     lowered = (text or "").lower()
     for game_key, (label, keywords) in GAME_KEYWORDS.items():
         if any(kw in lowered for kw in keywords):
             return game_key, label
-    return "medal", "Medal.tv"
+    return default_key, default_label
 
 
 MEDAL_CLIP_ID_RE = re.compile(r"/(?:clips?|v)/([A-Za-z0-9_-]+)", re.IGNORECASE)
@@ -57,7 +59,6 @@ def extract_medal_clip_id(url: str) -> str:
 
 
 async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) -> str:
-    # 1. Sprawdź obraz/miniaturę w embedzie wiadomości Discorda (dokładnie to, co pokazuje Discord)
     if msg is not None:
         for emb in msg.embeds:
             if getattr(emb, "image", None) and getattr(emb.image, "url", None):
@@ -66,7 +67,6 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
                 return str(emb.thumbnail.url)
 
     clip_id = extract_medal_clip_id(url)
-    # 2. Pobierz miniaturę przez oEmbed Medal.tv lub tagi og:image / twitter:image ze strony klipu
     try:
         import urllib.request
         import urllib.parse
@@ -78,7 +78,6 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
             headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
             }
-            # 2a. oEmbed
             try:
                 req = urllib.request.Request(oembed_url, headers=headers)
                 with urllib.request.urlopen(req, timeout=6) as resp:
@@ -90,7 +89,6 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
             except Exception:
                 pass
 
-            # 2b. Meta tagi og:image / twitter:image ze strony klipu Medal.tv
             for page_url in [url, target_url]:
                 try:
                     req = urllib.request.Request(page_url, headers=headers)
@@ -98,11 +96,11 @@ async def resolve_medal_thumbnail(url: str, msg: discord.Message | None = None) 
                         if resp.status == 200:
                             html_page = resp.read().decode("utf-8", errors="ignore")
                             og_match = re.search(
-                                r"""<meta[^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])[^>]+content=["'](https?://[^"']+)["']""",
+                                r'<meta[^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])[^>]+content=["'](https?://[^"']+)["']',
                                 html_page,
                                 re.IGNORECASE
                             ) or re.search(
-                                r"""<meta[^>]+content=["'](https?://[^"']+)["'][^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])""",
+                                r'<meta[^>]+content=["'](https?://[^"']+)["'][^>]+(?:property=["']og:image(?::secure_url)?["']|name=["']twitter:image(?::src)?["'])',
                                 html_page,
                                 re.IGNORECASE
                             )
@@ -164,11 +162,11 @@ def fetch_remote_medal_title(url: str) -> str:
                     if resp.status == 200:
                         html_page = resp.read().decode("utf-8", errors="ignore")
                         og_match = re.search(
-                            r"""<meta[^>]+(?:property=["']og:title["']|name=["']twitter:title["'])[^>]+content=["']([^"']+)["']""",
+                            r'<meta[^>]+(?:property=["']og:title["']|name=["']twitter:title["'])[^>]+content=["']([^"']+)["']',
                             html_page,
                             re.IGNORECASE
                         ) or re.search(
-                            r"""<meta[^>]+content=["']([^"']+)["'][^>]+(?:property=["']og:title["']|name=["']twitter:title["'])""",
+                            r'<meta[^>]+content=["']([^"']+)["'][^>]+(?:property=["']og:title["']|name=["']twitter:title["'])',
                             html_page,
                             re.IGNORECASE
                         )
@@ -201,11 +199,45 @@ async def resolve_medal_title(msg: discord.Message | None, content: str, url: st
     return "Klip społeczności Medal"
 
 
-def extract_title_from_message(content: str, url: str) -> str:
-    cleaned = clean_medal_title(MEDAL_URL_RE.sub("", content or ""))
+def clean_screenshot_title(raw_content: str, fallback_name: str = "") -> str:
+    cleaned = re.sub(r"https?://\S+", "", raw_content or "")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -|")
     if cleaned:
-        return cleaned
-    return "Klip społeczności Medal"
+        return cleaned[:110]
+    if fallback_name:
+        stem = Path(fallback_name).stem.replace("_", " ").replace("-", " ").strip()
+        if stem:
+            return stem[:110]
+    return "Screen ze społeczności"
+
+
+def is_image_attachment(att: discord.Attachment) -> bool:
+    ctype = (att.content_type or "").lower()
+    if ctype.startswith("image/"):
+        return True
+    return bool(IMAGE_EXT_RE.search(att.filename or "") or IMAGE_EXT_RE.search(att.url or ""))
+
+
+def extract_message_images(msg: discord.Message) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    seen_local: set[str] = set()
+
+    for att in getattr(msg, "attachments", []) or []:
+        if is_image_attachment(att) and att.url:
+            clean_u = str(att.url).strip()
+            if clean_u not in seen_local:
+                seen_local.add(clean_u)
+                found.append((clean_u, att.filename or "screen.png"))
+
+    for emb in getattr(msg, "embeds", []) or []:
+        emb_url = getattr(getattr(emb, "image", None), "url", None)
+        if emb_url and str(emb_url).strip():
+            clean_u = str(emb_url).strip()
+            if clean_u not in seen_local:
+                seen_local.add(clean_u)
+                found.append((clean_u, "screen.png"))
+
+    return found
 
 
 def load_existing_clips(path: Path) -> list[dict]:
@@ -237,13 +269,12 @@ def format_polish_date(dt: datetime) -> str:
     return f"{dt.day} {months.get(dt.month, '')} {dt.year}"
 
 
-
-
 def describe_token_status() -> str:
     if not DISCORD_TOKEN or DISCORD_TOKEN == "TWÓJ_TOKEN_BOTA_DISCORD":
         return "brak tokena (zmienna pusta lub domyślna)"
     parts = DISCORD_TOKEN.split(".")
     return f"token obecny (długość: {len(DISCORD_TOKEN)}, segmenty: {len(parts)})"
+
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -251,100 +282,165 @@ client = discord.Client(intents=intents)
 sync_lock = asyncio.Lock()
 
 
-async def sync_medal_channel() -> int:
-    if MEDAL_CHANNEL_ID <= 0:
-        print("[WARN] Nie ustawiono MEDAL_CHANNEL_ID.")
-        return 0
+def _entry_type(entry: dict) -> str:
+    t = str(entry.get("type") or entry.get("kind") or "").strip().lower()
+    if t in ("image", "photo", "screenshot", "screen"):
+        return "image"
+    return "medal"
 
-    channel = client.get_channel(MEDAL_CHANNEL_ID)
-    if channel is None:
-        try:
-            channel = await client.fetch_channel(MEDAL_CHANNEL_ID)
-        except Exception as exc:
-            print(f"[ERR] Nie udało się pobrać kanału {MEDAL_CHANNEL_ID}: {exc}")
-            return 0
 
+def _entry_dedup_key(entry_type: str, u: str) -> str:
+    u_clean = (u or "").strip()
+    if not u_clean:
+        return ""
+    if entry_type == "medal":
+        cid = extract_medal_clip_id(u_clean).lower()
+        if cid:
+            return f"medal:id:{cid}"
+    return f"{entry_type}:{u_clean.split('?', 1)[0].rstrip('/').lower()}"
+
+
+async def _get_channel_safe(channel_id: int):
+    if channel_id <= 0:
+        return None
+    ch = client.get_channel(channel_id)
+    if ch is not None:
+        return ch
+    try:
+        return await client.fetch_channel(channel_id)
+    except Exception as exc:
+        print(f"[ERR] Nie udało się pobrać kanału {channel_id}: {exc}")
+        return None
+
+
+async def sync_all_media() -> int:
     async with sync_lock:
         existing = load_existing_clips(OUTPUT_JSON_PATH)
-        def _clip_dedup_key(u: str) -> str:
-            u_clean = (u or "").strip()
-            cid = extract_medal_clip_id(u_clean).lower()
-            if cid:
-                return f"id:{cid}"
-            return u_clean.split("?", 1)[0].rstrip("/").lower()
-
         seen_urls = {str(item.get("url", "")).strip() for item in existing}
-        seen_keys = {_clip_dedup_key(str(item.get("url", ""))) for item in existing if str(item.get("url", "")).strip()}
+        seen_keys = {
+            _entry_dedup_key(_entry_type(item), str(item.get("url", "")))
+            for item in existing
+            if str(item.get("url", "")).strip()
+        }
         added_count = 0
         updated_existing = False
         new_items: list[dict] = []
 
-        async for msg in channel.history(limit=HISTORY_LIMIT):
-            if msg.author.bot:
-                continue
-
-            combined_text = msg.content or ""
-            for emb in msg.embeds:
-                if emb.url:
-                    combined_text += f" {emb.url}"
-                if emb.title:
-                    combined_text += f" {emb.title}"
-                if emb.description:
-                    combined_text += f" {emb.description}"
-
-            urls = MEDAL_URL_RE.findall(combined_text)
-            if not urls:
-                continue
-
-            author_name = (
-                getattr(msg.author, "display_name", None)
-                or getattr(msg.author, "global_name", None)
-                or msg.author.name
-            )
-            date_str = format_polish_date(msg.created_at)
-
-            for raw_url in urls:
-                clean_url = raw_url.rstrip(".,!?;:")
-                clip_key = _clip_dedup_key(clean_url)
-                if clean_url in seen_urls or (clip_key and clip_key in seen_keys):
-                    for item in existing:
-                        item_url = str(item.get("url", "")).strip()
-                        if item_url == clean_url or (clip_key and _clip_dedup_key(item_url) == clip_key):
-                            cur_thumb = str(item.get("thumb") or "").strip()
-                            refreshed = await resolve_medal_thumbnail(clean_url, msg)
-                            if refreshed and refreshed != cur_thumb:
-                                item["thumb"] = refreshed
-                                item["posterUrl"] = refreshed
-                                updated_existing = True
-
-                            cur_title = str(item.get("title") or "").strip()
-                            clip_id = extract_medal_clip_id(clean_url)
-                            looks_like_id = bool(clip_id and cur_title.replace(" ", "").lower() == clip_id.replace("_", "").lower())
-                            if not cur_title or looks_like_id or cur_title == "Klip społeczności Medal":
-                                resolved_t = await resolve_medal_title(msg, msg.content or "", clean_url)
-                                if resolved_t and resolved_t != cur_title and resolved_t.replace(" ", "").lower() != (clip_id or "").replace("_", "").lower():
-                                    item["title"] = resolved_t
-                                    updated_existing = True
+        # 1. Kanał klipów Medal
+        medal_channel = await _get_channel_safe(MEDAL_CHANNEL_ID)
+        if medal_channel is not None:
+            async for msg in medal_channel.history(limit=HISTORY_LIMIT):
+                if msg.author.bot:
                     continue
 
-                seen_urls.add(clean_url)
-                if clip_key:
-                    seen_keys.add(clip_key)
-                game_key, game_label = detect_game(combined_text)
-                title = await resolve_medal_title(msg, msg.content or "", clean_url)
-                real_thumb = await resolve_medal_thumbnail(clean_url, msg)
+                combined_text = msg.content or ""
+                for emb in msg.embeds:
+                    if emb.url:
+                        combined_text += f" {emb.url}"
+                    if emb.title:
+                        combined_text += f" {emb.title}"
+                    if emb.description:
+                        combined_text += f" {emb.description}"
 
-                if real_thumb:
+                urls = MEDAL_URL_RE.findall(combined_text)
+                if not urls:
+                    continue
+
+                author_name = (
+                    getattr(msg.author, "display_name", None)
+                    or getattr(msg.author, "global_name", None)
+                    or msg.author.name
+                )
+                date_str = format_polish_date(msg.created_at)
+
+                for raw_url in urls:
+                    clean_url = raw_url.rstrip(".,!?;:")
+                    clip_key = _entry_dedup_key("medal", clean_url)
+                    if clean_url in seen_urls or (clip_key and clip_key in seen_keys):
+                        for item in existing:
+                            if _entry_type(item) != "medal":
+                                continue
+                            item_url = str(item.get("url", "")).strip()
+                            if item_url == clean_url or (clip_key and _entry_dedup_key("medal", item_url) == clip_key):
+                                cur_thumb = str(item.get("thumb") or "").strip()
+                                refreshed = await resolve_medal_thumbnail(clean_url, msg)
+                                if refreshed and refreshed != cur_thumb:
+                                    item["thumb"] = refreshed
+                                    item["posterUrl"] = refreshed
+                                    updated_existing = True
+
+                                cur_title = str(item.get("title") or "").strip()
+                                clip_id = extract_medal_clip_id(clean_url)
+                                looks_like_id = bool(clip_id and cur_title.replace(" ", "").lower() == clip_id.replace("_", "").lower())
+                                if not cur_title or looks_like_id or cur_title == "Klip społeczności Medal":
+                                    resolved_t = await resolve_medal_title(msg, msg.content or "", clean_url)
+                                    if resolved_t and resolved_t != cur_title and resolved_t.replace(" ", "").lower() != (clip_id or "").replace("_", "").lower():
+                                        item["title"] = resolved_t
+                                        updated_existing = True
+                        continue
+
+                    seen_urls.add(clean_url)
+                    if clip_key:
+                        seen_keys.add(clip_key)
+                    game_key, game_label = detect_game(combined_text)
+                    title = await resolve_medal_title(msg, msg.content or "", clean_url)
+                    real_thumb = await resolve_medal_thumbnail(clean_url, msg)
+
+                    if real_thumb:
+                        new_items.append({
+                            "id": f"discord-{msg.id}-{len(new_items) + 1}",
+                            "type": "medal",
+                            "title": title,
+                            "game": game_key,
+                            "gameLabel": game_label,
+                            "author": author_name,
+                            "date": date_str,
+                            "url": clean_url,
+                            "thumb": real_thumb,
+                            "posterUrl": real_thumb
+                        })
+                        added_count += 1
+
+        # 2. Kanał screenów
+        screeny_channel = await _get_channel_safe(SCREENY_CHANNEL_ID)
+        if screeny_channel is not None:
+            async for msg in screeny_channel.history(limit=HISTORY_LIMIT):
+                if msg.author.bot:
+                    continue
+
+                images = extract_message_images(msg)
+                if not images:
+                    continue
+
+                author_name = (
+                    getattr(msg.author, "display_name", None)
+                    or getattr(msg.author, "global_name", None)
+                    or msg.author.name
+                )
+                date_str = format_polish_date(msg.created_at)
+                game_key, game_label = detect_game(msg.content or "", default_key="screen", default_label="Screen")
+
+                for idx, (img_url, filename) in enumerate(images, start=1):
+                    img_key = _entry_dedup_key("image", img_url)
+                    if img_url in seen_urls or (img_key and img_key in seen_keys):
+                        continue
+
+                    seen_urls.add(img_url)
+                    if img_key:
+                        seen_keys.add(img_key)
+
+                    title = clean_screenshot_title(msg.content or "", filename)
                     new_items.append({
-                        "id": f"discord-{msg.id}-{len(new_items) + 1}",
+                        "id": f"screen-{msg.id}-{idx}",
+                        "type": "image",
                         "title": title,
                         "game": game_key,
                         "gameLabel": game_label,
                         "author": author_name,
                         "date": date_str,
-                        "url": clean_url,
-                        "thumb": real_thumb,
-                        "posterUrl": real_thumb
+                        "url": img_url,
+                        "thumb": img_url,
+                        "posterUrl": img_url
                     })
                     added_count += 1
 
@@ -352,26 +448,34 @@ async def sync_medal_channel() -> int:
             deduped_merged: list[dict] = []
             merged_keys: set[str] = set()
             for entry in (new_items + existing):
+                e_type = _entry_type(entry)
                 e_url = str(entry.get("url") or "").strip()
-                e_thumb = str(entry.get("thumb") or entry.get("posterUrl") or "").strip()
+                e_thumb = str(entry.get("thumb") or entry.get("posterUrl") or e_url).strip()
                 if not e_thumb:
                     updated_existing = True
                     continue
-                e_key = _clip_dedup_key(e_url)
+                if "type" not in entry:
+                    entry["type"] = e_type
+                e_key = _entry_dedup_key(e_type, e_url)
                 if e_key and e_key in merged_keys:
                     continue
                 if e_key:
                     merged_keys.add(e_key)
                 deduped_merged.append(entry)
+
             save_clips(OUTPUT_JSON_PATH, deduped_merged)
             print(f"[OK] Zapisano zmiany w {OUTPUT_JSON_PATH} (nowych: {added_count}, zaktualizowano istniejące: {updated_existing})")
 
         return added_count
 
 
+async def sync_medal_channel() -> int:
+    return await sync_all_media()
+
+
 @tasks.loop(seconds=POLL_INTERVAL_SECONDS)
 async def periodic_sync():
-    await sync_medal_channel()
+    await sync_all_media()
 
 
 @periodic_sync.before_loop
@@ -381,8 +485,11 @@ async def before_periodic_sync():
 
 @client.event
 async def on_ready():
-    print(f"[BOT] Zalogowano jako {client.user} (ID: {client.user.id}) | Serwer: {GUILD_ID} | Kanał Medal: {MEDAL_CHANNEL_ID}")
-    await sync_medal_channel()
+    print(
+        f"[BOT] Zalogowano jako {client.user} (ID: {client.user.id}) | "
+        f"Serwer: {GUILD_ID} | Kanał Medal: {MEDAL_CHANNEL_ID} | Kanał Screeny: {SCREENY_CHANNEL_ID}"
+    )
+    await sync_all_media()
     if not periodic_sync.is_running():
         periodic_sync.start()
 
@@ -391,27 +498,32 @@ async def on_ready():
 async def on_message(message: discord.Message):
     if message.author.bot:
         return
-    if message.channel.id != MEDAL_CHANNEL_ID:
-        return
-    if MEDAL_URL_RE.search(message.content or "") or any(
-        MEDAL_URL_RE.search(f"{e.url or ''} {e.title or ''} {e.description or ''}")
-        for e in message.embeds
-    ):
-        await asyncio.sleep(1.5)
-        await sync_medal_channel()
+    if message.channel.id == MEDAL_CHANNEL_ID:
+        if MEDAL_URL_RE.search(message.content or "") or any(
+            MEDAL_URL_RE.search(f"{e.url or ''} {e.title or ''} {e.description or ''}")
+            for e in message.embeds
+        ):
+            await asyncio.sleep(1.5)
+            await sync_all_media()
+    elif message.channel.id == SCREENY_CHANNEL_ID:
+        if extract_message_images(message):
+            await asyncio.sleep(1.0)
+            await sync_all_media()
 
 
 @client.event
 async def on_message_edit(before: discord.Message, after: discord.Message):
     if after.author.bot:
         return
-    if after.channel.id != MEDAL_CHANNEL_ID:
-        return
-    if after.embeds and (MEDAL_URL_RE.search(after.content or "") or any(
-        MEDAL_URL_RE.search(f"{e.url or ''} {e.title or ''} {e.description or ''}")
-        for e in after.embeds
-    )):
-        await sync_medal_channel()
+    if after.channel.id == MEDAL_CHANNEL_ID:
+        if after.embeds and (MEDAL_URL_RE.search(after.content or "") or any(
+            MEDAL_URL_RE.search(f"{e.url or ''} {e.title or ''} {e.description or ''}")
+            for e in after.embeds
+        )):
+            await sync_all_media()
+    elif after.channel.id == SCREENY_CHANNEL_ID:
+        if extract_message_images(after):
+            await sync_all_media()
 
 
 def main():

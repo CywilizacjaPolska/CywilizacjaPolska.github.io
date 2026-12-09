@@ -563,6 +563,7 @@
         <div class="gal-filters">
           <button type="button" class="gal-filter-btn active" data-filter="all" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
           <button type="button" class="gal-filter-btn" data-filter="medal" onclick="filterGallery('medal', event)">🎬 Klipy Medal</button>
+          <button type="button" class="gal-filter-btn" data-filter="image" onclick="filterGallery('image', event)">🖼️ Screeny</button>
           <button type="button" class="gal-filter-btn" data-filter="valheim" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
           <button type="button" class="gal-filter-btn" data-filter="conan" onclick="filterGallery('conan', event)">⚔️ Conan Exiles</button>
           <button type="button" class="gal-filter-btn" data-filter="enshrouded" onclick="filterGallery('enshrouded', event)">🌲 Enshrouded</button>
@@ -845,6 +846,7 @@ const siteHeader = document.getElementById('site-header');
         const matches =
           activeGalleryFilter === 'all' ||
           (activeGalleryFilter === 'medal' && cardType === 'medal') ||
+          (activeGalleryFilter === 'image' && (cardType === 'image' || cardType === 'photo')) ||
           cardGame === activeGalleryFilter;
 
         card.classList.toggle('is-hidden', !matches);
@@ -1044,11 +1046,38 @@ const siteHeader = document.getElementById('site-header');
         const resolvedClips = await Promise.all(
           clips.map(async (clip) => {
             if (!clip || !isSafeHttpUrl(clip.url)) return null;
-            const clipId = extractMedalClipId(clip.url).toLowerCase();
+            const rawType = String(clip.type || clip.kind || '').toLowerCase();
+            const isScreen = rawType === 'image' || rawType === 'photo' || rawType === 'screenshot' || rawType === 'screen';
+            const itemType = isScreen ? 'image' : 'medal';
+
+            const clipId = itemType === 'medal' ? extractMedalClipId(clip.url).toLowerCase() : '';
             const normUrl = String(clip.url).split('?')[0].replace(/\/+$/, '').toLowerCase();
-            const key = clipId ? `id:${clipId}` : `url:${normUrl}`;
+            const key = clipId ? `${itemType}:id:${clipId}` : `${itemType}:url:${normUrl}`;
             if (seenClipKeys.has(key)) return null;
             seenClipKeys.add(key);
+
+            if (itemType === 'image') {
+              const workingImg = await verifyWorkingImage([
+                clip.url,
+                clip.thumb,
+                clip.thumbnail,
+                clip.posterUrl,
+                clip.image
+              ]);
+              if (!workingImg) return null;
+              const inferredGame = String(clip.game || '').trim().toLowerCase() || (
+                /valheim/i.test(String(clip.title || '') + ' ' + String(clip.url || '')) ? 'valheim' :
+                /conan/i.test(String(clip.title || '') + ' ' + String(clip.url || '')) ? 'conan' :
+                /enshrouded/i.test(String(clip.title || '') + ' ' + String(clip.url || '')) ? 'enshrouded' :
+                'image'
+              );
+              return {
+                ...clip,
+                _itemType: 'image',
+                game: inferredGame,
+                _workingThumb: workingImg
+              };
+            }
 
             const normalized = normalizeClipData(clip);
             const resolvedThumb = await resolveClipThumbnail(normalized);
@@ -1058,7 +1087,7 @@ const siteHeader = document.getElementById('site-header');
               normalized.thumb
             ]);
             if (!workingThumb) return null;
-            return { ...normalized, _workingThumb: workingThumb };
+            return { ...normalized, _itemType: 'medal', _workingThumb: workingThumb };
           })
         );
 
@@ -1066,41 +1095,70 @@ const siteHeader = document.getElementById('site-header');
           if (!clip || !clip._workingThumb) return;
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
-          const safeTitle = escapeHtml(clip.title || 'Klip społeczności');
+          const safeTitle = escapeHtml(clip.title || (clip._itemType === 'image' ? 'Screen ze społeczności' : 'Klip społeczności'));
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
-          const safeDate = escapeHtml(clip.date || 'Medal.tv');
+          const safeDate = escapeHtml(clip.date || (clip._itemType === 'image' ? 'Discord' : 'Medal.tv'));
           const thumbSrc = escapeHtml(clip._workingThumb);
 
           const card = document.createElement('article');
           card.className = 'photo-card';
           card.dataset.game = gameKey;
-          card.dataset.type = 'medal';
 
-          card.innerHTML = `
-            <div class="photo-thumb photo-thumb--clip">
-              <span class="photo-badge badge-m">Medal · Clip</span>
-              <div class="medal-discord-frame">
-                <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
+          if (clip._itemType === 'image') {
+            card.dataset.type = 'image';
+            const badgeClass =
+              gameKey === 'valheim' ? 'badge-v' :
+              gameKey === 'conan' ? 'badge-c' :
+              gameKey === 'enshrouded' ? 'badge-e' : 'badge-m';
+            const badgeLabel = escapeHtml(clip.gameLabel || 'Screen');
+
+            card.innerHTML = `
+              <div class="photo-thumb" style="background-image: url('${thumbSrc}');">
+                <span class="photo-badge ${badgeClass}">${badgeLabel}</span>
+                <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
               </div>
-              <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
-              <span class="photo-zoom-hint">▶ Odtwórz</span>
-            </div>
-            <div class="photo-body">
-              <h3>${safeTitle}</h3>
-              <p>Klip z kanału #medal na Discordzie.</p>
-              <div class="photo-author">
-                <span>🎬 ${safeAuthor}</span>
-                <span style="color: #e5b94e;">${safeDate}</span>
+              <div class="photo-body">
+                <h3>${safeTitle}</h3>
+                <p>Screen wrzucony przez społeczność na Discordzie.</p>
+                <div class="photo-author">
+                  <span>📸 ${safeAuthor}</span>
+                  <span style="color: #e5b94e;">${safeDate}</span>
+                </div>
               </div>
-            </div>
-          `;
+            `;
 
-          const imgEl = card.querySelector('.medal-discord-cover');
-          imgEl?.addEventListener('error', () => {
-            card.remove();
-          });
+            card.querySelector('.photo-thumb')?.addEventListener('click', () => {
+              openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `Autor: ${clip.author || 'Gracz'} · ${clip.date || 'Discord'}`);
+            });
+          } else {
+            card.dataset.type = 'medal';
+            card.innerHTML = `
+              <div class="photo-thumb photo-thumb--clip">
+                <span class="photo-badge badge-m">Medal · Clip</span>
+                <div class="medal-discord-frame">
+                  <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
+                </div>
+                <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
+                <span class="photo-zoom-hint">▶ Odtwórz</span>
+              </div>
+              <div class="photo-body">
+                <h3>${safeTitle}</h3>
+                <p>Klip z kanału #medal na Discordzie.</p>
+                <div class="photo-author">
+                  <span>🎬 ${safeAuthor}</span>
+                  <span style="color: #e5b94e;">${safeDate}</span>
+                </div>
+              </div>
+            `;
 
-          card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));
+            const imgEl = card.querySelector('.medal-discord-cover');
+            imgEl?.addEventListener('error', () => {
+              card.remove();
+            });
+
+            card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));
+          }
+
           fragment.appendChild(card);
         });
 
