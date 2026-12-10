@@ -107,7 +107,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "08.03.2025",
-    "joined_days": 641,
+    "joined_days": 642,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -175,14 +175,14 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-10T00:21:52.977051+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-09T21:50:32.383302+00:00",
-        "time": "20 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       }
@@ -265,14 +265,14 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-10T17:03:23.351294+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
       {
         "game": "Cyberpunk 2077",
         "timestamp": "2026-12-09T21:50:32.383302+00:00",
-        "time": "20 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878"
       }
@@ -324,7 +324,7 @@
     "main_game": "Project Zomboid",
     "faction": "Project Zomboid",
     "game_counts": {
-      "Project Zomboid": 21
+      "Project Zomboid": 22
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
@@ -332,7 +332,7 @@
     "activity_log": [
       {
         "game": "Project Zomboid",
-        "timestamp": "2026-12-10T18:37:04.600101+00:00",
+        "timestamp": "2026-12-10T20:11:32.570982+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
@@ -438,7 +438,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "21.11.2023",
-    "joined_days": 1114,
+    "joined_days": 1115,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -484,35 +484,42 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "World of Warcraft: Forever",
+    "main_game": "CurseForge",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
       "World of Warcraft: Forever": 37,
-      "CurseForge": 1
+      "CurseForge": 2
     },
     "game_icons": {
       "World of Warcraft: Forever": null,
-      "CurseForge": "https://media.discordapp.net/external/FljFVLUBxQ3cY2s__BXpP6DVUP-LvQXJytL1AN6e27k/https/media.forgecdn.net/avatars/thumbnails/1807/708/256/256/639143702054586117.png"
+      "CurseForge": "https://media.discordapp.net/external/udQA5YXW7Ecka15TdWc2VvIzSXthsccEnwtutuaex8E/https/curseforge.overwolf.com/app/games/world-of-warcraft/assets/logo.webp"
     },
     "activity_log": [
       {
+        "game": "CurseForge",
+        "timestamp": "2026-12-10T20:11:32.570982+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://media.discordapp.net/external/udQA5YXW7Ecka15TdWc2VvIzSXthsccEnwtutuaex8E/https/curseforge.overwolf.com/app/games/world-of-warcraft/assets/logo.webp"
+      },
+      {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-10T18:37:04.600101+00:00",
-        "time": "Teraz",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "CurseForge",
         "timestamp": "2026-12-09T23:05:13.052446+00:00",
-        "time": "19 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/FljFVLUBxQ3cY2s__BXpP6DVUP-LvQXJytL1AN6e27k/https/media.forgecdn.net/avatars/thumbnails/1807/708/256/256/639143702054586117.png"
       },
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-09T21:50:32.383302+00:00",
-        "time": "20 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       }
@@ -857,7 +864,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.09.2025",
-    "joined_days": 458,
+    "joined_days": 459,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -935,7 +942,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-10T07:50:41.268528+00:00",
-        "time": "10 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1089,14 +1096,14 @@
       {
         "game": "Wand",
         "timestamp": "2026-12-06T19:18:58.652840+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/vbb0bkPipWPrM4urmczjaxMM3-foYSwsa3hSjdUJd5c/https/api-cdn.wemod.com/steam_community/1446780/client_icon/96.webp"
       }
     ],
     "custom_status": "Margonem",
     "joined": "18.06.2025",
-    "joined_days": 539,
+    "joined_days": 540,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1264,7 +1271,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Warhammer 40,000: Darktide",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Warhammer 40,000: Darktide",
     "game_counts": {
       "Warhammer 40,000: Darktide": 5
@@ -1276,7 +1283,7 @@
       {
         "game": "Warhammer 40,000: Darktide",
         "timestamp": "2026-12-10T18:37:04.600101+00:00",
-        "time": "Teraz",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
       }
@@ -1394,26 +1401,35 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Warhammer 40,000: Dawn of War IV",
     "faction": "VRChat",
     "game_counts": {
-      "VRChat": 1
+      "VRChat": 1,
+      "Warhammer 40,000: Dawn of War IV": 1
     },
     "game_icons": {
-      "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
+      "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735",
+      "Warhammer 40,000: Dawn of War IV": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
     },
     "activity_log": [
       {
+        "game": "Warhammer 40,000: Dawn of War IV",
+        "timestamp": "2026-12-10T20:11:32.570982+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
+      },
+      {
         "game": "VRChat",
         "timestamp": "2026-12-10T17:03:23.351294+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       }
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 51,
+    "joined_days": 52,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -1532,7 +1548,7 @@
     "faction": "Enshrouded",
     "game_counts": {
       "NARAKA: BLADEPOINT": 7,
-      "Enshrouded": 19,
+      "Enshrouded": 20,
       "Warframe": 2,
       "Wand": 1
     },
@@ -1545,7 +1561,7 @@
     "activity_log": [
       {
         "game": "Enshrouded",
-        "timestamp": "2026-12-10T18:37:04.600101+00:00",
+        "timestamp": "2026-12-10T20:11:32.570982+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
@@ -1553,28 +1569,28 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-10T17:03:23.351294+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Wand",
         "timestamp": "2026-12-10T00:21:52.977051+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/c3904LrmG1pU_wxxA5IviLw0c-6GNA2KyhjZB9p9er8/https/api-cdn.wemod.com/steam_community/1203620/client_icon/96.webp"
       },
       {
         "game": "Enshrouded",
         "timestamp": "2026-12-09T23:05:13.052446+00:00",
-        "time": "19 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-09T21:50:32.383302+00:00",
-        "time": "20 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
@@ -2045,7 +2061,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2072,14 +2088,14 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
     "custom_status": "",
     "joined": "07.11.2024",
-    "joined_days": 762,
+    "joined_days": 763,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2557,7 +2573,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-10T17:03:23.351294+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -2703,7 +2719,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 51,
+    "joined_days": 52,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -2718,7 +2734,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/e6ef868da526f7c12532fa1d9460c073.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2745,7 +2761,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2797,7 +2813,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "09.08.2026",
-    "joined_days": 122,
+    "joined_days": 123,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -2965,7 +2981,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Od nowa - Kali; Pezet; ADZ",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3082,7 +3098,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "16.09.2025",
-    "joined_days": 449,
+    "joined_days": 450,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3131,7 +3147,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "23.06.2025",
-    "joined_days": 534,
+    "joined_days": 535,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3287,7 +3303,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Mount & Blade II with Medal",
+    "main_game": "☀️Mało zachęca Sandbox ale dobra 👇🏿 -   Mount & Blade II Bannerlord AI Influencer #1",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 59,
@@ -3307,21 +3323,21 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-10T18:37:04.600101+00:00",
-        "time": "Teraz",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-10T13:16:00.009964+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-10T11:41:08.951437+00:00",
-        "time": "6 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3342,7 +3358,7 @@
     ],
     "custom_status": "",
     "joined": "08.07.2022",
-    "joined_days": 1615,
+    "joined_days": 1616,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3426,7 +3442,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -3477,7 +3493,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -3515,14 +3531,14 @@
       {
         "game": "Borderlands 3",
         "timestamp": "2026-12-10T13:16:00.009964+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/514228311661084682/621793907222642709.png"
       },
       {
         "game": "HumanitZ  ",
         "timestamp": "2026-12-09T20:43:02.846294+00:00",
-        "time": "21 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1766060/0d5e3fcaf999e6ba77e02b1058b91095e13a23b9/capsule_231x87.jpg?t=1794448485"
       },
@@ -3688,7 +3704,7 @@
     "name": "Igni",
     "handle": "@igni.1337",
     "avatar": "https://cdn.discordapp.com/avatars/261079120559996930/938b66666a7f4d36142e93b179c6926b.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -3735,7 +3751,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3804,14 +3820,14 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-12-08T19:49:28.613297+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-08T18:37:24.166615+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3825,7 +3841,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-06T19:18:58.652840+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -4018,7 +4034,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 197,
+    "joined_days": 198,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -4033,7 +4049,7 @@
     "name": "SoCoCold",
     "handle": "@sococold",
     "avatar": "https://cdn.discordapp.com/avatars/391135232029360130/8a3d3e9afd5f0da8239dd4f4edcef012.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4052,7 +4068,7 @@
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -4100,7 +4116,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 197,
+    "joined_days": 198,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
