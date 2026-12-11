@@ -2056,10 +2056,20 @@ body.cywilizacja-world-site {
 }
 
 .cp-holiday-toggle {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 9999;
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 24px !important;
+  right: auto !important;
+  top: auto !important;
+  width: auto !important;
+  max-width: max-content !important;
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  z-index: 9999 !important;
   background: rgba(13, 19, 32, 0.94);
   border: 1px solid rgba(212, 160, 23, 0.52);
   color: #f8fafc;
