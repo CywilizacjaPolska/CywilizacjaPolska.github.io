@@ -31,6 +31,7 @@ jobs:
           MEDAL_CHANNEL_ID: "1348464987387072585"
           SCREENY_CHANNEL_ID: "1579255713631305900"
           MEDAL_JSON_PATH: "medal-clips.json"
+          MEDAL_HISTORY_LIMIT: "100"
         run: |
           python - <<'EOF'
           import asyncio
