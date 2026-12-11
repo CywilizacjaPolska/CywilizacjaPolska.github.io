@@ -6,11 +6,11 @@
   const CP_CHRISTMAS_CONFIG = {
     enabled: true,                  // główny przełącznik na całą stronę
     showUserToggle: true,           // przycisk w lewym dolnym rogu dla odwiedzających
-    enableSnow: true,               // delikatny opad śniegu
+    enableSnow: true,               // wielowarstwowy padający śnieg (bliski, średni, daleki + rozmycie)
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
     enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // leżący śnieg na górnych krawędziach boxów i kart
+    enableBoxSnowCaps: true,        // naturalny, miękki śnieg z lekką poświatą i nawisami na boxach
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” + czapka śnieżna na herbach kart serwerów
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
@@ -19,7 +19,6 @@
     legacyKey: 'cp_holiday_snow_enabled'
   };
 
-  // Jeśli flaga główna jest wyłączona — sprzątamy/ukrywamy wszystko i kończymy
   if (!CP_CHRISTMAS_CONFIG.enabled) {
     document.documentElement.classList.add('winter-mode-off');
     document.documentElement.classList.remove('cp-christmas-active');
@@ -32,7 +31,6 @@
 
   document.documentElement.classList.add('cp-christmas-active');
 
-  // 1. Wszystkie style efektów świątecznych zamknięte w jednym arkuszu
   const styleEl = document.createElement('style');
   styleEl.id = 'cp-christmas-dynamic-styles';
   styleEl.textContent = `
@@ -49,9 +47,7 @@
       box-shadow: 0 0 14px rgba(186, 230, 253, 0.4);
     }
 
-    /* =========================================================
-       LAMPECZKI NA DOLE PASKA NAWIGACJI (.site-header)
-       ========================================================= */
+    /* Lampeczki na dole paska nawigacji (.site-header) */
     .cp-nav-garland {
       position: absolute;
       left: 0;
@@ -67,7 +63,6 @@
       overflow: hidden;
     }
 
-    /* Cienki przewód pod krawędzią nav */
     .cp-nav-garland::before {
       content: "";
       position: absolute;
@@ -90,7 +85,6 @@
       flex-shrink: 0;
     }
 
-    /* Oprawka żarówki */
     .cp-nav-bulb::before {
       content: "";
       position: absolute;
@@ -131,36 +125,32 @@
       }
     }
 
-    /* =========================================================
-       LEŻĄCY ŚNIEG NA GÓRNYCH OBRAMÓWKACH BOXÓW I KART
-       ========================================================= */
+    /* Ulepszony, bardziej naturalny śnieg na górnych krawędziach boxów */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
       overflow: visible !important;
     }
 
-    /* Zaspa śnieżna ułożona na górnej krawędzi ramki */
     .cp-snow-cap-overlay {
       position: absolute;
-      top: -4px;
-      left: 10px;
-      right: 10px;
-      height: 11px;
+      top: -3px;
+      left: 8px;
+      right: 8px;
+      height: 13px;
       pointer-events: none;
       z-index: 12;
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowG' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='65%25' stop-color='%23e0f2fe' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,6 Q18,0 42,5 T92,4 T148,6 T205,3 T264,5 T322,3 T372,5 Q388,3 400,6 L400,9 Q365,12 325,8 T250,10 T175,8 T95,10 T25,8 L0,9 Z' fill='url(%23snowG)'/%3E%3C/svg%3E");
-      filter: drop-shadow(0 2px 4px rgba(14, 165, 233, 0.22));
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowTop' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.96'/%3E%3Cstop offset='55%25' stop-color='%23e0f2fe' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowShadow' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,6 Q22,1 54,5 T128,4 T206,6 T292,3 T380,5 T468,3 T548,5 Q576,3 600,6 L600,11 Q555,14 505,9 T405,12 T300,9 T195,12 T95,9 L0,11 Z' fill='url(%23snowShadow)'/%3E%3Cpath d='M0,5 Q24,0 56,4 T130,3 T208,5 T294,2 T382,4 T470,2 T550,4 Q576,2 600,5 L600,9 Q555,11 505,7 T405,9 T300,7 T195,9 T95,7 L0,9 Z' fill='url(%23snowTop)'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.24));
     }
 
-    /* Delikatniejszy wariant zaspy dla mniejszych kafelków i kroków */
     .cp-snow-cap-overlay--subtle {
-      top: -3px;
-      left: 12px;
-      right: 12px;
-      height: 8px;
-      opacity: 0.85;
+      top: -2px;
+      left: 10px;
+      right: 10px;
+      height: 9px;
+      opacity: 0.78;
     }
 
     /* Zimowa plakietka w Hero */
@@ -315,7 +305,6 @@
   `;
   document.head.appendChild(styleEl);
 
-  // 2. Górna linia szronu
   if (CP_CHRISTMAS_CONFIG.enableTopFrostLine && !document.querySelector('.cp-top-frost-bar')) {
     const frostBar = document.createElement('div');
     frostBar.className = 'cp-top-frost-bar';
@@ -323,7 +312,6 @@
     document.body.appendChild(frostBar);
   }
 
-  // 3. Lampeczki na dole paska nawigacji (.site-header)
   if (CP_CHRISTMAS_CONFIG.enableNavLights) {
     const header = document.getElementById('site-header') || document.querySelector('.site-header');
     if (header && !header.querySelector('.cp-nav-garland')) {
@@ -340,7 +328,6 @@
     }
   }
 
-  // 4. Leżący śnieg na górnych obramówkach boxów i kart
   function attachSnowCap(el, subtle) {
     if (!el || el.querySelector(':scope > .cp-snow-cap-overlay')) return;
     el.classList.add('cp-snow-drift-box');
@@ -351,18 +338,15 @@
   }
 
   if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
-    // Główne boxy i karty
     document.querySelectorAll(
       '.hero-discord-box, .cp-forge-card, .cp-server-card, .yt-live-card, .voice-zone-box, .discord-banner-illustrated'
     ).forEach((box) => attachSnowCap(box, false));
 
-    // Mniejsze kafelki (szybki wybór, kroki 01-03, boxy w hero Discord)
     document.querySelectorAll(
       '.world-tile, .step, .discord-custom-banner'
     ).forEach((tile) => attachSnowCap(tile, true));
   }
 
-  // 5. Sekcja Hero i panel Discorda
   if (CP_CHRISTMAS_CONFIG.enableHeroAndDiscordFx) {
     const heroContent = document.querySelector('.world-hero .hero-content');
     const heroH1 = heroContent ? heroContent.querySelector('h1') : null;
@@ -385,7 +369,6 @@
     }
   }
 
-  // 6. Karty serwerów (Valheim, Conan Exiles, Enshrouded)
   if (CP_CHRISTMAS_CONFIG.enableServerCardFx) {
     document.querySelectorAll('.cp-forge-card, .cp-server-card').forEach((card) => {
       const crest = card.querySelector('.cp-forge-crest');
@@ -401,7 +384,6 @@
     });
   }
 
-  // 7. Sekcja LIVE oraz Strefa Głosowa
   if (CP_CHRISTMAS_CONFIG.enableLiveAndVoiceFx) {
     const ytBadge = document.getElementById('yt-badge-container');
     if (ytBadge && !ytBadge.querySelector('.cp-xmas-live-pill')) {
@@ -423,7 +405,6 @@
     }
   }
 
-  // 8. Sekcja 3 kroki + baner końcowy Discord
   if (CP_CHRISTMAS_CONFIG.enableStepsAndBannerFx) {
     document.querySelectorAll('#kroki .step').forEach((stepCard) => {
       stepCard.classList.add('cp-xmas-step-frost');
@@ -443,7 +424,7 @@
     }
   }
 
-  // 9. Canvas na delikatny śnieg i złote iskry
+  // Wielowarstwowy canvas: głębia (bliskie/średnie/dalekie płatki z poświatą) + złote iskry
   let canvas = document.getElementById('cp-snow-canvas');
   if (!canvas) {
     canvas = document.createElement('canvas');
@@ -454,7 +435,6 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // 10. Przycisk przełącznika w lewym dolnym rogu
   let btn = document.getElementById('cp-holiday-toggle');
   if (CP_CHRISTMAS_CONFIG.showUserToggle && !btn) {
     btn = document.createElement('button');
@@ -513,36 +493,84 @@
   }
 
   function createParticles() {
-    const total = Math.min(90, Math.max(32, Math.floor(width / 22)));
+    // Zrównoważona liczba cząstek z głębią (dalekie drobne, średnie, bliskie większe z miękkim blaskiem)
+    const total = Math.min(84, Math.max(36, Math.floor(width / 22)));
     const list = [];
 
     for (let i = 0; i < total; i++) {
-      const makeEmber = CP_CHRISTMAS_CONFIG.enableGoldEmbers && (!CP_CHRISTMAS_CONFIG.enableSnow || i % 4 === 0);
+      const makeEmber = CP_CHRISTMAS_CONFIG.enableGoldEmbers && (!CP_CHRISTMAS_CONFIG.enableSnow || i % 6 === 0);
       if (makeEmber) {
         list.push({
           type: 'ember',
           x: Math.random() * width,
           y: Math.random() * height,
-          r: 1.2 + Math.random() * 1.8,
-          vy: -(0.25 + Math.random() * 0.45),
-          vx: -0.25 + Math.random() * 0.5,
+          r: 1.1 + Math.random() * 1.5,
+          vy: -(0.22 + Math.random() * 0.35),
+          vx: -0.2 + Math.random() * 0.4,
           phase: Math.random() * Math.PI * 2,
-          alpha: 0.35 + Math.random() * 0.45
+          swayAmp: 0.25 + Math.random() * 0.25,
+          alpha: 0.28 + Math.random() * 0.34
         });
       } else if (CP_CHRISTMAS_CONFIG.enableSnow) {
+        const depthRoll = Math.random();
+        const layer = depthRoll < 0.45 ? 'far' : depthRoll < 0.82 ? 'mid' : 'near';
+        const r = layer === 'far'
+          ? 0.9 + Math.random() * 1.1
+          : layer === 'mid'
+            ? 1.7 + Math.random() * 1.3
+            : 2.8 + Math.random() * 1.5;
+        const vy = layer === 'far'
+          ? 0.35 + Math.random() * 0.45
+          : layer === 'mid'
+            ? 0.65 + Math.random() * 0.65
+            : 1.05 + Math.random() * 0.85;
+        const alpha = layer === 'far'
+          ? 0.2 + Math.random() * 0.2
+          : layer === 'mid'
+            ? 0.35 + Math.random() * 0.25
+            : 0.48 + Math.random() * 0.3;
+
         list.push({
           type: 'snow',
+          layer,
           x: Math.random() * width,
           y: Math.random() * height,
-          r: 1.4 + Math.random() * 2.6,
-          vy: 0.6 + Math.random() * 1.25,
-          vx: -0.3 + Math.random() * 0.6,
+          r,
+          vy,
+          vx: -0.22 + Math.random() * 0.44,
           phase: Math.random() * Math.PI * 2,
-          alpha: 0.32 + Math.random() * 0.5
+          swayAmp: layer === 'near' ? 0.55 : layer === 'mid' ? 0.35 : 0.18,
+          alpha
         });
       }
     }
     particles = list;
+  }
+
+  function drawParticle(p) {
+    if (p.type === 'ember') {
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+      grad.addColorStop(0, `rgba(253, 224, 71, ${Math.min(0.85, p.alpha * 1.3).toFixed(2)})`);
+      grad.addColorStop(0.45, `rgba(245, 158, 11, ${(p.alpha * 0.55).toFixed(2)})`);
+      grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      return;
+    }
+
+    // Miękki płatek śniegu z delikatnym lodowym halo (bez ostrego konturu)
+    const glowRadius = p.layer === 'near' ? p.r * 2.6 : p.r * 2.1;
+    const grad = ctx.createRadialGradient(p.x, p.y, p.r * 0.15, p.x, p.y, glowRadius);
+    grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha.toFixed(2)})`);
+    grad.addColorStop(0.55, `rgba(224, 242, 254, ${(p.alpha * 0.55).toFixed(2)})`);
+    grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, glowRadius, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
   }
 
   function step() {
@@ -553,27 +581,22 @@
     }
 
     for (const p of particles) {
-      p.phase += 0.016;
+      p.phase += 0.014;
       p.y += p.vy;
-      p.x += p.vx + Math.sin(p.phase) * 0.32;
+      p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
 
-      if (p.type === 'snow' && p.y > height + 8) {
-        p.y = -8;
+      if (p.type === 'snow' && p.y > height + 12) {
+        p.y = -12;
         p.x = Math.random() * width;
-      } else if (p.type === 'ember' && p.y < -8) {
-        p.y = height + 8;
+      } else if (p.type === 'ember' && p.y < -12) {
+        p.y = height + 12;
         p.x = Math.random() * width;
       }
 
-      if (p.x > width + 8) p.x = -8;
-      if (p.x < -8) p.x = width + 8;
+      if (p.x > width + 14) p.x = -14;
+      if (p.x < -14) p.x = width + 14;
 
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.type === 'ember'
-        ? `rgba(250, 204, 21, ${p.alpha.toFixed(2)})`
-        : `rgba(248, 250, 252, ${p.alpha.toFixed(2)})`;
-      ctx.fill();
+      drawParticle(p);
     }
 
     animId = requestAnimationFrame(step);
