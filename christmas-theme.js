@@ -10,8 +10,8 @@
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
     enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // naturalny, miękki śnieg na górnych krawędziach boxów i kart
-    enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze (jak na screenie)
+    enableBoxSnowCaps: true,        // puszyste poduszki śnieżne z cieniem i sopelkami na górze boxów
+    enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” + czapka śnieżna na herbach kart serwerów
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
@@ -170,7 +170,7 @@
       }
     }
 
-    /* Ulepszony, bardziej naturalny śnieg na górnych krawędziach boxów */
+    /* Dopracowany śnieg leżący na górnych obramówkach boxów i kart */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
       overflow: visible !important;
@@ -178,24 +178,25 @@
 
     .cp-snow-cap-overlay {
       position: absolute;
-      top: -3px;
-      left: 8px;
-      right: 8px;
-      height: 13px;
+      top: -5px;
+      left: 6px;
+      right: 6px;
+      height: 24px;
       pointer-events: none;
       z-index: 12;
+      background-image: url("box-snow-vector.svg");
       background-repeat: no-repeat;
+      background-position: top center;
       background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowTop' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.96'/%3E%3Cstop offset='55%25' stop-color='%23e0f2fe' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowShadow' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,6 Q22,1 54,5 T128,4 T206,6 T292,3 T380,5 T468,3 T548,5 Q576,3 600,6 L600,11 Q555,14 505,9 T405,12 T300,9 T195,12 T95,9 L0,11 Z' fill='url(%23snowShadow)'/%3E%3Cpath d='M0,5 Q24,0 56,4 T130,3 T208,5 T294,2 T382,4 T470,2 T550,4 Q576,2 600,5 L600,9 Q555,11 505,7 T405,9 T300,7 T195,9 T95,7 L0,9 Z' fill='url(%23snowTop)'/%3E%3C/svg%3E");
-      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.24));
+      opacity: 0.95;
     }
 
     .cp-snow-cap-overlay--subtle {
-      top: -2px;
-      left: 10px;
-      right: 10px;
-      height: 9px;
-      opacity: 0.78;
+      top: -4px;
+      left: 8px;
+      right: 8px;
+      height: 17px;
+      opacity: 0.82;
     }
 
     /* Zimowa plakietka w Hero */
@@ -360,7 +361,6 @@
     document.body.appendChild(frostBar);
   }
 
-  // Wektorowy śnieg i girlanda lampek w footerze (.site-footer)
   if (CP_CHRISTMAS_CONFIG.enableFooterWinterFx) {
     const footerEl = document.querySelector('.site-footer, footer.footer, footer');
     if (footerEl) {
@@ -492,7 +492,6 @@
     }
   }
 
-  // Wielowarstwowy canvas: głębia (bliskie/średnie/dalekie płatki z poświatą) + złote iskry
   let canvas = document.getElementById('cp-snow-canvas');
   if (!canvas) {
     canvas = document.createElement('canvas');
