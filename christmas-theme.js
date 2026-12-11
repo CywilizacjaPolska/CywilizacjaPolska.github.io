@@ -10,7 +10,8 @@
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
     enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // naturalny, miękki śnieg z lekką poświatą i nawisami na boxach
+    enableBoxSnowCaps: true,        // naturalny, miękki śnieg na górnych krawędziach boxów i kart
+    enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze (jak na screenie)
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” + czapka śnieżna na herbach kart serwerów
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
@@ -45,6 +46,50 @@
       pointer-events: none;
       background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.8), rgba(250, 204, 21, 0.85), rgba(186, 230, 253, 0.8), transparent);
       box-shadow: 0 0 14px rgba(186, 230, 253, 0.4);
+    }
+
+    /* Śnieg + girlanda lampek na górnej krawędzi footera */
+    .cp-christmas-active:not(.winter-mode-off) .site-footer.cp-xmas-footer-host {
+      position: relative;
+      overflow: visible;
+    }
+
+    .cp-footer-snow-layer {
+      position: absolute;
+      top: -6px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      pointer-events: none;
+      z-index: 6;
+      background-image: url("footer-snow-vector.svg");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: 100% 100%;
+    }
+
+    .cp-footer-lights-layer {
+      position: absolute;
+      top: 6px;
+      left: 0;
+      right: 0;
+      height: 52px;
+      pointer-events: none;
+      z-index: 7;
+      background-image: url("footer-lights-vector.svg");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: 100% 100%;
+      animation: cpFooterLightsPulse 4.2s ease-in-out infinite;
+    }
+
+    @keyframes cpFooterLightsPulse {
+      0%, 100% {
+        opacity: 0.86;
+      }
+      50% {
+        opacity: 1;
+      }
     }
 
     /* Lampeczki na dole paska nawigacji (.site-header) */
@@ -285,6 +330,8 @@
 
     /* Natychmiastowe ukrycie wszystkich elementów świątecznych po kliknięciu "Wył." */
     html.winter-mode-off .cp-top-frost-bar,
+    html.winter-mode-off .cp-footer-snow-layer,
+    html.winter-mode-off .cp-footer-lights-layer,
     html.winter-mode-off .cp-nav-garland,
     html.winter-mode-off .cp-snow-cap-overlay,
     html.winter-mode-off .cp-xmas-hero-pill,
@@ -298,7 +345,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cp-nav-bulb {
+      .cp-nav-bulb,
+      .cp-footer-lights-layer {
         animation: none;
       }
     }
@@ -310,6 +358,26 @@
     frostBar.className = 'cp-top-frost-bar';
     frostBar.setAttribute('aria-hidden', 'true');
     document.body.appendChild(frostBar);
+  }
+
+  // Wektorowy śnieg i girlanda lampek w footerze (.site-footer)
+  if (CP_CHRISTMAS_CONFIG.enableFooterWinterFx) {
+    const footerEl = document.querySelector('.site-footer, footer.footer, footer');
+    if (footerEl) {
+      footerEl.classList.add('cp-xmas-footer-host');
+      if (!footerEl.querySelector('.cp-footer-snow-layer')) {
+        const fSnow = document.createElement('div');
+        fSnow.className = 'cp-footer-snow-layer';
+        fSnow.setAttribute('aria-hidden', 'true');
+        footerEl.appendChild(fSnow);
+      }
+      if (!footerEl.querySelector('.cp-footer-lights-layer')) {
+        const fLights = document.createElement('div');
+        fLights.className = 'cp-footer-lights-layer';
+        fLights.setAttribute('aria-hidden', 'true');
+        footerEl.appendChild(fLights);
+      }
+    }
   }
 
   if (CP_CHRISTMAS_CONFIG.enableNavLights) {
@@ -493,7 +561,6 @@
   }
 
   function createParticles() {
-    // Zrównoważona liczba cząstek z głębią (dalekie drobne, średnie, bliskie większe z miękkim blaskiem)
     const total = Math.min(84, Math.max(36, Math.floor(width / 22)));
     const list = [];
 
@@ -560,7 +627,6 @@
       return;
     }
 
-    // Miękki płatek śniegu z delikatnym lodowym halo (bez ostrego konturu)
     const glowRadius = p.layer === 'near' ? p.r * 2.6 : p.r * 2.1;
     const grad = ctx.createRadialGradient(p.x, p.y, p.r * 0.15, p.x, p.y, glowRadius);
     grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha.toFixed(2)})`);

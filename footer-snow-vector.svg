@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 68" width="1920" height="68" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="snowRidge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.98"/>
+      <stop offset="58%" stop-color="#e2e8f0" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="snowUnderShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="icicleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#bae6fd" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="snowDrop" x="-5%" y="-15%" width="110%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Delikatny cień i nawisy pod główną warstwą śniegu -->
+  <path d="M0,12 C95,8 190,15 310,11 C430,7 540,16 680,11 C820,6 950,15 1110,11 C1270,7 1410,16 1560,11 C1700,7 1810,14 1920,11 L1920,24 C1800,28 1680,21 1550,25 C1410,30 1260,21 1110,25 C950,29 810,21 660,25 C510,30 370,21 220,25 C120,28 55,25 0,23 Z"
+        fill="url(#snowUnderShade)"/>
+
+  <!-- Główna puszysta pokrywa śnieżna na górze footera -->
+  <path d="M0,7 C110,3 220,10 350,6 C480,2 590,10 730,6 C870,2 1010,10 1160,6 C1310,2 1460,10 1610,6 C1740,2 1835,8 1920,6 L1920,18 C1810,21 1690,15 1560,19 C1420,23 1270,15 1120,19 C960,23 810,15 650,19 C490,23 340,15 190,19 C95,21 38,19 0,17 Z"
+        fill="url(#snowRidge)" filter="url(#snowDrop)"/>
+
+  <!-- Subtelne sople lodowe zwisające spod śniegu -->
+  <polygon points="184,18 189,37 194,18" fill="url(#icicleFill)"/>
+  <polygon points="418,18 422,29 426,18" fill="url(#icicleFill)"/>
+  <polygon points="736,18 742,41 748,18" fill="url(#icicleFill)"/>
+  <polygon points="1042,18 1046,28 1050,18" fill="url(#icicleFill)"/>
+  <polygon points="1388,18 1394,39 1400,18" fill="url(#icicleFill)"/>
+  <polygon points="1694,18 1699,31 1704,18" fill="url(#icicleFill)"/>
+</svg>
