@@ -1,35 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 32" width="900" height="32" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 34" width="1000" height="34" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="boxSnowBase" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="snowSmoothTop" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
-      <stop offset="55%" stop-color="#eef6ff" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#cfe6fb" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.62"/>
     </linearGradient>
-    <linearGradient id="boxSnowShade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.06"/>
+    <linearGradient id="snowSmoothShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="boxIcicle" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>
-      <stop offset="70%" stop-color="#bae6fd" stop-opacity="0.38"/>
+    <linearGradient id="snowSmoothIcicle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.82"/>
+      <stop offset="75%" stop-color="#bae6fd" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
     </linearGradient>
-    <filter id="boxSnowGlow" x="-8%" y="-25%" width="116%" height="160%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#7dd3fc" flood-opacity="0.28"/>
+    <!-- Płynne wygaszenie na lewym i prawym krańcu, aby śnieg zwężał się zgrabnie do krawędzi -->
+    <linearGradient id="snowHorizontalFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="5%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="14%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="86%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="95%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="snowEdgeMask">
+      <rect x="0" y="0" width="1000" height="34" fill="url(#snowHorizontalFade)"/>
+    </mask>
+    <filter id="snowSoftShadow" x="-5%" y="-20%" width="110%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#7dd3fc" flood-opacity="0.22"/>
     </filter>
   </defs>
 
-  <!-- Delikatny lodowy cień pod nawisami -->
-  <path d="M0,10 C38,4 78,15 126,8 C176,1 220,15 276,8 C332,1 378,15 438,8 C498,1 548,15 608,8 C668,1 718,15 778,8 C824,2 864,12 900,9 L900,20 C852,25 802,16 748,22 C688,28 632,17 572,22 C512,27 458,17 398,22 C338,27 284,17 224,22 C164,27 112,17 56,22 C28,24 12,22 0,20 Z"
-        fill="url(#boxSnowShade)"/>
+  <g mask="url(#snowEdgeMask)">
+    <!-- Delikatny cień pod nawisami -->
+    <path d="M24,10 C85,5 155,14 235,8 C315,2 390,14 480,8 C570,2 650,14 745,8 C830,3 910,12 976,9 L976,18 C905,22 825,15 740,20 C645,25 560,15 465,20 C370,25 285,15 195,20 C115,24 62,19 24,17 Z"
+          fill="url(#snowSmoothShade)"/>
 
-  <!-- Puszyste poduszki śnieżne na górnej krawędzi -->
-  <path d="M0,7 C40,2 80,12 128,6 C178,0 222,12 278,6 C334,0 380,12 440,6 C500,0 550,12 610,6 C670,0 720,12 780,6 C826,1 864,9 900,7 L900,16 C852,20 802,13 748,17 C688,21 632,13 572,17 C512,21 458,13 398,17 C338,21 284,13 224,17 C164,21 112,13 56,17 C28,19 12,17 0,16 Z"
-        fill="url(#boxSnowBase)" filter="url(#boxSnowGlow)"/>
+    <!-- Gładka, puszysta warstwa śniegu zwężająca się ku brzegom -->
+    <path d="M20,8 C82,3 156,12 238,6 C318,1 394,12 484,6 C574,1 654,12 748,6 C832,2 912,10 980,7 L980,15 C908,18 828,12 742,16 C648,20 562,12 468,16 C374,20 288,12 198,16 C118,19 64,16 20,14 Z"
+          fill="url(#snowSmoothTop)" filter="url(#snowSoftShadow)"/>
 
-  <!-- Drobne, eleganckie sopelki w wybranych miejscach -->
-  <polygon points="126,16 130,28 134,16" fill="url(#boxIcicle)"/>
-  <polygon points="338,16 341,24 344,16" fill="url(#boxIcicle)"/>
-  <polygon points="608,16 612,29 616,16" fill="url(#boxIcicle)"/>
-  <polygon points="782,16 785,25 788,16" fill="url(#boxIcicle)"/>
+    <!-- Subtelne sopelki -->
+    <polygon points="196,15 200,26 204,15" fill="url(#snowSmoothIcicle)"/>
+    <polygon points="484,15 487,23 490,15" fill="url(#snowSmoothIcicle)"/>
+    <polygon points="748,15 752,27 756,15" fill="url(#snowSmoothIcicle)"/>
+  </g>
 </svg>

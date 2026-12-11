@@ -10,10 +10,10 @@
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
     enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // puszyste poduszki śnieżne z cieniem i sopelkami na górze boxów
+    enableBoxSnowCaps: true,        // wygładzony śnieg na górnych krawędziach boxów (bez użytkowników Discord i ikon serwerów)
     enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
-    enableServerCardFx: true,       // plakietka „❄️ Zima” + czapka śnieżna na herbach kart serwerów
+    enableServerCardFx: true,       // plakietka „❄️ Zima” na kartach serwerów (bez śniegu na herbach)
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
     enableStepsAndBannerFx: true,   // zimowa poświata na krokach 01-03 i banerze końcowym
     storageKey: 'cp_holiday_climate_enabled',
@@ -170,7 +170,7 @@
       }
     }
 
-    /* Dopracowany śnieg leżący na górnych obramówkach boxów i kart */
+    /* Wygładzony śnieg na górnych obramówkach boxów (bez ostrego ucięcia po bokach) */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
       overflow: visible !important;
@@ -178,25 +178,29 @@
 
     .cp-snow-cap-overlay {
       position: absolute;
-      top: -5px;
-      left: 6px;
-      right: 6px;
-      height: 24px;
+      top: -4px;
+      left: 10px;
+      right: 10px;
+      height: 22px;
       pointer-events: none;
       z-index: 12;
       background-image: url("box-snow-vector.svg");
       background-repeat: no-repeat;
       background-position: top center;
       background-size: 100% 100%;
-      opacity: 0.95;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      opacity: 0.94;
     }
 
     .cp-snow-cap-overlay--subtle {
-      top: -4px;
-      left: 8px;
-      right: 8px;
-      height: 17px;
-      opacity: 0.82;
+      top: -3px;
+      left: 14px;
+      right: 14px;
+      height: 15px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      opacity: 0.78;
     }
 
     /* Zimowa plakietka w Hero */
@@ -236,7 +240,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* Karty serwerów: plakietka Zima + czapka śnieżna na herbie */
+    /* Karty serwerów: plakietka Zima */
     .cp-server-winter-tag {
       display: inline-flex;
       align-items: center;
@@ -251,23 +255,6 @@
       background: rgba(212, 160, 23, 0.16);
       border: 1px solid rgba(250, 204, 21, 0.38);
       vertical-align: middle;
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .cp-forge-crest.cp-xmas-crest-cap {
-      position: relative;
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .cp-forge-crest.cp-xmas-crest-cap::after {
-      content: "";
-      position: absolute;
-      top: -3px;
-      left: 16%;
-      right: 16%;
-      height: 7px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.94), rgba(186, 230, 253, 0.35));
-      filter: blur(0.4px);
-      pointer-events: none;
     }
 
     /* Sekcja LIVE: zimowy dopisek przy statusie transmisji */
@@ -340,8 +327,7 @@
     html.winter-mode-off .cp-server-winter-tag,
     html.winter-mode-off .cp-xmas-live-pill,
     html.winter-mode-off .cp-xmas-voice-note,
-    html.winter-mode-off .cp-xmas-banner-tag,
-    html.winter-mode-off .cp-forge-crest.cp-xmas-crest-cap::after {
+    html.winter-mode-off .cp-xmas-banner-tag {
       display: none !important;
     }
 
@@ -406,6 +392,7 @@
   }
 
   if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
+    // Główne boxy i karty serwerów — celowo POMIJAMY .discord-user-card / .hero-discord-member oraz .cp-forge-crest
     document.querySelectorAll(
       '.hero-discord-box, .cp-forge-card, .cp-server-card, .yt-live-card, .voice-zone-box, .discord-banner-illustrated'
     ).forEach((box) => attachSnowCap(box, false));
@@ -439,9 +426,6 @@
 
   if (CP_CHRISTMAS_CONFIG.enableServerCardFx) {
     document.querySelectorAll('.cp-forge-card, .cp-server-card').forEach((card) => {
-      const crest = card.querySelector('.cp-forge-crest');
-      if (crest) crest.classList.add('cp-xmas-crest-cap');
-
       const titleEl = card.querySelector('.cp-forge-title-block h3, .cp-server-title-wrap h3');
       if (titleEl && !titleEl.querySelector('.cp-server-winter-tag')) {
         const tag = document.createElement('span');
