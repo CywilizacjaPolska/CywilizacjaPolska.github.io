@@ -1918,25 +1918,27 @@ body.cywilizacja-world-site {
   border-color: rgba(96, 165, 250, 0.72);
 }
 
-
 /* ==========================================================
    Zimowa Wersja strony — Klimat świąteczny (1–5)
    ========================================================== */
 
-/* 1. Subtelne lampki pod górnym paskiem */
+/* 1. Subtelne lampki pod górnym paskiem (ciepłe złoto, bursztyn i ciepła biel) */
 .cp-winter-lights {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: var(--cp-header-height, 68px);
+  left: 0;
+  right: 0;
   z-index: 950;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: clamp(10px, 2vw, 24px);
   padding: 5px 12px 6px;
-  background: linear-gradient(180deg, rgba(10, 15, 25, 0.92), rgba(15, 22, 36, 0.35));
+  background: linear-gradient(180deg, rgba(10, 15, 25, 0.9), rgba(15, 22, 36, 0.25));
   border-bottom: 1px solid rgba(250, 204, 21, 0.14);
   pointer-events: none;
   overflow: hidden;
+  transition: top 0.2s ease, opacity 0.25s ease;
 }
 
 .cp-winter-bulb {
@@ -1947,6 +1949,7 @@ body.cywilizacja-world-site {
   box-shadow: 0 0 8px rgba(250, 204, 21, 0.75), 0 0 14px rgba(245, 158, 11, 0.35);
   animation: cpBulbGlow 3.6s ease-in-out infinite;
   opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .cp-winter-bulb:nth-child(3n + 2) {
@@ -1972,7 +1975,7 @@ body.cywilizacja-world-site {
   }
 }
 
-/* 2. Świąteczny napis / banner w hero */
+/* 2. Świąteczny napis / banner w hero (statyczny, bez animacji) */
 .cp-holiday-banner {
   display: inline-flex;
   align-items: center;
@@ -2005,17 +2008,19 @@ body.cywilizacja-world-site {
 
 .cp-winter-sparkle-box {
   position: relative;
-  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.25), 0 12px 30px rgba(15, 23, 42, 0.45);
+  border-color: rgba(250, 204, 21, 0.48) !important;
+  box-shadow: 0 0 0 1px rgba(186, 230, 253, 0.2), 0 16px 38px rgba(15, 23, 42, 0.55), 0 0 24px rgba(250, 204, 21, 0.14);
 }
 
 .cp-winter-sparkle-box::after {
   content: "✦";
   position: absolute;
-  top: 12px;
-  right: 14px;
+  top: 14px;
+  right: 16px;
+  z-index: 4;
   color: #fde047;
-  font-size: 1rem;
-  opacity: 0.8;
+  font-size: 1.05rem;
+  opacity: 0.85;
   pointer-events: none;
   animation: cpSparklePulse 2.8s ease-in-out infinite;
 }
@@ -2036,11 +2041,11 @@ body.cywilizacja-world-site {
 }
 
 .cp-frost-hover:hover {
-  border-color: rgba(186, 230, 253, 0.55);
-  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.14), 0 0 18px rgba(250, 204, 21, 0.16);
+  border-color: rgba(186, 230, 253, 0.55) !important;
+  box-shadow: 0 14px 30px rgba(14, 165, 233, 0.14), 0 0 18px rgba(250, 204, 21, 0.16);
 }
 
-/* Śnieg i przycisk */
+/* Śnieg i wspólny przycisk */
 #cp-snow-canvas {
   position: fixed;
   inset: 0;
@@ -2052,20 +2057,20 @@ body.cywilizacja-world-site {
 
 .cp-holiday-toggle {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: 24px;
+  left: 24px;
   z-index: 9999;
-  background: rgba(15, 22, 36, 0.9);
-  border: 1px solid rgba(212, 160, 23, 0.5);
+  background: rgba(15, 22, 36, 0.92);
+  border: 1px solid rgba(212, 160, 23, 0.55);
   color: #f8fafc;
-  padding: 0.52rem 0.95rem;
+  padding: 0.55rem 1rem;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
 }
 
@@ -2076,7 +2081,7 @@ body.cywilizacja-world-site {
 }
 
 .cp-holiday-toggle.is-off {
-  opacity: 0.75;
+  opacity: 0.78;
   border-color: rgba(148, 163, 184, 0.35);
   color: #94a3b8;
 }
@@ -2086,16 +2091,20 @@ html.winter-mode-off .cp-winter-lights,
 html.winter-mode-off .cp-holiday-banner,
 html.winter-mode-off .cp-winter-featured-badge,
 html.winter-mode-off #cp-snow-canvas {
-  display: none;
+  display: none !important;
 }
 
 html.winter-mode-off .cp-winter-sparkle-box::after {
-  display: none;
+  display: none !important;
 }
 
-html.winter-mode-off .cp-winter-sparkle-box,
+html.winter-mode-off .cp-winter-sparkle-box {
+  border-color: rgba(212, 160, 23, 0.35) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+}
+
 html.winter-mode-off .cp-frost-hover:hover {
-  box-shadow: none;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
