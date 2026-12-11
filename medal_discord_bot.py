@@ -396,12 +396,21 @@ def _check_media_url_alive(url: str) -> bool:
             with urllib.request.urlopen(req, timeout=6) as resp:
                 return 200 <= resp.status < 400
         except urllib.error.HTTPError as he:
-            if he.code in (403, 404, 410):
+            if he.code in (404, 410):
                 return False
-            if he.code == 405:
-                req_get = urllib.request.Request(u, headers=headers, method="GET")
-                with urllib.request.urlopen(req_get, timeout=6) as resp_g:
-                    return 200 <= resp_g.status < 400
+            if he.code in (403, 405):
+                # Dla Discord CDN / niektórych serwerów HEAD może zwrócić 403/405 przy poprawnym GET
+                try:
+                    req_get = urllib.request.Request(u, headers=headers, method="GET")
+                    with urllib.request.urlopen(req_get, timeout=6) as resp_g:
+                        return 200 <= resp_g.status < 400
+                except urllib.error.HTTPError as he2:
+                    if he2.code in (404, 410):
+                        return False
+                    # Jeśli to link cdn.discordapp.com, wygasły podpis ?ex= może dawać 403 — nie kasujemy go pochopnie, jeśli wiadomość jest na kanale
+                    if "cdn.discordapp.com" in u or "media.discordapp.net" in u:
+                        return True
+                    return he2.code != 403
             return True
     except Exception:
         return True
@@ -548,12 +557,19 @@ async def sync_all_media() -> int:
                     img_key = _entry_dedup_key("image", img_url)
                     if img_key:
                         active_image_keys.add(img_key)
-                    if img_url in seen_urls or (img_key and img_key in seen_keys):
+                    msg_prefix = f"screen-{msg.id}-"
+                    if img_url in seen_urls or (img_key and img_key in seen_keys) or any(str(it.get("id") or "").startswith(msg_prefix) for it in existing):
                         for item in existing:
                             if _entry_type(item) != "image":
                                 continue
+                            item_id = str(item.get("id") or "").strip()
                             item_url = str(item.get("url", "")).strip()
-                            if item_url == img_url or (img_key and _entry_dedup_key("image", item_url) == img_key):
+                            if item_id == f"screen-{msg.id}-{idx}" or item_url == img_url or (img_key and _entry_dedup_key("image", item_url) == img_key):
+                                if str(item.get("thumb") or "").strip() != img_url:
+                                    item["url"] = img_url
+                                    item["thumb"] = img_url
+                                    item["posterUrl"] = img_url
+                                    updated_existing = True
                                 if msg.content and msg.content.strip():
                                     if item.get("title") != title or item.get("description") != desc:
                                         item["title"] = title

@@ -1108,7 +1108,7 @@ const siteHeader = document.getElementById('site-header');
           })
         );
 
-        resolvedClips.forEach(clip => {
+                resolvedClips.forEach(clip => {
           if (!clip || !clip._workingThumb) return;
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
@@ -1124,28 +1124,89 @@ const siteHeader = document.getElementById('site-header');
           const safeDate = escapeHtml(clip.date || (clip._itemType === 'image' ? 'Discord' : 'Medal.tv'));
           const thumbSrc = escapeHtml(clip._workingThumb);
 
-          const badgeClass =
-            gameKey === 'valheim' ? 'badge-v' :
-            gameKey === 'conan' ? 'badge-c' :
-            gameKey === 'enshrouded' ? 'badge-e' :
-            gameKey === 'bannerlord' ? 'badge-b' : 'badge-m';
+          const detectGameFromText = (rawClip) => {
+            const textBlob = [
+              rawClip.title,
+              rawClip.description,
+              rawClip.desc,
+              rawClip.url
+            ].filter(Boolean).join(' ');
 
-          const badgeText = clip._itemType === 'medal'
-            ? (clip.gameLabel && clip.gameLabel !== 'Medal' ? `${clip.gameLabel} · Medal` : 'Medal · Clip')
-            : (clip.gameLabel || 'Screen');
-          const safeBadge = escapeHtml(badgeText);
+            if (/valheim|drakkar|ashlands|mistlands|odin|odyn/i.test(textBlob)) {
+              return { key: 'valheim', label: 'Valheim' };
+            }
+            if (/conan\s*exiles|conan-exiles|\bconan\b|siptah|wygnancy/i.test(textBlob)) {
+              return { key: 'conan', label: 'Conan Exiles' };
+            }
+            if (/enshrouded|embervale|całun|calun/i.test(textBlob)) {
+              return { key: 'enshrouded', label: 'Enshrouded' };
+            }
+            if (/bannerlord|mount\s*&?\s*blade|mount-blade|calradia|kalradia|influencer/i.test(textBlob)) {
+              return { key: 'bannerlord', label: 'Bannerlord' };
+            }
+
+            const clippedMatch = String(rawClip.title || '').match(/clipped\s+(.+?)\s+with\s+medal(?:\.tv)?/i);
+            if (clippedMatch && clippedMatch[1]) {
+              const gName = clippedMatch[1].trim();
+              if (!/^imported\s+clips$/i.test(gName)) {
+                return {
+                  key: gName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game',
+                  label: gName
+                };
+              }
+            }
+
+            try {
+              const parsedUrl = new URL(String(rawClip.url || ''));
+              const slugMatch = parsedUrl.pathname.match(/\/games\/([^/]+)/i);
+              if (slugMatch && slugMatch[1]) {
+                const slugClean = slugMatch[1].replace(/[-_]+/g, ' ').trim();
+                if (slugClean && !/^(imported clips|clips|clip|medal)$/i.test(slugClean)) {
+                  const formatted = slugClean.replace(/\b\w/g, c => c.toUpperCase());
+                  return {
+                    key: slugClean.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                    label: formatted
+                  };
+                }
+              }
+            } catch (_) {}
+
+            const explicitKey = String(rawClip.game || '').trim().toLowerCase();
+            const explicitLabel = String(rawClip.gameLabel || '').trim();
+            if (
+              explicitKey &&
+              !['medal', 'medal.tv', 'screen', 'image', 'photo', 'screenshot'].includes(explicitKey) &&
+              explicitLabel &&
+              !/^(medal(\.tv)?|screen|image|photo|screenshot)$/i.test(explicitLabel)
+            ) {
+              return { key: explicitKey, label: explicitLabel };
+            }
+
+            return { key: '', label: '' };
+          };
+
+          const detectedGame = detectGameFromText(clip);
+          const effectiveGameKey = detectedGame.key || gameKey;
+
+          const badgeClass =
+            effectiveGameKey === 'valheim' ? 'badge-v' :
+            effectiveGameKey === 'conan' ? 'badge-c' :
+            effectiveGameKey === 'enshrouded' ? 'badge-e' :
+            effectiveGameKey === 'bannerlord' ? 'badge-b' : 'badge-m';
+
+          const medalBadgeText = detectedGame.label ? detectedGame.label : 'Medal · Clip';
+          const imageBadgeText = detectedGame.label ? detectedGame.label : (clip.gameLabel || 'Screen');
 
           const card = document.createElement('article');
           card.className = 'photo-card';
-          card.dataset.game = gameKey;
-
+          card.dataset.game = effectiveGameKey;
           card.dataset.dynamic = 'true';
+
           if (clip._itemType === 'image') {
             card.dataset.type = 'image';
             card.innerHTML = `
               <div class="photo-thumb" style="background-image: url('${thumbSrc}');">
-                <img src="${thumbSrc}" alt="" class="screen-health-probe" style="display:none;" />
-                <span class="photo-badge ${badgeClass}">${safeBadge}</span>
+                <span class="photo-badge ${badgeClass}">${escapeHtml(imageBadgeText)}</span>
                 <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
               </div>
               <div class="photo-body">
@@ -1158,11 +1219,6 @@ const siteHeader = document.getElementById('site-header');
               </div>
             `;
 
-            const screenProbe = card.querySelector('.screen-health-probe');
-            screenProbe?.addEventListener('error', () => {
-              card.remove();
-            });
-
             card.querySelector('.photo-thumb')?.addEventListener('click', () => {
               openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `${clip.description || 'Screen ze społeczności'} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
             });
@@ -1170,7 +1226,7 @@ const siteHeader = document.getElementById('site-header');
             card.dataset.type = 'medal';
             card.innerHTML = `
               <div class="photo-thumb photo-thumb--clip">
-                <span class="photo-badge badge-m">Medal · Clip</span>
+                <span class="photo-badge ${badgeClass}">${escapeHtml(medalBadgeText)}</span>
                 <div class="medal-discord-frame">
                   <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
                 </div>
@@ -1198,7 +1254,7 @@ const siteHeader = document.getElementById('site-header');
           fragment.appendChild(card);
         });
 
-        grid.prepend(fragment);
+grid.prepend(fragment);
         applyGalleryFilterToCards();
         if (window.lucide)
     if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
