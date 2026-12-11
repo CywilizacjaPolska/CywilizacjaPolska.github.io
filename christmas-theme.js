@@ -13,9 +13,11 @@
     enableBoxSnowCaps: true,        // smukły śnieg z błękitno-lodowym nawisem (nie zasłania napisów i plakietek)
     enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
-    enableServerCardFx: true,       // plakietka „❄️ Zima” na kartach serwerów (bez śniegu na herbach)
+    enableServerCardFx: true,       // plakietka „❄️ Zima” + szron na kartach serwerów (bez śniegu na herbach)
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
-    enableStepsAndBannerFx: true,   // zimowa poświata na krokach 01-03 i banerze końcowym
+    enableStepsAndBannerFx: true,   // zimowa poświata na krokach 01-03, lampki nad banerem i baner końcowy
+    enableCtaShimmer: true,         // powolny złoto-lodowy połysk na głównych przyciskach CTA
+    enableBannerGarland: true,      // pojedyncza girlanda lampek nad końcowym banerem Discorda
     storageKey: 'cp_holiday_climate_enabled',
     legacyKey: 'cp_holiday_snow_enabled'
   };
@@ -246,7 +248,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* Karty serwerów: plakietka Zima */
+    /* Karty serwerów: plakietka Zima + subtelny szron w prawym górnym narożniku */
     .cp-server-winter-tag {
       display: inline-flex;
       align-items: center;
@@ -261,6 +263,26 @@
       background: rgba(212, 160, 23, 0.16);
       border: 1px solid rgba(250, 204, 21, 0.38);
       vertical-align: middle;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-server-frost-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 92px;
+      height: 92px;
+      pointer-events: none;
+      z-index: 6;
+      border-top-right-radius: inherit;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(224, 242, 254, 0.24) 0%, rgba(125, 211, 252, 0.11) 42%, transparent 72%);
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-forge-card:hover .cp-server-frost-corner,
+    .cp-christmas-active:not(.winter-mode-off) .cp-server-card:hover .cp-server-frost-corner {
+      opacity: 1;
     }
 
     /* Sekcja LIVE: zimowy dopisek przy statusie transmisji */
@@ -279,7 +301,21 @@
       letter-spacing: 0.04em;
     }
 
-    /* Strefa Głosowa: ciepły blask biesiadnego paleniska przy ikonie mikrofonu */
+    /* Strefa Głosowa: ciepły blask biesiadnego paleniska + delikatne złote iskry w tle */
+    .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.11), rgba(212, 160, 23, 0.03) 48%, transparent 75%);
+      z-index: 1;
+    }
+
     .cp-christmas-active:not(.winter-mode-off) .voice-icon-circle.cp-xmas-hearth-glow {
       border-color: rgba(250, 204, 21, 0.65) !important;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.22), rgba(212, 160, 23, 0.08)) !important;
@@ -298,10 +334,49 @@
       font-weight: 600;
     }
 
-    /* Kroki 01-03 i końcowy baner Discorda */
+    /* Kroki 01-03, girlanda nad banerem i końcowy baner Discorda */
+    .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost {
+      position: relative;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost::after {
+      content: "✦";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.72rem;
+      color: rgba(253, 224, 71, 0.45);
+      pointer-events: none;
+    }
+
     .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost:hover {
       border-color: rgba(186, 230, 253, 0.45) !important;
       box-shadow: 0 14px 32px rgba(14, 165, 233, 0.12), 0 0 16px rgba(250, 204, 21, 0.14);
+    }
+
+    .cp-banner-top-garland {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0.7rem;
+      pointer-events: none;
+    }
+
+    .cp-banner-bulb {
+      width: 6px;
+      height: 8px;
+      border-radius: 50% 50% 45% 45%;
+      background: #fde047;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+      animation: cpNavBulbTwinkle 3.8s ease-in-out infinite;
+    }
+
+    .cp-banner-bulb:nth-child(even) {
+      background: #bae6fd;
+      box-shadow: 0 0 8px rgba(125, 211, 252, 0.75);
+      animation-delay: -1.4s;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
@@ -322,6 +397,40 @@
       font-weight: 700;
     }
 
+    /* Powolny, subtelny złoto-lodowy połysk na głównych przyciskach CTA */
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-cta-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-cta-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 35%,
+        rgba(254, 249, 195, 0.28) 50%,
+        rgba(186, 230, 253, 0.14) 65%,
+        transparent 100%
+      );
+      animation: cpCtaSlowSweep 8.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cpCtaSlowSweep {
+      0%, 72% {
+        left: -130%;
+      }
+      92%, 100% {
+        left: 165%;
+      }
+    }
+
     /* Natychmiastowe ukrycie wszystkich elementów świątecznych po kliknięciu "Wył." */
     html.winter-mode-off .cp-top-frost-bar,
     html.winter-mode-off .cp-footer-snow-layer,
@@ -331,15 +440,21 @@
     html.winter-mode-off .cp-xmas-hero-pill,
     html.winter-mode-off .cp-xmas-discord-note,
     html.winter-mode-off .cp-server-winter-tag,
+    html.winter-mode-off .cp-server-frost-corner,
     html.winter-mode-off .cp-xmas-live-pill,
     html.winter-mode-off .cp-xmas-voice-note,
-    html.winter-mode-off .cp-xmas-banner-tag {
+    html.winter-mode-off .cp-xmas-banner-tag,
+    html.winter-mode-off .cp-banner-top-garland,
+    html.winter-mode-off .cp-xmas-step-frost::after,
+    html.winter-mode-off .cp-xmas-cta-shimmer::after {
       display: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .cp-nav-bulb,
-      .cp-footer-lights-layer {
+      .cp-banner-bulb,
+      .cp-footer-lights-layer,
+      .cp-xmas-cta-shimmer::after {
         animation: none;
       }
     }
@@ -439,6 +554,13 @@
 
   if (CP_CHRISTMAS_CONFIG.enableServerCardFx) {
     document.querySelectorAll('.cp-forge-card, .cp-server-card').forEach((card) => {
+      if (!card.querySelector(':scope > .cp-server-frost-corner')) {
+        const frostCorner = document.createElement('div');
+        frostCorner.className = 'cp-server-frost-corner';
+        frostCorner.setAttribute('aria-hidden', 'true');
+        card.appendChild(frostCorner);
+      }
+
       const titleEl = card.querySelector('.cp-forge-title-block h3, .cp-server-title-wrap h3');
       if (titleEl && !titleEl.querySelector('.cp-server-winter-tag')) {
         const tag = document.createElement('span');
@@ -456,6 +578,11 @@
       livePill.className = 'cp-xmas-live-pill';
       livePill.textContent = '🎄 Zimowa relacja';
       ytBadge.appendChild(livePill);
+    }
+
+    const voiceBox = document.querySelector('.voice-zone-box');
+    if (voiceBox) {
+      voiceBox.classList.add('cp-xmas-hearth-box');
     }
 
     const voiceCircle = document.querySelector('.voice-zone-content .voice-icon-circle');
@@ -480,6 +607,19 @@
       footerBanner.classList.add('cp-xmas-banner-frost');
       const copyBox = footerBanner.querySelector('.discord-copy');
       const eyebrow = copyBox ? copyBox.querySelector('.eyebrow') : null;
+
+      if (CP_CHRISTMAS_CONFIG.enableBannerGarland && copyBox && !copyBox.querySelector('.cp-banner-top-garland')) {
+        const bGarland = document.createElement('div');
+        bGarland.className = 'cp-banner-top-garland';
+        bGarland.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 9; i++) {
+          const bBulb = document.createElement('span');
+          bBulb.className = 'cp-banner-bulb';
+          bGarland.appendChild(bBulb);
+        }
+        copyBox.insertBefore(bGarland, copyBox.firstChild);
+      }
+
       if (copyBox && eyebrow && !copyBox.querySelector('.cp-xmas-banner-tag')) {
         const tag = document.createElement('div');
         tag.className = 'cp-xmas-banner-tag';
@@ -487,6 +627,14 @@
         copyBox.insertBefore(tag, eyebrow);
       }
     }
+  }
+
+  if (CP_CHRISTMAS_CONFIG.enableCtaShimmer) {
+    document.querySelectorAll(
+      '.hero-discord-btn, .voice-zone-btn, .discord-banner-cta, .yt-live-cta, .cp-forge-btn'
+    ).forEach((btnEl) => {
+      btnEl.classList.add('cp-xmas-cta-shimmer');
+    });
   }
 
   let canvas = document.getElementById('cp-snow-canvas');
