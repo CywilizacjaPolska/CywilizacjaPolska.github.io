@@ -10,7 +10,7 @@
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
     enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // śnieg na pełnej szerokości górnej krawędzi boxów z łukami na końcach
+    enableBoxSnowCaps: true,        // śnieg z błękitno-lodowymi nawisami jak na wzorze „Forum główne”
     enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” na kartach serwerów (bez śniegu na herbach)
@@ -170,7 +170,7 @@
       }
     }
 
-    /* Śnieg na pełnej szerokości górnej krawędzi boxów z łukami na końcach */
+    /* Śnieg z błękitno-lodowymi nawisami leżący na górze boxów */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
       overflow: visible !important;
@@ -178,11 +178,11 @@
 
     .cp-snow-cap-overlay {
       position: absolute;
-      top: -4px;
-      left: 0;
-      right: 0;
-      width: 100%;
-      height: 28px;
+      top: -3px;
+      left: -1px;
+      right: -1px;
+      width: calc(100% + 2px);
+      height: 46px;
       pointer-events: none;
       z-index: 12;
       background-image: url("box-snow-vector.svg");
@@ -193,12 +193,12 @@
     }
 
     .cp-snow-cap-overlay--subtle {
-      top: -3px;
-      left: 0;
-      right: 0;
-      width: 100%;
-      height: 20px;
-      opacity: 0.85;
+      top: -2px;
+      left: -1px;
+      right: -1px;
+      width: calc(100% + 2px);
+      height: 30px;
+      opacity: 0.88;
     }
 
     /* Bezpieczne wyłączenie śniegu na kartach użytkowników Discord w panelu kontaktowym */
