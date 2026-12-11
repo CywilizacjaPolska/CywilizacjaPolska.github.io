@@ -17,7 +17,8 @@
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
     enableStepsAndBannerFx: true,   // zimowa poświata na krokach 01-03, lampki nad banerem i baner końcowy
     enableCtaShimmer: true,         // powolny złoto-lodowy połysk na głównych przyciskach CTA
-    enableBannerGarland: true,      // pojedyncza girlanda lampek nad końcowym banerem Discorda
+    enableBannerGarland: true,
+    enableMidAndFooterBgFx: true,      // świąteczna atmosfera tła w środkowej sekcji strony i w footerze      // pojedyncza girlanda lampek nad końcowym banerem Discorda
     storageKey: 'cp_holiday_climate_enabled',
     legacyKey: 'cp_holiday_snow_enabled'
   };
@@ -430,6 +431,52 @@
       92%, 100% {
         left: 165%;
       }
+    }
+
+    /* Świąteczna atmosfera tła w środkowej sekcji strony i w footerze */
+    .cp-christmas-active:not(.winter-mode-off) main#main.cp-xmas-mid-bg {
+      background-image:
+        radial-gradient(ellipse 85% 420px at 50% 18%, rgba(56, 189, 248, 0.065), transparent 72%),
+        radial-gradient(ellipse 75% 460px at 18% 52%, rgba(212, 160, 23, 0.055), transparent 74%),
+        radial-gradient(ellipse 75% 460px at 82% 76%, rgba(125, 211, 252, 0.06), transparent 74%);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-mid-bg > section.section {
+      position: relative;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-mid-bg > section.section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 12% 24%, rgba(224, 242, 254, 0.08) 0px, transparent 140px),
+        radial-gradient(circle at 88% 72%, rgba(250, 204, 21, 0.065) 0px, transparent 160px),
+        radial-gradient(circle at 50% 6%, rgba(186, 230, 253, 0.055) 0px, transparent 220px);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-mid-bg > section.section > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .site-footer.cp-xmas-footer-bg {
+      background-color: #07090e;
+      background-image:
+        radial-gradient(ellipse 80% 240px at 50% 0%, rgba(186, 230, 253, 0.075), transparent 70%),
+        radial-gradient(ellipse 65% 220px at 22% 85%, rgba(245, 158, 11, 0.065), transparent 72%),
+        radial-gradient(ellipse 65% 220px at 78% 85%, rgba(56, 189, 248, 0.055), transparent 72%);
+    }
+
+    html.winter-mode-off main#main.cp-xmas-mid-bg,
+    html.winter-mode-off .site-footer.cp-xmas-footer-bg {
+      background-image: none !important;
+    }
+
+    html.winter-mode-off .cp-xmas-mid-bg > section.section::before {
+      display: none !important;
     }
 
     /* Natychmiastowe ukrycie wszystkich elementów świątecznych po kliknięciu "Wył." */
