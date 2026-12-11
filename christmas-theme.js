@@ -1,16 +1,17 @@
 (function () {
   // =========================================================
   // JEDYNY GŁÓWNY WYŁĄCZNIK ŚWIĄTECZNY — CYWILIZACJA POLSKA
+  // Inspirowane motywem wektorowym: https://1shot2kill.pl/uploads/set_resources_598/f85819eb4a8b610965a6d2b74c4c132f_server-winter-vector.svg
   // Zmień `enabled` na `false`, aby wyłączyć wszystkie efekty jednym ruchem!
   // =========================================================
   const CP_CHRISTMAS_CONFIG = {
     enabled: true,                  // główny przełącznik na całą stronę
     showUserToggle: true,           // przycisk w lewym dolnym rogu dla odwiedzających
-    enableSnow: true,               // wielowarstwowy padający śnieg (bliski, średni, daleki + rozmycie)
+    enableSnow: true,               // wielowarstwowy padający śnieg
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
-    enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // naturalny, miękki śnieg z lekką poświatą i nawisami na boxach
+    enableNavLights: true,          // lampeczki + wektorowy śnieg/sople na dole paska nawigacji (nav)
+    enableBoxSnowCaps: true,        // wektorowy śnieg i sople na górnych krawędziach boxów i kart
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” + czapka śnieżna na herbach kart serwerów
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
@@ -47,19 +48,36 @@
       box-shadow: 0 0 14px rgba(186, 230, 253, 0.4);
     }
 
+    /* Wektorowy śnieg + sople na dole paska nawigacji (.site-header) */
+    .cp-nav-snow-vector {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 1001;
+      background-image: url("server-winter-vector.svg");
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: 100% 100%;
+      opacity: 0.92;
+      filter: drop-shadow(0 3px 6px rgba(14, 165, 233, 0.22));
+    }
+
     /* Lampeczki na dole paska nawigacji (.site-header) */
     .cp-nav-garland {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -8px;
-      height: 12px;
+      bottom: -9px;
+      height: 13px;
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 0 18px;
+      padding: 0 22px;
       pointer-events: none;
-      z-index: 1002;
+      z-index: 1003;
       overflow: hidden;
     }
 
@@ -70,7 +88,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.35), rgba(186, 230, 253, 0.3), rgba(212, 160, 23, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.4), rgba(186, 230, 253, 0.35), rgba(212, 160, 23, 0.4), transparent);
     }
 
     .cp-nav-bulb {
@@ -80,7 +98,7 @@
       margin-top: 1px;
       border-radius: 50% 50% 45% 45%;
       background: #fde047;
-      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.78);
+      box-shadow: 0 2px 9px rgba(250, 204, 21, 0.85);
       animation: cpNavBulbTwinkle 3.4s ease-in-out infinite;
       flex-shrink: 0;
     }
@@ -98,34 +116,34 @@
 
     .cp-nav-bulb:nth-child(4n + 2) {
       background: #bae6fd;
-      box-shadow: 0 2px 9px rgba(125, 211, 252, 0.82);
+      box-shadow: 0 2px 9px rgba(125, 211, 252, 0.85);
       animation-delay: -0.9s;
     }
 
     .cp-nav-bulb:nth-child(4n + 3) {
       background: #fbbf24;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.8);
+      box-shadow: 0 2px 9px rgba(245, 158, 11, 0.85);
       animation-delay: -1.8s;
     }
 
     .cp-nav-bulb:nth-child(4n) {
       background: #fef9c3;
-      box-shadow: 0 2px 8px rgba(254, 249, 195, 0.75);
+      box-shadow: 0 2px 8px rgba(254, 249, 195, 0.78);
       animation-delay: -2.6s;
     }
 
     @keyframes cpNavBulbTwinkle {
       0%, 100% {
-        opacity: 0.45;
+        opacity: 0.48;
         transform: scale(0.92);
       }
       50% {
-        opacity: 0.96;
+        opacity: 0.98;
         transform: scale(1.08);
       }
     }
 
-    /* Ulepszony, bardziej naturalny śnieg na górnych krawędziach boxów */
+    /* Wektorowy śnieg i sople na górnych obramówkach boxów i kart */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
       overflow: visible !important;
@@ -133,24 +151,25 @@
 
     .cp-snow-cap-overlay {
       position: absolute;
-      top: -3px;
+      top: -4px;
       left: 8px;
       right: 8px;
-      height: 13px;
+      height: 18px;
       pointer-events: none;
       z-index: 12;
+      background-image: url("server-winter-vector.svg");
       background-repeat: no-repeat;
+      background-position: center top;
       background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snowTop' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.96'/%3E%3Cstop offset='55%25' stop-color='%23e0f2fe' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowShadow' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237dd3fc' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,6 Q22,1 54,5 T128,4 T206,6 T292,3 T380,5 T468,3 T548,5 Q576,3 600,6 L600,11 Q555,14 505,9 T405,12 T300,9 T195,12 T95,9 L0,11 Z' fill='url(%23snowShadow)'/%3E%3Cpath d='M0,5 Q24,0 56,4 T130,3 T208,5 T294,2 T382,4 T470,2 T550,4 Q576,2 600,5 L600,9 Q555,11 505,7 T405,9 T300,7 T195,9 T95,7 L0,9 Z' fill='url(%23snowTop)'/%3E%3C/svg%3E");
-      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.24));
+      filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.25));
     }
 
     .cp-snow-cap-overlay--subtle {
-      top: -2px;
+      top: -3px;
       left: 10px;
       right: 10px;
-      height: 9px;
-      opacity: 0.78;
+      height: 12px;
+      opacity: 0.82;
     }
 
     /* Zimowa plakietka w Hero */
@@ -285,6 +304,7 @@
 
     /* Natychmiastowe ukrycie wszystkich elementów świątecznych po kliknięciu "Wył." */
     html.winter-mode-off .cp-top-frost-bar,
+    html.winter-mode-off .cp-nav-snow-vector,
     html.winter-mode-off .cp-nav-garland,
     html.winter-mode-off .cp-snow-cap-overlay,
     html.winter-mode-off .cp-xmas-hero-pill,
@@ -314,17 +334,25 @@
 
   if (CP_CHRISTMAS_CONFIG.enableNavLights) {
     const header = document.getElementById('site-header') || document.querySelector('.site-header');
-    if (header && !header.querySelector('.cp-nav-garland')) {
-      const garland = document.createElement('div');
-      garland.className = 'cp-nav-garland';
-      garland.setAttribute('aria-hidden', 'true');
-      const bulbCount = window.innerWidth < 768 ? 14 : 26;
-      for (let i = 0; i < bulbCount; i++) {
-        const bulb = document.createElement('span');
-        bulb.className = 'cp-nav-bulb';
-        garland.appendChild(bulb);
+    if (header) {
+      if (!header.querySelector('.cp-nav-snow-vector')) {
+        const navSnow = document.createElement('div');
+        navSnow.className = 'cp-nav-snow-vector';
+        navSnow.setAttribute('aria-hidden', 'true');
+        header.appendChild(navSnow);
       }
-      header.appendChild(garland);
+      if (!header.querySelector('.cp-nav-garland')) {
+        const garland = document.createElement('div');
+        garland.className = 'cp-nav-garland';
+        garland.setAttribute('aria-hidden', 'true');
+        const bulbCount = window.innerWidth < 768 ? 14 : 26;
+        for (let i = 0; i < bulbCount; i++) {
+          const bulb = document.createElement('span');
+          bulb.className = 'cp-nav-bulb';
+          garland.appendChild(bulb);
+        }
+        header.appendChild(garland);
+      }
     }
   }
 
@@ -424,7 +452,6 @@
     }
   }
 
-  // Wielowarstwowy canvas: głębia (bliskie/średnie/dalekie płatki z poświatą) + złote iskry
   let canvas = document.getElementById('cp-snow-canvas');
   if (!canvas) {
     canvas = document.createElement('canvas');
@@ -493,7 +520,6 @@
   }
 
   function createParticles() {
-    // Zrównoważona liczba cząstek z głębią (dalekie drobne, średnie, bliskie większe z miękkim blaskiem)
     const total = Math.min(84, Math.max(36, Math.floor(width / 22)));
     const list = [];
 
@@ -560,7 +586,6 @@
       return;
     }
 
-    // Miękki płatek śniegu z delikatnym lodowym halo (bez ostrego konturu)
     const glowRadius = p.layer === 'near' ? p.r * 2.6 : p.r * 2.1;
     const grad = ctx.createRadialGradient(p.x, p.y, p.r * 0.15, p.x, p.y, glowRadius);
     grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha.toFixed(2)})`);
