@@ -964,7 +964,7 @@ const siteHeader = document.getElementById('site-header');
       const inferredGame = (rawGame && rawGame !== 'medal' && rawGame !== 'screen' && rawGame !== 'image')
         ? rawGame
         : (
-          /valheim|drakkar|berserk|ashlands|mistlands|odin|odyn/i.test(combinedInfo) ? 'valheim' :
+          /\bvalheim\b|ashlands|mistlands|\bodin\b|\bodyn\b/i.test(combinedInfo) ? 'valheim' :
           /conan|exiles|siptah/i.test(combinedInfo) ? 'conan' :
           /enshrouded|embervale|całun|calun/i.test(combinedInfo) ? 'enshrouded' :
           /bannerlord|mount.?blade|calradia|kalradia|influencer/i.test(combinedInfo) ? 'bannerlord' :
@@ -1210,7 +1210,7 @@ const siteHeader = document.getElementById('site-header');
 
           const card = document.createElement('article');
           card.className = 'photo-card';
-          card.dataset.game = effectiveGameKey;
+          card.dataset.game = (clip._itemType !== 'image' && !detectedGame.key) ? 'medal' : effectiveGameKey;
           card.dataset.dynamic = 'true';
 
           if (clip._itemType === 'image') {
