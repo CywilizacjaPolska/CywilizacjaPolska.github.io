@@ -463,11 +463,32 @@
     }
 
     .cp-christmas-active:not(.winter-mode-off) .site-footer.cp-xmas-footer-bg {
+      position: relative;
       background-color: #07090e;
       background-image:
-        radial-gradient(ellipse 80% 240px at 50% 0%, rgba(186, 230, 253, 0.075), transparent 70%),
-        radial-gradient(ellipse 65% 220px at 22% 85%, rgba(245, 158, 11, 0.065), transparent 72%),
-        radial-gradient(ellipse 65% 220px at 78% 85%, rgba(56, 189, 248, 0.055), transparent 72%);
+        radial-gradient(ellipse 95% 280px at 50% 0%, rgba(186, 230, 253, 0.16), transparent 72%),
+        radial-gradient(ellipse 75% 250px at 18% 82%, rgba(245, 158, 11, 0.14), transparent 74%),
+        radial-gradient(ellipse 75% 250px at 82% 82%, rgba(56, 189, 248, 0.13), transparent 74%);
+      border-top: 1px solid rgba(186, 230, 253, 0.34);
+      box-shadow: inset 0 20px 38px -18px rgba(186, 230, 253, 0.28);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .site-footer.cp-xmas-footer-bg .footer-bottom {
+      border-top-color: rgba(186, 230, 253, 0.16);
+    }
+
+    .cp-xmas-footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(212, 160, 23, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.36);
     }
 
     html.winter-mode-off main#main.cp-xmas-mid-bg,
@@ -491,6 +512,7 @@
     html.winter-mode-off .cp-server-frost-corner,
     html.winter-mode-off .cp-xmas-live-pill,
     html.winter-mode-off .cp-xmas-voice-note,
+    html.winter-mode-off .cp-xmas-footer-badge,
     html.winter-mode-off .cp-xmas-banner-tag,
     html.winter-mode-off .cp-banner-top-garland,
     html.winter-mode-off .cp-xmas-step-frost::after,
@@ -673,6 +695,24 @@
         tag.className = 'cp-xmas-banner-tag';
         tag.textContent = '❄️ Świąteczny sezon w Cywilizacji Polskiej';
         copyBox.insertBefore(tag, eyebrow);
+      }
+    }
+  }
+
+  if (CP_CHRISTMAS_CONFIG.enableMidAndFooterBgFx) {
+    const mainEl = document.getElementById('main') || document.querySelector('main');
+    if (mainEl) {
+      mainEl.classList.add('cp-xmas-mid-bg');
+    }
+    const footerBgEl = document.querySelector('.site-footer, footer.footer, footer');
+    if (footerBgEl) {
+      footerBgEl.classList.add('cp-xmas-footer-bg');
+      const brandBox = footerBgEl.querySelector('.footer-brand');
+      if (brandBox && !brandBox.querySelector('.cp-xmas-footer-badge')) {
+        const fBadge = document.createElement('div');
+        fBadge.className = 'cp-xmas-footer-badge';
+        fBadge.textContent = '❄️ Zimowa edycja · Wesołych Świąt';
+        brandBox.appendChild(fBadge);
       }
     }
   }
