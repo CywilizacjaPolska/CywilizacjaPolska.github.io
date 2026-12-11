@@ -357,10 +357,10 @@
 
     .cp-banner-top-garland {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 0.7rem;
+      gap: 12px;
+      margin-bottom: 0.65rem;
       pointer-events: none;
     }
 
@@ -384,10 +384,10 @@
     }
 
     .cp-xmas-banner-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 0.75rem;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin-bottom: 0.65rem;
       padding: 4px 12px;
       border-radius: 999px;
       background: rgba(212, 160, 23, 0.15);
@@ -395,6 +395,7 @@
       color: #fde68a;
       font-size: 0.76rem;
       font-weight: 700;
+      line-height: 1.35;
     }
 
     /* Powolny, subtelny złoto-lodowy połysk na głównych przyciskach CTA */
