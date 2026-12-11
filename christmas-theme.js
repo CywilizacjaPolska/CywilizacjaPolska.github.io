@@ -10,7 +10,7 @@
     enableGoldEmbers: true,         // ciepłe złote iskry z paleniska
     enableTopFrostLine: true,       // subtelna lodowo-złota linia szronu na samej górze
     enableNavLights: true,          // delikatne lampeczki na dole paska nawigacji (nav)
-    enableBoxSnowCaps: true,        // wygładzony śnieg na górnych krawędziach boxów (bez użytkowników Discord i ikon serwerów)
+    enableBoxSnowCaps: true,        // śnieg na całej szerokości górnej krawędzi boxów (bez kart użytkowników Discord)
     enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” na kartach serwerów (bez śniegu na herbach)
@@ -170,7 +170,7 @@
       }
     }
 
-    /* Wygładzony śnieg na górnych obramówkach boxów (bez ostrego ucięcia po bokach) */
+    /* Śnieg leżący na całej górnej krawędzi boxów, miękko wygładzony na brzegach */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
       overflow: visible !important;
@@ -179,8 +179,9 @@
     .cp-snow-cap-overlay {
       position: absolute;
       top: -4px;
-      left: 10px;
-      right: 10px;
+      left: 0;
+      right: 0;
+      width: 100%;
       height: 22px;
       pointer-events: none;
       z-index: 12;
@@ -188,19 +189,28 @@
       background-repeat: no-repeat;
       background-position: top center;
       background-size: 100% 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-      opacity: 0.94;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      opacity: 0.95;
     }
 
     .cp-snow-cap-overlay--subtle {
       top: -3px;
-      left: 14px;
-      right: 14px;
+      left: 0;
+      right: 0;
+      width: 100%;
       height: 15px;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-      opacity: 0.78;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      opacity: 0.8;
+    }
+
+    /* Bezpieczne wyłączenie śniegu na kartach użytkowników Discord w panelu kontaktowym */
+    .discord-custom-banner .cp-snow-cap-overlay,
+    .lanyard-user-box .cp-snow-cap-overlay,
+    .custom-card1 .cp-snow-cap-overlay,
+    .custom-card .cp-snow-cap-overlay {
+      display: none !important;
     }
 
     /* Zimowa plakietka w Hero */
@@ -382,8 +392,16 @@
     }
   }
 
+  function isDiscordUserCard(el) {
+    if (!el) return false;
+    return Boolean(
+      el.matches('.discord-custom-banner, .lanyard-user-box, .custom-card1, .custom-card') ||
+      el.closest('.discord-banners-grid, .lanyard-user-box, .discord-custom-banner')
+    );
+  }
+
   function attachSnowCap(el, subtle) {
-    if (!el || el.querySelector(':scope > .cp-snow-cap-overlay')) return;
+    if (!el || isDiscordUserCard(el) || el.querySelector(':scope > .cp-snow-cap-overlay')) return;
     el.classList.add('cp-snow-drift-box');
     const cap = document.createElement('div');
     cap.className = subtle ? 'cp-snow-cap-overlay cp-snow-cap-overlay--subtle' : 'cp-snow-cap-overlay';
@@ -392,13 +410,14 @@
   }
 
   if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
-    // Główne boxy i karty serwerów — celowo POMIJAMY .discord-user-card / .hero-discord-member oraz .cp-forge-crest
+    // Główne boxy i karty serwerów (bez kart użytkowników w panelu Discorda)
     document.querySelectorAll(
       '.hero-discord-box, .cp-forge-card, .cp-server-card, .yt-live-card, .voice-zone-box, .discord-banner-illustrated'
     ).forEach((box) => attachSnowCap(box, false));
 
+    // Mniejsze kafelki — celowo pomijamy .discord-custom-banner
     document.querySelectorAll(
-      '.world-tile, .step, .discord-custom-banner'
+      '.world-tile, .step'
     ).forEach((tile) => attachSnowCap(tile, true));
   }
 
