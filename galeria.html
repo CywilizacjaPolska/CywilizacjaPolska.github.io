@@ -1188,14 +1188,20 @@ const siteHeader = document.getElementById('site-header');
           const detectedGame = detectGameFromText(clip);
           const effectiveGameKey = detectedGame.key || gameKey;
 
-          const badgeClass =
+          const imageBadgeClass =
             effectiveGameKey === 'valheim' ? 'badge-v' :
             effectiveGameKey === 'conan' ? 'badge-c' :
             effectiveGameKey === 'enshrouded' ? 'badge-e' :
             effectiveGameKey === 'bannerlord' ? 'badge-b' : 'badge-m';
 
-          const medalBadgeText = detectedGame.label ? detectedGame.label : 'Medal · Clip';
+          const medalBadgeClass = 'badge-m';
+          const medalBadgeText = detectedGame.label ? `Medal · ${detectedGame.label}` : 'Medal · Clip';
           const imageBadgeText = detectedGame.label ? detectedGame.label : (clip.gameLabel || 'Screen');
+
+          const normalizedDescRaw = (clip._itemType === 'image')
+            ? 'Screen wrzucony przez społeczność na Discordzie'
+            : (clip.description || clip.desc || 'Klip z kanału #medal na Discordzie.');
+          const safeCardDesc = escapeHtml(normalizedDescRaw);
 
           const card = document.createElement('article');
           card.className = 'photo-card';
@@ -1206,12 +1212,12 @@ const siteHeader = document.getElementById('site-header');
             card.dataset.type = 'image';
             card.innerHTML = `
               <div class="photo-thumb" style="background-image: url('${thumbSrc}');">
-                <span class="photo-badge ${badgeClass}">${escapeHtml(imageBadgeText)}</span>
+                <span class="photo-badge ${imageBadgeClass}">${escapeHtml(imageBadgeText)}</span>
                 <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
               </div>
               <div class="photo-body">
                 <h3>${safeTitle}</h3>
-                <p>${safeDesc}</p>
+                <p>${safeCardDesc}</p>
                 <div class="photo-author">
                   <span>📸 ${safeAuthor}</span>
                   <span style="color: #e5b94e;">${safeDate}</span>
@@ -1220,13 +1226,13 @@ const siteHeader = document.getElementById('site-header');
             `;
 
             card.querySelector('.photo-thumb')?.addEventListener('click', () => {
-              openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `${clip.description || 'Screen ze społeczności'} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
+              openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `${normalizedDescRaw} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
             });
           } else {
             card.dataset.type = 'medal';
             card.innerHTML = `
               <div class="photo-thumb photo-thumb--clip">
-                <span class="photo-badge ${badgeClass}">${escapeHtml(medalBadgeText)}</span>
+                <span class="photo-badge ${medalBadgeClass}">${escapeHtml(medalBadgeText)}</span>
                 <div class="medal-discord-frame">
                   <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
                 </div>
@@ -1235,7 +1241,7 @@ const siteHeader = document.getElementById('site-header');
               </div>
               <div class="photo-body">
                 <h3>${safeTitle}</h3>
-                <p>${safeDesc}</p>
+                <p>${safeCardDesc}</p>
                 <div class="photo-author">
                   <span>🎬 ${safeAuthor}</span>
                   <span style="color: #e5b94e;">${safeDate}</span>

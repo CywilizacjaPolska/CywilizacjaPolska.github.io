@@ -286,28 +286,28 @@ CDN_IMG_URL_RE = re.compile(r"https?://(?:cdn\.discordapp\.com|media\.discordapp
 
 
 def parse_screenshot_caption(raw_content: str, fallback_name: str = "") -> tuple[str, str]:
+    default_desc = "Screen wrzucony przez społeczność na Discordzie"
     text = re.sub(r"https?://\S+", "", raw_content or "")
     text = re.sub(r"\s+", " ", text).strip(" -|")
 
     if text:
         parts = re.split(r"\s*(?:\|\|?|\s+-\s+|\s+—\s+|\s+–\s+|\s*/\s*|\n)\s*", text, maxsplit=1)
-        if len(parts) == 2 and parts[0].strip() and parts[1].strip():
-            return parts[0].strip()[:110], parts[1].strip()[:220]
+        if len(parts) == 2 and parts[0].strip():
+            return parts[0].strip()[:110], default_desc
         if len(text) > 55 and " " in text:
             cut = text[:55].rsplit(" ", 1)[0].strip()
-            rest = text[len(cut):].strip(" -|:,")
-            if cut and rest:
-                return cut[:110], rest[:220]
-        return text[:110], f"Screen wrzucony przez społeczność na Discordzie: {text[:160]}"
+            if cut:
+                return cut[:110], default_desc
+        return text[:110], default_desc
 
     if fallback_name:
         stem = Path(fallback_name).stem
         if not re.fullmatch(r"[0-9a-fA-F]{8}[-_ ]?[0-9a-fA-F]{4}[-_ ]?[0-9a-fA-F]{4}[-_ ]?[0-9a-fA-F]{4}[-_ ]?[0-9a-fA-F]{12}", stem):
             readable = stem.replace("_", " ").replace("-", " ").strip()
             if readable:
-                return readable[:110], "Screen wrzucony przez społeczność na Discordzie."
+                return readable[:110], default_desc
 
-    return "Screen ze społeczności", "Screen wrzucony przez społeczność na Discordzie."
+    return "Screen ze społeczności", default_desc
 
 
 def is_image_attachment(att: discord.Attachment) -> bool:
@@ -570,11 +570,12 @@ async def sync_all_media() -> int:
                                     item["thumb"] = img_url
                                     item["posterUrl"] = img_url
                                     updated_existing = True
-                                if msg.content and msg.content.strip():
-                                    if item.get("title") != title or item.get("description") != desc:
-                                        item["title"] = title
-                                        item["description"] = desc
-                                        updated_existing = True
+                                if item.get("description") != desc:
+                                    item["description"] = desc
+                                    updated_existing = True
+                                if msg.content and msg.content.strip() and item.get("title") != title:
+                                    item["title"] = title
+                                    updated_existing = True
                                 if game_key != "screen" and (
                                     item.get("game") in (None, "", "screen", "image")
                                     or item.get("gameLabel") in (None, "", "Screen", "Image")
