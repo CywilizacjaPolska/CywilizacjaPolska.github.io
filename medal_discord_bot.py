@@ -26,7 +26,7 @@ HISTORY_LIMIT = int(os.getenv("MEDAL_HISTORY_LIMIT", "50"))
 MEDAL_URL_RE = re.compile(r"https?://(?:www\.)?medal\.tv/[^\s<>)\']+", re.IGNORECASE)
 
 GAME_KEYWORDS = {
-    "valheim": ("Valheim", ["valheim", "drakkar", "berserk", "ashlands", "mistlands", "odin", "odyn"]),
+    "valheim": ("Valheim", ["valheim", "drakkar", "ashlands", "mistlands", "odin", "odyn"]),
     "conan": ("Conan Exiles", ["conan", "exiles", "siptah", "wygnancy", "klan"]),
     "enshrouded": ("Enshrouded", ["enshrouded", "embervale", "całun", "calun"]),
     "bannerlord": ("Bannerlord", ["bannerlord", "mount & blade", "mount  blade", "mount-blade", "calradia", "kalradia", "influencer"]),
