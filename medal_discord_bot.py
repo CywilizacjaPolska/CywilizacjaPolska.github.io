@@ -290,15 +290,24 @@ def parse_screenshot_caption(raw_content: str, fallback_name: str = "") -> tuple
     text = re.sub(r"https?://\S+", "", raw_content or "")
     text = re.sub(r"\s+", " ", text).strip(" -|")
 
-    if text:
-        parts = re.split(r"\s*(?:\|\|?|\s+-\s+|\s+—\s+|\s+–\s+|\s*/\s*|\n)\s*", text, maxsplit=1)
+    # Usuń hashtagi z nazwami gier lub tagi z # na końcu/w treści tytułu (np. #bannerlord, #valheim, #conan, #enshrouded itp.)
+    text_no_game_tags = re.sub(
+        r"\s*#(?:bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text_clean = re.sub(r"\s+", " ", text_no_game_tags).strip(" -|:,")
+
+    if text_clean:
+        parts = re.split(r"\s*(?:\|\|?|\s+-\s+|\s+—\s+|\s+–\s+|\s*/\s*|\n)\s*", text_clean, maxsplit=1)
         if len(parts) == 2 and parts[0].strip():
-            return parts[0].strip()[:110], default_desc
-        if len(text) > 55 and " " in text:
-            cut = text[:55].rsplit(" ", 1)[0].strip()
+            return parts[0].strip(" -|:,")[:110], default_desc
+        if len(text_clean) > 55 and " " in text_clean:
+            cut = text_clean[:55].rsplit(" ", 1)[0].strip(" -|:,")
             if cut:
                 return cut[:110], default_desc
-        return text[:110], default_desc
+        return text_clean[:110], default_desc
 
     if fallback_name:
         stem = Path(fallback_name).stem
@@ -573,7 +582,18 @@ async def sync_all_media() -> int:
                                 if item.get("description") != desc:
                                     item["description"] = desc
                                     updated_existing = True
-                                if msg.content and msg.content.strip() and item.get("title") != title:
+                                cur_t = str(item.get("title") or "").strip()
+                                cleaned_cur_t = re.sub(
+                                    r"\s*#(?:bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b",
+                                    "",
+                                    cur_t,
+                                    flags=re.IGNORECASE,
+                                )
+                                cleaned_cur_t = re.sub(r"\s+", " ", cleaned_cur_t).strip(" -|:,")
+                                if cleaned_cur_t and cleaned_cur_t != cur_t:
+                                    item["title"] = cleaned_cur_t
+                                    updated_existing = True
+                                elif msg.content and msg.content.strip() and item.get("title") != title:
                                     item["title"] = title
                                     updated_existing = True
                                 if game_key != "screen" and (

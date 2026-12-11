@@ -1112,7 +1112,12 @@ const siteHeader = document.getElementById('site-header');
           if (!clip || !clip._workingThumb) return;
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
-          const safeTitle = escapeHtml(clip.title || (clip._itemType === 'image' ? 'Screen ze społeczności' : 'Klip społeczności'));
+          const rawTitleText = String(clip.title || (clip._itemType === 'image' ? 'Screen ze społeczności' : 'Klip społeczności'));
+          const displayTitleText = rawTitleText
+            .replace(/\s*#(?:bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b/gi, '')
+            .replace(/\s+/g, ' ')
+            .replace(/^[\s\-|:,]+|[\s\-|:,]+$/g, '') || rawTitleText.trim();
+          const safeTitle = escapeHtml(displayTitleText);
           const safeDesc = escapeHtml(
             clip.description ||
             clip.desc ||
@@ -1226,7 +1231,7 @@ const siteHeader = document.getElementById('site-header');
             `;
 
             card.querySelector('.photo-thumb')?.addEventListener('click', () => {
-              openLightbox(clip._workingThumb, clip.title || 'Screen ze społeczności', `${normalizedDescRaw} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
+              openLightbox(clip._workingThumb, displayTitleText, `${normalizedDescRaw} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
             });
           } else {
             card.dataset.type = 'medal';
