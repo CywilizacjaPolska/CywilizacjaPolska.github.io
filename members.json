@@ -122,7 +122,7 @@
     "name": "Killer_ghost1900",
     "handle": "@killer_ghost1900.",
     "avatar": "https://cdn.discordapp.com/avatars/1489385320159121572/88aef4a535253de2fa27ea5aff90a529.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -161,7 +161,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "The Witcher 3: Wild Hunt",
+    "main_game": "Brak",
     "faction": "The Witcher 3: Wild Hunt",
     "game_counts": {
       "HELLDIVERS 2": 3,
@@ -175,7 +175,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-11T10:32:28.577613+00:00",
-        "time": "Teraz",
+        "time": "19 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
@@ -204,7 +204,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -251,7 +251,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Cyberpunk 2077",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -505,7 +505,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-10T18:37:04.600101+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -949,7 +949,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-10T21:34:48.751341+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1283,7 +1283,7 @@
       {
         "game": "Warhammer 40,000: Darktide",
         "timestamp": "2026-12-10T18:37:04.600101+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
       }
@@ -3311,7 +3311,7 @@
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
-      "7 Days To Die": 2
+      "7 Days To Die": 3
     },
     "game_icons": {
       "Mount & Blade II with Medal": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg",
@@ -3324,7 +3324,7 @@
     "activity_log": [
       {
         "game": "7 Days To Die",
-        "timestamp": "2026-12-11T10:32:28.577613+00:00",
+        "timestamp": "2026-12-11T10:51:58.106789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1296840202995896363/1375435959532785715.png"
@@ -3353,7 +3353,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-10T18:37:04.600101+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       }
