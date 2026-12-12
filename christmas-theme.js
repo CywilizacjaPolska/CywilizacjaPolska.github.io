@@ -20,6 +20,7 @@
     enableCtaShimmer: true,         // powolny złoto-lodowy połysk na głównych przyciskach CTA
     enableBannerGarland: true,
     enableMidAndFooterBgFx: true,   // świąteczna atmosfera tła w środkowej sekcji strony i w footerze
+    enableHolidayPreloader: true,     // świąteczny efekt preloadera przy wejściu na stronę
     storageKey: 'cp_holiday_climate_enabled',
     legacyKey: 'cp_holiday_snow_enabled'
   };
@@ -35,6 +36,229 @@
   }
 
   document.documentElement.classList.add('cp-christmas-active');
+
+  // =========================================================
+  // ŚWIĄTECZNY PRELOADER — CYWILIZACJA POLSKA
+  // =========================================================
+  (function initHolidayPreloader() {
+    if (!CP_CHRISTMAS_CONFIG.enableHolidayPreloader) return;
+    if (window.__cpHolidayPreloaderInit) return;
+    window.__cpHolidayPreloaderInit = true;
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let initialWinterOff = false;
+    try {
+      const saved = localStorage.getItem(CP_CHRISTMAS_CONFIG.storageKey);
+      if (saved === '0') {
+        initialWinterOff = true;
+      } else if (saved === null && localStorage.getItem(CP_CHRISTMAS_CONFIG.legacyKey) === '0') {
+        initialWinterOff = true;
+      }
+    } catch (_) {}
+
+    if (prefersReducedMotion || initialWinterOff || document.documentElement.classList.contains('winter-mode-off')) {
+      return;
+    }
+
+    const preloaderCss = document.createElement('style');
+    preloaderCss.id = 'cp-holiday-preloader-styles';
+    preloaderCss.textContent = `
+      #cp-holiday-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background:
+          radial-gradient(ellipse 72% 46% at 50% 36%, rgba(245, 158, 11, 0.16), transparent 65%),
+          radial-gradient(circle at 18% 24%, rgba(186, 230, 253, 0.11), transparent 48%),
+          radial-gradient(circle at 82% 76%, rgba(125, 211, 252, 0.08), transparent 52%),
+          linear-gradient(180deg, #060911 0%, #090d16 55%, #05080f 100%);
+        transition: opacity 0.48s ease, visibility 0.48s ease, transform 0.48s ease;
+      }
+
+      #cp-holiday-preloader::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.85), rgba(250, 204, 21, 0.9), rgba(186, 230, 253, 0.85), transparent);
+        box-shadow: 0 0 16px rgba(186, 230, 253, 0.45);
+        pointer-events: none;
+      }
+
+      #cp-holiday-preloader.is-hiding {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.02);
+        pointer-events: none;
+      }
+
+      .cp-xmas-preloader-card {
+        position: relative;
+        width: 100%;
+        max-width: 390px;
+        text-align: center;
+        padding: 2rem 2.1rem;
+        border-radius: 18px;
+        background: linear-gradient(160deg, rgba(16, 24, 40, 0.94), rgba(8, 12, 21, 0.97));
+        border: 1px solid rgba(229, 185, 78, 0.36);
+        box-shadow:
+          0 24px 56px rgba(0, 0, 0, 0.68),
+          0 0 30px rgba(229, 185, 78, 0.14),
+          inset 0 1px 0 rgba(224, 242, 254, 0.22);
+      }
+
+      .cp-xmas-preloader-crest {
+        position: relative;
+        width: 62px;
+        height: 62px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(15, 23, 42, 0.92));
+        border: 1px solid rgba(250, 204, 21, 0.52);
+        box-shadow: 0 0 24px rgba(250, 204, 21, 0.24);
+      }
+
+      .cp-xmas-preloader-star {
+        font-size: 1.45rem;
+        color: #fde047;
+        text-shadow: 0 0 14px rgba(253, 224, 71, 0.65);
+        animation: cpPreloaderStarPulse 1.8s ease-in-out infinite;
+      }
+
+      .cp-xmas-preloader-flake {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        font-size: 1rem;
+        filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.7));
+        animation: cpPreloaderFlakeSpin 5.5s linear infinite;
+      }
+
+      .cp-xmas-preloader-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #bae6fd;
+        margin-bottom: 0.38rem;
+      }
+
+      .cp-xmas-preloader-title {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 1.28rem;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 0.45rem;
+      }
+
+      .cp-xmas-preloader-sub {
+        font-size: 0.8rem;
+        color: #cbd5e1;
+        margin-bottom: 1.2rem;
+      }
+
+      .cp-xmas-preloader-bar {
+        width: 100%;
+        max-width: 240px;
+        height: 4px;
+        margin: 0 auto;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .cp-xmas-preloader-bar-fill {
+        display: block;
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #bae6fd, #facc15, #e5b94e);
+        animation: cpPreloaderBarSweep 1.2s ease-in-out infinite;
+      }
+
+      @keyframes cpPreloaderStarPulse {
+        0%, 100% { transform: scale(0.95); opacity: 0.85; }
+        50% { transform: scale(1.12); opacity: 1; }
+      }
+
+      @keyframes cpPreloaderFlakeSpin {
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes cpPreloaderBarSweep {
+        0% { transform: translateX(-110%); width: 45%; }
+        50% { transform: translateX(85%); width: 65%; }
+        100% { transform: translateX(220%); width: 45%; }
+      }
+
+      html.winter-mode-off #cp-holiday-preloader {
+        display: none !important;
+      }
+    `;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'cp-holiday-preloader';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.innerHTML = `
+      <div class="cp-xmas-preloader-card">
+        <div class="cp-xmas-preloader-crest">
+          <span class="cp-xmas-preloader-star">✦</span>
+          <span class="cp-xmas-preloader-flake">❄️</span>
+        </div>
+        <div class="cp-xmas-preloader-eyebrow">Zimowa odsłona · Cywilizacja Polska</div>
+        <div class="cp-xmas-preloader-title">Rozpalamy palenisko...</div>
+        <div class="cp-xmas-preloader-sub">Przygotowujemy śnieżne szlaki i biesiadę</div>
+        <div class="cp-xmas-preloader-bar">
+          <span class="cp-xmas-preloader-bar-fill"></span>
+        </div>
+      </div>
+    `;
+
+    let dismissed = false;
+    function hidePreloader() {
+      if (dismissed) return;
+      dismissed = true;
+      overlay.classList.add('is-hiding');
+      window.setTimeout(() => {
+        if (overlay && overlay.parentNode) {
+          overlay.parentNode.removeChild(overlay);
+        }
+      }, 520);
+    }
+
+    function mountPreloader() {
+      if (document.documentElement.classList.contains('winter-mode-off')) return;
+      if (!document.getElementById('cp-holiday-preloader-styles')) {
+        (document.head || document.documentElement).appendChild(preloaderCss);
+      }
+      if (document.body && !document.getElementById('cp-holiday-preloader')) {
+        document.body.appendChild(overlay);
+        window.addEventListener('load', () => {
+          window.setTimeout(hidePreloader, 350);
+        }, { once: true });
+        window.setTimeout(hidePreloader, 1250);
+      }
+    }
+
+    if (document.body) {
+      mountPreloader();
+    } else {
+      document.addEventListener('DOMContentLoaded', mountPreloader, { once: true });
+    }
+  })();
+
 
   const styleEl = document.createElement('style');
   styleEl.id = 'cp-christmas-dynamic-styles';
