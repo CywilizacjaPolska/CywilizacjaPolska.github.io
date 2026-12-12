@@ -1,1 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" preserveAspectRatio="none"><path stroke="#eab308" stroke-opacity="0.45" stroke-width="2" fill="none" d="M0,8 Q300,26 600,8 T1200,8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 68" width="1920" height="68" preserveAspectRatio="none">
+  <defs>
+    <filter id="bulbGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="gradBlue" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="55%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </radialGradient>
+    <radialGradient id="gradWarm" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="55%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </radialGradient>
+    <radialGradient id="gradMint" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="55%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </radialGradient>
+    <radialGradient id="gradAmber" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <radialGradient id="gradCoral" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffe4e6"/>
+      <stop offset="55%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Przewód girlandy biegnący lekko falą wzdłuż górnej części footera -->
+  <path d="M0,16 Q240,28 480,17 T960,18 T1440,17 T1920,20"
+        fill="none" stroke="#1e3a2f" stroke-width="2.2" opacity="0.9"/>
+
+  <!-- Żarówki rozmieszczone wzdłuż szerokości 1920 -->
+  <g filter="url(#bulbGlow)">
+    <!-- 1 -->
+    <rect x="61" y="18" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="64" cy="29" rx="5.2" ry="7.8" fill="url(#gradBlue)"/>
+    <!-- 2 -->
+    <rect x="145" y="21" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="148" cy="32" rx="5.2" ry="7.8" fill="url(#gradWarm)"/>
+    <!-- 3 -->
+    <rect x="229" y="23" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="232" cy="34" rx="5.2" ry="7.8" fill="url(#gradMint)"/>
+    <!-- 4 -->
+    <rect x="313" y="24" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="316" cy="35" rx="5.2" ry="7.8" fill="url(#gradAmber)"/>
+    <!-- 5 -->
+    <rect x="397" y="21" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="400" cy="32" rx="5.2" ry="7.8" fill="url(#gradCoral)"/>
+    <!-- 6 -->
+    <rect x="481" y="17" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="484" cy="28" rx="5.2" ry="7.8" fill="url(#gradBlue)"/>
+    <!-- 7 -->
+    <rect x="565" y="19" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="568" cy="30" rx="5.2" ry="7.8" fill="url(#gradMint)"/>
+    <!-- 8 -->
+    <rect x="649" y="22" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="652" cy="33" rx="5.2" ry="7.8" fill="url(#gradAmber)"/>
+    <!-- 9 -->
+    <rect x="733" y="23" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="736" cy="34" rx="5.2" ry="7.8" fill="url(#gradCoral)"/>
+    <!-- 10 -->
+    <rect x="817" y="21" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="820" cy="32" rx="5.2" ry="7.8" fill="url(#gradBlue)"/>
+    <!-- 11 -->
+    <rect x="901" y="18" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="904" cy="29" rx="5.2" ry="7.8" fill="url(#gradWarm)"/>
+    <!-- 12 -->
+    <rect x="985" y="18" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="988" cy="29" rx="5.2" ry="7.8" fill="url(#gradMint)"/>
+    <!-- 13 -->
+    <rect x="1069" y="21" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1072" cy="32" rx="5.2" ry="7.8" fill="url(#gradAmber)"/>
+    <!-- 14 -->
+    <rect x="1153" y="23" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1156" cy="34" rx="5.2" ry="7.8" fill="url(#gradCoral)"/>
+    <!-- 15 -->
+    <rect x="1237" y="22" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1240" cy="33" rx="5.2" ry="7.8" fill="url(#gradBlue)"/>
+    <!-- 16 -->
+    <rect x="1321" y="19" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1324" cy="30" rx="5.2" ry="7.8" fill="url(#gradWarm)"/>
+    <!-- 17 -->
+    <rect x="1405" y="17" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1408" cy="28" rx="5.2" ry="7.8" fill="url(#gradMint)"/>
+    <!-- 18 -->
+    <rect x="1489" y="19" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1492" cy="30" rx="5.2" ry="7.8" fill="url(#gradAmber)"/>
+    <!-- 19 -->
+    <rect x="1573" y="22" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1576" cy="33" rx="5.2" ry="7.8" fill="url(#gradCoral)"/>
+    <!-- 20 -->
+    <rect x="1657" y="23" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1660" cy="34" rx="5.2" ry="7.8" fill="url(#gradBlue)"/>
+    <!-- 21 -->
+    <rect x="1741" y="22" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1744" cy="33" rx="5.2" ry="7.8" fill="url(#gradWarm)"/>
+    <!-- 22 -->
+    <rect x="1825" y="20" width="6" height="4" rx="1" fill="#334155"/>
+    <ellipse cx="1828" cy="31" rx="5.2" ry="7.8" fill="url(#gradAmber)"/>
+  </g>
+</svg>
