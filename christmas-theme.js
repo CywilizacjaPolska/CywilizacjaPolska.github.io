@@ -559,6 +559,52 @@
         animation: none;
       }
     }
+
+    /* Delikatny, równomierny klimat tła i szronu — bez dokładania kolejnych plakietek i pasków */
+    .cp-christmas-active:not(.winter-mode-off) .cp-server-holiday-perk {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.65));
+      border-color: rgba(186, 230, 253, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost {
+      background-image: linear-gradient(180deg, rgba(186, 230, 253, 0.03), transparent 45%);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box {
+      border-color: rgba(250, 204, 21, 0.24) !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(125, 211, 252, 0.09);
+    }
+
+    html.winter-mode-off .step.cp-xmas-step-frost {
+      background-image: none;
+    }
+
+    /* Delikatne, spójne wykończenie światła i szronu bez przeładowania */
+    .cp-christmas-active:not(.winter-mode-off) .cp-server-holiday-perk {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.65));
+      border-color: rgba(186, 230, 253, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost {
+      background-image: linear-gradient(180deg, rgba(186, 230, 253, 0.03), transparent 45%);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box {
+      border-color: rgba(250, 204, 21, 0.24) !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(125, 211, 252, 0.09);
+    }
+
+    html.winter-mode-off .step.cp-xmas-step-frost {
+      background-image: none;
+    }
   `;
   document.head.appendChild(styleEl);
 
