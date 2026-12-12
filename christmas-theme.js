@@ -14,7 +14,7 @@
     enableFooterWinterFx: true,     // śnieg + kolorowe lampki wektorowe w footerze
     enableHeroAndDiscordFx: true,   // zimowy podpis w hero + lodowo-złoty szron na panelu Discord
     enableServerCardFx: true,       // plakietka „❄️ Zima” + szron na kartach serwerów (bez śniegu na herbach)
-    enableServerHolidayRichFx: true,// wyraźne świąteczne efekty na kartach serwerów: lampki, szron, poświata, dopiski
+    enableServerHolidayRichFx: true,// świąteczne akcenty na kartach serwerów: lampki, szron, poświata, dopiski
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
     enableStepsAndBannerFx: true,   // zimowa poświata na krokach 01-03, lampki nad banerem i baner końcowy
     enableCtaShimmer: true,         // powolny złoto-lodowy połysk na głównych przyciskach CTA
@@ -165,19 +165,16 @@
 
     @keyframes cpNavBulbTwinkle {
       0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.92);
+        opacity: 0.5;
       }
       50% {
         opacity: 0.96;
-        transform: scale(1.08);
       }
     }
 
-    /* Smukły śnieg z błękitno-lodowym nawisem — nie zachodzi głęboko na napisy i plakietki */
+    /* Smukły śnieg z błękitno-lodowym nawisem — bez wymuszania !important na overflow, aby nie psuć hovera kart */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
-      overflow: visible !important;
     }
 
     .cp-snow-cap-overlay {
@@ -250,7 +247,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* Karty serwerów: plakietka Zima + subtelny szron + świąteczne akcenty */
+    /* Karty serwerów: stabilne style bez animacji box-shadow wywołującej mignięcia przy najechaniu */
     .cp-server-winter-tag {
       display: inline-flex;
       align-items: center;
@@ -264,35 +261,20 @@
       color: #fef08a;
       background: linear-gradient(135deg, rgba(234, 179, 8, 0.28), rgba(56, 189, 248, 0.2));
       border: 1px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.26), 0 0 8px rgba(125, 211, 252, 0.2);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
       vertical-align: middle;
+      pointer-events: none;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .cp-forge-card.cp-xmas-server-rich,
     .cp-christmas-active:not(.winter-mode-off) .cp-server-card.cp-xmas-server-rich {
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.52),
-        0 0 24px rgba(186, 230, 253, 0.18),
-        0 0 14px rgba(250, 204, 21, 0.12);
-      animation: cpServerCardGlow 5.5s ease-in-out infinite;
+        0 0 22px rgba(186, 230, 253, 0.16),
+        0 0 12px rgba(250, 204, 21, 0.1);
     }
 
-    @keyframes cpServerCardGlow {
-      0%, 100% {
-        box-shadow:
-          0 14px 36px rgba(0, 0, 0, 0.52),
-          0 0 22px rgba(186, 230, 253, 0.16),
-          0 0 12px rgba(250, 204, 21, 0.1);
-      }
-      50% {
-        box-shadow:
-          0 16px 40px rgba(0, 0, 0, 0.58),
-          0 0 30px rgba(186, 230, 253, 0.26),
-          0 0 18px rgba(250, 204, 21, 0.2);
-      }
-    }
-
-    /* Mini girlanda lampek na górze karty serwera (poniżej śniegowego nawisu, bez kolizji z rogami) */
+    /* Mini girlanda lampek na górze karty serwera */
     .cp-server-top-lights {
       position: absolute;
       top: 14px;
@@ -311,19 +293,20 @@
       height: 7px;
       border-radius: 50% 50% 45% 45%;
       background: #fde047;
-      box-shadow: 0 0 8px rgba(250, 204, 21, 0.9), 0 2px 6px rgba(250, 204, 21, 0.5);
-      animation: cpNavBulbTwinkle 3.2s ease-in-out infinite;
+      box-shadow: 0 0 7px rgba(250, 204, 21, 0.85);
+      animation: cpNavBulbTwinkle 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .cp-server-bulb:nth-child(3n + 2) {
       background: #7dd3fc;
-      box-shadow: 0 0 8px rgba(125, 211, 252, 0.92), 0 2px 6px rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 7px rgba(125, 211, 252, 0.88);
       animation-delay: -1.1s;
     }
 
     .cp-server-bulb:nth-child(3n) {
       background: #fca5a5;
-      box-shadow: 0 0 8px rgba(248, 113, 113, 0.85), 0 2px 6px rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 7px rgba(248, 113, 113, 0.8);
       animation-delay: -2.1s;
     }
 
@@ -343,7 +326,8 @@
       color: #fef9c3;
       background: linear-gradient(90deg, rgba(14, 165, 233, 0.14), rgba(234, 179, 8, 0.2), rgba(14, 165, 233, 0.14));
       border: 1px solid rgba(250, 204, 21, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px rgba(250, 204, 21, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .cp-server-frost-corner {
@@ -356,9 +340,9 @@
       z-index: 6;
       border-top-right-radius: inherit;
       background:
-        radial-gradient(circle at 100% 0%, rgba(224, 242, 254, 0.32) 0%, rgba(125, 211, 252, 0.15) 45%, transparent 74%);
-      opacity: 0.95;
-      transition: opacity 0.25s ease;
+        radial-gradient(circle at 100% 0%, rgba(224, 242, 254, 0.3) 0%, rgba(125, 211, 252, 0.14) 45%, transparent 74%);
+      opacity: 0.92;
+      pointer-events: none;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .cp-server-frost-corner::after {
@@ -368,20 +352,9 @@
       right: 12px;
       font-size: 0.74rem;
       letter-spacing: 2px;
-      color: rgba(224, 242, 254, 0.86);
-      text-shadow: 0 0 9px rgba(186, 230, 253, 0.75);
-      animation: cpServerFrostTwinkle 3.4s ease-in-out infinite;
-    }
-
-    @keyframes cpServerFrostTwinkle {
-      0%, 100% {
-        opacity: 0.65;
-        transform: scale(0.96);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.06);
-      }
+      color: rgba(224, 242, 254, 0.85);
+      text-shadow: 0 0 8px rgba(186, 230, 253, 0.7);
+      pointer-events: none;
     }
 
     .cp-server-holiday-perk {
@@ -398,7 +371,8 @@
       color: #e0f2fe;
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(186, 230, 253, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 12px rgba(125, 211, 252, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      pointer-events: none;
     }
 
     /* Sekcja LIVE: zimowy dopisek przy statusie transmisji */
@@ -643,9 +617,6 @@
       .cp-banner-bulb,
       .cp-server-bulb,
       .cp-footer-lights-layer,
-      .cp-server-frost-corner::after,
-      .cp-forge-card.cp-xmas-server-rich,
-      .cp-server-card.cp-xmas-server-rich,
       .cp-xmas-cta-shimmer::after {
         animation: none;
       }
@@ -760,79 +731,92 @@
     return '🎄 Świąteczny klimat aktywny na serwerze';
   }
 
+  let isEnhancingCards = false;
+
   function enhanceServerCards() {
-    if (!CP_CHRISTMAS_CONFIG.enableServerCardFx) return;
+    if (!CP_CHRISTMAS_CONFIG.enableServerCardFx || isEnhancingCards) return;
+    isEnhancingCards = true;
 
-    document.querySelectorAll('.cp-forge-card, .cp-server-card').forEach((card) => {
-      if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
-        attachSnowCap(card, false);
-      }
-
-      if (CP_CHRISTMAS_CONFIG.enableServerHolidayRichFx) {
-        card.classList.add('cp-xmas-server-rich');
-
-        if (!card.querySelector(':scope > .cp-server-top-lights')) {
-          const topLights = document.createElement('div');
-          topLights.className = 'cp-server-top-lights';
-          topLights.setAttribute('aria-hidden', 'true');
-          for (let i = 0; i < 7; i++) {
-            const bulb = document.createElement('span');
-            bulb.className = 'cp-server-bulb';
-            topLights.appendChild(bulb);
-          }
-          card.appendChild(topLights);
+    try {
+      document.querySelectorAll('.cp-forge-card, .cp-server-card').forEach((card) => {
+        if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
+          attachSnowCap(card, false);
         }
-      }
 
-      if (!card.querySelector(':scope > .cp-server-frost-corner')) {
-        const frostCorner = document.createElement('div');
-        frostCorner.className = 'cp-server-frost-corner';
-        frostCorner.setAttribute('aria-hidden', 'true');
-        card.appendChild(frostCorner);
-      }
+        if (CP_CHRISTMAS_CONFIG.enableServerHolidayRichFx) {
+          if (!card.classList.contains('cp-xmas-server-rich')) {
+            card.classList.add('cp-xmas-server-rich');
+          }
 
-      const titleEl = card.querySelector('.cp-forge-title-block h3, .cp-server-title-wrap h3');
-      if (titleEl && !titleEl.querySelector('.cp-server-winter-tag')) {
-        const tag = document.createElement('span');
-        tag.className = 'cp-server-winter-tag';
-        tag.textContent = '❄️ Zima';
-        titleEl.appendChild(tag);
-      }
-
-      if (CP_CHRISTMAS_CONFIG.enableServerHolidayRichFx) {
-        const subtitleEl = card.querySelector('.cp-forge-title-block p, .cp-server-title-wrap p, .cp-forge-desc, .cp-server-desc');
-        const hostBlock = subtitleEl ? subtitleEl.parentElement : (titleEl ? titleEl.parentElement : null);
-        if (hostBlock && !hostBlock.querySelector('.cp-server-holiday-perk')) {
-          const perk = document.createElement('div');
-          perk.className = 'cp-server-holiday-perk';
-          perk.textContent = getServerHolidayLabel(titleEl ? titleEl.textContent : '');
-          if (subtitleEl && subtitleEl.nextSibling) {
-            hostBlock.insertBefore(perk, subtitleEl.nextSibling);
-          } else {
-            hostBlock.appendChild(perk);
+          if (!card.querySelector(':scope > .cp-server-top-lights')) {
+            const topLights = document.createElement('div');
+            topLights.className = 'cp-server-top-lights';
+            topLights.setAttribute('aria-hidden', 'true');
+            for (let i = 0; i < 7; i++) {
+              const bulb = document.createElement('span');
+              bulb.className = 'cp-server-bulb';
+              topLights.appendChild(bulb);
+            }
+            card.appendChild(topLights);
           }
         }
 
-        const ctaBtn = card.querySelector('.cp-forge-btn, .cp-server-btn, button, a.btn');
-        if (ctaBtn && ctaBtn.parentElement && !ctaBtn.parentElement.querySelector('.cp-server-holiday-ribbon')) {
-          const ribbon = document.createElement('div');
-          ribbon.className = 'cp-server-holiday-ribbon';
-          ribbon.textContent = getServerHolidayRibbon(titleEl ? titleEl.textContent : '');
-          ctaBtn.parentElement.insertBefore(ribbon, ctaBtn);
+        if (!card.querySelector(':scope > .cp-server-frost-corner')) {
+          const frostCorner = document.createElement('div');
+          frostCorner.className = 'cp-server-frost-corner';
+          frostCorner.setAttribute('aria-hidden', 'true');
+          card.appendChild(frostCorner);
         }
-      }
-    });
+
+        const titleEl = card.querySelector('.cp-forge-title-block h3, .cp-server-title-wrap h3');
+        if (titleEl && !titleEl.querySelector('.cp-server-winter-tag')) {
+          const tag = document.createElement('span');
+          tag.className = 'cp-server-winter-tag';
+          tag.textContent = '❄️ Zima';
+          titleEl.appendChild(tag);
+        }
+
+        if (CP_CHRISTMAS_CONFIG.enableServerHolidayRichFx) {
+          const subtitleEl = card.querySelector('.cp-forge-title-block p, .cp-server-title-wrap p, .cp-forge-desc, .cp-server-desc');
+          const hostBlock = subtitleEl ? subtitleEl.parentElement : (titleEl ? titleEl.parentElement : null);
+          if (hostBlock && !hostBlock.querySelector('.cp-server-holiday-perk')) {
+            const perk = document.createElement('div');
+            perk.className = 'cp-server-holiday-perk';
+            perk.textContent = getServerHolidayLabel(titleEl ? titleEl.textContent : '');
+            if (subtitleEl && subtitleEl.nextSibling) {
+              hostBlock.insertBefore(perk, subtitleEl.nextSibling);
+            } else {
+              hostBlock.appendChild(perk);
+            }
+          }
+
+          const ctaBtn = card.querySelector('.cp-forge-btn, .cp-server-btn, button, a.btn');
+          if (ctaBtn && ctaBtn.parentElement && !ctaBtn.parentElement.querySelector('.cp-server-holiday-ribbon')) {
+            const ribbon = document.createElement('div');
+            ribbon.className = 'cp-server-holiday-ribbon';
+            ribbon.textContent = getServerHolidayRibbon(titleEl ? titleEl.textContent : '');
+            ctaBtn.parentElement.insertBefore(ribbon, ctaBtn);
+          }
+        }
+      });
+    } finally {
+      isEnhancingCards = false;
+    }
   }
 
   enhanceServerCards();
 
-  // Obserwuj dynamiczne renderowanie kart serwerów (np. status/lista serwerów ładowana po starcie)
+  // Obserwuj wyłącznie dodawanie nowych węzłów (bez reagowania na zmiany stylów / hovera)
   if (CP_CHRISTMAS_CONFIG.enableServerCardFx && typeof MutationObserver !== 'undefined') {
-    const observer = new MutationObserver(() => {
-      enhanceServerCards();
+    const observer = new MutationObserver((mutations) => {
+      if (isEnhancingCards) return;
+      const hasAddedNodes = mutations.some((m) => m.addedNodes && m.addedNodes.length > 0);
+      if (hasAddedNodes) {
+        enhanceServerCards();
+      }
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    setTimeout(() => observer.disconnect(), 15000);
+    setTimeout(() => observer.disconnect(), 10000);
   }
 
   if (CP_CHRISTMAS_CONFIG.enableLiveAndVoiceFx) {
