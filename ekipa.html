@@ -1679,6 +1679,79 @@
     .member-card--no-anim::after {
       display: none !important;
     }
+
+    /* ==========================================================
+       WYCENTROWANY PASEK STRON (PAGINACJA) POD SIATKĄ KART
+       ========================================================== */
+    .cp-pagination-bar {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.45rem 0.55rem !important;
+      margin: 2.25rem auto 0.5rem !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      text-align: center !important;
+      float: none !important;
+      position: relative;
+      z-index: 2;
+    }
+    .cp-pagination-bar .cp-page-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 0.65rem;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 22, 36, 0.92);
+      color: #e2e8f0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cp-pagination-bar .cp-page-btn:hover:not(:disabled) {
+      border-color: rgba(229, 185, 78, 0.65);
+      color: #ffffff;
+      background: rgba(24, 34, 54, 0.98);
+      transform: translateY(-1px);
+    }
+    .cp-pagination-bar .cp-page-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .cp-pagination-bar .cp-page-btn.is-active {
+      background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
+      color: #090d16;
+      border-color: rgba(253, 224, 71, 0.72);
+      box-shadow: 0 6px 18px rgba(212, 160, 23, 0.3);
+    }
+    .cp-pagination-bar .cp-page-ellipsis {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      color: #94a3b8;
+      font-weight: 700;
+      user-select: none;
+    }
+    .cp-pagination-bar .cp-pagination-info {
+      flex: 0 0 100% !important;
+      width: 100% !important;
+      text-align: center !important;
+      margin-top: 0.3rem;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
