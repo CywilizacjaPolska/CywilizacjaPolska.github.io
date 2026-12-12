@@ -524,7 +524,7 @@
   </footer>
 
   <script>
-    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+    lucide.createIcons();
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
@@ -597,7 +597,6 @@
       });
     }, { passive: true });
   </script>
-  
-<script src="christmas-theme.js"></script>
+  <script src="christmas-theme.js" defer></script>
 </body>
 </html>

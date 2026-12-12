@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Galeria Graczy — Cywilizacja Polska</title>
 
-  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -826,7 +826,7 @@
   </footer>
 
   <script>
-    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} } } catch (_) {} }
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
 const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
@@ -928,10 +928,13 @@ const siteHeader = document.getElementById('site-header');
 
     function filterGallery(filterName, evt) {
       activeGalleryFilter = String(filterName || 'all').toLowerCase();
-      const btnEl = (evt && evt.currentTarget) ? evt.currentTarget : ((evt && evt.target && evt.target.closest) ? evt.target.closest('.gal-filter-btn') : ((evt && evt.closest) ? evt.closest('.gal-filter-btn') : null));
       document.querySelectorAll('.gal-filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btnEl ? btn === btnEl : btn.dataset.filter === activeGalleryFilter);
+        btn.classList.toggle('active', btn.dataset.filter === activeGalleryFilter);
       });
+      if (evt && evt.currentTarget) {
+        document.querySelectorAll('.gal-filter-btn').forEach(btn => btn.classList.remove('active'));
+        evt.currentTarget.classList.add('active');
+      }
       applyGalleryFilterToCards();
     }
 
@@ -991,8 +994,7 @@ const siteHeader = document.getElementById('site-header');
       box.classList.add('is-open');
     }
 
-    function closeLightbox(event) {
-      if (event && event.target && event.target !== event.currentTarget) return;
+    function closeLightbox() {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
       if (media) media.innerHTML = '';
@@ -1336,7 +1338,8 @@ const siteHeader = document.getElementById('site-header');
 
 grid.prepend(fragment);
         applyGalleryFilterToCards();
-        if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} } } catch (_) {} } } catch (_) {} }
+        if (window.lucide)
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
 } catch (err) {
         console.warn('Nie udało się wczytać medal-clips.json:', err);
       }
@@ -1344,7 +1347,7 @@ grid.prepend(fragment);
 
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        try { window.if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} } } catch (_) {}
+        try { window.lucide.createIcons(); } catch (_) {}
       }
       loadMedalClips();
     });
@@ -1356,162 +1359,6 @@ grid.prepend(fragment);
        Zimowa Wersja strony — Klimat świąteczny (1–5)
        ========================================================== -->
   <div class="cp-winter-lights" id="cp-winter-lights" aria-hidden="true"></div>
-
-  <canvas id="cp-snow-canvas" aria-hidden="true"></canvas>
-  <button type="button" class="cp-holiday-toggle" id="cp-holiday-toggle" onclick="toggleHolidayClimate()" title="Włącz lub wyłącz klimat świąteczny na stronie">
-    ✨ Klimat świąteczny: Wł.
-  </button>
-
-  <script>
-    (function initWinterClimate() {
-      const STORAGE_KEY = 'cp_holiday_snow_enabled';
-      const rootEl = document.documentElement;
-      const headerEl = document.getElementById('site-header');
-      const lightsEl = document.getElementById('cp-winter-lights');
-      const canvas = document.getElementById('cp-snow-canvas');
-      const btn = document.getElementById('cp-holiday-toggle');
-
-      function syncHeaderOffset() {
-        const h = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 64;
-        rootEl.style.setProperty('--cp-header-height', (h > 30 ? h : 64) + 'px');
-      }
-
-      function buildLights() {
-        if (!lightsEl) return;
-        const count = Math.min(26, Math.max(10, Math.floor(window.innerWidth / 58)));
-        lightsEl.innerHTML = Array.from({ length: count }, () => '<span class="cp-winter-bulb"></span>').join('');
-      }
-
-      function decorateWinterElements() {
-        const heroContainer = document.querySelector('.gallery-hero .container, .subpage-hero .container');
-        if (heroContainer && !heroContainer.querySelector('.cp-holiday-banner')) {
-          const banner = document.createElement('div');
-          banner.className = 'cp-holiday-banner';
-          banner.textContent = '❄️ Wesołych Świąt od Cywilizacji Polskiej';
-          const eyebrow = heroContainer.querySelector('.eyebrow');
-          if (eyebrow) {
-            heroContainer.insertBefore(banner, eyebrow);
-          }
-        }
-
-        const showcase = document.querySelector('.showcase-spot');
-        if (showcase) {
-          showcase.classList.add('cp-winter-sparkle-box');
-          const showcaseBody = showcase.querySelector('.showcase-body');
-          if (showcaseBody && !showcaseBody.querySelector('.cp-winter-featured-badge')) {
-            const badge = document.createElement('div');
-            badge.className = 'cp-winter-featured-badge';
-            badge.textContent = '🔥 Zimowa biesiada przy ogniu';
-            const eyebrow = showcaseBody.querySelector('.eyebrow');
-            showcaseBody.insertBefore(badge, eyebrow || showcaseBody.firstElementChild);
-          }
-        }
-
-        document.querySelectorAll('.photo-card, .showcase-spot').forEach(card => {
-          card.classList.add('cp-frost-hover');
-        });
-      }
-
-      let enabled = true;
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved === '0') enabled = false;
-      } catch (_) {}
-
-      let ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-      let flakes = [];
-      let animId = null;
-
-      function resize() {
-        if (!canvas || !ctx) return;
-        width = window.innerWidth;
-        height = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function createFlakes() {
-        const count = Math.min(75, Math.max(24, Math.floor(width / 25)));
-        flakes = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: 1.25 + Math.random() * 2.4,
-          vy: 0.6 + Math.random() * 1.2,
-          vx: -0.3 + Math.random() * 0.6,
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.32 + Math.random() * 0.48
-        }));
-      }
-
-      function step() {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, width, height);
-        if (!enabled) {
-          animId = null;
-          return;
-        }
-        for (const f of flakes) {
-          f.phase += 0.015;
-          f.y += f.vy;
-          f.x += f.vx + Math.sin(f.phase) * 0.3;
-          if (f.y > height + 8) {
-            f.y = -8;
-            f.x = Math.random() * width;
-          }
-          if (f.x > width + 8) f.x = -8;
-          if (f.x < -8) f.x = width + 8;
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha.toFixed(2)})`;
-          ctx.fill();
-        }
-        animId = requestAnimationFrame(step);
-      }
-
-      function syncWinterState() {
-        rootEl.classList.toggle('winter-mode-off', !enabled);
-        if (btn) {
-          btn.textContent = enabled ? '✨ Klimat świąteczny: Wł.' : '✨ Klimat świąteczny: Wył.';
-          btn.classList.toggle('is-off', !enabled);
-        }
-      }
-
-      window.toggleHolidayClimate = function toggleHolidayClimate() {
-        enabled = !enabled;
-        try {
-          localStorage.setItem(STORAGE_KEY, enabled ? '1' : '0');
-        } catch (_) {}
-        syncWinterState();
-        if (enabled && ctx && !animId) {
-          animId = requestAnimationFrame(step);
-        } else if (!enabled && ctx) {
-          ctx.clearRect(0, 0, width, height);
-        }
-      };
-
-      window.addEventListener('resize', () => {
-        syncHeaderOffset();
-        buildLights();
-        resize();
-        createFlakes();
-      }, { passive: true });
-
-      syncHeaderOffset();
-      buildLights();
-      decorateWinterElements();
-      resize();
-      createFlakes();
-      syncWinterState();
-      if (enabled && ctx) {
-        animId = requestAnimationFrame(step);
-      }
-    })();
-  </script>
-
+  <script src="christmas-theme.js" defer></script>
 </body>
 </html>

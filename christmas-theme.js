@@ -605,6 +605,46 @@
     html.winter-mode-off .step.cp-xmas-step-frost {
       background-image: none;
     }
+
+    /* Dodatkowe dopasowanie podstron do klimatu index.html */
+    .cp-christmas-active:not(.winter-mode-off) .subpage-hero .container,
+    .cp-christmas-active:not(.winter-mode-off) .crew-hero .container,
+    .cp-christmas-active:not(.winter-mode-off) .events-hero .container,
+    .cp-christmas-active:not(.winter-mode-off) .gallery-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .rule-card,
+    .cp-christmas-active:not(.winter-mode-off) .event-card,
+    .cp-christmas-active:not(.winter-mode-off) .featured-event-card,
+    .cp-christmas-active:not(.winter-mode-off) .chronicle-card,
+    .cp-christmas-active:not(.winter-mode-off) .photo-card,
+    .cp-christmas-active:not(.winter-mode-off) .mods-box,
+    .cp-christmas-active:not(.winter-mode-off) .cp-top3-card,
+    .cp-christmas-active:not(.winter-mode-off) .param-tile,
+    .cp-christmas-active:not(.winter-mode-off) .mini-feature-card {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .rule-card:hover,
+    .cp-christmas-active:not(.winter-mode-off) .event-card:hover,
+    .cp-christmas-active:not(.winter-mode-off) .featured-event-card:hover,
+    .cp-christmas-active:not(.winter-mode-off) .chronicle-card:hover,
+    .cp-christmas-active:not(.winter-mode-off) .photo-card:hover,
+    .cp-christmas-active:not(.winter-mode-off) .mods-box:hover {
+      border-color: rgba(186, 230, 253, 0.36) !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(186, 230, 253, 0.12);
+    }
+
+    .photo-thumb .cp-snow-cap-overlay,
+    .member-avatar-wrap .cp-snow-cap-overlay,
+    .gallery-img .cp-snow-cap-overlay,
+    .chronicle-img .cp-snow-cap-overlay,
+    .featured-event-media .cp-snow-cap-overlay {
+      display: none !important;
+    }
+
   `;
   document.head.appendChild(styleEl);
 
@@ -854,6 +894,64 @@
     ).forEach((btnEl) => {
       btnEl.classList.add('cp-xmas-cta-shimmer');
     });
+  }
+
+
+  function decorateAllSubpages() {
+    if (!CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) return;
+    document.querySelectorAll(
+      [
+        '.rule-card',
+        '.event-card',
+        '.featured-event-card',
+        '.chronicle-card',
+        '.photo-card',
+        '.mods-box',
+        '.cp-top3-card',
+        '.rules-sidebar'
+      ].join(', ')
+    ).forEach((box) => attachSnowCap(box, false));
+
+    document.querySelectorAll(
+      '.param-tile, .mini-feature-card, .gallery-card, .cp-podium-panel'
+    ).forEach((tile) => attachSnowCap(tile, true));
+
+    if (CP_CHRISTMAS_CONFIG.enableHeroAndDiscordFx) {
+      const subHeroContainer = document.querySelector(
+        '.subpage-hero .container, .crew-hero .container, .events-hero .container, .gallery-hero .container'
+      );
+      const subHeroH1 = subHeroContainer ? subHeroContainer.querySelector('h1') : null;
+      if (subHeroContainer && subHeroH1 && !subHeroContainer.querySelector('.cp-xmas-hero-pill')) {
+        const pill = document.createElement('div');
+        pill.className = 'cp-xmas-hero-pill';
+        pill.textContent = '❄️ Zimowa edycja · Cywilizacja Polska';
+        subHeroContainer.insertBefore(pill, subHeroH1);
+      }
+    }
+
+    if (CP_CHRISTMAS_CONFIG.enableCtaShimmer) {
+      document.querySelectorAll(
+        '.game-join-btn, .cp-join-btn, .button-primary, .button-discord'
+      ).forEach((btnEl) => {
+        btnEl.classList.add('cp-xmas-cta-shimmer');
+      });
+    }
+  }
+
+  decorateAllSubpages();
+
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    let subScheduled = false;
+    const subObs = new MutationObserver(() => {
+      if (subScheduled) return;
+      subScheduled = true;
+      requestAnimationFrame(() => {
+        decorateAllSubpages();
+        subScheduled = false;
+      });
+    });
+    subObs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => subObs.disconnect(), 12000);
   }
 
   let canvas = document.getElementById('cp-snow-canvas');
