@@ -38,7 +38,7 @@
   document.documentElement.classList.add('cp-christmas-active');
 
   // =========================================================
-  // ŚWIĄTECZNY PRELOADER — CYWILIZACJA POLSKA
+  // ŚWIĄTECZNY PRELOADER (WEJŚCIE + ZMIANA PODSTRON)
   // =========================================================
   (function initHolidayPreloader() {
     if (!CP_CHRISTMAS_CONFIG.enableHolidayPreloader) return;
@@ -49,19 +49,17 @@
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let initialWinterOff = false;
-    try {
-      const saved = localStorage.getItem(CP_CHRISTMAS_CONFIG.storageKey);
-      if (saved === '0') {
-        initialWinterOff = true;
-      } else if (saved === null && localStorage.getItem(CP_CHRISTMAS_CONFIG.legacyKey) === '0') {
-        initialWinterOff = true;
-      }
-    } catch (_) {}
-
-    if (prefersReducedMotion || initialWinterOff || document.documentElement.classList.contains('winter-mode-off')) {
-      return;
+    function isWinterDisabled() {
+      if (document.documentElement.classList.contains('winter-mode-off')) return true;
+      try {
+        const saved = localStorage.getItem(CP_CHRISTMAS_CONFIG.storageKey);
+        if (saved === '0') return true;
+        if (saved === null && localStorage.getItem(CP_CHRISTMAS_CONFIG.legacyKey) === '0') return true;
+      } catch (_) {}
+      return false;
     }
+
+    if (prefersReducedMotion) return;
 
     const preloaderCss = document.createElement('style');
     preloaderCss.id = 'cp-holiday-preloader-styles';
@@ -74,12 +72,15 @@
         align-items: center;
         justify-content: center;
         padding: 20px;
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
         background:
           radial-gradient(ellipse 72% 46% at 50% 36%, rgba(245, 158, 11, 0.16), transparent 65%),
           radial-gradient(circle at 18% 24%, rgba(186, 230, 253, 0.11), transparent 48%),
           radial-gradient(circle at 82% 76%, rgba(125, 211, 252, 0.08), transparent 52%),
           linear-gradient(180deg, #060911 0%, #090d16 55%, #05080f 100%);
-        transition: opacity 0.48s ease, visibility 0.48s ease, transform 0.48s ease;
+        transition: opacity 0.42s ease, visibility 0.42s ease, transform 0.42s ease;
       }
 
       #cp-holiday-preloader::before {
@@ -208,57 +209,142 @@
       }
     `;
 
-    const overlay = document.createElement('div');
-    overlay.id = 'cp-holiday-preloader';
-    overlay.setAttribute('aria-hidden', 'true');
-    overlay.innerHTML = `
-      <div class="cp-xmas-preloader-card">
-        <div class="cp-xmas-preloader-crest">
-          <span class="cp-xmas-preloader-star">✦</span>
-          <span class="cp-xmas-preloader-flake">❄️</span>
-        </div>
-        <div class="cp-xmas-preloader-eyebrow">Zimowa odsłona · Cywilizacja Polska</div>
-        <div class="cp-xmas-preloader-title">Rozpalamy palenisko...</div>
-        <div class="cp-xmas-preloader-sub">Przygotowujemy śnieżne szlaki i biesiadę</div>
-        <div class="cp-xmas-preloader-bar">
-          <span class="cp-xmas-preloader-bar-fill"></span>
-        </div>
-      </div>
-    `;
+    let hideTimer = null;
+    let maxSafetyTimer = null;
 
-    let dismissed = false;
-    function hidePreloader() {
-      if (dismissed) return;
-      dismissed = true;
-      overlay.classList.add('is-hiding');
-      window.setTimeout(() => {
-        if (overlay && overlay.parentNode) {
-          overlay.parentNode.removeChild(overlay);
-        }
-      }, 520);
-    }
-
-    function mountPreloader() {
-      if (document.documentElement.classList.contains('winter-mode-off')) return;
+    function getOrCreateOverlay() {
       if (!document.getElementById('cp-holiday-preloader-styles')) {
         (document.head || document.documentElement).appendChild(preloaderCss);
       }
-      if (document.body && !document.getElementById('cp-holiday-preloader')) {
+      let overlay = document.getElementById('cp-holiday-preloader');
+      if (!overlay && document.body) {
+        overlay = document.createElement('div');
+        overlay.id = 'cp-holiday-preloader';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.innerHTML = `
+          <div class="cp-xmas-preloader-card">
+            <div class="cp-xmas-preloader-crest">
+              <span class="cp-xmas-preloader-star">✦</span>
+              <span class="cp-xmas-preloader-flake">❄️</span>
+            </div>
+            <div class="cp-xmas-preloader-eyebrow">Zimowa odsłona · Cywilizacja Polska</div>
+            <div class="cp-xmas-preloader-title">Rozpalamy palenisko...</div>
+            <div class="cp-xmas-preloader-sub">Przygotowujemy śnieżne szlaki i biesiadę</div>
+            <div class="cp-xmas-preloader-bar">
+              <span class="cp-xmas-preloader-bar-fill"></span>
+            </div>
+          </div>
+        `;
         document.body.appendChild(overlay);
-        window.addEventListener('load', () => {
-          window.setTimeout(hidePreloader, 350);
-        }, { once: true });
-        window.setTimeout(hidePreloader, 1250);
+      }
+      return overlay;
+    }
+
+    function clearTimers() {
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      if (maxSafetyTimer) {
+        window.clearTimeout(maxSafetyTimer);
+        maxSafetyTimer = null;
       }
     }
 
-    if (document.body) {
-      mountPreloader();
-    } else {
-      document.addEventListener('DOMContentLoaded', mountPreloader, { once: true });
+    function hidePreloaderImmediate() {
+      clearTimers();
+      const overlay = document.getElementById('cp-holiday-preloader');
+      if (!overlay) return;
+      overlay.classList.add('is-hiding');
+      window.setTimeout(() => {
+        const current = document.getElementById('cp-holiday-preloader');
+        if (current && current.classList.contains('is-hiding') && current.parentNode) {
+          current.parentNode.removeChild(current);
+        }
+      }, 450);
     }
-  })();
 
+    function scheduleHide(delayMs) {
+      clearTimers();
+      hideTimer = window.setTimeout(hidePreloaderImmediate, delayMs || 320);
+      maxSafetyTimer = window.setTimeout(hidePreloaderImmediate, 1200);
+    }
+
+    function showPreloader(isNavigation) {
+      if (isWinterDisabled()) {
+        hidePreloaderImmediate();
+        return;
+      }
+      const overlay = getOrCreateOverlay();
+      if (!overlay) return;
+      overlay.classList.remove('is-hiding');
+      // Na nowej podstronie po kliknięciu linku dokument jest już załadowany, więc chowamy go płynnie po krótkim momencie
+      scheduleHide(isNavigation ? 280 : 350);
+    }
+
+    // 1. Pokazanie przy wejściu na stronę
+    if (document.body) {
+      showPreloader(false);
+    } else {
+      document.addEventListener('DOMContentLoaded', () => showPreloader(false), { once: true });
+    }
+
+    window.addEventListener('load', () => {
+      scheduleHide(320);
+    }, { once: true });
+
+    // 2. Obsługa powrotu z bfcache (strzałki wstecz / dalej w przeglądarce)
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        showPreloader(true);
+      }
+    });
+
+    // 3. Pokazanie przy przejściu na inną podstronę (kliknięcie linku wewnętrznego)
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (typeof event.button === 'number' && event.button !== 0) return;
+
+      const anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!anchor) return;
+
+      const hrefAttr = (anchor.getAttribute('href') || '').trim();
+      if (
+        !hrefAttr ||
+        hrefAttr.startsWith('#') ||
+        hrefAttr.startsWith('mailto:') ||
+        hrefAttr.startsWith('tel:') ||
+        hrefAttr.startsWith('javascript:')
+      ) {
+        return;
+      }
+
+      if (anchor.hasAttribute('download') || anchor.getAttribute('target') === '_blank') {
+        return;
+      }
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(anchor.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (targetUrl.origin !== window.location.origin) return;
+
+      const samePageHashOnly =
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search &&
+        targetUrl.hash !== '';
+      if (samePageHashOnly) return;
+
+      // Jeśli docelowa strona nie ma jeszcze skryptu, skróć czas do minimum żeby nie wisiał
+      showPreloader(true);
+      clearTimers();
+      maxSafetyTimer = window.setTimeout(hidePreloaderImmediate, 650);
+    }, true);
+  })();
 
   const styleEl = document.createElement('style');
   styleEl.id = 'cp-christmas-dynamic-styles';
