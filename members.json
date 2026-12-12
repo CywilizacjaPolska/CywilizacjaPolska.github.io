@@ -175,7 +175,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-11T23:43:31.368159+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
@@ -333,7 +333,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-11T23:43:31.368159+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       }
@@ -500,14 +500,14 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-11T23:43:31.368159+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-11T22:36:53.728063+00:00",
-        "time": "2 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -699,7 +699,7 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2026-12-12T00:45:12.300236+00:00",
-        "time": "23 min. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
@@ -951,14 +951,14 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-11T21:23:19.157116+00:00",
-        "time": "3 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
       {
         "game": "Grand Theft Auto VI",
         "timestamp": "2026-12-11T09:04:49.308659+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/RudOSlaJER1OIu5z4xhGl_AmVrxmhHAE08opkpOSC9c/https/image.api.playstation.com/vulcan/ap/rnd/202606/1818/9f51f0ccdb65bd29c36a0907a738c2902a712f03e2fd6470.png"
       },
@@ -1292,7 +1292,7 @@
       {
         "game": "Warhammer 40,000: Darktide",
         "timestamp": "2026-12-11T23:43:31.368159+00:00",
-        "time": "1 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782"
       }
@@ -1558,7 +1558,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 8,
       "Enshrouded": 24,
-      "Warframe": 7,
+      "Warframe": 8,
       "Wand": 1
     },
     "game_icons": {
@@ -1570,7 +1570,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-12T01:08:32.088064+00:00",
+        "timestamp": "2026-12-12T02:48:00.448143+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -1578,14 +1578,14 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-11T07:08:36.470121+00:00",
-        "time": "17 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
       {
         "game": "Enshrouded",
         "timestamp": "2026-12-11T05:18:55.957146+00:00",
-        "time": "19 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
       },
@@ -2792,7 +2792,7 @@
     "name": "Niezrównoważony95",
     "handle": "@niezrownowazony95",
     "avatar": "https://cdn.discordapp.com/avatars/706224045984710678/99c7dd7d5c443ecfdb89e558628d611f.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2815,7 +2815,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3312,10 +3312,10 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 60,
+      "Mount & Blade II with Medal": 61,
       "Microsoft Visual Studio": 81,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3332,39 +3332,39 @@
     },
     "activity_log": [
       {
+        "game": "Mount & Blade II with Medal",
+        "timestamp": "2026-12-12T02:48:00.448143+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
+      },
+      {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-12T00:45:12.300236+00:00",
-        "time": "23 min. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-11T20:10:10.648069+00:00",
-        "time": "4 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-11T18:44:20.848706+00:00",
-        "time": "6 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "7 Days To Die",
         "timestamp": "2026-12-11T12:18:35.640552+00:00",
-        "time": "12 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1296840202995896363/1375435959532785715.png"
-      },
-      {
-        "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-11T01:55:08.163255+00:00",
-        "time": "23 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
       }
     ],
     "custom_status": "",
@@ -3453,7 +3453,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -3504,7 +3504,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Visual Studio Code",
+    "main_game": "Brak",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
