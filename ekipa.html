@@ -263,329 +263,186 @@
       border-radius: 50%;
       object-fit: cover;
       background: #0f141e;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 2;
     }
-    .rpg-center-avatar.frame-gold { border: 3.5px solid #eab308; box-shadow: 0 0 18px rgba(234, 179, 8, 0.45); }
-    .rpg-center-avatar.frame-crimson { border: 3.5px solid #ef4444; box-shadow: 0 0 18px rgba(239, 68, 68, 0.45); }
-    .rpg-center-avatar.frame-emerald { border: 3.5px solid #10b981; box-shadow: 0 0 18px rgba(16, 185, 129, 0.45); }
-    .rpg-center-avatar.frame-sapphire { border: 3.5px solid #3b82f6; box-shadow: 0 0 18px rgba(59, 130, 246, 0.45); }
-    .rpg-center-avatar.frame-amethyst { border: 3.5px solid #a855f7; box-shadow: 0 0 18px rgba(168, 85, 247, 0.45); }
+    .avatar-status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #0f141e;
+      z-index: 4;
+    }
+    .avatar-status-dot.online { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+    .avatar-status-dot.offline { background: #64748b; }
 
-    .rpg-identity-center {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .rpg-identity-name-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-    .rpg-identity-name-row h1 {
-      margin: 0;
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: #fff;
-      font-family: 'Cinzel', serif;
-    }
-    .rpg-role-tag {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .rpg-identity-sub {
-      color: #94a3b8;
-      font-size: 0.85rem;
-      margin: 0 0 6px 0;
-    }
-    .rpg-bio-text {
-      color: #cbd5e1;
-      font-size: 0.86rem;
-      max-width: 560px;
-      margin: 0 auto 10px auto;
-      line-height: 1.45;
-    }
-    .rpg-action-pills {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .rpg-pill-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f1f5f9;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+    .discord-thought-bubble {
+      position: absolute;
+      top: -6px;
+      left: 84px;
+      background: rgba(15, 20, 30, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 14px;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-style: italic;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      z-index: 5;
     }
-    .rpg-pill-btn:hover {
-      background: rgba(234, 179, 8, 0.15);
-      border-color: rgba(234, 179, 8, 0.5);
-      color: #fff;
+    .discord-thought-dot-lg {
+      position: absolute;
+      bottom: -4px;
+      left: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0f141e;
+    }
+    .discord-thought-dot-sm {
+      position: absolute;
+      bottom: -9px;
+      left: 2px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #0f141e;
     }
 
-    .rpg-xp-strip {
-      max-width: 520px;
-      margin: 12px auto 0 auto;
-      background: rgba(10, 14, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 9px 14px;
-    }
-    .rpg-xp-meta {
+    .rpg-stats-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
-      color: #94a3b8;
-      margin-bottom: 5px;
-    }
-    .rpg-xp-track {
-      height: 7px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .rpg-xp-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #eab308, #f59e0b);
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
-
-    .rpg-stats-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .rpg-stat-tile {
-      background: rgba(15, 20, 30, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 11px 12px;
-      text-align: center;
-    }
-    .rpg-stat-tile strong {
-      display: block;
-      font-size: 1.15rem;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-    .rpg-stat-tile small {
-      font-size: 0.72rem;
-      color: #94a3b8;
-    }
-
-    .rpg-tabs-bar {
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 10px;
-      margin-bottom: 1.25rem;
+      gap: 15px;
       flex-wrap: wrap;
     }
-    .rpg-tab-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #cbd5e1;
+    .rpg-stat-pill {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
       padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
+      text-align: center;
+      min-width: 130px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    .rpg-tab-btn.active {
-      background: rgba(234, 179, 8, 0.18);
-      border-color: #eab308;
-      color: #fde047;
+    .rpg-stat-pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 160, 23, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
-
-    .rpg-journal-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-    .rpg-panel-card {
-      background: linear-gradient(180deg, rgba(15, 22, 36, 0.96) 0%, rgba(8, 12, 20, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 1.25rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-    }
-    .rpg-panel-card h3 {
-      margin: 0 0 0.75rem 0;
-      font-size: 1rem;
-      color: #fff;
-    }
-    .rpg-post-textarea {
-      width: 100%;
-      min-height: 76px;
-      background: rgba(8, 12, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 10px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.88rem;
-      resize: vertical;
-      box-sizing: border-box;
-      margin-bottom: 8px;
-    }
-    .rpg-post-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
-    }
-    .rpg-post-header {
+    .rpg-stat-pill small {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-    .rpg-post-text {
-      color: #e2e8f0;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      margin: 0 0 8px 0;
-      white-space: pre-wrap;
-    }
-    .rpg-comment-box {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      gap: 6px;
-    }
-    .rpg-comment-input {
-      flex: 1;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 6px;
-      padding: 5px 8px;
-      color: #fff;
-      font-size: 0.78rem;
-    }
-
-    .rpg-shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .rpg-shop-item {
-      background: rgba(15, 20, 30, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .rpg-shop-item h4 {
-      margin: 0 0 3px 0;
-      font-size: 0.92rem;
-      color: #fff;
-    }
-    .rpg-shop-item p {
-      margin: 0;
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-    .rpg-shop-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
-    .rpg-price-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #facc15;
-    }
-
-    .rpg-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      display: none;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
-      padding: 16px;
-    }
-    .rpg-modal-backdrop.open {
-      display: flex;
-    }
-    .rpg-modal-card {
-      background: #111622;
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 480px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      color: #f1f5f9;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .rpg-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 10px;
-    }
-    .rpg-modal-header h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      color: #fde047;
-    }
-    .rpg-field {
-      margin-bottom: 12px;
-    }
-    .rpg-field label {
-      display: block;
-      font-size: 0.78rem;
+      gap: 4px;
       color: #94a3b8;
-      margin-bottom: 4px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+      font-weight: 600;
     }
-    .rpg-field input, .rpg-field textarea, .rpg-field select {
-      width: 100%;
-      background: rgba(8, 12, 20, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 8px 10px;
+    .rpg-stat-pill strong {
+      display: block;
       color: #fff;
-      font-family: inherit;
-      font-size: 0.85rem;
-      box-sizing: border-box;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .rpg-center-identity {
+      text-align: center;
+      flex: 1;
+      min-width: 240px;
     }
 
-    @media (max-width: 820px) {
-      .rpg-journal-grid { grid-template-columns: 1fr; }
-      .rpg-stats-row-4 { grid-template-columns: repeat(2, 1fr); }
+    .p-box {
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .discord-activity-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0 0.6rem 0;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+    }
+    .discord-activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .discord-activity-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 9px 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .discord-activity-card:hover {
+      transform: translateX(3px);
+      border-color: rgba(212, 160, 23, 0.35);
+      background: rgba(255, 255, 255, 0.045);
+    }
+    .discord-game-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #151c2c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+    .discord-game-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .discord-game-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .discord-game-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      font-size: 0.74rem;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+    .discord-game-tag {
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
     }
   
     /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
@@ -641,9 +498,14 @@
   
     /* Spójna stopka zgodna z układem z grafiki */
     .site-footer {
-      background: #07090e;
+      position: relative;
+      z-index: 5;
+      background: #07090e !important;
       color: #94a3b8;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
     .site-footer .footer-top {
       display: grid;
@@ -720,6 +582,1103 @@
       }
     }
 
+
+    /* ==========================================================
+       ULEPSZENIA WIZUALNE PODSTRONY SPOŁECZNOŚĆ (ekipa.html)
+       ========================================================== */
+    .filter-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.42rem;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    .filter-btn.active .filter-count {
+      background: rgba(9, 13, 22, 0.22);
+      color: #090d16;
+    }
+
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--member-accent, #d4a017) 14%, transparent) 0%, transparent 62%),
+        linear-gradient(180deg, rgba(16, 23, 38, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%) !important;
+      border-color: color-mix(in srgb, var(--member-accent, #d4a017) 26%, rgba(255, 255, 255, 0.08)) !important;
+    }
+    .member-card--staff {
+      border-color: color-mix(in srgb, var(--member-accent, #eab308) 52%, rgba(255, 255, 255, 0.12)) !important;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.56),
+        0 0 22px color-mix(in srgb, var(--member-accent, #eab308) 18%, transparent);
+    }
+    .member-card:hover {
+      transform: translateY(-5px) !important;
+      border-color: color-mix(in srgb, var(--member-accent, #eab308) 78%, #ffffff 10%) !important;
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.65),
+        0 0 26px color-mix(in srgb, var(--member-accent, #eab308) 26%, transparent) !important;
+    }
+
+    .member-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.2rem 0 0.65rem;
+    }
+    .member-avatar-wrap::before {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--member-accent, #d4a017) 32%, transparent) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .member-avatar {
+      position: relative;
+      z-index: 1;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0d1320;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .member-name {
+      margin: 0.1rem 0 0.18rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+    .member-handle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .member-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .member-status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .member-status.online {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.28);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .member-status.online .dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+    }
+    .member-status.offline {
+      color: #94a3b8;
+    }
+    .member-status.offline .dot {
+      background: #64748b;
+    }
+
+    .member-stats {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 0.72rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: grid;
+      grid-template-columns: 0.82fr 1.36fr 0.72fr;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .member-stat-cell {
+      min-width: 0;
+    }
+    .member-stat-cell small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.16rem;
+    }
+    .member-stat-cell strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-stat-cell--wide strong {
+      font-size: 0.77rem;
+      color: #e2e8f0;
+    }
+
+
+    .member-status {
+      margin-bottom: 0.45rem !important;
+    }
+    .member-points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #f3d06b;
+      background: rgba(212, 160, 23, 0.11);
+      border: 1px solid rgba(229, 185, 78, 0.28);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .member-points-star {
+      color: #e5b94e;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+
+    /* ==========================================================
+       DOPRACOWANY ROZKŁAD KARTY GRACZA (PUNKTY W GÓRNYM PASKU)
+       ========================================================== */
+    .member-card {
+      padding-top: 14px !important;
+    }
+    .member-card-badge {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.25;
+      max-width: 62%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+      min-height: 22px;
+      z-index: 2;
+    }
+    .member-points-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #f3d06b;
+      background: rgba(212, 160, 23, 0.12);
+      border: 1px solid rgba(229, 185, 78, 0.3);
+      border-radius: 6px;
+      padding: 3px 8px;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .member-points-star {
+      color: #e5b94e;
+      font-size: 0.68rem;
+      line-height: 1;
+    }
+    .member-identity {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 0.35rem;
+    }
+    .member-name {
+      margin: 0 0 0.15rem !important;
+      line-height: 1.2;
+    }
+    .member-handle {
+      margin-bottom: 0 !important;
+      line-height: 1.25;
+    }
+    .member-status {
+      margin-top: 0.1rem;
+      margin-bottom: 0.85rem !important;
+    }
+    .member-points-pill {
+      display: none !important;
+    }
+    .member-rank-val {
+      color: var(--gold, #e5b94e);
+    }
+    .member-rank-val.is-top3 {
+      color: #fde047;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+    }
+
+
+    /* ==========================================================
+       EPICKIE DOPRACOWANIE SIATKI KART (PODIUM, POŁYSK, WEJŚCIE)
+       ========================================================== */
+    @keyframes cpCardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .member-card {
+      animation: cpCardEntrance 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: min(calc(var(--card-index, 0) * 32ms), 360ms);
+    }
+
+    .member-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(
+        125deg,
+        transparent 0%,
+        rgba(253, 224, 71, 0.04) 45%,
+        rgba(253, 224, 71, 0.11) 50%,
+        transparent 56%
+      );
+      opacity: 0;
+      transform: translateX(-35%);
+      transition: opacity 0.35s ease, transform 0.55s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .member-card:hover::after {
+      opacity: 1;
+      transform: translateX(25%);
+    }
+
+    .member-card--podium-1 {
+      border-color: rgba(250, 204, 21, 0.62) !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.62),
+        0 0 26px rgba(234, 179, 8, 0.22) !important;
+    }
+
+    .member-card--podium-2 {
+      border-color: rgba(226, 232, 240, 0.42) !important;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.58),
+        0 0 20px rgba(203, 213, 225, 0.14) !important;
+    }
+
+    .member-card--podium-3 {
+      border-color: rgba(217, 119, 36, 0.48) !important;
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.58),
+        0 0 20px rgba(217, 119, 36, 0.16) !important;
+    }
+
+    .member-podium-crown {
+      margin-left: 0.25rem;
+      font-size: 0.78rem;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .member-progress-track { display: none !important; /* usunięto na życzenie */
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      margin-bottom: 0.72rem;
+    }
+
+    .member-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212, 160, 23, 0.55), #facc15);
+      transition: width 0.45s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .member-card {
+        animation: none !important;
+      }
+      .member-card::after {
+        display: none !important;
+      }
+    }
+
+
+    /* ==========================================================
+       EPICKIE HERALDYCZNE PODIUM TOP 3 (W KLIMACIE CYWILIZACJI)
+       ========================================================== */
+    .cp-podium-panel {
+      position: relative;
+      margin-bottom: 2.1rem;
+      padding: 1.25rem 1.35rem 1.45rem;
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(229, 185, 78, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(16, 22, 36, 0.96) 0%, rgba(7, 10, 18, 0.99) 100%);
+      border: 1px solid rgba(229, 185, 78, 0.30);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 230, 150, 0.12);
+    }
+    .cp-podium-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.7), transparent);
+    }
+    .cp-podium-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .cp-podium-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5d373;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cp-podium-subtitle {
+      font-size: 0.76rem;
+      color: #9aa7bc;
+    }
+    .cp-top3-banner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.05rem;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .cp-top3-banner {
+        grid-template-columns: 1fr;
+      }
+      .cp-podium-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+    }
+    .cp-top3-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(22, 30, 48, 0.96), rgba(9, 13, 22, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .cp-top3-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0.85;
+    }
+    .cp-top3-card:hover {
+      transform: translateY(-4px);
+    }
+    .cp-top3-card--1 {
+      border-color: rgba(250, 204, 21, 0.55);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.18), transparent 62%),
+        linear-gradient(155deg, rgba(33, 39, 56, 0.98), rgba(10, 14, 24, 0.99));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(234, 179, 8, 0.14);
+    }
+    .cp-top3-card--1::before {
+      background: linear-gradient(90deg, transparent, #facc15, transparent);
+    }
+    .cp-top3-card--1:hover {
+      border-color: rgba(253, 224, 71, 0.85);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(250, 204, 21, 0.24);
+    }
+    .cp-top3-card--2 {
+      border-color: rgba(203, 213, 225, 0.38);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(203, 213, 225, 0.10), transparent 62%),
+        linear-gradient(155deg, rgba(22, 30, 46, 0.96), rgba(9, 13, 22, 0.99));
+    }
+    .cp-top3-card--2::before {
+      background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+    }
+    .cp-top3-card--2:hover {
+      border-color: rgba(226, 232, 240, 0.65);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(203, 213, 225, 0.14);
+    }
+    .cp-top3-card--3 {
+      border-color: rgba(217, 119, 36, 0.44);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(217, 119, 36, 0.12), transparent 62%),
+        linear-gradient(155deg, rgba(25, 28, 42, 0.96), rgba(9, 13, 22, 0.99));
+    }
+    .cp-top3-card--3::before {
+      background: linear-gradient(90deg, transparent, #d97724, transparent);
+    }
+    .cp-top3-card--3:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(217, 119, 36, 0.16);
+    }
+    .cp-top3-rank-crest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 0.4rem;
+      border-radius: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .cp-top3-card--1 .cp-top3-rank-crest {
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.18);
+    }
+    .cp-top3-card--2 .cp-top3-rank-crest {
+      color: #e2e8f0;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(203, 213, 225, 0.36);
+    }
+    .cp-top3-card--3 .cp-top3-rank-crest {
+      color: #fdba74;
+      background: rgba(217, 119, 36, 0.15);
+      border: 1px solid rgba(217, 119, 36, 0.40);
+    }
+    .cp-top3-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #0d1320;
+    }
+    .cp-top3-card--1 .cp-top3-avatar {
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.65), 0 0 16px rgba(250, 204, 21, 0.24);
+    }
+    .cp-top3-card--2 .cp-top3-avatar {
+      box-shadow: 0 0 0 2px rgba(203, 213, 225, 0.48);
+    }
+    .cp-top3-card--3 .cp-top3-avatar {
+      box-shadow: 0 0 0 2px rgba(217, 119, 36, 0.52);
+    }
+    .cp-top3-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .cp-top3-title-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      opacity: 0.82;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cp-top3-card--1 .cp-top3-title-tag {
+      color: #facc15;
+      opacity: 1;
+    }
+    .cp-top3-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.05rem;
+    }
+    .cp-top3-sub {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-top: 0.14rem;
+    }
+    .cp-top3-pts {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(161, 98, 7, 0.14));
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      padding: 0.3rem 0.7rem;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sort-select {
+      background: rgba(6, 10, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      color: #e2e8f0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 0.8rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .sort-select:focus {
+      border-color: rgba(212, 160, 23, 0.55);
+    }
+
+
+    /* ==========================================================
+       WYRÓŻNIENIE AKTYWNYCH GRACZY + KLIMATYCZNY BANER PROFILU
+       ========================================================== */
+    .member-card--live,
+    .member-card--live.member-card--in-game {
+      /* Bez poświaty statusu wokół ramki karty — obramowanie zostaje czyste dla rangi i podium */
+    }
+    .member-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      margin-left: 0.42rem;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .member-live-tag--game {
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(202, 138, 4, 0.16));
+      border: 1px solid rgba(250, 204, 21, 0.58);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.16);
+    }
+
+    .rpg-banner-cover {
+      height: 152px !important;
+      position: relative;
+      overflow: hidden;
+      background-size: cover !important;
+      background-position: center 42% !important;
+      background-repeat: no-repeat !important;
+      transition: background-image 0.25s ease, background 0.25s ease;
+    }
+    .rpg-banner-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 35%, rgba(250, 204, 21, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(6, 10, 18, 0.12) 0%, rgba(9, 13, 22, 0.78) 100%);
+      pointer-events: none;
+    }
+    .rpg-banner-switcher {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 1rem 0;
+    }
+    .rpg-banner-chip {
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 0.22rem 0.62rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+    .rpg-banner-chip:hover {
+      border-color: rgba(229, 185, 78, 0.55);
+      color: #ffffff;
+    }
+    .rpg-banner-chip.is-active {
+      background: rgba(212, 160, 23, 0.24);
+      border-color: rgba(250, 204, 21, 0.72);
+      color: #fde047;
+    }
+
+
+    /* ==========================================================
+       PROPORCJONALNA SZEROKOŚĆ POLA WYSZUKIWANIA
+       ========================================================== */
+    .search-box {
+      width: 215px !important;
+      max-width: 100% !important;
+      flex: 0 1 215px !important;
+    }
+    .search-box input,
+    #search-input {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    @media (max-width: 680px) {
+      .search-box {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+      }
+    }
+
+
+    /* ==========================================================
+       SYSTEM LEVELI ZALEŻNY OD PUNKTÓW (KARTA + PROFIL)
+       ========================================================== */
+    .member-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-left: 0.35rem;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .profile-level-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 0.45rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+    }
+
+
+    /* ==========================================================
+       STABILNE CENTROWANIE NAZWY I RANG W BANERZE PROFILU
+       ========================================================== */
+    .rpg-hero-identity-row,
+    .rpg-banner-bottom,
+    .rpg-profile-hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .rpg-hero-rank-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .rpg-hero-rank-val {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.28rem;
+    }
+    .profile-level-chip {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0 !important;
+      margin-top: 0.1rem;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      white-space: nowrap;
+    }
+
+
+    /* ==========================================================
+       SPÓJNE UMIEJSCOWIENIE LEVELU NA PROFILU GRACZA
+       ========================================================== */
+    .rpg-profile-level-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.45rem;
+      width: 100%;
+    }
+    .rpg-profile-level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.10);
+    }
+
+
+  
+    /* ==========================================================
+       CZYSTE PODSUMOWANIE LEVELU W KARCIE PUNKTACJA I RANKING
+       ========================================================== */
+    .profile-level-summary-box {
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+    }
+    .profile-level-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+    .profile-level-summary-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fde68a;
+      letter-spacing: 0.02em;
+    }
+    .profile-level-summary-next {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .profile-level-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .profile-level-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #facc15);
+      transition: width 0.3s ease;
+    }
+
+
+    /* ==========================================================
+       SPÓJNE UMIEJSCOWIENIE LEVELU POD RANGĄ NA KARCIE GRACZA
+       ========================================================== */
+    .member-role-level-line {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.26rem;
+      margin-bottom: 0.38rem;
+    }
+    .member-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.14rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-level-title-muted {
+      color: #cbd5e1;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+
+    /* ==========================================================
+       POZIOM W PRAWYM GÓRNYM ROGU BANERA PROFILU
+       ========================================================== */
+    .rpg-banner-cover {
+      position: relative !important;
+    }
+    .profile-banner-level-badge {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fef08a;
+      background: rgba(8, 12, 20, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(234, 179, 8, 0.14);
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .profile-banner-level-badge {
+        top: 0.65rem;
+        right: 0.65rem;
+        font-size: 0.68rem;
+        padding: 0.24rem 0.6rem;
+      }
+    }
+
+
+    
+
+
+    
+
+
+    
+
+
+    
+
+
+    
+
+
+    
+
+
+    /* ==========================================================
+       UKŁAD MOBILNY: DWA BOXY OBOK SIEBIE NA DOLE + CENTROWANIE
+       ========================================================== */
+    @media (max-width: 768px) {
+      .rpg-stats-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.75rem !important;
+        align-items: stretch !important;
+        margin-top: 0.45rem !important;
+      }
+      .rpg-center-identity {
+        grid-column: 1 / -1 !important;
+        order: -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        text-align: center !important;
+        margin-bottom: 0.15rem !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill {
+        width: 90% !important;
+        max-width: 90% !important;
+        min-width: 0 !important;
+        justify-self: center !important;
+        margin: 0 !important;
+        padding: 0.68rem 0.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        border-radius: 12px !important;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(229, 185, 78, 0.12), transparent 70%),
+          linear-gradient(165deg, rgba(18, 25, 42, 0.94), rgba(8, 12, 22, 0.99)) !important;
+        border: 1px solid rgba(229, 185, 78, 0.25) !important;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill small {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        text-align: center !important;
+        gap: 5px !important;
+        font-size: 0.65rem !important;
+        letter-spacing: 0.08em !important;
+        color: #9fb0c7 !important;
+        margin-bottom: 0.22rem !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill strong {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        font-size: 0.94rem !important;
+        line-height: 1.25 !important;
+        color: #f8fafc !important;
+      }
+      .rpg-stats-row > .rpg-stat-pill:last-of-type strong {
+        color: #f5c84c !important;
+      }
+    }
+
+
+    /* ==========================================================
+       KLIMATYCZNE TŁO WIDOKU PROFILU (SPÓJNE Z RESZTĄ STRONY)
+       ========================================================== */
+    #profile-view {
+      position: relative;
+      isolation: isolate;
+      padding-top: 0.25rem;
+    }
+    #profile-view[style*="display: none"] .profile-view-backdrop,
+    #profile-view[style*="display:none"] .profile-view-backdrop {
+      display: none !important;
+    }
+    .profile-view-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 8%, rgba(212, 160, 23, 0.13) 0%, rgba(212, 160, 23, 0.03) 48%, transparent 78%),
+        radial-gradient(circle at 14% 48%, rgba(217, 119, 6, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 86% 62%, rgba(56, 189, 248, 0.045) 0%, transparent 48%),
+        linear-gradient(180deg, #070b13 0%, #090d16 45%, #060911 100%);
+    }
+    .profile-view-backdrop::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 440px;
+      background-image: url('img/header.jpg');
+      background-size: cover;
+      background-position: center 28%;
+      opacity: 0.22;
+      filter: blur(3px) saturate(1.08) contrast(1.05);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+    }
+    .profile-view-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(229, 185, 78, 0.11) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px, 24px 24px;
+      background-position: 0 0, 12px 12px;
+      opacity: 0.32;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 95%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 95%);
+    }
+    #profile-view .profile-back-btn,
+    #profile-view #profile-content {
+      position: relative;
+      z-index: 1;
+    }
+    #profile-view .p-box {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(212, 160, 23, 0.05), transparent 45%),
+        linear-gradient(155deg, rgba(16, 23, 38, 0.90), rgba(8, 12, 21, 0.95)) !important;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.085) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    #profile-view .profile-grid {
+      column-count: 2;
+      column-gap: 1.5rem;
+      display: block !important;
+    }
+    #profile-view .profile-col {
+      display: contents !important;
+    }
+    #profile-view .p-box {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+    #profile-view .p-box.grow {
+      flex: initial !important;
+    }
+    @media (max-width: 900px) {
+      #profile-view .profile-grid {
+        column-count: 1;
+      }
+    }
+    #profile-view .rpg-profile-banner-card {
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), 0 0 32px rgba(212, 160, 23, 0.08) !important;
+    }
+    .member-card--no-anim {
+      animation: none !important;
+    }
+    .member-card--no-anim::after {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -767,206 +1726,76 @@
     </div>
   </header>
 
-  <!-- WIDOK LISTY CZŁONKÓW SPOŁECZNOŚCI -->
-  <div id="crew-list-view">
-    <section class="subpage-hero crew-hero">
-      <div class="subpage-hero-bg" style="background-image: url('img/header.jpg');" aria-hidden="true"></div>
-      <div class="subpage-hero-overlay" aria-hidden="true"></div>
-      <div class="container">
-        <div class="eyebrow">Nasza ekipa i gracze</div>
-        <h1>Społeczność <span class="hero-gold-word">Cywilizacji</span></h1>
-        <p>Poznaj administrację, moderatorów oraz aktywnych graczy naszych serwerów. Kliknij dowolną kartę, aby otworzyć kartę postaci i dziennik.</p>
-      </div>
-    </section>
-
-    <div class="cp-hero-rift" aria-hidden="true">
-      <div class="cp-hero-rift-arc"></div>
-      <div class="cp-hero-rift-sparks"></div>
-      <div class="cp-hero-rift-emblem"><span></span></div>
-    </div>
-
-    <div class="container" style="margin-top: 2rem; margin-bottom: 5rem;">
-      <div class="filter-bar">
-        <div class="filter-buttons">
-          <button type="button" class="filter-btn active" data-filter="all">Wszyscy</button>
-          <button type="button" class="filter-btn" data-filter="admin">Administracja</button>
-          <button type="button" class="filter-btn" data-filter="mod">Moderacja</button>
-          <button type="button" class="filter-btn" data-filter="player">Gracze</button>
+  <main id="main" style="position: relative; z-index: 1;">
+    
+    <!-- WIDOK 1: LISTA GRACZY -->
+    <div id="list-view">
+      <section class="subpage-hero crew-hero">
+        <div class="subpage-hero-bg" style="background-image: url('img/header.jpg');" aria-hidden="true"></div>
+        <div class="subpage-hero-overlay" aria-hidden="true"></div>
+        <div class="container">
+          <div class="eyebrow">Cywilizacja to my</div>
+          <h1>Poznaj swoją <span class="hero-gold-word">ekipę.</span></h1>
+          <p>Wspólna gra buduje relacje. Kliknij na gracza, aby zobaczyć jego profil i postępy.</p>
         </div>
-        <div class="search-box">
-          <i data-lucide="search"></i>
-          <input type="text" id="member-search" placeholder="Szukaj po nicku lub roli..." />
-        </div>
+      </section>
+
+      <div class="cp-hero-rift" aria-hidden="true">
+        <div class="cp-hero-rift-arc"></div>
+        <div class="cp-hero-rift-sparks"></div>
+        <div class="cp-hero-rift-emblem"><span></span></div>
       </div>
 
-      <div class="crew-grid" id="crew-grid"></div>
-    </div>
-  </div>
+            <!-- DELIKATNE TŁO Z RUNAMI I ZŁOTĄ MGŁĄ (PARALLAX) ZA SIATKĄ KART GRACZY -->
+      <div class="cp-crew-parallax-backdrop" id="cp-crew-parallax-backdrop" aria-hidden="true">
+        <div class="cp-crew-mist-layer cp-crew-mist-layer--gold"></div>
+        <div class="cp-crew-mist-layer cp-crew-mist-layer--ember"></div>
+        <div class="cp-crew-runes-layer"></div>
+      </div>
+      <section class="section container" style="padding-top: 2rem; position: relative;">
+        <div class="filter-bar">
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Wszyscy gracze <span class="filter-count" id="count-all">0</span></button>
+            <button class="filter-btn" data-filter="online">Online <span class="filter-count" id="count-online">0</span></button>
+            <button class="filter-btn" data-filter="admin">Admini i Moderatorzy <span class="filter-count" id="count-admin">0</span></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+            <select id="sort-select" class="sort-select" aria-label="Sortowanie rankingu">
+              <option value="points">Sortuj: Punkty Osady</option>
+              <option value="days">Sortuj: Staż (dni)</option>
+              <option value="name">Sortuj: Alfabetycznie</option>
+            </select>
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="search-input" placeholder="Szukaj gracza..." />
+            </div>
+          </div>
+        </div>
 
-  <!-- WIDOK PROFILU GRACZA -->
-  <div id="player-profile-view" style="display: none;">
-    <div class="container" style="padding-bottom: 4.5rem;">
-      <button type="button" id="back-to-crew-btn" class="profile-back-btn">
-        <i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Powrót do społeczności
+        <section class="cp-podium-panel" aria-label="Najlepsza trójka osady">
+          <div class="cp-podium-header">
+            <span class="cp-podium-title">✦ Podium Osady · Top 3</span>
+            <span class="cp-podium-subtitle">Najwyższy łączny wynik punktowy w społeczności</span>
+          </div>
+          <div id="top3-podium" class="cp-top3-banner"></div>
+        </section>
+
+                <div id="members-container" class="members-grid"></div>
+        <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
+      </section>
+    </div>
+
+    <!-- WIDOK 2: SZCZEGÓŁOWY PROFIL GRACZA -->
+    <div id="profile-view" class="container" style="display: none; padding-bottom: 4rem;">
+      <div class="profile-view-backdrop" aria-hidden="true"></div>
+      <button class="profile-back-btn" onclick="showListView()">
+        <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i> Wróć do społeczności
       </button>
 
-      <!-- KARTA PROFILU -->
-      <div class="rpg-profile-banner-card">
-        <div class="rpg-banner-cover" id="rpg-banner-bg"></div>
-        <div class="rpg-banner-body">
-          <div class="rpg-avatar-wrapper">
-            <div class="rpg-avatar-anchor" id="rpg-avatar-anchor">
-              <img id="rpg-profile-avatar" class="rpg-center-avatar frame-gold" src="img/avatar.png" alt="Avatar" />
-            </div>
-          </div>
-
-          <div class="rpg-identity-center">
-            <div class="rpg-identity-name-row">
-              <h1 id="rpg-profile-name">Ładowanie...</h1>
-              <span id="rpg-profile-role-badge" class="rpg-role-tag">Rola</span>
-            </div>
-            <p class="rpg-identity-sub" id="rpg-profile-sub">Klan · Ulubiona gra</p>
-            <p class="rpg-bio-text" id="rpg-profile-bio"></p>
-
-            <div class="rpg-action-pills">
-              <button type="button" class="rpg-pill-btn" id="rpg-edit-btn">
-                <i data-lucide="user-cog" style="width:14px;height:14px;"></i> Edytuj profil
-              </button>
-              <button type="button" class="rpg-pill-btn" id="rpg-shop-btn">
-                <i data-lucide="shopping-bag" style="width:14px;height:14px;"></i> Sklepik
-              </button>
-              <button type="button" class="rpg-pill-btn" id="rpg-claim-daily-btn">
-                <i data-lucide="coins" style="width:14px;height:14px;"></i> Odbierz dzienne monety
-              </button>
-            </div>
-          </div>
-
-          <div class="rpg-xp-strip">
-            <div class="rpg-xp-meta">
-              <span id="rpg-level-label">Poziom 1</span>
-              <span id="rpg-xp-label">0 / 100 XP</span>
-            </div>
-            <div class="rpg-xp-track">
-              <div class="rpg-xp-fill" id="rpg-xp-bar" style="width: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="rpg-stats-row-4">
-            <div class="rpg-stat-tile">
-              <strong id="rpg-stat-coins">0</strong>
-              <small>Monety</small>
-            </div>
-            <div class="rpg-stat-tile">
-              <strong id="rpg-stat-hours">0h</strong>
-              <small>Czas gry</small>
-            </div>
-            <div class="rpg-stat-tile">
-              <strong id="rpg-stat-posts">0</strong>
-              <small>Wpisy w dzienniku</small>
-            </div>
-            <div class="rpg-stat-tile">
-              <strong id="rpg-stat-achievements">0</strong>
-              <small>Odblokowane osiągnięcia</small>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ZAKŁADKI -->
-      <div class="rpg-tabs-bar">
-        <button type="button" class="rpg-tab-btn active" data-rpg-tab="journal">Dziennik</button>
-        <button type="button" class="rpg-tab-btn" data-rpg-tab="achievements">Osiągnięcia</button>
-        <button type="button" class="rpg-tab-btn" data-rpg-tab="shop">Sklepik</button>
-      </div>
-
-      <!-- ZAKŁADKA 1: DZIENNIK -->
-      <div id="rpg-tab-journal">
-        <div class="rpg-journal-grid">
-          <div class="rpg-panel-card">
-            <h3>Dodaj wpis do dziennika</h3>
-            <textarea id="rpg-new-post-input" class="rpg-post-textarea" placeholder="Napisz co słychać na serwerze, pochwal się bazą lub wyprawą..."></textarea>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <small style="color:#94a3b8;">Nowy wpis dodaje +15 XP oraz +10 monet</small>
-              <button type="button" class="filter-btn active" id="rpg-publish-post-btn">Opublikuj</button>
-            </div>
-            <div id="rpg-posts-feed" style="margin-top: 1.25rem;"></div>
-          </div>
-
-          <div class="rpg-panel-card">
-            <h3>Odblokowane osiągnięcia</h3>
-            <div id="rpg-achievements-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ZAKŁADKA 2: OSIĄGNIĘCIA -->
-      <div id="rpg-tab-achievements" style="display: none;">
-        <div class="rpg-panel-card">
-          <h3>Wszystkie osiągnięcia na serwerze</h3>
-          <div id="rpg-achievements-full-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px;"></div>
-        </div>
-      </div>
-
-      <!-- ZAKŁADKA 3: SKLEPIK -->
-      <div id="rpg-tab-shop" style="display: none;">
-        <div class="rpg-panel-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="margin:0;">Sklepik gracza</h3>
-            <span style="font-size:0.85rem;color:#facc15;font-weight:700;" id="rpg-shop-balance">Saldo: 0 monet</span>
-          </div>
-          <div class="rpg-shop-grid" id="rpg-shop-grid"></div>
-        </div>
-      </div>
+      <div id="profile-content"></div>
     </div>
-  </div>
 
-  <!-- MODAL EDYCJI PROFILU -->
-  <div class="rpg-modal-backdrop" id="rpg-edit-modal">
-    <div class="rpg-modal-card">
-      <div class="rpg-modal-header">
-        <h3>Edycja profilu</h3>
-        <button type="button" id="rpg-close-edit-modal" style="background:none;border:none;color:#94a3b8;font-size:1.2rem;cursor:pointer;">✕</button>
-      </div>
-      <div class="rpg-field">
-        <label>Nick gracza</label>
-        <input type="text" id="edit-nick-input" maxlength="32" />
-      </div>
-      <div class="rpg-field">
-        <label>Klan</label>
-        <input type="text" id="edit-clan-input" maxlength="32" />
-      </div>
-      <div class="rpg-field">
-        <label>Ulubiona gra</label>
-        <input type="text" id="edit-game-input" maxlength="32" />
-      </div>
-      <div class="rpg-field">
-        <label>Opis (Bio)</label>
-        <textarea id="edit-bio-input" rows="3" maxlength="220"></textarea>
-      </div>
-      <div class="rpg-field">
-        <label>Link do avatara (URL lub ścieżka lokalna, np. img/avatar.png)</label>
-        <input type="text" id="edit-avatar-input" />
-      </div>
-      <div class="rpg-field">
-        <label>Tło baneru (URL lub ścieżka lokalna, np. img/conan.jpg)</label>
-        <input type="text" id="edit-banner-input" />
-      </div>
-      <div class="rpg-field">
-        <label>Ramka avatara</label>
-        <select id="edit-frame-select">
-          <option value="frame-gold">Złota</option>
-          <option value="frame-crimson">Karmazynowa</option>
-          <option value="frame-emerald">Szmaragdowa</option>
-          <option value="frame-sapphire">Szafirowa</option>
-          <option value="frame-amethyst">Ametystowa</option>
-        </select>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
-        <button type="button" class="rpg-tab-btn" id="rpg-cancel-edit-btn">Anuluj</button>
-        <button type="button" class="filter-btn active" id="rpg-save-edit-btn">Zapisz zmiany</button>
-      </div>
-    </div>
-  </div>
+  </main>
 
   <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
@@ -1013,7 +1842,7 @@
   </footer>
 
   <script>
-    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+    lucide.createIcons();
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
@@ -1066,506 +1895,1129 @@
       }
     }
 
-    (function () {
-      const STORAGE_KEY = 'cp_rpg_profiles_v1';
+    
+    
+    function cleanDisplayGameTitle(rawTitle) {
+      const text = String(rawTitle || "").trim();
+      if (!text) return "";
+      return text.replace(/\s+with\s+Medal$/i, "").trim() || text;
+    }
 
-      const ACHIEVEMENTS_CATALOG = [
-        { id: 'first_login', title: 'Pierwsze kroki', desc: 'Odwiedź kartę postaci na stronie', rewardCoins: 25, rewardXp: 30 },
-        { id: 'journal_writer', title: 'Kronikarz', desc: 'Dodaj wpis do swojego dziennika', rewardCoins: 40, rewardXp: 50 },
-        { id: 'social_comment', title: 'Głos osady', desc: 'Skomentuj wpis w dzienniku', rewardCoins: 25, rewardXp: 25 },
-        { id: 'valheim_builder', title: 'Budowniczy z Valheim', desc: 'Przeżyj ponad 40 godzin w świecie Valheim', rewardCoins: 60, rewardXp: 80 },
-        { id: 'conan_warlord', title: 'Wódz wygnańców', desc: 'Zdobywaj doświadczenie w Conan Exiles', rewardCoins: 60, rewardXp: 80 }
-      ];
+    
+    const PROFILE_BANNER_THEMES = {
+      auto: {
+        label: "Auto (Ranga)",
+        image: ""
+      },
+      legend: {
+        label: "Złota Cytadela",
+        image: "img/banners/zlota-cytadela.jpg"
+      },
+      veteran: {
+        label: "Kuźnia Weterana",
+        image: "img/banners/kuznia-weterana.jpg"
+      },
+      nordic: {
+        label: "Mgły Północy",
+        image: "img/banners/mgly-polnocy.jpg"
+      },
+      royal: {
+        label: "Sztandar Władzy",
+        image: "img/banners/sztandar-wladzy.jpg"
+      }
+    };
 
-      const SHOP_ITEMS = [
-        { id: 'frame_sapphire', name: 'Szafirowa Ramka', desc: 'Elegancka niebieska ramka avatara', price: 75, type: 'frame', value: 'frame-sapphire' },
-        { id: 'frame_amethyst', name: 'Ametystowa Ramka', desc: 'Królewska fioletowa ramka avatara', price: 110, type: 'frame', value: 'frame-amethyst' },
-        { id: 'banner_valheim', name: 'Baner: Valheim', desc: 'Nordyckie tło profilu Valheim', price: 90, type: 'banner', value: 'img/valheim.jpg' },
-        { id: 'banner_conan', name: 'Baner: Conan Exiles', desc: 'Mroczne tło pustkowi Conan Exiles', price: 90, type: 'banner', value: 'img/conan.jpg' }
-      ];
+    function getDefaultBannerKeyForMember(member) {
+      const title = String(member.veteran_title || "").toLowerCase();
+      const role = String(member.role || "").toLowerCase();
+      if (role.includes("wódz") || role.includes("właściciel") || role.includes("admin")) return "royal";
+      if (title.includes("legenda")) return "legend";
+      if (title.includes("weteran")) return "veteran";
+      return "nordic";
+    }
 
-      const INITIAL_MEMBERS = [
-        {
-          id: 'jaroslav',
-          nick: 'Jaroslav',
-          role: 'admin',
-          roleLabel: 'Administrator',
-          clan: 'Strażnicy Północy',
-          game: 'Valheim',
-          bio: 'Założyciel projektu Cywilizacja Polska. Dba o stabilność serwerów, wydarzenia i klimat społeczności.',
-          avatar: 'img/avatar.png',
-          banner: 'img/valheim.jpg',
-          frameClass: 'frame-gold',
-          level: 14,
-          xp: 65,
-          coins: 340,
-          hoursPlayed: 184,
-          achievements: ['first_login', 'journal_writer', 'valheim_builder'],
-          posts: [
-            {
-              id: 'p1',
-              author: 'Jaroslav',
-              date: 'Wczoraj, 20:15',
-              text: 'Nowy port i przystań dla drakkarów w Valheim gotowe. Zapraszam wszystkich na wspólny rejs!',
-              likes: 6,
-              comments: [{ author: 'Kaelen', text: 'Świetna robota, będę na wieczornym pływaniu!' }]
-            }
-          ]
-        },
-        {
-          id: 'kaelen',
-          nick: 'Kaelen',
-          role: 'mod',
-          roleLabel: 'Moderator',
-          clan: 'Klan Czarnego Sokoła',
-          game: 'Conan Exiles',
-          bio: 'Pilnuje porządku na serwerach, pomaga nowym graczom i organizuje wieczorne wyprawy.',
-          avatar: 'img/avatar.png',
-          banner: 'img/conan.jpg',
-          frameClass: 'frame-emerald',
-          level: 10,
-          xp: 40,
-          coins: 210,
-          hoursPlayed: 129,
-          achievements: ['first_login', 'conan_warlord'],
-          posts: [
-            {
-              id: 'p2',
-              author: 'Kaelen',
-              date: '2 dni temu',
-              text: 'Przypominam o zasadach budowania przy drogach głównych. W razie pytań piszcie śmiało na Discordzie.',
-              likes: 4,
-              comments: []
-            }
-          ]
-        },
-        {
-          id: 'mira',
-          nick: 'Mira',
-          role: 'player',
-          roleLabel: 'Gracz',
-          clan: 'Budowniczowie Świtu',
-          game: 'Enshrouded',
-          bio: 'Pasjonatka architektury, rzemiosła i spokojnej eksploracji nowych światów.',
-          avatar: 'img/avatar.png',
-          banner: 'img/enshrouded.jpg',
-          frameClass: 'frame-crimson',
-          level: 7,
-          xp: 80,
-          coins: 155,
-          hoursPlayed: 76,
-          achievements: ['first_login', 'journal_writer'],
-          posts: [
-            {
-              id: 'p3',
-              author: 'Mira',
-              date: '3 dni temu',
-              text: 'Rozbudowałam warsztat alchemiczny i dodałam oświetlenie wokół placu.',
-              likes: 5,
-              comments: []
-            }
-          ]
+    function resolveBannerBackground(member, selectedKey, fallbackRoleColor) {
+      const key = (selectedKey && PROFILE_BANNER_THEMES[selectedKey]) ? selectedKey : "auto";
+      const effectiveKey = key === "auto" ? getDefaultBannerKeyForMember(member) : key;
+      const themeObj = PROFILE_BANNER_THEMES[effectiveKey];
+      const overlay = "linear-gradient(180deg, rgba(9, 13, 22, 0.14) 0%, rgba(9, 13, 22, 0.28) 48%, rgba(9, 13, 22, 0.94) 86%, #090d16 100%)";
+      if (themeObj && themeObj.image) {
+        return `${overlay}, url('${themeObj.image}')`;
+      }
+      const col = fallbackRoleColor || "#d4a017";
+      return `${overlay}, linear-gradient(135deg, ${col}55 0%, #151c2c 55%, #090d16 100%)`;
+    }
+
+    const inMemoryBannerStore = {};
+
+    function readSavedBannerTheme(storageKey) {
+      if (inMemoryBannerStore[storageKey]) {
+        return inMemoryBannerStore[storageKey];
+      }
+      try {
+        const val = window.localStorage.getItem(storageKey);
+        if (val && PROFILE_BANNER_THEMES[val]) {
+          inMemoryBannerStore[storageKey] = val;
+          return val;
         }
-      ];
+      } catch (e) {}
+      return "auto";
+    }
 
-      function loadProfiles() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    function saveBannerTheme(storageKey, chosenKey) {
+      inMemoryBannerStore[storageKey] = chosenKey;
+      try {
+        window.localStorage.setItem(storageKey, chosenKey);
+      } catch (e) {}
+    }
+
+    function getMemberLiveState(member) {
+      const isOnline = member.status === "online";
+      const mainGame = String(member.main_game || "").trim();
+      const lowerGame = mainGame.toLowerCase();
+      const hasGame = Boolean(mainGame) && !["brak", "spoczynek w obozie", "aktywny na discordzie"].includes(lowerGame);
+      return {
+        isOnline,
+        hasGame,
+        isLiveAny: isOnline || hasGame
+      };
+    }
+
+    function getDefaultBannerKeyForMember(member) {
+      const title = String(member.veteran_title || "").toLowerCase();
+      const role = String(member.role || "").toLowerCase();
+      if (role.includes("wódz") || role.includes("właściciel") || role.includes("admin")) return "royal";
+      if (title.includes("legenda")) return "legend";
+      if (title.includes("weteran")) return "veteran";
+      return "nordic";
+    }
+
+    function resolveBannerCss(member, selectedKey) {
+      const key = (selectedKey && PROFILE_BANNER_THEMES[selectedKey]) ? selectedKey : "auto";
+      if (key === "auto") {
+        const autoKey = getDefaultBannerKeyForMember(member);
+        return PROFILE_BANNER_THEMES[autoKey].css;
+      }
+      return PROFILE_BANNER_THEMES[key].css;
+    }
+
+    
+    const LEVEL_TIERS = [
+      { min:     0, title: "Nowicjusz Osady" },
+      { min:   150, title: "Wędrowiec" },
+      { min:   300, title: "Osadnik" },
+      { min:   500, title: "Tropiący" },
+      { min:   750, title: "Obrońca" },
+      { min:  1050, title: "Weteran" },
+      { min:  1400, title: "Mistrz Przetrwania" },
+      { min:  1800, title: "Jarl Osady" },
+      { min:  2250, title: "Wielki Kronikarz" },
+      { min:  2800, title: "Legenda Cywilizacji" },
+      { min:  3400, title: "Strażnik Świtów" },
+      { min:  4100, title: "Pogromca Pustkowi" },
+      { min:  4900, title: "Architekt Imperium" },
+      { min:  5800, title: "Książę Północy" },
+      { min:  6800, title: "Nieśmiertelny Wódz" },
+      { min:  8000, title: "Bóg Osady" },
+      { min:  9500, title: "Władca Wiecznych Światów" },
+      { min: 11200, title: "Tytan Kronik" },
+      { min: 13100, title: "Kowal Losu" },
+      { min: 15200, title: "Namiestnik Świtów" },
+      { min: 17500, title: "Arcymistrz Przetrwania" },
+      { min: 20000, title: "Suweren Osady" },
+      { min: 22700, title: "Kronikarz Wieczności" },
+      { min: 25600, title: "Cesarz Pustkowi" },
+      { min: 28700, title: "Półbóg Cywilizacji" },
+      { min: 32000, title: "Strażnik Równowagi" },
+      { min: 35500, title: "Wielki Budowniczy Światów" },
+      { min: 39200, title: "Władca Gwiazd i Run" },
+      { min: 43100, title: "Nieśmiertelny Jarl" },
+      { min: 47200, title: "Absolut Cywilizacji" }
+    ];
+    function getMemberLevelInfo(rawPoints) {
+      const pts = Math.max(0, Number(rawPoints) || 0);
+      let idx = 0;
+      for (let i = 0; i < LEVEL_TIERS.length; i++) {
+        if (pts >= LEVEL_TIERS[i].min) {
+          idx = i;
+        } else {
+          break;
+        }
+      }
+
+      const currentTier = LEVEL_TIERS[idx];
+      const nextTier = LEVEL_TIERS[idx + 1] || null;
+      const level = idx + 1;
+
+      if (!nextTier) {
+        return {
+          level,
+          title: currentTier.title,
+          currentFloor: currentTier.min,
+          nextFloor: currentTier.min,
+          pct: 100,
+          pointsToNext: 0,
+          isMaxLevel: true
+        };
+      }
+
+      const span = Math.max(1, nextTier.min - currentTier.min);
+      const gained = Math.max(0, pts - currentTier.min);
+      const pct = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
+      const pointsToNext = Math.max(0, nextTier.min - pts);
+
+      return {
+        level,
+        title: currentTier.title,
+        currentFloor: currentTier.min,
+        nextFloor: nextTier.min,
+        pct,
+        pointsToNext,
+        isMaxLevel: false
+      };
+    }
+
+    function renderLevelPillHtml(rawPoints, isProfileChip = false) {
+      const info = getMemberLevelInfo(rawPoints);
+      const nextHint = info.isMaxLevel
+        ? "Maksymalny poziom w kronice"
+        : `${info.pointsToNext} pkt do Lv.${info.level + 1}`;
+      if (isProfileChip) {
+        return ``;
+      }
+      return `<span class="member-level-pill" title="Poziom ${info.level} · ${info.title} (${nextHint})">Lv.${info.level} <span class="member-level-title-muted">· ${info.title}</span></span>`;
+    }
+
+    function parseRelativeOrDateDaysAgo(rawStr) {
+      if (!rawStr) return null;
+      const s = String(rawStr).trim().toLowerCase();
+      if (!s || s === "teraz" || s === "dzisiaj" || s === "przed chwilą" || s === "niedawno") return 0;
+
+      const minMatch = s.match(/(\d+)\s*(min|m)\b/);
+      if (minMatch) return 0;
+
+      const hrMatch = s.match(/(\d+)\s*(godz|h)\b/);
+      if (hrMatch) return Math.floor(Number(hrMatch[1]) / 24);
+
+      const dayMatch = s.match(/(\d+)\s*(d|dni|dzień)\b/);
+      if (dayMatch) return Number(dayMatch[1]);
+
+      const wkMatch = s.match(/(\d+)\s*(tyg|w)\b/);
+      if (wkMatch) return Number(wkMatch[1]) * 7;
+
+      const parsedDate = Date.parse(rawStr);
+      if (!Number.isNaN(parsedDate)) {
+        const diffDays = Math.floor((Date.now() - parsedDate) / (1000 * 60 * 60 * 24));
+        if (diffDays >= 0 && diffDays < 3650) return diffDays;
+      }
+      return null;
+    }
+
+    function extractUniqueLogDays(activityLog) {
+      if (!Array.isArray(activityLog)) return new Set();
+      const dayKeys = new Set();
+      activityLog.forEach((item) => {
+        if (!item) return;
+        if (item.timestamp) {
+          const dt = new Date(item.timestamp);
+          if (!Number.isNaN(dt.getTime())) {
+            dayKeys.add(dt.toISOString().slice(0, 10));
+            return;
           }
-        } catch (e) {}
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_MEMBERS));
-        return JSON.parse(JSON.stringify(INITIAL_MEMBERS));
-      }
+        }
+        const dAgo = parseRelativeOrDateDaysAgo(item.time);
+        if (dAgo !== null) {
+          dayKeys.add("rel-" + dAgo);
+        }
+      });
+      return dayKeys;
+    }
 
-      let profiles = loadProfiles();
-      let activeFilter = 'all';
-      let searchQuery = '';
-      let currentMemberId = null;
+    function calculateMemberScore(member) {
+      const days = Math.max(0, Number(member.joined_days) || 0);
 
-      function escapeHtml(value) {
-        return String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+      const gameCounts = (member.game_counts && typeof member.game_counts === "object") ? member.game_counts : {};
+      const gameValues = Object.values(gameCounts).map(v => Math.max(0, Number(v) || 0));
+      const totalSessions = gameValues.reduce((acc, val) => acc + val, 0);
+      const distinctGames = Object.keys(gameCounts).length;
 
-      function saveProfiles() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
-      }
+      const isOnline = member.status === "online";
+      const mainGame = String(member.main_game || "").trim();
+      const lowerMainGame = mainGame.toLowerCase();
+      const hasActiveMainGame = Boolean(mainGame) && !["brak", "spoczynek w obozie", "aktywny na discordzie"].includes(lowerMainGame);
+      const isActiveOnDiscord = isOnline || lowerMainGame === "aktywny na discordzie" || hasActiveMainGame;
 
-      function getRoleBadgeStyle(role) {
-        if (role === 'admin') return 'background: rgba(234, 179, 8, 0.16); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.4);';
-        if (role === 'mod') return 'background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);';
-        return 'background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3);';
-      }
+      let rankTierBonus = 0;
+      if (days >= 365) rankTierBonus = 200;
+      else if (days >= 180) rankTierBonus = 100;
+      else if (days >= 60) rankTierBonus = 50;
+      else if (days >= 14) rankTierBonus = 20;
 
-      function renderCrewList() {
-        const grid = document.getElementById('crew-grid');
-        if (!grid) return;
+      // Codzienne online i codzienna aktywność liczone wyłącznie z realnie działających pól
+      // (joined_days, activity_log z timestampami, game_counts, status, main_game).
+      // Sztywne pola `messages` i `voice_time` są celowo pominięte.
+      const explicitOnlineDays = Number(
+        member.online_days ?? member.daily_online_days ?? member.days_online ?? NaN
+      );
+      const explicitActiveDays = Number(
+        member.active_days ?? member.daily_active_days ?? member.activity_days ?? NaN
+      );
 
-        const filtered = profiles.filter(m => {
-          const matchesRole = activeFilter === 'all' || m.role === activeFilter;
-          const q = searchQuery.trim().toLowerCase();
-          const matchesSearch = !q ||
-            m.nick.toLowerCase().includes(q) ||
-            (m.roleLabel && m.roleLabel.toLowerCase().includes(q)) ||
-            (m.clan && m.clan.toLowerCase().includes(q)) ||
-            (m.game && m.game.toLowerCase().includes(q));
-          return matchesRole && matchesSearch;
+      const uniqueLogDays = extractUniqueLogDays(member.activity_log);
+      const logDaysCount = uniqueLogDays.size;
+
+      const estimatedActiveDays = Number.isFinite(explicitActiveDays) && explicitActiveDays >= 0
+        ? Math.min(days || 3650, Math.round(explicitActiveDays))
+        : Math.min(
+            days || Math.max(1, totalSessions + logDaysCount),
+            Math.max(
+              logDaysCount,
+              totalSessions > 0 ? Math.round(totalSessions * 0.65) : 0
+            ) + (hasActiveMainGame ? 1 : 0)
+          );
+
+      const baselineOnlineDays = days > 0 ? Math.round(days * 0.45) : 0;
+      const estimatedOnlineDays = Number.isFinite(explicitOnlineDays) && explicitOnlineDays >= 0
+        ? Math.min(days || 3650, Math.round(explicitOnlineDays))
+        : Math.min(
+            days || Math.max(1, baselineOnlineDays + estimatedActiveDays),
+            Math.max(baselineOnlineDays, estimatedActiveDays) + (isActiveOnDiscord ? 1 : 0)
+          );
+
+      const dailyOnlinePoints = estimatedOnlineDays * 2;
+      const dailyActivityPoints = estimatedActiveDays * 3;
+      const liveNowBonus = (isOnline ? 5 : 0) + (hasActiveMainGame ? 5 : 0);
+
+      const pointsFromDays = days;
+      const pointsFromGames = totalSessions * 5 + distinctGames * 10;
+      const pointsFromPresence = dailyOnlinePoints + dailyActivityPoints + liveNowBonus + rankTierBonus;
+      const totalPoints = pointsFromDays + pointsFromGames + pointsFromPresence;
+
+      return {
+        totalPoints,
+        pointsFromDays,
+        pointsFromGames,
+        pointsFromPresence,
+        totalSessions,
+        distinctGames,
+        estimatedOnlineDays,
+        estimatedActiveDays,
+        dailyOnlinePoints,
+        dailyActivityPoints,
+        liveNowBonus,
+        isOnlineBonus: dailyOnlinePoints + (isOnline ? 5 : 0),
+        activeGameBonus: dailyActivityPoints + (hasActiveMainGame ? 5 : 0),
+        rankTierBonus
+      };
+    }
+
+    function enrichAndRankMembers(membersList) {
+      const scored = membersList.map(m => {
+        const score = calculateMemberScore(m);
+        return {
+          ...m,
+          _score: score,
+          points: score.totalPoints
+        };
+      });
+
+      scored.sort((a, b) => {
+        if (b._score.totalPoints !== a._score.totalPoints) {
+          return b._score.totalPoints - a._score.totalPoints;
+        }
+        const daysDiff = (Number(b.joined_days) || 0) - (Number(a.joined_days) || 0);
+        if (daysDiff !== 0) return daysDiff;
+        return String(a.name || "").localeCompare(String(b.name || ""), "pl");
+      });
+
+      return scored.map((m, index) => ({
+        ...m,
+        computed_rank: index + 1
+      }));
+    }
+
+    const MEMBERS_PER_PAGE = 24;
+    let allMembers = [];
+    let currentFilteredMembers = [];
+    let currentPage = 1;
+    let currentFilter = "all";
+    let activeProfileId = null;
+    let lastMembersSignature = "";
+    let lastRenderedListKey = "";
+    let lastRenderedProfileKey = "";
+    let hasPlayedInitialCardEntrance = false;
+
+    async function loadMembers() {
+      try {
+        const response = await fetch('./members.json?t=' + Date.now(), {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' }
         });
+        if (!response.ok) throw new Error("Brak pliku members.json");
+        const rawData = await response.json();
+        
+        let parsedList = [];
+        if (Array.isArray(rawData)) {
+          parsedList = rawData;
+        } else {
+          parsedList = Object.keys(rawData).map(key => ({ id: key, ...rawData[key] }));
+        }
+        const rankedList = enrichAndRankMembers(parsedList);
+        const nextSignature = JSON.stringify(rankedList);
 
-        if (filtered.length === 0) {
-          grid.innerHTML = '<p style="color:#94a3b8;grid-column:1/-1;text-align:center;padding:2rem;">Brak osób spełniających kryteria wyszukiwania.</p>';
+        if (nextSignature === lastMembersSignature) {
           return;
         }
 
-        grid.innerHTML = filtered.map(m => `
-          <div class="member-card" data-member-id="${m.id}" style="cursor:pointer;">
-            <span class="member-card-badge" style="${getRoleBadgeStyle(m.role)}">${m.roleLabel || 'Gracz'}</span>
-            <img src="${m.avatar || 'img/avatar.png'}" alt="${m.nick}" class="member-avatar ${m.frameClass || 'frame-gold'}" />
-            <div class="member-name">${m.nick}</div>
-            <div class="member-role">${m.clan || 'Społeczność'} · ${m.game || 'Serwery CP'}</div>
-            <p class="member-bio">${m.bio || ''}</p>
-            <div style="margin-top:10px;font-size:0.75rem;color:#94a3b8;display:flex;justify-content:space-between;">
-              <span>Poz. ${m.level || 1}</span>
-              <span>🪙 ${m.coins || 0}</span>
+        lastMembersSignature = nextSignature;
+        allMembers = rankedList;
+        lastRenderedListKey = "";
+
+        applyFilters();
+
+        if (activeProfileId) {
+          const updatedMember = allMembers.find(m => (m.id === activeProfileId || m.name.toLowerCase().replace(/\s+/g, '-') === activeProfileId));
+          if (updatedMember) {
+            const profKey = JSON.stringify(updatedMember);
+            if (profKey !== lastRenderedProfileKey) {
+              lastRenderedProfileKey = profKey;
+              renderProfileContent(updatedMember);
+            }
+          }
+        } else {
+          checkHashRoute();
+        }
+      } catch (error) {
+        console.warn("Błąd ładowania members.json:", error);
+        if (!allMembers.length) {
+          const container = document.getElementById("members-container");
+          if (container) {
+            container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">Nie udało się wczytać listy graczy (<code>members.json</code>).</p>`;
+          }
+        }
+      }
+    }
+
+    function renderPaginationBar(totalItems) {
+      const bar = document.getElementById("pagination-bar");
+      if (!bar) return;
+
+      const totalPages = Math.max(1, Math.ceil(totalItems / MEMBERS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      if (totalItems <= MEMBERS_PER_PAGE) {
+        bar.innerHTML = totalItems > 0
+          ? `<div class="cp-pagination-info">Wyświetlono wszystkich (${totalItems}) członków</div>`
+          : "";
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "cp-page-btn";
+      prevBtn.textContent = "‹";
+      prevBtn.setAttribute("aria-label", "Poprzednia strona");
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener("click", () => goToMemberPage(currentPage - 1, true));
+      frag.appendChild(prevBtn);
+
+      const pagesToShow = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+      let prevPrinted = 0;
+
+      for (let p = 1; p <= totalPages; p++) {
+        if (!pagesToShow.has(p)) continue;
+        if (prevPrinted && p - prevPrinted > 1) {
+          const dots = document.createElement("span");
+          dots.className = "cp-page-ellipsis";
+          dots.textContent = "…";
+          frag.appendChild(dots);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cp-page-btn" + (p === currentPage ? " is-active" : "");
+        btn.textContent = String(p);
+        btn.setAttribute("aria-label", `Strona ${p}`);
+        if (p === currentPage) btn.setAttribute("aria-current", "page");
+        btn.addEventListener("click", () => goToMemberPage(p, true));
+        frag.appendChild(btn);
+        prevPrinted = p;
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "cp-page-btn";
+      nextBtn.textContent = "›";
+      nextBtn.setAttribute("aria-label", "Następna strona");
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener("click", () => goToMemberPage(currentPage + 1, true));
+      frag.appendChild(nextBtn);
+
+      const from = (currentPage - 1) * MEMBERS_PER_PAGE + 1;
+      const to = Math.min(currentPage * MEMBERS_PER_PAGE, totalItems);
+      const info = document.createElement("div");
+      info.className = "cp-pagination-info";
+      info.textContent = `Strona ${currentPage} z ${totalPages} · Wyświetlono ${from}–${to} z ${totalItems} członków`;
+      frag.appendChild(info);
+
+      bar.innerHTML = "";
+      bar.appendChild(frag);
+    }
+
+    function goToMemberPage(page, shouldScroll = false) {
+      const totalPages = Math.max(1, Math.ceil(currentFilteredMembers.length / MEMBERS_PER_PAGE));
+      const targetPage = Math.min(Math.max(1, page), totalPages);
+      if (targetPage === currentPage && document.getElementById("members-container")?.children.length > 0) {
+        return;
+      }
+      currentPage = targetPage;
+      lastRenderedListKey = "";
+      displayMembers(currentFilteredMembers);
+      if (shouldScroll) {
+        const filterBar = document.querySelector(".filter-bar");
+        const topOffset = filterBar ? filterBar.getBoundingClientRect().top + window.scrollY - 96 : 0;
+        window.scrollTo({ top: Math.max(0, topOffset), behavior: "smooth" });
+      }
+    }
+
+    function displayMembers(members) {
+      const container = document.getElementById("members-container");
+      if (!container) return;
+
+      const totalItems = members.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / MEMBERS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * MEMBERS_PER_PAGE;
+      const pageMembers = members.slice(startIdx, startIdx + MEMBERS_PER_PAGE);
+
+      const renderKey = "p" + currentPage + "|" + currentFilter + "|" + (document.getElementById("sort-select")?.value || "points") + "|" + (document.getElementById("search-input")?.value.trim().toLowerCase() || "") + "|" + pageMembers.map(m => `${m.id || m.name}:${m.points}:${m.computed_rank}:${m.status}:${m.main_game || ""}`).join(";");
+      if (renderKey === lastRenderedListKey && container.children.length > 0) {
+        renderPaginationBar(totalItems);
+        return;
+      }
+      lastRenderedListKey = renderKey;
+
+      container.innerHTML = "";
+      const shouldAnimate = !hasPlayedInitialCardEntrance;
+
+      if (pageMembers.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">Nie znaleziono graczy spełniających kryteria.</p>`;
+        renderPaginationBar(0);
+        return;
+      }
+
+      pageMembers.forEach((member, idx) => {
+        const card = document.createElement("article");
+        const isStaff = isAdminOrMod(member);
+        const liveState = getMemberLiveState(member);
+        const rankNum = member.computed_rank || member.rank || '-';
+        const numericRank = Number(rankNum);
+        const podiumClass = numericRank === 1 ? " member-card--podium-1" : (numericRank === 2 ? " member-card--podium-2" : (numericRank === 3 ? " member-card--podium-3" : ""));
+        const liveClass = liveState.hasGame ? " member-card--live member-card--in-game" : (liveState.isOnline ? " member-card--live" : "");
+        card.className = (isStaff ? "member-card member-card--staff" : "member-card") + podiumClass + liveClass + (shouldAnimate ? "" : " member-card--no-anim");
+        if (shouldAnimate) {
+          card.style.setProperty("--card-index", String(idx));
+        }
+
+        const isOnline = member.status === "online";
+        const statusClass = isOnline ? "online" : "offline";
+        const statusText = isOnline ? "Online" : "Offline";
+        const memberId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
+        const roleColor = member.role_color || '#d4a017';
+        const faction = member.faction || member.main_game || 'Brak';
+        const cleanFactionLabel = String(faction).replace(/\s+with\s+Medal$/i, '').trim() || faction;
+
+        card.style.setProperty("--member-accent", roleColor);
+
+        const isTop3 = numericRank >= 1 && numericRank <= 3;
+        const podiumIcon = numericRank === 1 ? '<span class="member-podium-crown" title="1. miejsce w rankingu">👑</span>' : (numericRank === 2 ? '<span class="member-podium-crown" title="2. miejsce w rankingu">🥈</span>' : (numericRank === 3 ? '<span class="member-podium-crown" title="3. miejsce w rankingu">🥉</span>' : ''));
+        const joinedDaysVal = Math.max(0, Number(member.joined_days) || 0);
+        const progressPct = Math.min(100, Math.max(6, Math.round((joinedDaysVal / 365) * 100)));
+
+        card.innerHTML = `
+          <div class="member-card-top">
+            <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
+            <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
+              <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
+            </span>
+          </div>
+          <div class="member-avatar-wrap">
+            <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
+          </div>
+          <div class="member-identity">
+            <h3 class="member-name">${member.name}</h3>
+            <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
+          </div>
+          <div class="member-role-level-line">${renderLevelPillHtml(member.points ?? 0, false)}</div>
+          <div class="member-status ${statusClass}">
+            <span class="dot"></span> ${statusText}
+            ${liveState.hasGame ? `<span class="member-live-tag member-live-tag--game" title="W grze: ${faction}">⚔️ W grze</span>` : ''}
+          </div>
+          <div class="member-stats">
+            <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
+            <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanDisplayGameTitle(faction)}</strong></div>
+            <div class="member-stat-cell"><small>Ranking</small><strong class="member-rank-val ${isTop3 ? 'is-top3' : ''}">#${rankNum}${podiumIcon}</strong></div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          window.location.hash = memberId;
+          showProfile(member);
+        });
+
+        container.appendChild(card);
+      });
+      if (pageMembers.length > 0) {
+        hasPlayedInitialCardEntrance = true;
+      }
+      renderPaginationBar(totalItems);
+      lucide.createIcons();
+    }
+
+    function showProfile(member) {
+      activeProfileId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
+      document.getElementById("list-view").style.display = "none";
+      document.getElementById("profile-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderProfileContent(member);
+    }
+
+    function renderProfileContent(member) {
+      const content = document.getElementById("profile-content");
+      
+      const isOnline = member.status === "online";
+      const statusClass = isOnline ? "online" : "offline";
+      
+      const customStatus = member.custom_status ? member.custom_status : null;
+      const mainRole = member.role || "Obywatel";
+      const roleColor = member.role_color || '#d4a017';
+      const currentTitle = member.veteran_title || "Podróżnik";
+      const days = member.joined_days || 0;
+      const joinedDate = member.joined || "Brak danych";
+      const currentActivity = member.main_game || "Spoczynek w obozie";
+      const memberScore = member._score || calculateMemberScore(member);
+      const memberRank = member.computed_rank || member.rank || "-";
+      const faction = member.faction || member.main_game || "Wędrowiec";
+
+      const ranksConfig = [
+        { name: "Świeżak", days: 0 },
+        { name: "Zwiadowca", days: 14 },
+        { name: "Obywatel w Sieci", days: 60 },
+        { name: "Weteran Survivalu", days: 180 },
+        { name: "Legenda Osady", days: 365 }
+      ];
+
+      let ranksListHtml = "";
+      ranksConfig.forEach((r) => {
+        let isUnlocked = days >= r.days;
+        let isCurrent = r.name === currentTitle;
+        let dotColor = isUnlocked ? roleColor : "#475569";
+        let weight = isCurrent ? "700" : "400";
+        let badgeStyle = isCurrent ? `border: 1px solid ${roleColor}; background: rgba(212,160,23,0.1); color: ${roleColor};` : `color: ${isUnlocked ? '#cbd5e1' : '#64748b'};`;
+
+        ranksListHtml += `
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(255,255,255,0.02); border: 1px solid ${isCurrent ? roleColor : 'rgba(255,255,255,0.05)'}; border-radius: 6px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: ${dotColor}; box-shadow: 0 0 ${isCurrent ? '8px' : '0px'} ${roleColor};"></span>
+              <span style="font-size: 0.9rem; font-weight: ${weight}; color: #fff;">${r.name}</span>
+            </div>
+            <span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; ${badgeStyle}">
+              ${isUnlocked ? 'Odblokowano' : `Wymaga: ${r.days} dni`}
+            </span>
+          </div>
+        `;
+      });
+
+      const rolesArray = (member.all_roles && member.all_roles.length > 0) ? member.all_roles : [{ name: mainRole, color: roleColor }];
+      const allRolesHtml = rolesArray.map(roleEntry => {
+        const isObj = roleEntry && typeof roleEntry === "object";
+        const roleLabel = isObj ? String(roleEntry.name || "").trim() : String(roleEntry || "").trim();
+        const rawHex = isObj ? String(roleEntry.color || roleEntry.hex || "").trim() : "";
+        const validHex = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(rawHex);
+        const specificColor = validHex ? rawHex : roleColor;
+        const textColor = (validHex && rawHex.toLowerCase() !== "#94a3b8") ? rawHex : "#ffffff";
+        if (!roleLabel) return "";
+        return `
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 8px;">
+          <span style="display: flex; align-items: center; gap: 8px; color: ${textColor}; font-size: 0.95rem;">
+            <i data-lucide="shield" style="width: 14px; height: 14px; color: ${specificColor};"></i> ${roleLabel}
+          </span>
+          <span style="font-size: 0.75rem; color: ${specificColor}; background: rgba(212,160,23,0.1); padding: 2px 8px; border-radius: 4px;">Ranga</span>
+        </div>
+      `;
+      }).join('');
+
+      let avatarBubbleHtml = customStatus ? `
+        <div class="discord-thought-bubble" style="border: 1px solid ${roleColor};">
+          <div class="discord-thought-dot-lg" style="border: 1px solid ${roleColor};"></div>
+          <div class="discord-thought-dot-sm" style="border: 1px solid ${roleColor};"></div>
+          <span>„${customStatus}”</span>
+        </div>
+      ` : '';
+
+      const activityLog = Array.isArray(member.activity_log) ? member.activity_log : [];
+      let activityHistoryHtml = "";
+
+      if (activityLog.length > 0) {
+        const cardsHtml = activityLog.map(item => {
+          const thumbHtml = item.icon
+            ? `<img src="${item.icon}" alt="${item.game}" class="discord-game-thumb" onerror="this.outerHTML='<div class=\'discord-game-thumb\'><i data-lucide=\'gamepad-2\' style=\'width: 18px; height: 18px;\'></i></div>'" />`
+            : `<div class="discord-game-thumb"><i data-lucide="gamepad-2" style="width: 18px; height: 18px;"></i></div>`;
+
+          return `
+            <div class="discord-activity-card">
+              ${thumbHtml}
+              <div class="discord-game-info">
+                <div class="discord-game-title" title="${item.game}">${cleanDisplayGameTitle(item.game)}</div>
+                <div class="discord-game-meta">
+                  <span><i data-lucide="gamepad-2" style="width: 12px; height: 12px; vertical-align: -2px;"></i> ${item.time || 'Niedawno'}</span>
+                  ${item.tag ? `<span class="discord-game-tag">🎖️ ${item.tag}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        activityHistoryHtml = `
+          <div class="discord-activity-section-title">
+            <span>Ostatnia aktywność</span>
+            <span style="font-weight: 500; text-transform: none; font-size: 0.7rem;">Ostatnich 5 aktywności</span>
+          </div>
+          <div class="discord-activity-list">
+            ${cardsHtml}
+          </div>
+        `;
+      } else {
+        activityHistoryHtml = `
+          <div class="discord-activity-section-title">
+            <span>Ostatnia aktywność</span>
+            <span style="font-weight: 500; text-transform: none; font-size: 0.7rem;">Z ostatnich 30 dni</span>
+          </div>
+          <div style="text-align: center; padding: 14px; color: #64748b; font-size: 0.8rem; background: rgba(255,255,255,0.015); border-radius: 8px; border: 1px dashed rgba(255,255,255,0.06);">
+            Brak zarejestrowanych gier w ostatnim czasie.
+          </div>
+        `;
+      }
+
+      const activeBannerBg = resolveBannerBackground(member, "auto", roleColor);
+
+      content.innerHTML = `
+        <div class="rpg-profile-banner-card">
+          <div id="rpg-banner-cover" class="rpg-banner-cover" style="background: ${activeBannerBg}; background-size: cover; background-position: center 42%;">
+            <span class="profile-banner-level-badge" title="${getMemberLevelInfo(memberScore.totalPoints).title} — ${getMemberLevelInfo(memberScore.totalPoints).isMaxLevel ? 'Maksymalny poziom' : `brakuje ${getMemberLevelInfo(memberScore.totalPoints).pointsToNext} pkt do Lv.${getMemberLevelInfo(memberScore.totalPoints).level + 1}`}">✦ Lv.${getMemberLevelInfo(memberScore.totalPoints).level} · ${getMemberLevelInfo(memberScore.totalPoints).title}</span>
+
+          </div>
+
+          <div class="rpg-banner-body">
+            <div class="rpg-avatar-wrapper">
+              <div class="rpg-avatar-anchor">
+                <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="rpg-center-avatar" style="border: 3px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
+                <span class="avatar-status-dot ${statusClass}" title="${statusClass}"></span>
+                ${avatarBubbleHtml}
+              </div>
+            </div>
+
+            <div class="rpg-stats-row">
+              <div class="rpg-stat-pill">
+                <small><i data-lucide="calendar" style="width: 12px; height: 12px; color: ${roleColor};"></i> W osadzie</small>
+                <strong>${days} dni</strong>
+              </div>
+
+              <div class="rpg-center-identity">
+                <h2 style="font-family: 'Cinzel', serif; font-size: 1.7rem; color: #fff; margin: 0; line-height: 1.1; letter-spacing: 0.5px;">
+                  ${member.name}
+                </h2>
+
+                <div style="margin-top: 8px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge-pill" style="border-color: ${roleColor}; color: ${roleColor}; background: ${roleColor}14; font-size: 0.75rem; padding: 2px 10px;">
+                    <i data-lucide="shield" style="width: 11px; height: 11px;"></i> ${mainRole}
+                  </span>
+                  <span class="badge-pill" style="background: rgba(212,160,23,0.1); border-color: rgba(212,160,23,0.3); color: var(--gold); font-size: 0.75rem; padding: 2px 10px;">
+                    ⭐ ${currentTitle}
+                  </span>
+                </div>
+              </div>
+
+              <div class="rpg-stat-pill">
+                <small><i data-lucide="trophy" style="width: 12px; height: 12px; color: var(--gold);"></i> Ranking</small>
+                <strong style="color: var(--gold);">#${memberRank} <span style="font-size: 0.78rem; color: #e2e8f0; font-weight: 600;">(${memberScore.totalPoints} pkt)</span></strong>
+              </div>
             </div>
           </div>
-        `).join('');
+        </div>
 
-        grid.querySelectorAll('.member-card').forEach(card => {
-          card.addEventListener('click', () => {
-            openProfile(card.dataset.memberId);
-          });
-        });
-      }
-
-      function grantXpAndCoins(member, addXp, addCoins) {
-        member.xp = (member.xp || 0) + addXp;
-        member.coins = (member.coins || 0) + addCoins;
-        while (member.xp >= 100) {
-          member.xp -= 100;
-          member.level = (member.level || 1) + 1;
-        }
-      }
-
-      function unlockAchievement(member, achId) {
-        if (!Array.isArray(member.achievements)) member.achievements = [];
-        if (member.achievements.includes(achId)) return false;
-        const ach = ACHIEVEMENTS_CATALOG.find(a => a.id === achId);
-        if (!ach) return false;
-        member.achievements.push(achId);
-        grantXpAndCoins(member, ach.rewardXp, ach.rewardCoins);
-        return true;
-      }
-
-      function getCurrentMember() {
-        return profiles.find(p => p.id === currentMemberId) || null;
-      }
-
-      function renderProfile(member) {
-        document.getElementById('rpg-profile-name').textContent = member.nick;
-        const badge = document.getElementById('rpg-profile-role-badge');
-        badge.textContent = member.roleLabel || 'Gracz';
-        badge.setAttribute('style', getRoleBadgeStyle(member.role));
-
-        document.getElementById('rpg-profile-sub').textContent = `${member.clan || 'Brak klanu'} · ${member.game || 'Cywilizacja Polska'}`;
-        document.getElementById('rpg-profile-bio').textContent = member.bio || '';
-
-        const avatarEl = document.getElementById('rpg-profile-avatar');
-        avatarEl.src = member.avatar || 'img/avatar.png';
-        avatarEl.className = `rpg-center-avatar ${member.frameClass || 'frame-gold'}`;
-
-        const bannerEl = document.getElementById('rpg-banner-bg');
-        if (member.banner) {
-          bannerEl.style.backgroundImage = `url('${member.banner}')`;
-          bannerEl.style.backgroundSize = 'cover';
-          bannerEl.style.backgroundPosition = 'center';
-        } else {
-          bannerEl.style.backgroundImage = 'none';
-          bannerEl.style.background = 'linear-gradient(135deg, #1e293b, #0f172a)';
-        }
-
-        const lvl = member.level || 1;
-        const xp = member.xp || 0;
-        document.getElementById('rpg-level-label').textContent = `Poziom ${lvl}`;
-        document.getElementById('rpg-xp-label').textContent = `${xp} / 100 XP`;
-        document.getElementById('rpg-xp-bar').style.width = `${Math.min(100, xp)}%`;
-
-        const posts = Array.isArray(member.posts) ? member.posts : [];
-        const achs = Array.isArray(member.achievements) ? member.achievements : [];
-
-        document.getElementById('rpg-stat-coins').textContent = member.coins || 0;
-        document.getElementById('rpg-stat-hours').textContent = `${member.hoursPlayed || 0}h`;
-        document.getElementById('rpg-stat-posts').textContent = posts.length;
-        document.getElementById('rpg-stat-achievements').textContent = `${achs.length} / ${ACHIEVEMENTS_CATALOG.length}`;
-        document.getElementById('rpg-shop-balance').textContent = `Saldo: ${member.coins || 0} monet`;
-
-        const feedEl = document.getElementById('rpg-posts-feed');
-        if (posts.length === 0) {
-          feedEl.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;">Brak wpisów w dzienniku. Dodaj pierwszy wpis powyżej!</p>';
-        } else {
-          feedEl.innerHTML = posts.map(p => `
-            <div class="rpg-post-item" data-post-id="${p.id}">
-              <div class="rpg-post-header">
-                <strong>${p.author || member.nick}</strong>
-                <span>${p.date || ''}</span>
+        <div class="profile-grid">
+          <div class="profile-col">
+            <div class="p-box">
+              <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Aktywność na Discordzie</h3>
+              <p style="color: #cbd5e1; font-size: 0.90rem; line-height: 1.5; margin-bottom: 1rem;">
+                Aktualny stan w sieci, uruchomione gry lub odtwarzana muzyka.
+              </p>
+              <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); text-align: center;">
+                <small style="color: #94a3b8; display: block; font-size: 0.7rem; margin-bottom: 3px;">AKTUALNA AKTYWNOŚĆ</small>
+                <strong title="${currentActivity}" style="color: var(--gold); font-size: 1rem;">🎮 ${cleanDisplayGameTitle(currentActivity)}</strong>
               </div>
-              <p class="rpg-post-text">${escapeHtml(p.text)}</p>
-              <div style="display:flex;gap:10px;align-items:center;font-size:0.78rem;color:#94a3b8;">
-                <button type="button" class="rpg-like-btn" style="background:none;border:none;color:#facc15;cursor:pointer;padding:0;font-weight:600;">👍 Polub (${p.likes || 0})</button>
-                <span>💬 Komentarze (${(p.comments || []).length})</span>
-              </div>
-              ${(p.comments || []).map(c => `
-                <div style="margin-top:6px;padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:6px;font-size:0.78rem;color:#cbd5e1;">
-                  <strong style="color:#facc15;">${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}
+
+              ${activityHistoryHtml}
+            </div>
+
+            <div class="p-box grow">
+              <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Czas w Osadzie</h3>
+              <div class="achieve-list">
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.92rem;">⏳ Przeżyte dni</strong>
+                    <small style="color: #94a3b8; font-size: 0.8rem;">Automatyczny licznik stażu</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">${days} dni</span>
                 </div>
-              `).join('')}
-              <div class="rpg-comment-box">
-                <input type="text" class="rpg-comment-input" placeholder="Napisz komentarz..." />
-                <button type="button" class="rpg-tab-btn rpg-add-comment-btn" style="padding:4px 10px;font-size:0.75rem;">Wyślij</button>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.92rem;">🛡️ Data dołączenia</strong>
+                    <small style="color: #94a3b8; font-size: 0.8rem;">Zarejestrowane przez serwer</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">${joinedDate}</span>
+                </div>
+                <div class="achieve-item" style="border-bottom: none;">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.92rem; display: flex; align-items: center; gap: 6px;">
+                      <i data-lucide="gamepad-2" style="width: 14px; height: 14px; color: #22c55e;"></i> Najczęściej grane
+                    </strong>
+                    <small style="color: #94a3b8; font-size: 0.8rem;">Główna specjalizacja</small>
+                  </div>
+                  <span title="${faction}" style="color: #22c55e; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">${cleanDisplayGameTitle(faction)}</span>
+                </div>
               </div>
             </div>
-          `).join('');
+          </div>
 
-          feedEl.querySelectorAll('.rpg-post-item').forEach(item => {
-            const postId = item.dataset.postId;
-            const postObj = posts.find(x => x.id === postId);
-            if (!postObj) return;
+          <div class="profile-col">
+            <div class="p-box">
+              <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Drzewko Rang i Postępy</h3>
+              <p style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem;">
+                Tytuły weterana przyznawane automatycznie na podstawie stażu przetrwania w osadzie.
+              </p>
+              <div style="display: flex; flex-direction: column;">
+                ${ranksListHtml}
+              </div>
+            </div>
 
-            const likeBtn = item.querySelector('.rpg-like-btn');
-            if (likeBtn) {
-              likeBtn.addEventListener('click', () => {
-                postObj.likes = (postObj.likes || 0) + 1;
-                saveProfiles();
-                renderProfile(member);
-              });
-            }
+            <div class="p-box grow">
+              <h3 style="margin-bottom: 1rem; font-family: 'Cinzel', serif;">Przypisane Rangi Discord</h3>
+              <div style="display: flex; flex-direction: column;">
+                ${allRolesHtml}
+              </div>
+            </div>
 
-            const commentInput = item.querySelector('.rpg-comment-input');
-            const commentBtn = item.querySelector('.rpg-add-comment-btn');
-            if (commentBtn && commentInput) {
-              commentBtn.addEventListener('click', () => {
-                const txt = commentInput.value.trim();
-                if (!txt) return;
-                if (!Array.isArray(postObj.comments)) postObj.comments = [];
-                postObj.comments.push({ author: member.nick, text: txt });
-                unlockAchievement(member, 'social_comment');
-                grantXpAndCoins(member, 5, 2);
-                saveProfiles();
-                renderProfile(member);
-              });
-            }
-          });
+            <div class="p-box">
+              <h3 style="margin-bottom: 0.6rem; font-family: 'Cinzel', serif; color: var(--gold);">Punktacja i Ranking</h3>
+              <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.9rem;">
+                Punkty liczą się automatycznie na podstawie stażu w osadzie, aktywności w grach oraz obecności i progów rang.
+              </p>
+              <div class="achieve-list">
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">⏳ Staż w osadzie</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">1 pkt za każdy dzień (${days} dni)</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.pointsFromDays} pkt</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">🎮 Aktywność w grach</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">${memberScore.totalSessions} sesji × 5 pkt + ${memberScore.distinctGames} tytułów × 10 pkt</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.pointsFromGames} pkt</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">🟢 Codzienne online</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">${memberScore.estimatedOnlineDays} dni online × 2 pkt + ${isOnline ? '5 pkt (teraz online)' : '0 pkt (offline)'}</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.isOnlineBonus} pkt</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">⚡ Codzienna aktywność</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">${memberScore.estimatedActiveDays} dni aktywności × 3 pkt + ${memberScore.liveNowBonus - (isOnline ? 5 : 0)} pkt (aktywność na żywo)</small>
+                  </div>
+                  <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">+${memberScore.activeGameBonus} pkt</span>
+                </div>
+                <div class="achieve-item" style="border-bottom: none;">
+                  <div>
+                    <strong style="color: #fff; display: block; font-size: 0.9rem;">🏅 Próg rangi i suma</strong>
+                    <small style="color: #94a3b8; font-size: 0.78rem;">Bonus za próg stażu (+${memberScore.rankTierBonus} pkt) · Łączny wynik w rankingu</small>
+                  </div>
+                  <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
+                </div>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      lucide.createIcons();
+    }
+
+    function showListView() {
+      activeProfileId = null;
+      document.getElementById("profile-view").style.display = "none";
+      document.getElementById("list-view").style.display = "block";
+      window.location.hash = "";
+    }
+
+    function checkHashRoute() {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && allMembers.length > 0) {
+        const found = allMembers.find(m => (m.id === hash || m.name.toLowerCase().replace(/\s+/g, '-') === hash));
+        if (found) {
+          showProfile(found);
         }
+      }
+    }
 
-        const shortAchEl = document.getElementById('rpg-achievements-list');
-        const unlockedObjs = ACHIEVEMENTS_CATALOG.filter(a => achs.includes(a.id));
-        if (unlockedObjs.length === 0) {
-          shortAchEl.innerHTML = '<p style="color:#94a3b8;font-size:0.84rem;">Jeszcze brak odblokowanych osiągnięć.</p>';
-        } else {
-          shortAchEl.innerHTML = unlockedObjs.map(a => `
-            <div style="padding:8px 10px;border-radius:8px;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.25);margin-bottom:8px;">
-              <div style="font-size:0.85rem;font-weight:700;color:#fde047;">🏆 ${a.title}</div>
-              <div style="font-size:0.76rem;color:#cbd5e1;">${a.desc}</div>
+    function isAdminOrMod(member) {
+      const role = (member.role || "").toLowerCase();
+      return role.includes("wódz") || role.includes("admin") || role.includes("moderator") || role.includes("właściciel") || role.includes("👑");
+    }
+
+    function updateFilterCounts() {
+      const totalEl = document.getElementById("count-all");
+      const onlineEl = document.getElementById("count-online");
+      const adminEl = document.getElementById("count-admin");
+
+      if (totalEl) totalEl.textContent = String(allMembers.length);
+      if (onlineEl) onlineEl.textContent = String(allMembers.filter(m => m.status === "online").length);
+      if (adminEl) adminEl.textContent = String(allMembers.filter(m => isAdminOrMod(m)).length);
+    }
+
+    function renderTop3Podium(rankedList) {
+      const podiumEl = document.getElementById("top3-podium");
+      if (!podiumEl) return;
+
+      const topThree = rankedList.slice(0, 3);
+      if (topThree.length === 0) {
+        podiumEl.innerHTML = "";
+        return;
+      }
+
+      const crests = ["I", "II", "III"];
+      podiumEl.innerHTML = topThree.map((member, index) => {
+        const memberId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
+        const roleColor = member.role_color || '#d4a017';
+        const days = Number(member.joined_days) || 0;
+        const pts = member.points ?? 0;
+        const vetTitle = member.veteran_title || member.role || "Obywatel Osady";
+
+        return `
+          <div class="cp-top3-card cp-top3-card--${index + 1}" data-member-id="${memberId}">
+            <span class="cp-top3-rank-crest" title="Miejsce #${index + 1} w rankingu">${crests[index]}</span>
+            <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="cp-top3-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
+            <div class="cp-top3-meta">
+              <div class="cp-top3-title-tag">${vetTitle}</div>
+              <div class="cp-top3-name">${member.name}</div>
+              <div class="cp-top3-sub">${days} dni w osadzie</div>
             </div>
-          `).join('');
-        }
+            <span class="cp-top3-pts">✦ ${pts} pkt</span>
+          </div>
+        `;
+      }).join("");
 
-        const fullAchEl = document.getElementById('rpg-achievements-full-list');
-        fullAchEl.innerHTML = ACHIEVEMENTS_CATALOG.map(a => {
-          const isUnlocked = achs.includes(a.id);
-          return `
-            <div style="padding:11px;border-radius:10px;background:${isUnlocked ? 'rgba(234,179,8,0.09)' : 'rgba(255,255,255,0.02)'};border:1px solid ${isUnlocked ? 'rgba(234,179,8,0.35)' : 'rgba(255,255,255,0.07)'};opacity:${isUnlocked ? '1' : '0.65'};">
-              <div style="font-size:0.88rem;font-weight:700;color:${isUnlocked ? '#fde047' : '#e2e8f0'};">${isUnlocked ? '🏆' : '🔒'} ${a.title}</div>
-              <div style="font-size:0.76rem;color:#94a3b8;margin:3px 0 6px 0;">${a.desc}</div>
-              <div style="font-size:0.72rem;color:#facc15;">Nagroda: +${a.rewardXp} XP · +${a.rewardCoins} monet</div>
-            </div>
-          `;
-        }).join('');
-
-        const shopGrid = document.getElementById('rpg-shop-grid');
-        shopGrid.innerHTML = SHOP_ITEMS.map(item => {
-          const owned = (item.type === 'frame' && member.frameClass === item.value) ||
-                        (item.type === 'banner' && member.banner === item.value);
-          return `
-            <div class="rpg-shop-item">
-              <div>
-                <h4>${item.name}</h4>
-                <p>${item.desc}</p>
-              </div>
-              <div class="rpg-shop-footer">
-                <span class="rpg-price-tag">🪙 ${item.price}</span>
-                <button type="button" class="rpg-tab-btn" data-buy-id="${item.id}" style="padding:5px 11px;font-size:0.76rem;">
-                  ${owned ? 'Założone' : 'Kup i załóż'}
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        shopGrid.querySelectorAll('[data-buy-id]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const item = SHOP_ITEMS.find(x => x.id === btn.dataset.buyId);
-            if (!item) return;
-            const alreadyActive = (item.type === 'frame' && member.frameClass === item.value) ||
-                                (item.type === 'banner' && member.banner === item.value);
-            if (alreadyActive) return;
-
-            if ((member.coins || 0) < item.price) {
-              alert('Za mało monet! Odbierz dzienne monety lub dodaj wpis do dziennika.');
-              return;
-            }
-            member.coins -= item.price;
-            if (item.type === 'frame') member.frameClass = item.value;
-            if (item.type === 'banner') member.banner = item.value;
-            saveProfiles();
-            renderProfile(member);
-          });
+      podiumEl.querySelectorAll(".cp-top3-card").forEach((cardEl, index) => {
+        cardEl.addEventListener("click", () => {
+          const target = topThree[index];
+          if (target) {
+            const mId = target.id || target.name.toLowerCase().replace(/\s+/g, '-');
+            window.location.hash = mId;
+            showProfile(target);
+          }
         });
+      });
+    }
+
+    function applyFilters() {
+      updateFilterCounts();
+      renderTop3Podium(allMembers);
+
+      let filtered = [...allMembers];
+
+      if (currentFilter === "online") {
+        filtered = filtered.filter(m => m.status === "online");
+      } else if (currentFilter === "admin") {
+        filtered = filtered.filter(m => isAdminOrMod(m));
       }
 
-      function openProfile(memberId) {
-        const member = profiles.find(p => p.id === memberId);
-        if (!member) return;
-        currentMemberId = member.id;
-        unlockAchievement(member, 'first_login');
-        saveProfiles();
-
-        document.getElementById('crew-list-view').style.display = 'none';
-        document.getElementById('player-profile-view').style.display = 'block';
-        switchRpgTab('journal');
-        renderProfile(member);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const searchInput = document.getElementById("search-input");
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+      if (query) {
+        filtered = filtered.filter(m =>
+          m.name.toLowerCase().includes(query) ||
+          (m.role || "").toLowerCase().includes(query) ||
+          (m.faction || "").toLowerCase().includes(query) ||
+          (m.main_game || "").toLowerCase().includes(query)
+        );
       }
 
-      function closeProfile() {
-        currentMemberId = null;
-        document.getElementById('player-profile-view').style.display = 'none';
-        document.getElementById('crew-list-view').style.display = 'block';
-        renderCrewList();
+      const sortSelect = document.getElementById("sort-select");
+      const sortMode = sortSelect ? sortSelect.value : "points";
+      if (sortMode === "days") {
+        filtered.sort((a, b) => (Number(b.joined_days) || 0) - (Number(a.joined_days) || 0));
+      } else if (sortMode === "name") {
+        filtered.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pl"));
+      } else {
+        filtered.sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
       }
 
-      function switchRpgTab(tabName) {
-        document.querySelectorAll('.rpg-tab-btn[data-rpg-tab]').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.rpgTab === tabName);
-        });
-        document.getElementById('rpg-tab-journal').style.display = tabName === 'journal' ? 'block' : 'none';
-        document.getElementById('rpg-tab-achievements').style.display = tabName === 'achievements' ? 'block' : 'none';
-        document.getElementById('rpg-tab-shop').style.display = tabName === 'shop' ? 'block' : 'none';
-      }
+      currentFilteredMembers = filtered;
+      displayMembers(currentFilteredMembers);
+    }
 
-      document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeFilter = btn.dataset.filter;
-          renderCrewList();
+    document.addEventListener("DOMContentLoaded", () => {
+      loadMembers();
+
+      setInterval(() => {
+        loadMembers();
+      }, 30000);
+
+      const searchInput = document.getElementById("search-input");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          currentPage = 1;
+          applyFilters();
         });
       });
 
-      const searchInput = document.getElementById('member-search');
       if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          searchQuery = e.target.value || '';
-          renderCrewList();
+        searchInput.addEventListener("input", () => {
+          currentPage = 1;
+          applyFilters();
         });
       }
 
-      document.getElementById('back-to-crew-btn').addEventListener('click', closeProfile);
-
-      document.querySelectorAll('.rpg-tab-btn[data-rpg-tab]').forEach(btn => {
-        btn.addEventListener('click', () => switchRpgTab(btn.dataset.rpgTab));
-      });
-
-      document.getElementById('rpg-shop-btn').addEventListener('click', () => switchRpgTab('shop'));
-
-      document.getElementById('rpg-claim-daily-btn').addEventListener('click', () => {
-        const member = getCurrentMember();
-        if (!member) return;
-        const today = new Date().toISOString().slice(0, 10);
-        if (member.lastDailyClaim === today) {
-          alert('Dzisiejsze monety zostały już odebrane! Wróć jutro.');
-          return;
-        }
-        member.lastDailyClaim = today;
-        grantXpAndCoins(member, 20, 35);
-        saveProfiles();
-        renderProfile(member);
-        alert('Odebrano +35 monet oraz +20 XP!');
-      });
-
-      document.getElementById('rpg-publish-post-btn').addEventListener('click', () => {
-        const member = getCurrentMember();
-        if (!member) return;
-        const input = document.getElementById('rpg-new-post-input');
-        const text = (input.value || '').trim();
-        if (!text) return;
-
-        if (!Array.isArray(member.posts)) member.posts = [];
-        const nowStr = new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-        member.posts.unshift({
-          id: 'p_' + Date.now(),
-          author: member.nick,
-          date: nowStr,
-          text,
-          likes: 0,
-          comments: []
+      const sortSelect = document.getElementById("sort-select");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", () => {
+          currentPage = 1;
+          applyFilters();
         });
-
-        input.value = '';
-        unlockAchievement(member, 'journal_writer');
-        grantXpAndCoins(member, 15, 10);
-        saveProfiles();
-        renderProfile(member);
-      });
-
-      const editModal = document.getElementById('rpg-edit-modal');
-      document.getElementById('rpg-edit-btn').addEventListener('click', () => {
-        const member = getCurrentMember();
-        if (!member) return;
-        document.getElementById('edit-nick-input').value = member.nick || '';
-        document.getElementById('edit-clan-input').value = member.clan || '';
-        document.getElementById('edit-game-input').value = member.game || '';
-        document.getElementById('edit-bio-input').value = member.bio || '';
-        document.getElementById('edit-avatar-input').value = member.avatar || '';
-        document.getElementById('edit-banner-input').value = member.banner || '';
-        document.getElementById('edit-frame-select').value = member.frameClass || 'frame-gold';
-        editModal.classList.add('open');
-      });
-
-      function closeEditModal() {
-        editModal.classList.remove('open');
       }
-      document.getElementById('rpg-close-edit-modal').addEventListener('click', closeEditModal);
-      document.getElementById('rpg-cancel-edit-btn').addEventListener('click', closeEditModal);
-
-      document.getElementById('rpg-save-edit-btn').addEventListener('click', () => {
-        const member = getCurrentMember();
-        if (!member) return;
-        const newNick = document.getElementById('edit-nick-input').value.trim();
-        if (newNick) member.nick = newNick;
-        member.clan = document.getElementById('edit-clan-input').value.trim();
-        member.game = document.getElementById('edit-game-input').value.trim();
-        member.bio = document.getElementById('edit-bio-input').value.trim();
-        member.avatar = document.getElementById('edit-avatar-input').value.trim() || 'img/avatar.png';
-        member.banner = document.getElementById('edit-banner-input').value.trim();
-        member.frameClass = document.getElementById('edit-frame-select').value;
-
-        saveProfiles();
-        renderProfile(member);
-        closeEditModal();
-      });
-
-      renderCrewList();
-    })();
+    });
   </script>
-  
-<script src="christmas-theme.js"></script>
 </body>
+<!-- ==========================================================
+     Zimowa Wersja strony (bez dodatkowego CSS)
+     ========================================================== -->
+<canvas id="cp-snow-canvas" aria-hidden="true"></canvas>
+<button type="button" class="cp-holiday-toggle" id="cp-holiday-toggle" onclick="toggleHolidaySnow()" title="Włącz lub wyłącz efekt śniegu">
+  ❄️ Śnieg: Wł.
+</button>
+
+<script>
+  (function initHolidaySnow() {
+    const STORAGE_KEY = 'cp_holiday_snow_enabled';
+    const canvas = document.getElementById('cp-snow-canvas');
+    const btn = document.getElementById('cp-holiday-toggle');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let enabled = true;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === '0') enabled = false;
+    } catch (_) {}
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let flakes = [];
+    let animId = null;
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createFlakes() {
+      const count = Math.min(85, Math.max(30, Math.floor(width / 22)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.4 + Math.random() * 2.8,
+        vy: 0.65 + Math.random() * 1.35,
+        vx: -0.35 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.35 + Math.random() * 0.55
+      }));
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, width, height);
+      if (!enabled) {
+        animId = null;
+        return;
+      }
+      for (const f of flakes) {
+        f.phase += 0.015;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.phase) * 0.35;
+        if (f.y > height + 8) {
+          f.y = -8;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 8) f.x = -8;
+        if (f.x < -8) f.x = width + 8;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    function syncButton() {
+      if (!btn) return;
+      btn.textContent = enabled ? '❄️ Śnieg: Wł.' : '❄️ Śnieg: Wył.';
+      btn.classList.toggle('is-off', !enabled);
+    }
+
+    window.toggleHolidaySnow = function toggleHolidaySnow() {
+      enabled = !enabled;
+      try {
+        localStorage.setItem(STORAGE_KEY, enabled ? '1' : '0');
+      } catch (_) {}
+      syncButton();
+      if (enabled && !animId) {
+        animId = requestAnimationFrame(step);
+      } else if (!enabled) {
+        ctx.clearRect(0, 0, width, height);
+      }
+    };
+
+    window.addEventListener('resize', () => {
+      resize();
+      createFlakes();
+    }, { passive: true });
+
+    resize();
+    createFlakes();
+    syncButton();
+    if (enabled) {
+      animId = requestAnimationFrame(step);
+    }
+  })();
+</script>
+<!-- ========================================================== -->
 </html>
