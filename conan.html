@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <title>Conan Exiles — Cywilizacja Polska</title>
   
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -981,7 +981,7 @@
   </footer>
 
   <script>
-    lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;

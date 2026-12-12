@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Wydarzenia i Kronika — Cywilizacja Polska</title>
 
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -519,10 +519,10 @@
         <p>Rajdy na mitycznych bossów, turnieje klanowe i wielkie projekty budowlane. Sprawdź, co dzieje się na serwerach w najbliższych dniach.</p>
 
         <div class="events-filters">
-          <button type="button" class="ev-filter-btn active" onclick="filterEvents('all', event)">Wszystkie światy</button>
-          <button type="button" class="ev-filter-btn" onclick="filterEvents('valheim', event)">🪓 Valheim</button>
-          <button type="button" class="ev-filter-btn" onclick="filterEvents('conan', event)">⚔️ Conan Exiles</button>
-          <button type="button" class="ev-filter-btn" onclick="filterEvents('enshrouded', event)">🌲 Enshrouded</button>
+          <button type="button" class="ev-filter-btn active" onclick="filterEvents('all', this)">Wszystkie światy</button>
+          <button type="button" class="ev-filter-btn" onclick="filterEvents('valheim', this)">🪓 Valheim</button>
+          <button type="button" class="ev-filter-btn" onclick="filterEvents('conan', this)">⚔️ Conan Exiles</button>
+          <button type="button" class="ev-filter-btn" onclick="filterEvents('enshrouded', this)">🌲 Enshrouded</button>
         </div>
       </div>
     </section>
@@ -691,7 +691,7 @@
   </footer>
 
   <script>
-    lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
@@ -746,7 +746,8 @@
 
     function filterEvents(game, evt) {
       document.querySelectorAll('.ev-filter-btn').forEach(btn => btn.classList.remove('active'));
-      if (evt && evt.target) evt.target.classList.add('active');
+      const btnEl = (evt && evt.currentTarget) ? evt.currentTarget : ((evt && evt.target && evt.target.closest) ? evt.target.closest('.ev-filter-btn') || evt.target : ((evt && evt.closest) ? evt.closest('.ev-filter-btn') || evt : null));
+      if (btnEl && btnEl.classList) btnEl.classList.add('active');
 
       document.querySelectorAll('#events-grid .event-card').forEach(card => {
         if (game === 'all' || card.dataset.game === game) {

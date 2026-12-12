@@ -1013,7 +1013,7 @@
   </footer>
 
   <script>
-    lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
     const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
@@ -1185,6 +1185,15 @@
       let searchQuery = '';
       let currentMemberId = null;
 
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function saveProfiles() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
       }
@@ -1307,14 +1316,14 @@
                 <strong>${p.author || member.nick}</strong>
                 <span>${p.date || ''}</span>
               </div>
-              <p class="rpg-post-text">${p.text}</p>
+              <p class="rpg-post-text">${escapeHtml(p.text)}</p>
               <div style="display:flex;gap:10px;align-items:center;font-size:0.78rem;color:#94a3b8;">
                 <button type="button" class="rpg-like-btn" style="background:none;border:none;color:#facc15;cursor:pointer;padding:0;font-weight:600;">👍 Polub (${p.likes || 0})</button>
                 <span>💬 Komentarze (${(p.comments || []).length})</span>
               </div>
               ${(p.comments || []).map(c => `
                 <div style="margin-top:6px;padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:6px;font-size:0.78rem;color:#cbd5e1;">
-                  <strong style="color:#facc15;">${c.author}:</strong> ${c.text}
+                  <strong style="color:#facc15;">${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}
                 </div>
               `).join('')}
               <div class="rpg-comment-box">

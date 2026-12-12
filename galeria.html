@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Galeria Graczy — Cywilizacja Polska</title>
 
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -826,7 +826,7 @@
   </footer>
 
   <script>
-    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} } } catch (_) {} }
 const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
@@ -928,13 +928,10 @@ const siteHeader = document.getElementById('site-header');
 
     function filterGallery(filterName, evt) {
       activeGalleryFilter = String(filterName || 'all').toLowerCase();
+      const btnEl = (evt && evt.currentTarget) ? evt.currentTarget : ((evt && evt.target && evt.target.closest) ? evt.target.closest('.gal-filter-btn') : ((evt && evt.closest) ? evt.closest('.gal-filter-btn') : null));
       document.querySelectorAll('.gal-filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === activeGalleryFilter);
+        btn.classList.toggle('active', btnEl ? btn === btnEl : btn.dataset.filter === activeGalleryFilter);
       });
-      if (evt && evt.currentTarget) {
-        document.querySelectorAll('.gal-filter-btn').forEach(btn => btn.classList.remove('active'));
-        evt.currentTarget.classList.add('active');
-      }
       applyGalleryFilterToCards();
     }
 
@@ -994,7 +991,8 @@ const siteHeader = document.getElementById('site-header');
       box.classList.add('is-open');
     }
 
-    function closeLightbox() {
+    function closeLightbox(event) {
+      if (event && event.target && event.target !== event.currentTarget) return;
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
       if (media) media.innerHTML = '';
@@ -1338,8 +1336,7 @@ const siteHeader = document.getElementById('site-header');
 
 grid.prepend(fragment);
         applyGalleryFilterToCards();
-        if (window.lucide)
-    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+        if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} } } catch (_) {} } } catch (_) {} }
 } catch (err) {
         console.warn('Nie udało się wczytać medal-clips.json:', err);
       }
@@ -1347,7 +1344,7 @@ grid.prepend(fragment);
 
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        try { window.lucide.createIcons(); } catch (_) {}
+        try { window.if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} } } catch (_) {}
       }
       loadMedalClips();
     });
