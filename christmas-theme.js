@@ -1262,6 +1262,65 @@
   }
 
 
+
+  const XMAS_SHOWCASE_CONFIG = {
+    imageSrc: 'img/valheim1-xmas.jpg',
+    fallbackImageSrc: 'img/valheim1.jpg',
+    badgeText: '🎄 Zimowa budowla miesiąca',
+    titleText: 'Wielka Sala Biesiadna Odyna w zimowej szacie',
+    descText: 'Świąteczna biesiada przy rozświetlonej choince i trzaskającym ogniu na zimowym wybrzeżu. Wzniesiona z drewna i kamienia przystań, w której szykujemy się do zimowych wypraw i wspólnych spotkań.',
+    worldText: '❄️ Świat: Valheim PVE · Edycja świąteczna'
+  };
+
+  function applyChristmasGalleryShowcase() {
+    const spot = document.querySelector('body .showcase-spot');
+    if (!spot) return;
+
+    const imgEl = spot.querySelector('.showcase-img');
+    const bodyEl = spot.querySelector('.showcase-body');
+    const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
+    const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
+    const descEl = bodyEl ? bodyEl.querySelector('p') : null;
+    const worldEl = bodyEl ? bodyEl.querySelector('span[style*="color: var(--gold)"]') : null;
+
+    if (!spot.dataset.origHtml) {
+      spot.dataset.origHtml = spot.innerHTML;
+    }
+
+    const isWinterOn =
+      document.documentElement.classList.contains('cp-christmas-active') &&
+      !document.documentElement.classList.contains('winter-mode-off');
+
+    if (!isWinterOn) {
+      if (spot.dataset.xmasApplied === '1') {
+        spot.innerHTML = spot.dataset.origHtml;
+        delete spot.dataset.xmasApplied;
+      }
+      return;
+    }
+
+    spot.dataset.xmasApplied = '1';
+
+    if (imgEl) {
+      const targetSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
+      imgEl.style.backgroundImage = `url('${targetSrc}')`;
+      imgEl.onclick = () => {
+        if (typeof window.openLightbox === 'function') {
+          window.openLightbox(
+            targetSrc,
+            XMAS_SHOWCASE_CONFIG.titleText,
+            `${XMAS_SHOWCASE_CONFIG.descText} · ${XMAS_SHOWCASE_CONFIG.worldText}`
+          );
+        }
+      };
+    }
+
+    if (eyebrowEl) eyebrowEl.textContent = XMAS_SHOWCASE_CONFIG.badgeText;
+    if (titleEl) titleEl.textContent = XMAS_SHOWCASE_CONFIG.titleText;
+    if (descEl) descEl.textContent = XMAS_SHOWCASE_CONFIG.descText;
+    if (worldEl) worldEl.textContent = XMAS_SHOWCASE_CONFIG.worldText;
+  }
+
   function decorateAllSubpages() {
     if (!CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) return;
     document.querySelectorAll(
@@ -1304,6 +1363,7 @@
   }
 
   decorateAllSubpages();
+  applyChristmasGalleryShowcase();
 
   if (typeof MutationObserver !== 'undefined' && document.body) {
     let subScheduled = false;
@@ -1312,6 +1372,7 @@
       subScheduled = true;
       requestAnimationFrame(() => {
         decorateAllSubpages();
+        applyChristmasGalleryShowcase();
         subScheduled = false;
       });
     });
@@ -1364,6 +1425,7 @@
 
   function applyWinterState() {
     document.documentElement.classList.toggle('winter-mode-off', !userEnabled);
+    applyChristmasGalleryShowcase();
     if (btn) {
       btn.textContent = userEnabled ? '❄️ Klimat świąteczny: Wł.' : '❄️ Klimat świąteczny: Wył.';
       btn.classList.toggle('is-off', !userEnabled);
