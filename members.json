@@ -687,7 +687,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Hell Let Loose",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Hell Let Loose",
     "game_counts": {
       "Hell Let Loose": 5
@@ -699,7 +699,7 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2026-12-12T00:45:12.300236+00:00",
-        "time": "Teraz",
+        "time": "23 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
@@ -958,7 +958,7 @@
       {
         "game": "Grand Theft Auto VI",
         "timestamp": "2026-12-11T09:04:49.308659+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/RudOSlaJER1OIu5z4xhGl_AmVrxmhHAE08opkpOSC9c/https/image.api.playstation.com/vulcan/ap/rnd/202606/1818/9f51f0ccdb65bd29c36a0907a738c2902a712f03e2fd6470.png"
       },
@@ -1558,7 +1558,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 8,
       "Enshrouded": 24,
-      "Warframe": 6,
+      "Warframe": 7,
       "Wand": 1
     },
     "game_icons": {
@@ -1570,7 +1570,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-12T00:45:12.300236+00:00",
+        "timestamp": "2026-12-12T01:08:32.088064+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2743,7 +2743,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/e6ef868da526f7c12532fa1d9460c073.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2770,7 +2770,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3312,7 +3312,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Microsoft Visual Studio",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 60,
@@ -3334,7 +3334,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-12T00:45:12.300236+00:00",
-        "time": "Teraz",
+        "time": "23 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3362,7 +3362,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-11T01:55:08.163255+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
