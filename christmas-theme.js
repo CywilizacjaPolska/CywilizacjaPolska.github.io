@@ -38,12 +38,14 @@
   document.documentElement.classList.add('cp-christmas-active');
 
   // =========================================================
-  // ŚWIĄTECZNY PRELOADER (WEJŚCIE + ZMIANA PODSTRON)
+  // ŚWIĄTECZNY PRELOADER v3 (WEJŚCIE + ZMIANA PODSTRON PRZEZ SESSIONSTORAGE)
   // =========================================================
   (function initHolidayPreloader() {
     if (!CP_CHRISTMAS_CONFIG.enableHolidayPreloader) return;
     if (window.__cpHolidayPreloaderInit) return;
     window.__cpHolidayPreloaderInit = true;
+
+    const NAV_FLAG_KEY = 'cp_xmas_nav_preloader_pending';
 
     const prefersReducedMotion =
       typeof window.matchMedia === 'function' &&
@@ -59,6 +61,24 @@
       return false;
     }
 
+    function consumePendingNavFlag() {
+      try {
+        const pending = sessionStorage.getItem(NAV_FLAG_KEY) === '1';
+        if (pending) {
+          sessionStorage.removeItem(NAV_FLAG_KEY);
+        }
+        return pending;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setPendingNavFlag() {
+      try {
+        sessionStorage.setItem(NAV_FLAG_KEY, '1');
+      } catch (_) {}
+    }
+
     if (prefersReducedMotion) return;
 
     const preloaderCss = document.createElement('style');
@@ -67,7 +87,7 @@
       #cp-holiday-preloader {
         position: fixed;
         inset: 0;
-        z-index: 99999;
+        z-index: 999999;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -76,9 +96,9 @@
         visibility: visible;
         transform: scale(1);
         background:
-          radial-gradient(ellipse 72% 46% at 50% 36%, rgba(245, 158, 11, 0.16), transparent 65%),
-          radial-gradient(circle at 18% 24%, rgba(186, 230, 253, 0.11), transparent 48%),
-          radial-gradient(circle at 82% 76%, rgba(125, 211, 252, 0.08), transparent 52%),
+          radial-gradient(ellipse 72% 46% at 50% 36%, rgba(245, 158, 11, 0.18), transparent 65%),
+          radial-gradient(circle at 18% 24%, rgba(186, 230, 253, 0.12), transparent 48%),
+          radial-gradient(circle at 82% 76%, rgba(125, 211, 252, 0.09), transparent 52%),
           linear-gradient(180deg, #060911 0%, #090d16 55%, #05080f 100%);
         transition: opacity 0.42s ease, visibility 0.42s ease, transform 0.42s ease;
       }
@@ -90,8 +110,8 @@
         left: 0;
         right: 0;
         height: 2px;
-        background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.85), rgba(250, 204, 21, 0.9), rgba(186, 230, 253, 0.85), transparent);
-        box-shadow: 0 0 16px rgba(186, 230, 253, 0.45);
+        background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.88), rgba(250, 204, 21, 0.92), rgba(186, 230, 253, 0.88), transparent);
+        box-shadow: 0 0 16px rgba(186, 230, 253, 0.48);
         pointer-events: none;
       }
 
@@ -109,12 +129,12 @@
         text-align: center;
         padding: 2rem 2.1rem;
         border-radius: 18px;
-        background: linear-gradient(160deg, rgba(16, 24, 40, 0.94), rgba(8, 12, 21, 0.97));
-        border: 1px solid rgba(229, 185, 78, 0.36);
+        background: linear-gradient(160deg, rgba(16, 24, 40, 0.95), rgba(8, 12, 21, 0.98));
+        border: 1px solid rgba(229, 185, 78, 0.38);
         box-shadow:
-          0 24px 56px rgba(0, 0, 0, 0.68),
-          0 0 30px rgba(229, 185, 78, 0.14),
-          inset 0 1px 0 rgba(224, 242, 254, 0.22);
+          0 24px 56px rgba(0, 0, 0, 0.72),
+          0 0 32px rgba(229, 185, 78, 0.16),
+          inset 0 1px 0 rgba(224, 242, 254, 0.24);
       }
 
       .cp-xmas-preloader-crest {
@@ -127,8 +147,8 @@
         align-items: center;
         justify-content: center;
         background: radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(15, 23, 42, 0.92));
-        border: 1px solid rgba(250, 204, 21, 0.52);
-        box-shadow: 0 0 24px rgba(250, 204, 21, 0.24);
+        border: 1px solid rgba(250, 204, 21, 0.54);
+        box-shadow: 0 0 24px rgba(250, 204, 21, 0.25);
       }
 
       .cp-xmas-preloader-star {
@@ -212,7 +232,24 @@
     let hideTimer = null;
     let maxSafetyTimer = null;
 
-    function getOrCreateOverlay() {
+    function buildOverlayMarkup(isSubpageEntry) {
+      return `
+        <div class="cp-xmas-preloader-card">
+          <div class="cp-xmas-preloader-crest">
+            <span class="cp-xmas-preloader-star">✦</span>
+            <span class="cp-xmas-preloader-flake">❄️</span>
+          </div>
+          <div class="cp-xmas-preloader-eyebrow">Zimowa odsłona · Cywilizacja Polska</div>
+          <div class="cp-xmas-preloader-title">${isSubpageEntry ? 'Przechodzimy na podstronę...' : 'Rozpalamy palenisko...'}</div>
+          <div class="cp-xmas-preloader-sub">${isSubpageEntry ? 'Przygotowujemy zimową oprawę widoku' : 'Przygotowujemy śnieżne szlaki i biesiadę'}</div>
+          <div class="cp-xmas-preloader-bar">
+            <span class="cp-xmas-preloader-bar-fill"></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function getOrCreateOverlay(isSubpageEntry) {
       if (!document.getElementById('cp-holiday-preloader-styles')) {
         (document.head || document.documentElement).appendChild(preloaderCss);
       }
@@ -221,21 +258,10 @@
         overlay = document.createElement('div');
         overlay.id = 'cp-holiday-preloader';
         overlay.setAttribute('aria-hidden', 'true');
-        overlay.innerHTML = `
-          <div class="cp-xmas-preloader-card">
-            <div class="cp-xmas-preloader-crest">
-              <span class="cp-xmas-preloader-star">✦</span>
-              <span class="cp-xmas-preloader-flake">❄️</span>
-            </div>
-            <div class="cp-xmas-preloader-eyebrow">Zimowa odsłona · Cywilizacja Polska</div>
-            <div class="cp-xmas-preloader-title">Rozpalamy palenisko...</div>
-            <div class="cp-xmas-preloader-sub">Przygotowujemy śnieżne szlaki i biesiadę</div>
-            <div class="cp-xmas-preloader-bar">
-              <span class="cp-xmas-preloader-bar-fill"></span>
-            </div>
-          </div>
-        `;
+        overlay.innerHTML = buildOverlayMarkup(isSubpageEntry);
         document.body.appendChild(overlay);
+      } else if (overlay) {
+        overlay.innerHTML = buildOverlayMarkup(isSubpageEntry);
       }
       return overlay;
     }
@@ -264,43 +290,53 @@
       }, 450);
     }
 
-    function scheduleHide(delayMs) {
+    function scheduleHide(holdMs, safetyMs) {
       clearTimers();
-      hideTimer = window.setTimeout(hidePreloaderImmediate, delayMs || 320);
-      maxSafetyTimer = window.setTimeout(hidePreloaderImmediate, 1200);
+      hideTimer = window.setTimeout(hidePreloaderImmediate, holdMs);
+      maxSafetyTimer = window.setTimeout(hidePreloaderImmediate, safetyMs || 1400);
     }
 
-    function showPreloader(isNavigation) {
+    function showPreloader(isSubpageEntry) {
       if (isWinterDisabled()) {
         hidePreloaderImmediate();
         return;
       }
-      const overlay = getOrCreateOverlay();
+      const overlay = getOrCreateOverlay(isSubpageEntry);
       if (!overlay) return;
       overlay.classList.remove('is-hiding');
-      // Na nowej podstronie po kliknięciu linku dokument jest już załadowany, więc chowamy go płynnie po krótkim momencie
-      scheduleHide(isNavigation ? 280 : 350);
+      // Przy wejściu na podstronę po kliknięciu linku przytrzymujemy preloader krócej (np. 420ms), żeby efekt był wyraźnie widoczny po załadowaniu nowej strony
+      if (isSubpageEntry) {
+        scheduleHide(420, 1200);
+      } else {
+        scheduleHide(360, 1300);
+      }
     }
 
-    // 1. Pokazanie przy wejściu na stronę
+    const cameFromSubpageLink = consumePendingNavFlag();
+
+    // Pokazanie przy wejściu na stronę / podstronę
     if (document.body) {
-      showPreloader(false);
+      showPreloader(cameFromSubpageLink);
     } else {
-      document.addEventListener('DOMContentLoaded', () => showPreloader(false), { once: true });
+      document.addEventListener('DOMContentLoaded', () => showPreloader(cameFromSubpageLink), { once: true });
     }
 
     window.addEventListener('load', () => {
-      scheduleHide(320);
+      if (cameFromSubpageLink) {
+        scheduleHide(420, 1200);
+      } else {
+        scheduleHide(340, 1300);
+      }
     }, { once: true });
 
-    // 2. Obsługa powrotu z bfcache (strzałki wstecz / dalej w przeglądarce)
+    // Obsługa powrotu z bfcache (strzałki wstecz / dalej w przeglądarce)
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) {
         showPreloader(true);
       }
     });
 
-    // 3. Pokazanie przy przejściu na inną podstronę (kliknięcie linku wewnętrznego)
+    // Ustawienie flagi przed przejściem na inną podstronę (kliknięcie linku wewnętrznego)
     document.addEventListener('click', (event) => {
       if (event.defaultPrevented) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -339,10 +375,9 @@
         targetUrl.hash !== '';
       if (samePageHashOnly) return;
 
-      // Jeśli docelowa strona nie ma jeszcze skryptu, skróć czas do minimum żeby nie wisiał
+      setPendingNavFlag();
       showPreloader(true);
-      clearTimers();
-      maxSafetyTimer = window.setTimeout(hidePreloaderImmediate, 650);
+      scheduleHide(650, 1100);
     }, true);
   })();
 
