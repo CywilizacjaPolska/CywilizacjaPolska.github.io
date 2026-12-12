@@ -2952,6 +2952,16 @@
         loadMembers();
       }, 30000);
 
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          loadMembers();
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        loadMembers();
+      });
+
       const searchInput = document.getElementById("search-input");
       const filterButtons = document.querySelectorAll(".filter-btn");
 
@@ -2981,5 +2991,5 @@
       }
     });
   </script>
-  <script src="christmas-theme.js" defer></script>
+  <script src="christmas-theme.js?v=6" defer></script>
 </body>

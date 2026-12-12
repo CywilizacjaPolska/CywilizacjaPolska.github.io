@@ -18,6 +18,7 @@
     enableLiveAndVoiceFx: true,     // odznaka przy sekcji LIVE + ciepły blask paleniska przy Strefie Głosowej
     enableStepsAndBannerFx: true,   // zimowa poświata na krokach 01-03, lampki nad banerem i baner końcowy
     enableCtaShimmer: true,         // powolny złoto-lodowy połysk na głównych przyciskach CTA
+    enableHolidayButtons: true,     // świąteczna paleta kolorów i poświat przycisków (szmaragd + karmazyn + szampańskie złoto)
     enableBannerGarland: true,
     enableMidAndFooterBgFx: true,   // świąteczna atmosfera tła w środkowej sekcji strony i w footerze
     enableHolidayPreloader: true,     // świąteczny efekt preloadera przy wejściu na stronę
@@ -971,6 +972,164 @@
       background-image: none;
     }
 
+
+    /* ==========================================================
+       ŚWIĄTECZNE KOLORY I POŚWIATY PRZYCISKÓW (WERSJA ŚWIĄTECZNA)
+       Szmaragdowa zieleń igliwia + karmazynowe wino + szampańskie złoto
+       ========================================================== */
+
+    /* 1. Główne złote CTA -> szlachetne szampańskie złoto z lodowo-złotą poświatą i świątecznym połyskiem */
+    .cp-christmas-active:not(.winter-mode-off) .button-primary,
+    .cp-christmas-active:not(.winter-mode-off) .hero-discord-btn,
+    .cp-christmas-active:not(.winter-mode-off) .voice-zone-btn,
+    .cp-christmas-active:not(.winter-mode-off) .discord-banner-cta,
+    .cp-christmas-active:not(.winter-mode-off) .yt-live-cta,
+    .cp-christmas-active:not(.winter-mode-off) .cp-join-btn,
+    .cp-christmas-active:not(.winter-mode-off) .game-join-btn,
+    .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-open-btn {
+      background: linear-gradient(135deg, #fde68a 0%, #eab308 48%, #b45309 100%) !important;
+      color: #090d16 !important;
+      border: 1px solid rgba(254, 240, 138, 0.78) !important;
+      box-shadow:
+        0 8px 24px rgba(217, 119, 6, 0.34),
+        0 0 18px rgba(253, 224, 71, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+      transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.22s ease !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .button-primary:hover,
+    .cp-christmas-active:not(.winter-mode-off) .hero-discord-btn:hover,
+    .cp-christmas-active:not(.winter-mode-off) .voice-zone-btn:hover,
+    .cp-christmas-active:not(.winter-mode-off) .discord-banner-cta:hover,
+    .cp-christmas-active:not(.winter-mode-off) .yt-live-cta:hover,
+    .cp-christmas-active:not(.winter-mode-off) .cp-join-btn:hover,
+    .cp-christmas-active:not(.winter-mode-off) .game-join-btn:hover,
+    .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-open-btn:hover {
+      filter: brightness(1.06);
+      box-shadow:
+        0 12px 30px rgba(217, 119, 6, 0.48),
+        0 0 26px rgba(254, 240, 138, 0.46),
+        0 0 42px rgba(186, 230, 253, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+    }
+
+    /* 2. Przyciski serwerowe / akcyjne (.cp-forge-btn, .cp-copy-btn) -> głęboka zieleń igliwia ze złotą poświatą */
+    .cp-christmas-active:not(.winter-mode-off) .cp-forge-btn,
+    .cp-christmas-active:not(.winter-mode-off) .cp-copy-btn {
+      background: linear-gradient(145deg, rgba(16, 56, 42, 0.92), rgba(9, 34, 26, 0.96)) !important;
+      color: #ecfdf5 !important;
+      border: 1px solid rgba(52, 211, 153, 0.45) !important;
+      box-shadow:
+        0 6px 20px rgba(6, 78, 59, 0.36),
+        0 0 14px rgba(16, 185, 129, 0.18),
+        inset 0 1px 0 rgba(167, 243, 208, 0.24) !important;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-forge-btn:hover,
+    .cp-christmas-active:not(.winter-mode-off) .cp-copy-btn:hover {
+      border-color: rgba(253, 224, 71, 0.72) !important;
+      color: #fef9c3 !important;
+      box-shadow:
+        0 10px 26px rgba(6, 78, 59, 0.5),
+        0 0 20px rgba(250, 204, 21, 0.28),
+        inset 0 1px 0 rgba(254, 240, 138, 0.35) !important;
+    }
+
+    /* 3. Przyciski drugorzędne i powrotu (.button-secondary, .profile-back-btn, .cp-lightbox-close) -> mroźny szron ze złotą obwódką */
+    .cp-christmas-active:not(.winter-mode-off) .button-secondary,
+    .cp-christmas-active:not(.winter-mode-off) .profile-back-btn,
+    .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-close {
+      background: linear-gradient(155deg, rgba(16, 26, 44, 0.9), rgba(9, 14, 25, 0.95)) !important;
+      color: #e0f2fe !important;
+      border: 1px solid rgba(186, 230, 253, 0.34) !important;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.42),
+        0 0 14px rgba(125, 211, 252, 0.12),
+        inset 0 1px 0 rgba(224, 242, 254, 0.2) !important;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease, color 0.22s ease !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .button-secondary:hover,
+    .cp-christmas-active:not(.winter-mode-off) .profile-back-btn:hover,
+    .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-close:hover {
+      border-color: rgba(250, 204, 21, 0.65) !important;
+      color: #fef3c7 !important;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.52),
+        0 0 18px rgba(250, 204, 21, 0.22),
+        0 0 24px rgba(125, 211, 252, 0.18) !important;
+    }
+
+    /* 4. Przyciski filtrów, kategorii i paginacji (.filter-btn, .gal-filter-btn, .ev-filter-btn, .cat-btn, .cp-page-btn) */
+    .cp-christmas-active:not(.winter-mode-off) .filter-btn,
+    .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn,
+    .cp-christmas-active:not(.winter-mode-off) .ev-filter-btn,
+    .cp-christmas-active:not(.winter-mode-off) .cat-btn,
+    .cp-christmas-active:not(.winter-mode-off) .cp-page-btn {
+      border-color: rgba(186, 230, 253, 0.2) !important;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.08);
+      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.25s ease, background 0.25s ease !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .filter-btn:hover:not(:disabled),
+    .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn:hover:not(:disabled),
+    .cp-christmas-active:not(.winter-mode-off) .ev-filter-btn:hover:not(:disabled),
+    .cp-christmas-active:not(.winter-mode-off) .cat-btn:hover:not(:disabled),
+    .cp-christmas-active:not(.winter-mode-off) .cp-page-btn:hover:not(:disabled) {
+      border-color: rgba(250, 204, 21, 0.55) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), 0 0 14px rgba(186, 230, 253, 0.18) !important;
+    }
+
+    /* Aktywne filtry i aktywna strona paginacji -> królewski karmazyn / rubin ze złotą poświatą */
+    .cp-christmas-active:not(.winter-mode-off) .filter-btn.active,
+    .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn.active,
+    .cp-christmas-active:not(.winter-mode-off) .ev-filter-btn.active,
+    .cp-christmas-active:not(.winter-mode-off) .cat-btn.active,
+    .cp-christmas-active:not(.winter-mode-off) .cp-page-btn.is-active {
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 55%, #450a0a 100%) !important;
+      color: #fef3c7 !important;
+      border: 1px solid rgba(250, 204, 21, 0.68) !important;
+      box-shadow:
+        0 6px 20px rgba(153, 27, 27, 0.45),
+        0 0 16px rgba(250, 204, 21, 0.26),
+        inset 0 1px 0 rgba(254, 240, 138, 0.32) !important;
+    }
+
+    /* 5. Pływający przycisk Discord w prawym dolnym rogu -> szlachetny świąteczny rubin ze złotą obwódką */
+    .cp-christmas-active:not(.winter-mode-off) .floating-discord-btn {
+      background: linear-gradient(145deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%) !important;
+      color: #fde68a !important;
+      border: 1px solid rgba(253, 224, 71, 0.65) !important;
+      box-shadow:
+        0 10px 26px rgba(127, 29, 29, 0.55),
+        0 0 20px rgba(250, 204, 21, 0.32) !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .floating-discord-btn:hover {
+      box-shadow:
+        0 14px 32px rgba(153, 27, 27, 0.68),
+        0 0 28px rgba(254, 240, 138, 0.5) !important;
+    }
+
+    /* 6. Przycisk przełącznika „Klimat świąteczny: Wł.” w lewym dolnym rogu -> ciemny szmaragd ze złotem */
+    .cp-christmas-active:not(.winter-mode-off) .cp-holiday-toggle:not(.is-off) {
+      background: linear-gradient(145deg, rgba(13, 46, 35, 0.94), rgba(8, 24, 20, 0.96)) !important;
+      border: 1px solid rgba(250, 204, 21, 0.55) !important;
+      color: #fef3c7 !important;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(16, 185, 129, 0.24),
+        0 0 12px rgba(250, 204, 21, 0.16) !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-holiday-toggle:not(.is-off):hover {
+      border-color: #fde047 !important;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.62),
+        0 0 24px rgba(250, 204, 21, 0.34) !important;
+    }
+
     /* Dodatkowe dopasowanie podstron do klimatu index.html */
     .cp-christmas-active:not(.winter-mode-off) .subpage-hero .container,
     .cp-christmas-active:not(.winter-mode-off) .crew-hero .container,
@@ -1255,7 +1414,7 @@
 
   if (CP_CHRISTMAS_CONFIG.enableCtaShimmer) {
     document.querySelectorAll(
-      '.hero-discord-btn, .voice-zone-btn, .discord-banner-cta, .yt-live-cta, .cp-forge-btn'
+      '.hero-discord-btn, .voice-zone-btn, .discord-banner-cta, .yt-live-cta, .cp-forge-btn, .button-primary, .cp-join-btn, .game-join-btn'
     ).forEach((btnEl) => {
       btnEl.classList.add('cp-xmas-cta-shimmer');
     });
