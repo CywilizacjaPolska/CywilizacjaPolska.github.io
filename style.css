@@ -3122,3 +3122,45 @@ html.winter-mode-off .cp-frost-hover:hover {
       font-size: 0.88rem;
       font-weight: 500;
     }
+/* Przywrócenie dopasowanych kolorów przycisków dołączenia w starym stylu kart (index.html i serwery.html) */
+.cp-server-card.card-valheim .cp-join-btn {
+  background: linear-gradient(180deg, rgba(16, 42, 32, 0.95) 0%, rgba(10, 26, 20, 0.98) 100%);
+  border: 1px solid rgba(56, 176, 120, 0.72);
+  color: #dcfce7;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(74, 222, 128, 0.16);
+}
+
+.cp-server-card.card-valheim .cp-join-btn:hover {
+  background: linear-gradient(180deg, rgba(24, 62, 47, 0.98) 0%, rgba(14, 38, 29, 1) 100%);
+  border-color: #4ade80;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(56, 176, 120, 0.28);
+}
+
+.cp-server-card.card-conan .cp-join-btn {
+  background: linear-gradient(180deg, rgba(46, 25, 12, 0.95) 0%, rgba(28, 15, 7, 0.98) 100%);
+  border: 1px solid rgba(217, 119, 36, 0.75);
+  color: #ffedd5;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 158, 11, 0.16);
+}
+
+.cp-server-card.card-conan .cp-join-btn:hover {
+  background: linear-gradient(180deg, rgba(66, 36, 17, 0.98) 0%, rgba(40, 21, 10, 1) 100%);
+  border-color: #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(217, 119, 36, 0.3);
+}
+
+.cp-server-card.card-enshrouded .cp-join-btn {
+  background: linear-gradient(180deg, rgba(14, 31, 54, 0.95) 0%, rgba(9, 20, 36, 0.98) 100%);
+  border: 1px solid rgba(77, 163, 255, 0.72);
+  color: #dbeafe;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(96, 165, 250, 0.16);
+}
+
+.cp-server-card.card-enshrouded .cp-join-btn:hover {
+  background: linear-gradient(180deg, rgba(20, 45, 78, 0.98) 0%, rgba(12, 28, 50, 1) 100%);
+  border-color: #60a5fa;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(77, 163, 255, 0.28);
+}
