@@ -2205,7 +2205,98 @@
         justify-content: flex-end;
       }
     }
-  </style>
+  
+    /* ==========================================================
+       PEWNE WYRÓWNANIE LIVE + DISCORD DO PRAWEJ (BEZ NACHODZENIA)
+       ========================================================== */
+    @media (min-width: 981px) {
+      .site-header .header-inner {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 1rem !important;
+      }
+
+      .site-header .brand {
+        flex: 0 0 auto !important;
+        position: relative !important;
+        z-index: 2 !important;
+      }
+
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 1rem !important;
+      }
+
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.2rem !important;
+        margin: 0 auto !important;
+        min-width: 0 !important;
+      }
+
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.84rem !important;
+        padding: 0.42rem 0.58rem !important;
+      }
+
+      .site-header .nav-live-wrap,
+      .site-header .cp-discord-auth-slot {
+        position: static !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+      }
+
+      .site-header .nav-live-wrap {
+        margin-left: auto !important;
+        margin-right: 0.25rem !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+      }
+
+      .site-header .cp-discord-auth-slot {
+        margin-left: 0 !important;
+        padding-left: 0.35rem !important;
+      }
+    }
+
+    @media (max-width: 1220px) and (min-width: 981px) {
+      .site-header .main-nav {
+        gap: 0.5rem !important;
+      }
+
+      .site-header .main-nav a {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 0.46rem !important;
+      }
+
+      .site-header .nav-live-badge,
+      .site-header .cp-discord-login-btn,
+      .site-header .cp-discord-user-chip {
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+        font-size: 0.72rem !important;
+      }
+
+      .site-header .cp-discord-user-name {
+        max-width: 92px;
+      }
+    }
+</style>
 </head>
 <body class="cywilizacja-world-site">
 
