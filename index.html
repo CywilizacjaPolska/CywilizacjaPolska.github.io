@@ -2099,7 +2099,85 @@
         max-width: 92px;
       }
     }
-</style>
+
+    /* PRZEŁĄCZNIK KONTAKT / REGULAMIN W PANELU HERO */
+    .cp-hero-panel-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem;
+      border-radius: 8px;
+      background: rgba(7, 10, 17, 0.72);
+      border: 1px solid rgba(212, 160, 23, 0.28);
+    }
+
+    .cp-hero-panel-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.58rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .cp-hero-panel-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .cp-hero-panel-tab.is-active {
+      background: rgba(229, 185, 78, 0.2);
+      border-color: rgba(229, 185, 78, 0.6);
+      color: #f3c64f;
+    }
+
+    .cp-hero-rules-box {
+      display: none;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cp-hero-rules-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      line-height: 1.48;
+    }
+
+    .cp-hero-rules-list li strong {
+      color: #f8fafc;
+    }
+
+    .cp-hero-rules-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f3c64f;
+      text-decoration: none;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(229, 185, 78, 0.08);
+      border: 1px solid rgba(229, 185, 78, 0.28);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cp-hero-rules-link:hover {
+      background: rgba(229, 185, 78, 0.16);
+      border-color: rgba(229, 185, 78, 0.55);
+    }
+
+  </style>
 </head>
 <body class="cywilizacja-world-site">
 
@@ -2206,54 +2284,76 @@
               <span>Znajdź ekipę</span>
             </div>
           </div>
-        </div>
-
-        <!-- PRAWA KOLUMNA: KONTAKT I WIDGET DISCORDA -->
+        </div>        <!-- PRAWA KOLUMNA: REGULAMIN (GOŚĆ) / KONTAKT + REGULAMIN (ZALOGOWANY) -->
         <aside class="hero-discord-box" id="lanyard-status">
           <div class="hero-discord-header">
-            <h3><i data-lucide="message-square" style="color: var(--gold, #d4a017); width: 20px; height: 20px;"></i> Kontakt i Discord</h3>
-            <span style="font-size: 0.75rem; color: #22c55e; background: rgba(34, 197, 94, 0.12); padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid rgba(34, 197, 94, 0.3);">24/7 Live</span>
+            <h3 id="cp-hero-panel-heading"><i data-lucide="message-square" style="color: var(--gold, #d4a017); width: 20px; height: 20px;"></i> <span id="cp-hero-panel-title">Kontakt i Discord</span></h3>
+            <div class="cp-hero-panel-tabs" id="cp-hero-panel-tabs" style="display: none;" role="group" aria-label="Przełącz widok panelu">
+              <button type="button" class="cp-hero-panel-tab is-active" id="cp-tab-contact" onclick="cpSetHeroPanelMode('contact')">Kontakt</button>
+              <button type="button" class="cp-hero-panel-tab" id="cp-tab-rules" onclick="cpSetHeroPanelMode('rules')">Regulamin</button>
+            </div>
+            <span id="cp-hero-live-pill" style="font-size: 0.75rem; color: #22c55e; background: rgba(34, 197, 94, 0.12); padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid rgba(34, 197, 94, 0.3);">24/7 Live</span>
           </div>
 
-          <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5;">
-            Masz pytanie do administracji lub szukasz ekipy do gry? Zobacz kto jest online i dołącz bezpośrednio na nasz serwer głosowy.
-          </p>
+          <!-- WIDOK KONTAKTU I DISCORDA -->
+          <div id="cp-hero-contact-view">
+            <p id="cp-hero-contact-desc" style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5;">
+              Masz pytanie do administracji lub szukasz ekipy do gry? Zobacz kto jest online i dołącz bezpośrednio na nasz serwer głosowy.
+            </p>
 
-          <!-- WIDGET DISCORDA (DWÓCH UŻYTKOWNIKÓW) -->
-          <div class="discord-widget-slot" id="discord-widgets-container" style="background: transparent; border: none; padding: 0;">
-            <div class="discord-banners-grid">
+            <!-- WIDGET DISCORDA (DWÓCH UŻYTKOWNIKÓW) -->
+            <div class="discord-widget-slot" id="discord-widgets-container" style="background: transparent; border: none; padding: 0;">
+              <div class="discord-banners-grid">
 
-              <!-- GÓRA: EJ-DŻEJ (ID: 879347951506440222) -->
-              <div class="custom-card1 discord-custom-banner lanyard-user-box" data-user-id="879347951506440222">
-                <div class="dcb-avatar-wrap">
-                  <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
-                  <span class="dcb-status-dot"></span>
-                </div>
-                <div class="dcb-info">
-                  <div class="dcb-top-row">
-                    <span class="dcb-username">Ej-dżej</span>
-                    <span class="dcb-tag">🛡️ ADMIN</span>
+                <!-- GÓRA: EJ-DŻEJ (ID: 879347951506440222) -->
+                <div class="custom-card1 discord-custom-banner lanyard-user-box" data-user-id="879347951506440222">
+                  <div class="dcb-avatar-wrap">
+                    <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
+                    <span class="dcb-status-dot"></span>
                   </div>
-                  <div class="dcb-activity">Pobieranie statusu...</div>
-                </div>
-              </div>
-
-              <!-- DÓŁ: PSYCHO (ID: 634884694248259584) -->
-              <div class="custom-card discord-custom-banner lanyard-user-box" data-user-id="634884694248259584">
-                <div class="dcb-avatar-wrap">
-                  <img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
-                  <span class="dcb-status-dot"></span>
-                </div>
-                <div class="dcb-info">
-                  <div class="dcb-top-row">
-                    <span class="dcb-username">Psycho1425</span>
-                    <span class="dcb-tag">💀 GOAT</span>
+                  <div class="dcb-info">
+                    <div class="dcb-top-row">
+                      <span class="dcb-username">Ej-dżej</span>
+                      <span class="dcb-tag">🛡️ ADMIN</span>
+                    </div>
+                    <div class="dcb-activity">Pobieranie statusu...</div>
                   </div>
-                  <div class="dcb-activity">Pobieranie statusu...</div>
                 </div>
-              </div>
 
+                <!-- DÓŁ: PSYCHO (ID: 634884694248259584) -->
+                <div class="custom-card discord-custom-banner lanyard-user-box" data-user-id="634884694248259584">
+                  <div class="dcb-avatar-wrap">
+                    <img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar" class="dcb-avatar dcb-avatar-img">
+                    <span class="dcb-status-dot"></span>
+                  </div>
+                  <div class="dcb-info">
+                    <div class="dcb-top-row">
+                      <span class="dcb-username">Psycho1425</span>
+                      <span class="dcb-tag">💀 GOAT</span>
+                    </div>
+                    <div class="dcb-activity">Pobieranie statusu...</div>
+                  </div>
+                </div>
+
+              </div>
             </div>
+          </div>
+
+          <!-- WIDOK REGULAMINU -->
+          <div class="cp-hero-rules-box" id="cp-hero-rules-view">
+            <p style="color: #94a3b8; font-size: 0.85rem; margin: 0; line-height: 1.5;">
+              Przed wejściem na nasze serwery oraz kanały głosowe zapoznaj się z podstawowymi zasadami Cywilizacji Polska:
+            </p>
+            <ol class="cp-hero-rules-list">
+              <li><strong>Kultura i szacunek:</strong> Nie tolerujemy toksyczności, obrażania innych graczy ani spamu.</li>
+              <li><strong>Fair play:</strong> Zakaz używania cheatów, exploitów, błędów gry i celowego psucia rozgrywki.</li>
+              <li><strong>Bazy i surowce:</strong> Szanuj cudzą pracę, budowle oraz ustalone strefy i zasady danego serwera.</li>
+              <li><strong>Administracja:</strong> Decyzje administracji na serwerach i Discordzie są wiążące — zgłoś sprawę na ticketcie.</li>
+            </ol>
+            <a href="regulamin.html" class="cp-hero-rules-link">
+              <span>Pełny regulamin serwera i społeczności</span>
+              <span>→</span>
+            </a>
           </div>
 
           <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 1rem; box-sizing: border-box;">
@@ -4023,5 +4123,119 @@
 
   <!-- JEDYNY PLIK ŚWIĄTECZNY — usuń tę linijkę po świętach -->
   <script src="christmas-theme.js" defer></script>
+
+  <!-- STEROWANIE PANELU: GOŚĆ = REGULAMIN, ZALOGOWANY = KONTAKT Z OPCJĄ PRZEŁĄCZENIA NA REGULAMIN -->
+  <script>
+    (function initHeroGuestRulesAndAuthPanel() {
+      if (window.__cpHeroPanelModeInit) return;
+      window.__cpHeroPanelModeInit = true;
+
+      const STORAGE_USER_KEY = 'cp_discord_user_v1';
+      const STORAGE_PANEL_TAB_KEY = 'cp_hero_logged_panel_tab_v1';
+
+      function isLoggedIn() {
+        try {
+          const raw = localStorage.getItem(STORAGE_USER_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          return Boolean(parsed && parsed.id);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getSavedLoggedTab() {
+        try {
+          const val = localStorage.getItem(STORAGE_PANEL_TAB_KEY);
+          return val === 'rules' ? 'rules' : 'contact';
+        } catch (e) {
+          return 'contact';
+        }
+      }
+
+      function setSavedLoggedTab(tab) {
+        try {
+          localStorage.setItem(STORAGE_PANEL_TAB_KEY, tab === 'rules' ? 'rules' : 'contact');
+        } catch (e) {}
+      }
+
+      function applyHeroPanelState(forcedTab) {
+        const logged = isLoggedIn();
+        const activeTab = logged ? (forcedTab || getSavedLoggedTab()) : 'rules';
+
+        const titleEl = document.getElementById('cp-hero-panel-title');
+        const headingIconWrap = document.getElementById('cp-hero-panel-heading');
+        const tabsWrap = document.getElementById('cp-hero-panel-tabs');
+        const livePill = document.getElementById('cp-hero-live-pill');
+        const contactView = document.getElementById('cp-hero-contact-view');
+        const rulesView = document.getElementById('cp-hero-rules-view');
+        const tabContactBtn = document.getElementById('cp-tab-contact');
+        const tabRulesBtn = document.getElementById('cp-tab-rules');
+
+        if (tabsWrap) {
+          tabsWrap.style.display = logged ? 'inline-flex' : 'none';
+        }
+        if (livePill) {
+          livePill.style.display = logged ? 'inline-block' : 'none';
+        }
+
+        const showRules = activeTab === 'rules';
+
+        if (contactView) {
+          contactView.style.display = showRules ? 'none' : 'block';
+        }
+        if (rulesView) {
+          rulesView.style.display = showRules ? 'flex' : 'none';
+        }
+
+        if (titleEl) {
+          titleEl.textContent = showRules ? 'Regulamin' : 'Kontakt i Discord';
+        }
+
+        if (headingIconWrap) {
+          const firstIcon = headingIconWrap.querySelector('svg, i');
+          if (firstIcon) {
+            firstIcon.setAttribute('data-lucide', showRules ? 'book-open' : 'message-square');
+          }
+        }
+
+        if (tabContactBtn && tabRulesBtn) {
+          tabContactBtn.classList.toggle('is-active', !showRules);
+          tabRulesBtn.classList.toggle('is-active', showRules);
+        }
+
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+      }
+
+      window.cpSetHeroPanelMode = function(tab) {
+        if (!isLoggedIn()) {
+          applyHeroPanelState('rules');
+          return;
+        }
+        const normalized = tab === 'rules' ? 'rules' : 'contact';
+        setSavedLoggedTab(normalized);
+        applyHeroPanelState(normalized);
+      };
+
+      window.addEventListener('cp:discord-auth-change', () => {
+        applyHeroPanelState();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (!e || e.key === STORAGE_USER_KEY || e.key === STORAGE_PANEL_TAB_KEY || e.key === null) {
+          applyHeroPanelState();
+        }
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => applyHeroPanelState(), { once: true });
+      } else {
+        applyHeroPanelState();
+      }
+    })();
+  </script>
+
 </body>
 </html>
