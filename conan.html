@@ -506,7 +506,6 @@
       }
     }
 
-  
     /* Spójna stopka zgodna z układem z grafiki */
     .site-footer {
       background: #07090e;
@@ -588,9 +587,7 @@
       }
     }
 
-  
-
-/* ==========================================================
+    /* ==========================================================
        SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW + MODAL)
        ========================================================== */
     .cp-discord-auth-slot {
@@ -957,6 +954,36 @@
         padding-top: 0.25rem;
       }
     }
+  
+    .cp-discord-profile-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.85rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: 9px;
+      border: 1px solid rgba(229, 185, 78, 0.55);
+      background: linear-gradient(135deg, rgba(229, 185, 78, 0.18), rgba(184, 134, 11, 0.10));
+      color: #fef08a;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cp-discord-profile-link-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(229, 185, 78, 0.28), rgba(184, 134, 11, 0.18));
+      border-color: #facc15;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(212, 160, 23, 0.22);
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -991,7 +1018,7 @@
         <i data-lucide="menu"></i>
       </button>
 
-            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
           <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html" class="active"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
@@ -1065,12 +1092,12 @@
               <h4>Potężne twierdze</h4>
               <p>Stwórz niezdobyte bastiony i systemy obronne dla swojego klanu.</p>
             </div>
-<div class="mini-feature-card">
+            <div class="mini-feature-card">
               <i data-lucide="sword"></i>
               <h4>System bóstw</h4>
               <p>Wzywaj awatary gigantycznych bogów, by zniszczyć wrogów.</p>
             </div>
-<div class="mini-feature-card">
+            <div class="mini-feature-card">
               <i data-lucide="users"></i>
               <h4>Klanowe intrygi</h4>
               <p>Polityka, handel i honorowe walki z innymi graczami.</p>
@@ -1084,53 +1111,53 @@
             <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">Sprawdź najważniejsze ustawienia balansu przed wejściem do gry.</p>
             <div class="params-grid">
               <div class="param-tile">
-              <div class="param-tile-head">
-                <i data-lucide="axe"></i>
-                <span>Zbieranie surowców</span>
+                <div class="param-tile-head">
+                  <i data-lucide="axe"></i>
+                  <span>Zbieranie surowców</span>
+                </div>
+                <strong>2.0x</strong>
+                <small>Szybsza rozbudowa twierdz i zaplecza klanu</small>
               </div>
-              <strong>2.0x</strong>
-              <small>Szybsza rozbudowa twierdz i zaplecza klanu</small>
-            </div>
-<div class="param-tile">
-              <div class="param-tile-head">
-                <i data-lucide="sparkles"></i>
-                <span>Zdobywanie XP</span>
+              <div class="param-tile">
+                <div class="param-tile-head">
+                  <i data-lucide="sparkles"></i>
+                  <span>Zdobywanie XP</span>
+                </div>
+                <strong>2.0x</strong>
+                <small>Płynny rozwój postaci i odblokowywanie receptur</small>
               </div>
-              <strong>2.0x</strong>
-              <small>Płynny rozwój postaci i odblokowywanie receptur</small>
-            </div>
-<div class="param-tile">
-              <div class="param-tile-head">
-                <i data-lucide="users"></i>
-                <span>Limit członków klanu</span>
+              <div class="param-tile">
+                <div class="param-tile-head">
+                  <i data-lucide="users"></i>
+                  <span>Limit członków klanu</span>
+                </div>
+                <strong>6 graczy</strong>
+                <small>Wyrównane szanse podczas starć i oblężeń</small>
               </div>
-              <strong>6 graczy</strong>
-              <small>Wyrównane szanse podczas starć i oblężeń</small>
-            </div>
-<div class="param-tile">
-              <div class="param-tile-head">
-                <i data-lucide="castle"></i>
-                <span>Okno rajdowe (PvP)</span>
+              <div class="param-tile">
+                <div class="param-tile-head">
+                  <i data-lucide="castle"></i>
+                  <span>Okno rajdowe (PvP)</span>
+                </div>
+                <strong>18:00 – 22:00</strong>
+                <small>Uszkodzenia budowli aktywne tylko wieczorami</small>
               </div>
-              <strong>18:00 – 22:00</strong>
-              <small>Uszkodzenia budowli aktywne tylko wieczorami</small>
-            </div>
-<div class="param-tile">
-              <div class="param-tile-head">
-                <i data-lucide="anvil"></i>
-                <span>Czas łamania niewolników</span>
+              <div class="param-tile">
+                <div class="param-tile-head">
+                  <i data-lucide="anvil"></i>
+                  <span>Czas łamania niewolników</span>
+                </div>
+                <strong>0.5x (2x szybciej)</strong>
+                <small>Krótszy czas szkolenia rzemieślników i wojowników</small>
               </div>
-              <strong>0.5x (2x szybciej)</strong>
-              <small>Krótszy czas szkolenia rzemieślników i wojowników</small>
-            </div>
-<div class="param-tile">
-              <div class="param-tile-head">
-                <i data-lucide="refresh-cw"></i>
-                <span>Restart serwera</span>
+              <div class="param-tile">
+                <div class="param-tile-head">
+                  <i data-lucide="refresh-cw"></i>
+                  <span>Restart serwera</span>
+                </div>
+                <strong>04:00 CET</strong>
+                <small>Codzienna konserwacja i optymalizacja świata</small>
               </div>
-              <strong>04:00 CET</strong>
-              <small>Codzienna konserwacja i optymalizacja świata</small>
-            </div>
             </div>
           </div>
 
@@ -1147,65 +1174,65 @@
             </div>
             <div class="mods-list">
               <div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Pippi - User & Server Management</strong>
-                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                <div class="mod-row-main">
+                  <div class="mod-title-line">
+                    <strong>Pippi - User & Server Management</strong>
+                    <span class="mod-tag mod-tag--workshop">Workshop</span>
+                  </div>
+                  <p>Narzędzia administracyjne, ekonomia serwerowa, portale i wydarzenia.</p>
                 </div>
-                <p>Narzędzia administracyjne, ekonomia serwerowa, portale i wydarzenia.</p>
-              </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
-              </div>
-            </div>
-<div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Less Building Placement Restrictions</strong>
-                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                <div class="mod-row-side">
+                  <span class="mod-req">Wymagany</span>
                 </div>
-                <p>Większa swoboda łączenia elementów architektonicznych przy budowie zamków.</p>
               </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
-              </div>
-            </div>
-<div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Hosav's Custom UI Mod</strong>
-                  <span class="mod-tag mod-tag--qol">QoL</span>
+              <div class="mod-row">
+                <div class="mod-row-main">
+                  <div class="mod-title-line">
+                    <strong>Less Building Placement Restrictions</strong>
+                    <span class="mod-tag mod-tag--workshop">Workshop</span>
+                  </div>
+                  <p>Większa swoboda łączenia elementów architektonicznych przy budowie zamków.</p>
                 </div>
-                <p>Minimapa, paski życia przeciwników oraz przejrzyste statystyki postaci.</p>
-              </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
-              </div>
-            </div>
-<div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Fashionist</strong>
-                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                <div class="mod-row-side">
+                  <span class="mod-req">Wymagany</span>
                 </div>
-                <p>System transmogryfikacji pancerzy i stojaki na uzbrojenie w twierdzach.</p>
               </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
-              </div>
-            </div>
-<div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Unlock Plus</strong>
-                  <span class="mod-tag mod-tag--qol">QoL</span>
+              <div class="mod-row">
+                <div class="mod-row-main">
+                  <div class="mod-title-line">
+                    <strong>Hosav's Custom UI Mod</strong>
+                    <span class="mod-tag mod-tag--qol">QoL</span>
+                  </div>
+                  <p>Minimapa, paski życia przeciwników oraz przejrzyste statystyki postaci.</p>
                 </div>
-                <p>Wygodne zarządzanie zamkami, drzwiami i dostępem dla członków klanu.</p>
+                <div class="mod-row-side">
+                  <span class="mod-req">Wymagany</span>
+                </div>
               </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
+              <div class="mod-row">
+                <div class="mod-row-main">
+                  <div class="mod-title-line">
+                    <strong>Fashionist</strong>
+                    <span class="mod-tag mod-tag--workshop">Workshop</span>
+                  </div>
+                  <p>System transmogryfikacji pancerzy i stojaki na uzbrojenie w twierdzach.</p>
+                </div>
+                <div class="mod-row-side">
+                  <span class="mod-req">Wymagany</span>
+                </div>
               </div>
-            </div>
+              <div class="mod-row">
+                <div class="mod-row-main">
+                  <div class="mod-title-line">
+                    <strong>Unlock Plus</strong>
+                    <span class="mod-tag mod-tag--qol">QoL</span>
+                  </div>
+                  <p>Wygodne zarządzanie zamkami, drzwiami i dostępem dla członków klanu.</p>
+                </div>
+                <div class="mod-row-side">
+                  <span class="mod-req">Wymagany</span>
+                </div>
+              </div>
             </div>
             <p style="color: #94a3b8; font-size: 0.82rem; margin: 1.1rem 0 0; line-height: 1.5;">
               💡 Aktualną paczkę modów, ewentualne hasło dostępu oraz instrukcję instalacji jednym kliknięciem znajdziesz na naszym <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-weight: 700; text-decoration: none;">Discordzie ↗</a>.
@@ -1223,14 +1250,14 @@
                   <p>Przeczytaj regulamin dotyczący budowania baz oraz zasad PvP/PvE na serwerze.</p>
                 </div>
               </div>
-<div class="step-row">
+              <div class="step-row">
                 <div class="step-num">02</div>
                 <div class="step-content">
                   <h4>Przygotuj grę</h4>
                   <p>Wyszukaj nasz serwer w przeglądarce gier Conan Exiles lub połącz się przez IP.</p>
                 </div>
               </div>
-<div class="step-row">
+              <div class="step-row">
                 <div class="step-num">03</div>
                 <div class="step-content">
                   <h4>Dołącz do klanu</h4>
@@ -1274,7 +1301,7 @@
               <h4 style="color: #fff; font-size: 0.95rem; margin: 0 0 0.85rem; font-family: 'Cinzel', serif;">Odkryj pozostałe światy</h4>
               <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem;">
                 <li><a href="valheim.html" class="other-world-link"><span>🪓 Valheim</span> <span>→</span></a></li>
-<li><a href="enshrouded.html" class="other-world-link"><span>🌲 Enshrouded</span> <span>→</span></a></li>
+                <li><a href="enshrouded.html" class="other-world-link"><span>🌲 Enshrouded</span> <span>→</span></a></li>
               </ul>
             </div>
           </div>
@@ -1299,11 +1326,11 @@
             <div class="gallery-img" style="background-image: url('img/conan1.jpg');"></div>
             <div class="gallery-body">Monumentalna twierdza na klifie</div>
           </div>
-<div class="gallery-card">
+          <div class="gallery-card">
             <div class="gallery-img" style="background-image: url('img/conan2.jpg');"></div>
             <div class="gallery-body">Bitwa klanów na pustkowiach</div>
           </div>
-<div class="gallery-card">
+          <div class="gallery-card">
             <div class="gallery-img" style="background-image: url('img/conan3.jpg');"></div>
             <div class="gallery-body">Eksploracja starożytnych ruin</div>
           </div>
@@ -1314,7 +1341,7 @@
 
   <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
-    <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
@@ -1735,18 +1762,21 @@
               <input type="text" id="cp-discord-client-id-input" value="${escapeHtml(getClientId())}" placeholder="np. 123456789012345678" autocomplete="off" />
             </div>
             <div class="cp-discord-field">
-              <label style="margin-bottom: 0.25rem;">Twój Redirect URI (dodaj w Discord Developer Portal → OAuth2 → Redirects):</label>
+              <label style="margin-bottom: 0.25rem;">Twój Redirect URI (dodaj go w Discord Developer Portal → OAuth2 → Redirects):</label>
               <div class="cp-discord-redirect-box" id="cp-discord-redirect-uri">${escapeHtml(getRedirectUri())}</div>
             </div>
           `;
         }
         if (footerEl) {
+          const profileUrl = `ekipa.html?user=${encodeURIComponent(user.id || '')}`;
           footerEl.innerHTML = `
-            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-save-id-btn">Zapisz ID</button>
-            <button type="button" class="cp-discord-btn-primary" id="cp-discord-start-oauth-btn">
-              <i data-lucide="external-link"></i>
-              <span>Zaloguj z Discord</span>
-            </button>
+            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;">
+              <span>Otwórz Discord ↗</span>
+            </a>
+            <a href="${profileUrl}" class="cp-discord-profile-link-btn" id="cp-discord-community-profile-btn">
+              <span>Mój profil w społeczności →</span>
+            </a>
           `;
         }
 

@@ -380,7 +380,6 @@
       }
     }
 
-  
     /* Spójna stopka zgodna z układem z grafiki */
     .site-footer {
       background: #07090e;
@@ -462,9 +461,7 @@
       }
     }
 
-  
-
-/* ==========================================================
+    /* ==========================================================
        SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW + MODAL)
        ========================================================== */
     .cp-discord-auth-slot {
@@ -831,6 +828,36 @@
         padding-top: 0.25rem;
       }
     }
+  
+    .cp-discord-profile-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.85rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: 9px;
+      border: 1px solid rgba(229, 185, 78, 0.55);
+      background: linear-gradient(135deg, rgba(229, 185, 78, 0.18), rgba(184, 134, 11, 0.10));
+      color: #fef08a;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cp-discord-profile-link-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(229, 185, 78, 0.28), rgba(184, 134, 11, 0.18));
+      border-color: #facc15;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(212, 160, 23, 0.22);
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -865,7 +892,7 @@
         <i data-lucide="menu"></i>
       </button>
 
-            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
           <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
@@ -1024,7 +1051,7 @@
 
   <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
-    <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
@@ -1436,12 +1463,15 @@
           `;
         }
         if (footerEl) {
+          const profileUrl = `ekipa.html?user=${encodeURIComponent(user.id || '')}`;
           footerEl.innerHTML = `
-            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-save-id-btn">Zapisz ID</button>
-            <button type="button" class="cp-discord-btn-primary" id="cp-discord-start-oauth-btn">
-              <i data-lucide="external-link"></i>
-              <span>Zaloguj z Discord</span>
-            </button>
+            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;">
+              <span>Otwórz Discord ↗</span>
+            </a>
+            <a href="${profileUrl}" class="cp-discord-profile-link-btn" id="cp-discord-community-profile-btn">
+              <span>Mój profil w społeczności →</span>
+            </a>
           `;
         }
 
