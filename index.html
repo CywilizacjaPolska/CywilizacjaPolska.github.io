@@ -2223,7 +2223,7 @@
           </a>
         </div>
         <div class="cp-discord-auth-slot" id="cp-discord-auth-slot">
-          <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn" onclick="cpDiscordOpenLogin()">
+          <button type="button" class="cp-discord-login-btn" id="cp-discord-initial-login-btn" onclick="event.preventDefault(); cpDiscordOpenLogin();">
             <i data-lucide="log-in"></i>
             <span>Zaloguj przez Discord</span>
           </button>
@@ -2978,7 +2978,7 @@
       if (window.__cpDiscordAuthInit) return;
       window.__cpDiscordAuthInit = true;
 
-      // Wpisz tutaj swój stały Discord Application Client ID (lub podaj go w oknie logowania na stronie)
+      // Stały Discord Application Client ID
       const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
       const STORAGE_CLIENT_ID_KEY = 'cp_discord_client_id_v1';
       const STORAGE_USER_KEY = 'cp_discord_user_v1';
@@ -2996,17 +2996,6 @@
         } catch (e) {
           return DEFAULT_DISCORD_CLIENT_ID.trim();
         }
-      }
-
-      function saveClientId(val) {
-        try {
-          const clean = String(val || '').trim();
-          if (clean) {
-            localStorage.setItem(STORAGE_CLIENT_ID_KEY, clean);
-          } else {
-            localStorage.removeItem(STORAGE_CLIENT_ID_KEY);
-          }
-        } catch (e) {}
       }
 
       function getStoredUser() {
@@ -3110,14 +3099,17 @@
             }
           } else {
             navSlot.innerHTML = `
-              <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn">
+              <button type="button" class="cp-discord-login-btn" id="cp-discord-nav-login-btn">
                 <i data-lucide="log-in"></i>
                 <span>Zaloguj przez Discord</span>
               </button>
             `;
-            const loginBtn = document.getElementById('cp-discord-login-btn');
+            const loginBtn = document.getElementById('cp-discord-nav-login-btn');
             if (loginBtn) {
-              loginBtn.addEventListener('click', () => openLoginModal());
+              loginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLoginModal();
+              });
             }
           }
         }
@@ -3181,65 +3173,14 @@
         }
       }
 
+      // Bezpośrednie przenoszenie na stronę autoryzacji OAuth2 Discorda bez otwierania okienka
       function openLoginModal() {
-        const titleEl = document.getElementById('cp-discord-modal-title');
-        const bodyEl = document.getElementById('cp-discord-modal-body');
-        const footerEl = document.getElementById('cp-discord-modal-footer');
-
-        if (titleEl) titleEl.textContent = 'Logowanie przez Discord';
-        if (bodyEl) {
-          bodyEl.innerHTML = `
-            <p>
-              Zaloguj się kontem Discord (OAuth2), aby spersonalizować swoje powitanie i profil na stronie Cywilizacji Polska.
-            </p>
-            <div class="cp-discord-field">
-              <label for="cp-discord-client-id-input">Discord Application Client ID</label>
-              <input type="text" id="cp-discord-client-id-input" value="${escapeHtml(getClientId())}" placeholder="np. 123456789012345678" autocomplete="off" />
-            </div>
-            <div class="cp-discord-field">
-              <label style="margin-bottom: 0.25rem;">Twój Redirect URI (dodaj w Discord Developer Portal → OAuth2):</label>
-              <div class="cp-discord-redirect-box" id="cp-discord-redirect-uri">${escapeHtml(getRedirectUri())}</div>
-            </div>
-          `;
+        const clientId = getClientId();
+        if (!clientId) {
+          showToast('Brak skonfigurowanego Discord Client ID');
+          return;
         }
-        if (footerEl) {
-          footerEl.innerHTML = `
-            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-save-id-btn">Zapisz ID</button>
-            <button type="button" class="cp-discord-btn-primary" id="cp-discord-start-oauth-btn">
-              <i data-lucide="external-link"></i>
-              <span>Zaloguj z Discord</span>
-            </button>
-          `;
-        }
-
-        const saveBtn = document.getElementById('cp-discord-save-id-btn');
-        const startBtn = document.getElementById('cp-discord-start-oauth-btn');
-        const inputEl = document.getElementById('cp-discord-client-id-input');
-
-        if (saveBtn && inputEl) {
-          saveBtn.addEventListener('click', () => {
-            saveClientId(inputEl.value);
-            showToast('Zapisano Discord Client ID');
-          });
-        }
-
-        if (startBtn && inputEl) {
-          startBtn.addEventListener('click', () => {
-            const clientId = inputEl.value.trim();
-            if (!clientId) {
-              showToast('Wpisz najpierw swój Discord Client ID');
-              inputEl.focus();
-              return;
-            }
-            saveClientId(clientId);
-            startDiscordOAuth(clientId);
-          });
-        }
-
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
-        openModal();
+        startDiscordOAuth(clientId);
       }
 
       function openProfileModal(user) {
@@ -3387,7 +3328,10 @@
         const guestLoginBtn = document.getElementById('cp-guest-notice-login');
         const guestHideBtn = document.getElementById('cp-guest-notice-hide');
         if (guestLoginBtn) {
-          guestLoginBtn.addEventListener('click', () => openLoginModal());
+          guestLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openLoginModal();
+          });
         }
         if (guestHideBtn) {
           guestHideBtn.addEventListener('click', () => {
