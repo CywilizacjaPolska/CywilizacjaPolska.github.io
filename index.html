@@ -3228,6 +3228,9 @@
         if (user) {
           syncWelcomeWithDiscord(user);
         }
+        if (typeof window.cpRefreshHeroWelcome === 'function') {
+          window.cpRefreshHeroWelcome();
+        }
 
         if (typeof lucide !== 'undefined') {
           lucide.createIcons();
@@ -4055,24 +4058,30 @@
           .replace(/'/g, '&#39;');
       }
 
+      function getLoggedInDiscordUser() {
+        try {
+          const raw = localStorage.getItem('cp_discord_user_v1');
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.id) return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
       function renderBanner() {
+        const discordUser = getLoggedInDiscordUser();
+        const isLoggedIn = Boolean(discordUser);
         const returning = hasVisitedBefore();
         const { label, cameFromDiscord } = detectPlatformGreeting();
 
-        banner.classList.toggle('cp-hero-welcome--returning', returning);
-
-        if (returning) {
-          if (iconEl) iconEl.innerHTML = '<i data-lucide="rotate-ccw"></i>';
-          if (titleEl) {
-            titleEl.innerHTML = `Witamy ponownie, <span class="cp-hero-welcome-user">${escapeHtml(label)}</span>!`;
-          }
-          if (linesEl) {
-            linesEl.innerHTML = `<span>Cieszymy się, że wracasz do Cywilizacji — serwery i ekipa czekają.</span>`;
-          }
-        } else {
+        if (!isLoggedIn) {
+          // Dla niezalogowanych użytkowników zawsze "Witamy Gościu" i dalsza część powiadomienia (bez zielonego stanu powrotu z nickiem)
+          banner.classList.remove('cp-hero-welcome--returning');
           if (iconEl) iconEl.innerHTML = '<i data-lucide="sparkles"></i>';
           if (titleEl) {
-            titleEl.innerHTML = `Witamy, <span class="cp-hero-welcome-user">${escapeHtml(label)}</span>`;
+            titleEl.innerHTML = `Witamy <span class="cp-hero-welcome-user">Gościu</span>`;
           }
           if (linesEl) {
             const discordLine = cameFromDiscord
@@ -4083,12 +4092,38 @@
               <span>Zapoznaj się ze stroną, zanim ruszysz na wyprawę lub pogadanki społecznościowe.</span>
             `;
           }
+        } else {
+          const displayName = discordUser.global_name || discordUser.username || label;
+          banner.classList.toggle('cp-hero-welcome--returning', returning);
+          if (returning) {
+            if (iconEl) iconEl.innerHTML = '<i data-lucide="rotate-ccw"></i>';
+            if (titleEl) {
+              titleEl.innerHTML = `Witamy ponownie, <span class="cp-hero-welcome-user">${escapeHtml(displayName)}</span>!`;
+            }
+            if (linesEl) {
+              linesEl.innerHTML = `<span>Cieszymy się, że wracasz do Cywilizacji — serwery i ekipa czekają.</span>`;
+            }
+          } else {
+            if (iconEl) iconEl.innerHTML = '<i data-lucide="sparkles"></i>';
+            if (titleEl) {
+              titleEl.innerHTML = `Witamy, <span class="cp-hero-welcome-user">${escapeHtml(displayName)}</span>`;
+            }
+            if (linesEl) {
+              linesEl.innerHTML = `
+                <span>Miło Ciebie gościć w Cywilizacji jako zalogowanego użytkownika.</span>
+                <span>Zapoznaj się ze stroną, zanim ruszysz na wyprawę lub pogadanki społecznościowe.</span>
+              `;
+            }
+          }
         }
 
         if (typeof lucide !== 'undefined') {
           lucide.createIcons();
         }
       }
+
+      window.cpRefreshHeroWelcome = renderBanner;
+      window.addEventListener('storage', renderBanner);
 
       if (closeBtn) {
         closeBtn.addEventListener('click', () => {
