@@ -3268,6 +3268,24 @@
         }
       }
 
+      function loginWithManualNickname(nick) {
+        const cleanNick = String(nick || '').trim();
+        if (!cleanNick) {
+          showToast('Wpisz nazwę użytkownika');
+          return;
+        }
+        setStoredUser({
+          id: 'manual-' + Date.now(),
+          username: cleanNick,
+          global_name: cleanNick,
+          avatar: null,
+          discriminator: '0'
+        });
+        renderDiscordUI();
+        closeModal();
+        showToast(`Zalogowano jako ${cleanNick}`);
+      }
+
       function openLoginModal() {
         const titleEl = document.getElementById('cp-discord-modal-title');
         const bodyEl = document.getElementById('cp-discord-modal-body');
@@ -3277,14 +3295,21 @@
         if (bodyEl) {
           bodyEl.innerHTML = `
             <p>
-              Zaloguj się kontem Discord (OAuth2), aby spersonalizować swoje powitanie i profil na stronie Cywilizacji Polska.
+              Zaloguj się kontem Discord (OAuth2) lub wpisz swoją nazwę użytkownika poniżej, jeśli OAuth2 w Discord Developer Portal nie ma jeszcze dodanego adresu Redirect URI.
             </p>
+            <div class="cp-discord-field">
+              <label for="cp-discord-manual-nick-input">Szybkie logowanie nickiem na tej stronie</label>
+              <div style="display:flex;gap:0.45rem;">
+                <input type="text" id="cp-discord-manual-nick-input" placeholder="np. TwójNickDiscord" autocomplete="off" style="flex:1;" />
+                <button type="button" class="cp-discord-btn-secondary" id="cp-discord-manual-nick-btn">Zaloguj nickiem</button>
+              </div>
+            </div>
             <div class="cp-discord-field">
               <label for="cp-discord-client-id-input">Discord Application Client ID</label>
               <input type="text" id="cp-discord-client-id-input" value="${escapeHtml(getClientId())}" placeholder="np. 123456789012345678" autocomplete="off" />
             </div>
             <div class="cp-discord-field">
-              <label style="margin-bottom: 0.25rem;">Twój Redirect URI (dodaj w Discord Developer Portal → OAuth2):</label>
+              <label style="margin-bottom: 0.25rem;">Twój Redirect URI (dodaj w Discord Developer Portal → OAuth2 → Redirects):</label>
               <div class="cp-discord-redirect-box" id="cp-discord-redirect-uri">${escapeHtml(getRedirectUri())}</div>
             </div>
           `;
@@ -3297,6 +3322,18 @@
               <span>Zaloguj z Discord</span>
             </button>
           `;
+        }
+
+        const manualBtn = document.getElementById('cp-discord-manual-nick-btn');
+        const manualInput = document.getElementById('cp-discord-manual-nick-input');
+        if (manualBtn && manualInput) {
+          manualBtn.addEventListener('click', () => loginWithManualNickname(manualInput.value));
+          manualInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              loginWithManualNickname(manualInput.value);
+            }
+          });
         }
 
         const saveBtn = document.getElementById('cp-discord-save-id-btn');
