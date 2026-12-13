@@ -1162,19 +1162,19 @@
     /* Czapka Świętego Mikołaja na lewym górnym skraju tarczy */
     .cp-logo-santa-hat {
       position: absolute;
-      top: -13px;
-      left: -9px;
-      width: 34px;
-      height: 28px;
+      top: -14px;
+      left: -8px;
+      width: 44px;
+      height: 36px;
       pointer-events: none;
       z-index: 6;
-      transform-origin: 18px 20px;
+      transform-origin: 24px 24px;
       animation: cpLogoSantaHatSway 4.8s ease-in-out infinite;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
     }
 
     .cp-logo-santa-pom {
-      transform-origin: 6px 19px;
+      transform-origin: 7.4px 25.8px;
       animation: cpLogoSantaPomBounce 2.6s ease-in-out infinite;
     }
 
@@ -1230,7 +1230,7 @@
 
     @keyframes cpLogoSantaHatSway {
       0%, 100% {
-        transform: rotate(-4deg);
+        transform: rotate(-2deg);
       }
       50% {
         transform: rotate(2deg);
@@ -1656,24 +1656,33 @@
         hat.className = 'cp-logo-santa-hat';
         hat.setAttribute('aria-hidden', 'true');
         hat.innerHTML = `
-          <svg viewBox="0 0 44 36" width="34" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 48 40" width="44" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="cpLogoHatRed" x1="8" y1="4" x2="34" y2="26" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ef4444"/>
-                <stop offset="55%" stop-color="#b91c1c"/>
+              <linearGradient id="cpLogoHatRed" x1="12" y1="4" x2="38" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f87171"/>
+                <stop offset="32%" stop-color="#dc2626"/>
                 <stop offset="100%" stop-color="#7f1d1d"/>
               </linearGradient>
-              <linearGradient id="cpLogoHatFur" x1="10" y1="20" x2="36" y2="29" gradientUnits="userSpaceOnUse">
+              <linearGradient id="cpLogoHatFold" x1="6" y1="10" x2="15" y2="25" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#b91c1c"/>
+                <stop offset="100%" stop-color="#450a0a"/>
+              </linearGradient>
+              <linearGradient id="cpLogoHatFur" x1="12" y1="14" x2="40" y2="28" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="70%" stop-color="#e2e8f0"/>
+                <stop offset="65%" stop-color="#f1f5f9"/>
                 <stop offset="100%" stop-color="#cbd5e1"/>
               </linearGradient>
             </defs>
-            <path d="M12 22C13.5 11.5 20.5 5 29.5 6.2C33.5 6.8 36 10.5 35.5 16.5L35 23L12 22Z" fill="url(#cpLogoHatRed)"/>
-            <path d="M12 22C10.2 17 6.8 15.8 5.2 18.2C4.2 19.7 5.5 22 8.2 22.3L12 22Z" fill="#991b1b"/>
-            <path d="M12.5 21.2C20 19.8 28 20.4 35.2 22.5" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
-            <rect x="10.5" y="20.5" width="26.5" height="6.8" rx="3.4" transform="rotate(6 10.5 20.5)" fill="url(#cpLogoHatFur)"/>
-            <circle class="cp-logo-santa-pom" cx="5.6" cy="20.4" r="3.6" fill="url(#cpLogoHatFur)"/>
+            <!-- Opadający w dół ogonek czapki -->
+            <path d="M14.5 13.5C9.5 15 6.8 19.5 6.2 24.5L9.8 24.5C10.5 20.5 12.5 18 16 17Z" fill="url(#cpLogoHatFold)"/>
+            <!-- Główna kopuła czapki -->
+            <path d="M12.5 24.5C11.5 14.5 15.5 5.2 22.5 4.8C29 4.4 36.5 10.5 41.2 17.5L12.5 24.5Z" fill="url(#cpLogoHatRed)"/>
+            <!-- Subtelne załamanie materiału -->
+            <path d="M16 14C20 11 26 11.5 31 14" stroke="#7f1d1d" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+            <!-- Biały puszysty otok dopasowany pod skosem (-16 deg) do lewego rogu tarczy -->
+            <rect x="9.5" y="19.5" width="33.5" height="7.4" rx="3.7" transform="rotate(-16 26 23)" fill="url(#cpLogoHatFur)"/>
+            <!-- Pompon zwisający w dół po lewej stronie -->
+            <circle class="cp-logo-santa-pom" cx="7.4" cy="25.8" r="3.9" fill="url(#cpLogoHatFur)"/>
           </svg>
         `;
         shield.appendChild(hat);
