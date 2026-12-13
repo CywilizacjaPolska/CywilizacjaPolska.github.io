@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css?v=2.1.0" />
-  <link rel="stylesheet" href="discord-auth.css?v=1.0.0" />
   <style>
     .subpage-hero {
       position: relative;
@@ -116,6 +115,7 @@
       box-shadow: 0 6px 20px rgba(212, 160, 23, 0.3);
     }
 
+    /* Wyróżniony nadchodzący event */
     .featured-event-card {
       display: grid;
       grid-template-columns: 1.15fr 1.35fr;
@@ -193,6 +193,7 @@
       color: var(--gold, #d4a017);
     }
 
+    /* Lista zaplanowanych wydarzeń */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -277,6 +278,7 @@
       color: #cbd5e1;
     }
 
+    /* Kronika zakończonych wydarzeń */
     .chronicle-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -327,7 +329,8 @@
       line-height: 1.5;
       margin: 0;
     }
-
+  
+    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
     .site-header .header-inner {
       display: flex;
       align-items: center;
@@ -377,6 +380,8 @@
       }
     }
 
+  
+    /* Spójna stopka zgodna z układem z grafiki */
     .site-footer {
       background: #07090e;
       color: #94a3b8;
@@ -456,15 +461,387 @@
         align-items: flex-start;
       }
     }
+
+  
+
+/* ==========================================================
+       SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW + MODAL)
+       ========================================================== */
+    .cp-discord-auth-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .cp-discord-login-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(88, 101, 242, 0.72);
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.28), rgba(71, 82, 196, 0.42));
+      color: #ffffff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(88, 101, 242, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cp-discord-login-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.45), rgba(71, 82, 196, 0.62));
+      border-color: #818cf8;
+      box-shadow: 0 0 20px rgba(88, 101, 242, 0.45);
+    }
+
+    .cp-discord-login-btn svg,
+    .cp-discord-login-btn i {
+      width: 14px;
+      height: 14px;
+      color: #c7d2fe;
+    }
+
+    .cp-discord-user-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.24rem 0.65rem 0.24rem 0.28rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(229, 185, 78, 0.55);
+      color: #f8fafc;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .cp-discord-user-chip:hover {
+      border-color: #f3c64f;
+      background: rgba(23, 33, 56, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .cp-discord-user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(229, 185, 78, 0.65);
+      flex-shrink: 0;
+    }
+
+    .cp-discord-user-name {
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+    }
+
+    .cp-discord-user-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      background: rgba(229, 185, 78, 0.18);
+      color: #f3c64f;
+      border: 1px solid rgba(229, 185, 78, 0.35);
+    }
+
+    .cp-discord-profile-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 0.85rem;
+      margin-bottom: 0.85rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.14), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(229, 185, 78, 0.38);
+    }
+
+    .cp-discord-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .cp-discord-profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #e5b94e;
+      flex-shrink: 0;
+    }
+
+    .cp-discord-profile-meta {
+      min-width: 0;
+    }
+
+    .cp-discord-profile-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cp-discord-profile-sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.74rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cp-discord-profile-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .cp-discord-mini-btn {
+      padding: 0.32rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cp-discord-mini-btn:hover {
+      background: rgba(229, 185, 78, 0.16);
+      border-color: rgba(229, 185, 78, 0.55);
+      color: #ffffff;
+    }
+
+    .cp-discord-mini-btn.is-danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #fca5a5;
+    }
+
+    .cp-discord-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(4, 7, 13, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    .cp-discord-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .cp-discord-modal {
+      width: 100%;
+      max-width: 470px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(19, 26, 42, 0.98), rgba(9, 13, 22, 0.99));
+      border: 1.5px solid rgba(229, 185, 78, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      padding: 1.45rem 1.5rem;
+      color: #f8fafc;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .cp-discord-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .cp-discord-modal-head h3 {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #f3c64f;
+    }
+
+    .cp-discord-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cp-discord-modal-close:hover {
+      border-color: rgba(229, 185, 78, 0.6);
+      color: #ffffff;
+    }
+
+    .cp-discord-modal p {
+      margin: 0 0 0.85rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .cp-discord-field {
+      margin-bottom: 0.85rem;
+    }
+
+    .cp-discord-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 0.35rem;
+    }
+
+    .cp-discord-field input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.58rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(7, 10, 17, 0.92);
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .cp-discord-field input:focus {
+      border-color: #e5b94e;
+    }
+
+    .cp-discord-redirect-box {
+      padding: 0.55rem 0.72rem;
+      border-radius: 8px;
+      background: rgba(7, 10, 17, 0.85);
+      border: 1px dashed rgba(229, 185, 78, 0.4);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #f3c64f;
+      word-break: break-all;
+      margin-bottom: 0.9rem;
+    }
+
+    .cp-discord-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-discord-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #5865f2, #4752c4);
+      color: #ffffff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .cp-discord-btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .cp-discord-btn-secondary {
+      padding: 0.56rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cp-discord-btn-secondary:hover {
+      border-color: rgba(229, 185, 78, 0.5);
+      color: #ffffff;
+    }
+
+    .cp-discord-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 10000;
+      padding: 0.6rem 1.05rem;
+      border-radius: 10px;
+      background: rgba(12, 18, 30, 0.96);
+      border: 1px solid rgba(229, 185, 78, 0.65);
+      color: #f8fafc;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .cp-discord-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .site-header .main-nav:not(.active) .cp-discord-auth-slot {
+        display: none;
+      }
+      .site-header .main-nav.active .cp-discord-auth-slot {
+        display: flex;
+        justify-content: center;
+        padding-top: 0.25rem;
+      }
+    }
   </style>
 </head>
 <body class="cywilizacja-world-site">
 
+  <!-- PŁYWAJĄCY PRZYCISK DISCORDA -->
   <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="floating-discord-btn" aria-label="Dołącz na Discord">
     <i data-lucide="gamepad-2"></i>
     <span class="tooltip">Dołącz na Discord ↗</span>
   </a>
 
+  <!-- GÓRNA NAWIGACJA -->
   <header class="site-header site-header--hero" id="site-header">
     <div class="header-inner">
       <a href="https://cywilizacjapolska.github.io/" class="brand">
@@ -483,11 +860,12 @@
         </div>
       </a>
 
+      <!-- PRZYCISK MENU MOBILNEGO -->
       <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">
         <i data-lucide="menu"></i>
       </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+            <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
         <div class="nav-links-group nav-links-group--custom">
           <a href="https://cywilizacjapolska.github.io/" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
           <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
@@ -495,6 +873,13 @@
           <a href="galeria.html"><i data-lucide="image" class="nav-symbol"></i> Galeria</a>
           <a href="ekipa.html"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
           <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
+        </div>
+      
+        <div class="cp-discord-auth-slot" id="cp-discord-auth-slot">
+          <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn" onclick="cpDiscordLoginDirectOrModal()">
+            <i data-lucide="log-in"></i>
+            <span>Zaloguj przez Discord</span>
+          </button>
         </div>
       </nav>
     </div>
@@ -527,9 +912,8 @@
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
 
-        <div id="cp-discord-auth-slot"></div>
-
-        <article class="featured-event-card" data-game="valheim" data-event-id="wielka-flota-polnoc">
+        <!-- WYRÓŻNIONE WYDARZENIE TYGODNIA -->
+        <article class="featured-event-card" data-game="valheim">
           <div class="featured-event-media" style="background-image: url('img/valheim.jpg');">
             <span class="event-game-tag tag-valheim" style="align-self: flex-start;">🪓 VALHEIM · WYDARZENIE GŁÓWNE</span>
             <div style="color: #fff; font-size: 0.82rem; font-weight: 700;">
@@ -546,12 +930,13 @@
               <span class="event-meta-pill"><i data-lucide="award"></i> Nagroda: Trofeum & Ranga</span>
             </div>
             <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-              <button type="button" class="button button-primary" data-event-rsvp="wielka-flota-polnoc" data-event-title="Wielka Flota na Daleką Północ">Zapisz się na wyprawę</button>
+              <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-primary">Zapisz się na Discordzie ↗</a>
               <a href="valheim.html" class="button button-secondary">Parametry Valheim →</a>
             </div>
           </div>
         </article>
 
+        <!-- NADCHODZĄCE WYDARZENIA -->
         <div class="section-heading" style="margin-bottom: 1.75rem;">
           <div class="eyebrow">Harmonogram</div>
           <h2 style="font-size: 2rem;">Nadchodzące <span class="gold">wydarzenia.</span></h2>
@@ -559,7 +944,7 @@
 
         <div class="events-grid" id="events-grid">
 
-          <article class="event-card" data-game="conan" data-event-id="turniej-krwawych-piaskow">
+          <article class="event-card" data-game="conan">
             <div class="event-card-top">
               <span class="event-date-box"><i data-lucide="calendar" style="width: 15px; height: 15px;"></i> Niedziela · 19:30</span>
               <span class="event-game-tag tag-conan">Conan Exiles</span>
@@ -567,7 +952,6 @@
             <div class="event-card-body">
               <h3>Turniej Krwawych Piasków</h3>
               <p>Honorowe pojedynki 1v1 oraz 2v2 na Arenie Wygnańców. Równy ekwipunek dostarczany przez organizatorów – liczy się wyłącznie refleks i technika.</p>
-              <div style="margin-bottom:0.85rem;"><button type="button" class="ev-filter-btn" data-event-rsvp="event-item" data-event-title="Wydarzenie osady">Weź udział</button></div>
               <div class="event-card-foot">
                 <span>🏆 Pula surowców i reliktów</span>
                 <a href="conan.html" style="color: var(--gold); text-decoration: none; font-weight: 700;">Serwer →</a>
@@ -575,7 +959,7 @@
             </div>
           </article>
 
-          <article class="event-card" data-game="enshrouded" data-event-id="ekspedycja-w-glab-mgly">
+          <article class="event-card" data-game="enshrouded">
             <div class="event-card-top">
               <span class="event-date-box"><i data-lucide="calendar" style="width: 15px; height: 15px;"></i> Środa · 20:00</span>
               <span class="event-game-tag tag-enshrouded">Enshrouded</span>
@@ -583,7 +967,6 @@
             <div class="event-card-body">
               <h3>Ekspedycja w Głąb Mgły</h3>
               <p>Wspólne czyszczenie najgłębszych Studni Eliksiru i odblokowywanie zaawansowanych planów rzemieślniczych dla całej osady Embervale.</p>
-              <div style="margin-bottom:0.85rem;"><button type="button" class="ev-filter-btn" data-event-rsvp="event-item" data-event-title="Wydarzenie osady">Weź udział</button></div>
               <div class="event-card-foot">
                 <span>🧭 Poziom zalecany: 15+</span>
                 <a href="enshrouded.html" style="color: var(--gold); text-decoration: none; font-weight: 700;">Serwer →</a>
@@ -591,7 +974,7 @@
             </div>
           </article>
 
-          <article class="event-card" data-game="valheim" data-event-id="nocne-polowanie-na-weze">
+          <article class="event-card" data-game="valheim">
             <div class="event-card-top">
               <span class="event-date-box"><i data-lucide="calendar" style="width: 15px; height: 15px;"></i> Piątek · 21:00</span>
               <span class="event-game-tag tag-valheim">Valheim</span>
@@ -599,7 +982,6 @@
             <div class="event-card-body">
               <h3>Nocne Polowanie na Węże Morskie</h3>
               <p>Wspólny rejs podczas sztormu w poszukiwaniu lewiatanów i węży morskich. Zbieramy łuski na tarcze i mięso na ucztę przed kolejnym bossem.</p>
-              <div style="margin-bottom:0.85rem;"><button type="button" class="ev-filter-btn" data-event-rsvp="event-item" data-event-title="Wydarzenie osady">Weź udział</button></div>
               <div class="event-card-foot">
                 <span>⚓ Start: Główna Przystań</span>
                 <a href="valheim.html" style="color: var(--gold); text-decoration: none; font-weight: 700;">Serwer →</a>
@@ -609,6 +991,7 @@
 
         </div>
 
+        <!-- KRONIKA ZAKOŃCZONYCH WYDARZEŃ -->
         <div style="margin-top: 4.5rem;">
           <div class="eyebrow">Archiwum osady</div>
           <h2 style="font-family: 'Cinzel', serif; color: #fff; font-size: 2rem; margin: 0 0 0.5rem;">Kronika <span class="gold">minionych wypraw.</span></h2>
@@ -641,6 +1024,7 @@
 
   <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
+    <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
@@ -713,6 +1097,29 @@
       });
     }
 
+    function copyServerIP(element, ip) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ip).then(() => {
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        });
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = ip;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          element.classList.add('copied');
+          setTimeout(() => element.classList.remove('copied'), 1500);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+    }
+
     function filterEvents(game, evt) {
       document.querySelectorAll('.ev-filter-btn').forEach(btn => btn.classList.remove('active'));
       if (evt && evt.target) evt.target.classList.add('active');
@@ -726,7 +1133,542 @@
       });
     }
   </script>
-  <script src="discord-auth.js?v=1.0.0" defer></script>
   <script src="christmas-theme.js" defer></script>
+
+  <!-- MODAL LOGOWANIA / PROFILU DISCORD -->
+  <div class="cp-discord-modal-backdrop" id="cp-discord-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-discord-modal-title">
+    <div class="cp-discord-modal" id="cp-discord-modal">
+      <div class="cp-discord-modal-head">
+        <h3 id="cp-discord-modal-title">Logowanie Discord</h3>
+        <button type="button" class="cp-discord-modal-close" id="cp-discord-modal-close" aria-label="Zamknij okno">×</button>
+      </div>
+
+      <div id="cp-discord-modal-body">
+        <p>
+          Połącz swoje konto Discord, aby wyświetlać swój nick i awatar na stronie oraz szybko dołączyć do społeczności Cywilizacji Polska.
+        </p>
+        <div class="cp-discord-field">
+          <label for="cp-discord-client-id-input">Discord Application Client ID</label>
+          <input type="text" id="cp-discord-client-id-input" placeholder="np. 123456789012345678" autocomplete="off" />
+        </div>
+        <div class="cp-discord-field">
+          <label style="margin-bottom: 0.25rem;">Adres Redirect URI (dodaj go w Discord Developer Portal → OAuth2 → Redirects):</label>
+          <div class="cp-discord-redirect-box" id="cp-discord-redirect-uri"></div>
+        </div>
+      </div>
+
+      <div class="cp-discord-modal-footer" id="cp-discord-modal-footer">
+        <button type="button" class="cp-discord-btn-secondary" id="cp-discord-save-id-btn">Zapisz Client ID</button>
+        <button type="button" class="cp-discord-btn-primary" id="cp-discord-start-oauth-btn">
+          <i data-lucide="external-link"></i>
+          <span>Kontynuuj z Discord</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POWIADOMIENIE TOAST -->
+  <div class="cp-discord-toast" id="cp-discord-toast" role="status" aria-live="polite"></div>
+
+  <!-- SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW) -->
+  <script>
+    (function initDiscordAuthSystem() {
+      if (window.__cpDiscordAuthInit) return;
+      window.__cpDiscordAuthInit = true;
+
+      // Wpisz tutaj swój stały Discord Application Client ID (lub podaj go w oknie logowania na stronie)
+      const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
+      const STORAGE_CLIENT_ID_KEY = 'cp_discord_client_id_v1';
+      const STORAGE_USER_KEY = 'cp_discord_user_v1';
+      const STORAGE_OAUTH_STATE_KEY = 'cp_discord_oauth_state_v1';
+      const STORAGE_VISITOR_LABEL_KEY = 'cp_visitor_label_v1';
+
+      function getRedirectUri() {
+        return window.location.origin + window.location.pathname;
+      }
+
+      function getClientId() {
+        try {
+          const saved = (localStorage.getItem(STORAGE_CLIENT_ID_KEY) || '').trim();
+          return saved || DEFAULT_DISCORD_CLIENT_ID.trim();
+        } catch (e) {
+          return DEFAULT_DISCORD_CLIENT_ID.trim();
+        }
+      }
+
+      function saveClientId(val) {
+        try {
+          const clean = String(val || '').trim();
+          if (clean) {
+            localStorage.setItem(STORAGE_CLIENT_ID_KEY, clean);
+          } else {
+            localStorage.removeItem(STORAGE_CLIENT_ID_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function getStoredUser() {
+        try {
+          const raw = localStorage.getItem(STORAGE_USER_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.id) return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setStoredUser(userObj) {
+        try {
+          if (userObj) {
+            localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
+          } else {
+            localStorage.removeItem(STORAGE_USER_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('cp-discord-toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(window.__cpDiscordToastTimer);
+        window.__cpDiscordToastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      function getAvatarUrl(user) {
+        if (!user || !user.id) return 'https://cdn.discordapp.com/embed/avatars/0.png';
+        if (user.avatar) {
+          const ext = String(user.avatar).startsWith('a_') ? 'gif' : 'png';
+          return `https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.${ext}?size=128`;
+        }
+        let idx = 0;
+        try {
+          if (user.discriminator && user.discriminator !== '0') {
+            idx = Number(user.discriminator) % 5;
+          } else {
+            idx = Number((BigInt(user.id) >> 22n) % 6n);
+          }
+        } catch (e) {
+          idx = 0;
+        }
+        return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
+      }
+
+      function getDisplayName(user) {
+        if (!user) return 'Gracz Discord';
+        return user.global_name || user.username || 'Gracz Discord';
+      }
+
+      function syncWelcomeWithDiscord(user) {
+        if (!user) return;
+        const displayName = getDisplayName(user);
+        try {
+          localStorage.setItem(STORAGE_VISITOR_LABEL_KEY, displayName);
+        } catch (e) {}
+
+        const userSpan = document.querySelector('.cp-hero-welcome-user');
+        if (userSpan) {
+          userSpan.textContent = displayName;
+        }
+      }
+
+      function renderDiscordUI() {
+        const user = getStoredUser();
+        const navSlot = document.getElementById('cp-discord-auth-slot');
+        const loggedPanel = document.getElementById('cp-discord-logged-panel');
+
+        if (navSlot) {
+          if (user) {
+            const avatar = escapeHtml(getAvatarUrl(user));
+            const name = escapeHtml(getDisplayName(user));
+            navSlot.innerHTML = `
+              <button type="button" class="cp-discord-user-chip" id="cp-discord-profile-chip" title="Konto Discord: ${name} — kliknij, aby zarządzać">
+                <img src="${avatar}" alt="${name}" class="cp-discord-user-avatar" />
+                <span class="cp-discord-user-name">${name}</span>
+                <span class="cp-discord-user-badge">DC</span>
+              </button>
+            `;
+            const chip = document.getElementById('cp-discord-profile-chip');
+            if (chip) {
+              chip.addEventListener('click', () => openProfileModal(user));
+            }
+          } else {
+            navSlot.innerHTML = `
+              <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn">
+                <i data-lucide="log-in"></i>
+                <span>Zaloguj przez Discord</span>
+              </button>
+            `;
+            const loginBtn = document.getElementById('cp-discord-login-btn');
+            if (loginBtn) {
+              loginBtn.addEventListener('click', () => {
+                const clientId = getClientId();
+                if (clientId) {
+                  startDiscordOAuth(clientId);
+                } else {
+                  openLoginModal();
+                }
+              });
+            }
+          }
+        }
+
+        if (loggedPanel) {
+          if (user) {
+            const avatar = escapeHtml(getAvatarUrl(user));
+            const name = escapeHtml(getDisplayName(user));
+            const handle = escapeHtml(user.username ? `@${user.username}` : `ID: ${user.id}`);
+            loggedPanel.style.display = 'block';
+            loggedPanel.innerHTML = `
+              <div class="cp-discord-profile-card">
+                <div class="cp-discord-profile-left">
+                  <img src="${avatar}" alt="${name}" class="cp-discord-profile-avatar" />
+                  <div class="cp-discord-profile-meta">
+                    <div class="cp-discord-profile-name">${name}</div>
+                    <div class="cp-discord-profile-sub">Zalogowano przez Discord · ${handle}</div>
+                  </div>
+                </div>
+                <div class="cp-discord-profile-actions">
+                  <button type="button" class="cp-discord-mini-btn is-danger" id="cp-discord-panel-logout">Wyloguj</button>
+                </div>
+              </div>
+            `;
+            const panelLogout = document.getElementById('cp-discord-panel-logout');
+            if (panelLogout) {
+              panelLogout.addEventListener('click', () => logoutDiscord());
+            }
+          } else {
+            loggedPanel.style.display = 'none';
+            loggedPanel.innerHTML = '';
+          }
+        }
+
+        if (user) {
+          syncWelcomeWithDiscord(user);
+        }
+        if (typeof window.cpSyncGuestNotice === 'function') {
+          window.cpSyncGuestNotice();
+        }
+        if (typeof window.cpRefreshHeroWelcome === 'function') {
+          window.cpRefreshHeroWelcome();
+        }
+        try {
+          window.dispatchEvent(new CustomEvent('cp:discord-auth-change', { detail: { user } }));
+        } catch (e) {}
+
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+      }
+
+      function openModal() {
+        const backdrop = document.getElementById('cp-discord-modal-backdrop');
+        if (backdrop) {
+          backdrop.classList.add('is-open');
+        }
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById('cp-discord-modal-backdrop');
+        if (backdrop) {
+          backdrop.classList.remove('is-open');
+        }
+      }
+
+      function loginWithManualNickname(nick) {
+        const cleanNick = String(nick || '').trim();
+        if (!cleanNick) {
+          showToast('Wpisz nazwę użytkownika');
+          return;
+        }
+        setStoredUser({
+          id: 'manual-' + Date.now(),
+          username: cleanNick,
+          global_name: cleanNick,
+          avatar: null,
+          discriminator: '0'
+        });
+        renderDiscordUI();
+        closeModal();
+        showToast(`Zalogowano jako ${cleanNick}`);
+      }
+
+      function openLoginModal() {
+        const titleEl = document.getElementById('cp-discord-modal-title');
+        const bodyEl = document.getElementById('cp-discord-modal-body');
+        const footerEl = document.getElementById('cp-discord-modal-footer');
+
+        if (titleEl) titleEl.textContent = 'Logowanie przez Discord';
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <p>
+              Zaloguj się kontem Discord (OAuth2) lub wpisz swoją nazwę użytkownika poniżej, jeśli OAuth2 w Discord Developer Portal nie ma jeszcze dodanego adresu Redirect URI.
+            </p>
+            <div class="cp-discord-field">
+              <label for="cp-discord-manual-nick-input">Szybkie logowanie nickiem na tej stronie</label>
+              <div style="display:flex;gap:0.45rem;">
+                <input type="text" id="cp-discord-manual-nick-input" placeholder="np. TwójNickDiscord" autocomplete="off" style="flex:1;" />
+                <button type="button" class="cp-discord-btn-secondary" id="cp-discord-manual-nick-btn">Zaloguj nickiem</button>
+              </div>
+            </div>
+            <div class="cp-discord-field">
+              <label for="cp-discord-client-id-input">Discord Application Client ID</label>
+              <input type="text" id="cp-discord-client-id-input" value="${escapeHtml(getClientId())}" placeholder="np. 123456789012345678" autocomplete="off" />
+            </div>
+            <div class="cp-discord-field">
+              <label style="margin-bottom: 0.25rem;">Twój Redirect URI (dodaj w Discord Developer Portal → OAuth2 → Redirects):</label>
+              <div class="cp-discord-redirect-box" id="cp-discord-redirect-uri">${escapeHtml(getRedirectUri())}</div>
+            </div>
+          `;
+        }
+        if (footerEl) {
+          footerEl.innerHTML = `
+            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-save-id-btn">Zapisz ID</button>
+            <button type="button" class="cp-discord-btn-primary" id="cp-discord-start-oauth-btn">
+              <i data-lucide="external-link"></i>
+              <span>Zaloguj z Discord</span>
+            </button>
+          `;
+        }
+
+        const manualBtn = document.getElementById('cp-discord-manual-nick-btn');
+        const manualInput = document.getElementById('cp-discord-manual-nick-input');
+        if (manualBtn && manualInput) {
+          manualBtn.addEventListener('click', () => loginWithManualNickname(manualInput.value));
+          manualInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              loginWithManualNickname(manualInput.value);
+            }
+          });
+        }
+
+        const saveBtn = document.getElementById('cp-discord-save-id-btn');
+        const startBtn = document.getElementById('cp-discord-start-oauth-btn');
+        const inputEl = document.getElementById('cp-discord-client-id-input');
+
+        if (saveBtn && inputEl) {
+          saveBtn.addEventListener('click', () => {
+            saveClientId(inputEl.value);
+            showToast('Zapisano Discord Client ID');
+          });
+        }
+
+        if (startBtn && inputEl) {
+          startBtn.addEventListener('click', () => {
+            const clientId = inputEl.value.trim();
+            if (!clientId) {
+              showToast('Wpisz najpierw swój Discord Client ID');
+              inputEl.focus();
+              return;
+            }
+            saveClientId(clientId);
+            startDiscordOAuth(clientId);
+          });
+        }
+
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+        openModal();
+      }
+
+      function openProfileModal(user) {
+        const titleEl = document.getElementById('cp-discord-modal-title');
+        const bodyEl = document.getElementById('cp-discord-modal-body');
+        const footerEl = document.getElementById('cp-discord-modal-footer');
+
+        const avatar = escapeHtml(getAvatarUrl(user));
+        const name = escapeHtml(getDisplayName(user));
+        const username = escapeHtml(user.username || 'brak');
+        const id = escapeHtml(user.id || '');
+
+        if (titleEl) titleEl.textContent = 'Twój profil Discord';
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:1rem;padding:0.75rem;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(229,185,78,0.28);">
+              <img src="${avatar}" alt="${name}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #e5b94e;" />
+              <div>
+                <div style="font-size:1rem;font-weight:800;color:#fff;">${name}</div>
+                <div style="font-size:0.8rem;color:#94a3b8;">@${username} · ID: ${id}</div>
+              </div>
+            </div>
+            <p style="margin-bottom:0;">
+              Jesteś zalogowany na stronie Cywilizacji Polska. Możesz przejść na serwer Discord lub wylogować się z tej przeglądarki.
+            </p>
+          `;
+        }
+        if (footerEl) {
+          footerEl.innerHTML = `
+            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;">
+              <span>Otwórz Discord ↗</span>
+            </a>
+          `;
+        }
+
+        const logoutBtn = document.getElementById('cp-discord-logout-modal-btn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            logoutDiscord();
+            closeModal();
+          });
+        }
+
+        openModal();
+      }
+
+      function startDiscordOAuth(clientId) {
+        const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+        try {
+          sessionStorage.setItem(STORAGE_OAUTH_STATE_KEY, state);
+        } catch (e) {}
+
+        const redirectUri = getRedirectUri();
+        const params = new URLSearchParams({
+          client_id: clientId,
+          redirect_uri: redirectUri,
+          response_type: 'token',
+          scope: 'identify',
+          state: state
+        });
+
+        window.location.href = `https://discord.com/oauth2/authorize?${params.toString()}`;
+      }
+
+      function logoutDiscord() {
+        setStoredUser(null);
+        try {
+          localStorage.removeItem(STORAGE_VISITOR_LABEL_KEY);
+        } catch (e) {}
+        renderDiscordUI();
+        showToast('Wylogowano z Discorda');
+      }
+
+      async function handleOAuthCallbackIfPresent() {
+        const hash = window.location.hash || '';
+        const search = window.location.search || '';
+        const cleanHash = hash.startsWith('#') ? hash.slice(1) : hash;
+        const hashParams = new URLSearchParams(cleanHash);
+        const queryParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+
+        const oauthError = hashParams.get('error') || queryParams.get('error');
+        const oauthErrorDesc = hashParams.get('error_description') || queryParams.get('error_description');
+        const accessToken = hashParams.get('access_token');
+        const tokenType = hashParams.get('token_type') || 'Bearer';
+        const returnedState = hashParams.get('state') || queryParams.get('state');
+
+        if (!oauthError && !accessToken) return;
+
+        let expectedState = '';
+        try {
+          expectedState = sessionStorage.getItem(STORAGE_OAUTH_STATE_KEY) || '';
+          sessionStorage.removeItem(STORAGE_OAUTH_STATE_KEY);
+        } catch (e) {}
+
+        try {
+          history.replaceState(null, '', window.location.pathname);
+        } catch (e) {}
+
+        if (oauthError) {
+          console.error('Błąd autoryzacji Discord:', oauthError, oauthErrorDesc);
+          showToast('Błąd Discord OAuth: ' + (oauthErrorDesc || oauthError));
+          return;
+        }
+
+        if (!accessToken) return;
+        if (expectedState && returnedState && expectedState !== returnedState) {
+          showToast('Nieprawidłowy stan autoryzacji Discord (state)');
+          return;
+        }
+
+        try {
+          const resp = await fetch('https://discord.com/api/v10/users/@me', {
+            headers: {
+              Authorization: `${tokenType} ${accessToken}`
+            }
+          });
+          if (!resp.ok) {
+            const errText = await resp.text().catch(() => '');
+            throw new Error(`Discord API HTTP ${resp.status}: ${errText}`);
+          }
+          const profile = await resp.json();
+          if (profile && profile.id) {
+            setStoredUser({
+              id: profile.id,
+              username: profile.username,
+              global_name: profile.global_name,
+              avatar: profile.avatar,
+              discriminator: profile.discriminator
+            });
+            renderDiscordUI();
+            showToast(`Zalogowano jako ${getDisplayName(profile)}`);
+          } else {
+            throw new Error('Brak pola id w odpowiedzi profilu Discord');
+          }
+        } catch (err) {
+          console.error('Błąd pobierania profilu Discord:', err);
+          showToast('Błąd pobierania profilu Discord — sprawdź konsolę (F12)');
+        }
+      }
+
+      window.cpDiscordOpenLogin = openLoginModal;
+      window.cpDiscordLoginDirectOrModal = function() {
+        const clientId = getClientId();
+        if (clientId) {
+          startDiscordOAuth(clientId);
+        } else {
+          openLoginModal();
+        }
+      };
+      window.cpDiscordLogout = logoutDiscord;
+
+      function runDiscordInit() {
+        const closeBtn = document.getElementById('cp-discord-modal-close');
+        const backdrop = document.getElementById('cp-discord-modal-backdrop');
+
+        if (closeBtn && !closeBtn.dataset.bound) {
+          closeBtn.dataset.bound = '1';
+          closeBtn.addEventListener('click', closeModal);
+        }
+        if (backdrop && !backdrop.dataset.bound) {
+          backdrop.dataset.bound = '1';
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+          });
+        }
+        if (!window.__cpDiscordEscBound) {
+          window.__cpDiscordEscBound = true;
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+          });
+        }
+
+        renderDiscordUI();
+        handleOAuthCallbackIfPresent();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runDiscordInit, { once: true });
+      } else {
+        runDiscordInit();
+      }
+    })();
+  </script>
+
 </body>
 </html>
