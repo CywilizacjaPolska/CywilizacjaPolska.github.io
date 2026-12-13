@@ -5,7 +5,7 @@
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
-    if (window.location.hash) {
+    if (window.location.hash && !window.location.hash.includes('access_token=') && !window.location.hash.includes('error=')) {
       history.replaceState(null, null, window.location.pathname);
     }
     window.scrollTo(0, 0);
@@ -3393,13 +3393,18 @@
 
       async function handleOAuthCallbackIfPresent() {
         const hash = window.location.hash || '';
-        if (!hash || !hash.includes('access_token=')) return;
-
+        const search = window.location.search || '';
         const cleanHash = hash.startsWith('#') ? hash.slice(1) : hash;
         const hashParams = new URLSearchParams(cleanHash);
+        const queryParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+
+        const oauthError = hashParams.get('error') || queryParams.get('error');
+        const oauthErrorDesc = hashParams.get('error_description') || queryParams.get('error_description');
         const accessToken = hashParams.get('access_token');
         const tokenType = hashParams.get('token_type') || 'Bearer';
-        const returnedState = hashParams.get('state');
+        const returnedState = hashParams.get('state') || queryParams.get('state');
+
+        if (!oauthError && !accessToken) return;
 
         let expectedState = '';
         try {
@@ -3408,8 +3413,14 @@
         } catch (e) {}
 
         try {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
+          history.replaceState(null, '', window.location.pathname);
         } catch (e) {}
+
+        if (oauthError) {
+          console.error('Błąd autoryzacji Discord:', oauthError, oauthErrorDesc);
+          showToast('Błąd Discord OAuth: ' + (oauthErrorDesc || oauthError));
+          return;
+        }
 
         if (!accessToken) return;
         if (expectedState && returnedState && expectedState !== returnedState) {
@@ -3453,25 +3464,36 @@
       };
       window.cpDiscordLogout = logoutDiscord;
 
-      document.addEventListener('DOMContentLoaded', () => {
+      function runDiscordInit() {
         const closeBtn = document.getElementById('cp-discord-modal-close');
         const backdrop = document.getElementById('cp-discord-modal-backdrop');
 
-        if (closeBtn) {
+        if (closeBtn && !closeBtn.dataset.bound) {
+          closeBtn.dataset.bound = '1';
           closeBtn.addEventListener('click', closeModal);
         }
-        if (backdrop) {
+        if (backdrop && !backdrop.dataset.bound) {
+          backdrop.dataset.bound = '1';
           backdrop.addEventListener('click', (e) => {
             if (e.target === backdrop) closeModal();
           });
         }
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeModal();
-        });
+        if (!window.__cpDiscordEscBound) {
+          window.__cpDiscordEscBound = true;
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+          });
+        }
 
         renderDiscordUI();
         handleOAuthCallbackIfPresent();
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runDiscordInit, { once: true });
+      } else {
+        runDiscordInit();
+      }
     })();
   </script>
 
