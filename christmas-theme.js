@@ -22,7 +22,7 @@
     enableBannerGarland: true,
     enableMidAndFooterBgFx: true,   // świąteczna atmosfera tła w środkowej sekcji strony i w footerze
     enableHolidayPreloader: true,     // świąteczny efekt preloadera przy wejściu na stronę
-    enableLogoWinterFx: true,         // zimowo-świąteczna oprawa tarczy logo (czapka śnieżna, szron i gwiazdki)
+    enableLogoWinterFx: true,         // zimowo-świąteczna oprawa logo (czapka Mikołaja, szron, gwiazdki i połysk)
     storageKey: 'cp_holiday_climate_enabled',
     legacyKey: 'cp_holiday_snow_enabled'
   };
@@ -985,8 +985,6 @@
     .cp-christmas-active:not(.winter-mode-off) .voice-zone-btn,
     .cp-christmas-active:not(.winter-mode-off) .discord-banner-cta,
     .cp-christmas-active:not(.winter-mode-off) .yt-live-cta,
-    .cp-christmas-active:not(.winter-mode-off) .cp-join-btn,
-    .cp-christmas-active:not(.winter-mode-off) .game-join-btn,
     .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-open-btn {
       background: linear-gradient(135deg, #fde68a 0%, #eab308 48%, #b45309 100%) !important;
       color: #090d16 !important;
@@ -1003,8 +1001,6 @@
     .cp-christmas-active:not(.winter-mode-off) .voice-zone-btn:hover,
     .cp-christmas-active:not(.winter-mode-off) .discord-banner-cta:hover,
     .cp-christmas-active:not(.winter-mode-off) .yt-live-cta:hover,
-    .cp-christmas-active:not(.winter-mode-off) .cp-join-btn:hover,
-    .cp-christmas-active:not(.winter-mode-off) .game-join-btn:hover,
     .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-open-btn:hover {
       filter: brightness(1.06);
       box-shadow:
@@ -1014,27 +1010,12 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
     }
 
-    /* 2. Przyciski serwerowe / akcyjne (.cp-forge-btn, .cp-copy-btn) -> głęboka zieleń igliwia ze złotą poświatą */
+    /* 2. Przyciski dołączenia i kopiowania na kartach serwerów -> klasyczny ciemny styl jak przy wyłączonym trybie świątecznym */
+    .cp-christmas-active:not(.winter-mode-off) .cp-join-btn,
+    .cp-christmas-active:not(.winter-mode-off) .game-join-btn,
     .cp-christmas-active:not(.winter-mode-off) .cp-forge-btn,
     .cp-christmas-active:not(.winter-mode-off) .cp-copy-btn {
-      background: linear-gradient(145deg, rgba(16, 56, 42, 0.92), rgba(9, 34, 26, 0.96)) !important;
-      color: #ecfdf5 !important;
-      border: 1px solid rgba(52, 211, 153, 0.45) !important;
-      box-shadow:
-        0 6px 20px rgba(6, 78, 59, 0.36),
-        0 0 14px rgba(16, 185, 129, 0.18),
-        inset 0 1px 0 rgba(167, 243, 208, 0.24) !important;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease !important;
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .cp-forge-btn:hover,
-    .cp-christmas-active:not(.winter-mode-off) .cp-copy-btn:hover {
-      border-color: rgba(253, 224, 71, 0.72) !important;
-      color: #fef9c3 !important;
-      box-shadow:
-        0 10px 26px rgba(6, 78, 59, 0.5),
-        0 0 20px rgba(250, 204, 21, 0.28),
-        inset 0 1px 0 rgba(254, 240, 138, 0.35) !important;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease, background 0.22s ease !important;
     }
 
     /* 3. Przyciski drugorzędne i powrotu (.button-secondary, .profile-back-btn, .cp-lightbox-close) -> mroźny szron ze złotą obwódką */
@@ -1164,78 +1145,105 @@
 
 
     /* ==========================================================
-       ZIMOWO-ŚWIĄTECZNA OPRAWA LOGO (.brand-shield)
+       ZIMOWO-ŚWIĄTECZNA OPRAWA LOGO (CZAPKA MIKOŁAJA + POŁYSK)
        ========================================================== */
     .cp-christmas-active:not(.winter-mode-off) .brand-shield {
       position: relative;
       overflow: visible !important;
-      filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.28)) drop-shadow(0 4px 12px rgba(229, 185, 78, 0.22));
+      filter: drop-shadow(0 0 11px rgba(229, 185, 78, 0.34)) drop-shadow(0 0 16px rgba(186, 230, 253, 0.24));
       transition: filter 0.28s ease, transform 0.28s ease;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .brand:hover .brand-shield {
       transform: translateY(-1px) scale(1.03);
-      filter: drop-shadow(0 0 14px rgba(186, 230, 253, 0.48)) drop-shadow(0 6px 16px rgba(250, 204, 21, 0.35));
+      filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.5)) drop-shadow(0 0 22px rgba(186, 230, 253, 0.36));
     }
 
-    /* Śnieżna czapeczka na górze tarczy herbu */
-    .cp-logo-snow-cap {
+    /* Czapka Świętego Mikołaja na lewym górnym skraju tarczy */
+    .cp-logo-santa-hat {
       position: absolute;
-      top: -4px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: -13px;
+      left: -9px;
       width: 34px;
-      height: 11px;
+      height: 28px;
       pointer-events: none;
-      z-index: 4;
-      border-radius: 10px 10px 6px 6px;
-      background:
-        radial-gradient(circle at 22% 45%, #ffffff 0%, rgba(224, 242, 254, 0.96) 65%, rgba(186, 230, 253, 0.85) 100%);
-      box-shadow:
-        0 2px 7px rgba(125, 211, 252, 0.45),
-        inset 0 -1px 2px rgba(14, 165, 233, 0.25);
+      z-index: 6;
+      transform-origin: 18px 20px;
+      animation: cpLogoSantaHatSway 4.8s ease-in-out infinite;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
     }
 
-    /* Dwie drobne soplowe/śnieżne kropki pod czapeczką po bokach */
-    .cp-logo-snow-cap::before,
-    .cp-logo-snow-cap::after {
-      content: "";
-      position: absolute;
-      bottom: -3px;
-      width: 4px;
-      height: 5px;
-      border-radius: 0 0 4px 4px;
-      background: rgba(224, 242, 254, 0.9);
-      box-shadow: 0 0 5px rgba(186, 230, 253, 0.6);
+    .cp-logo-santa-pom {
+      transform-origin: 6px 19px;
+      animation: cpLogoSantaPomBounce 2.6s ease-in-out infinite;
     }
 
-    .cp-logo-snow-cap::before {
-      left: 6px;
-      height: 4px;
-    }
-
-    .cp-logo-snow-cap::after {
-      right: 7px;
-      height: 6px;
-    }
-
-    /* Delikatna świąteczna gwiazdka / płatek obok tarczy */
+    /* Świąteczne gwiazdki i płatek śniegu wokół tarczy */
     .cp-logo-sparkle {
       position: absolute;
       top: -6px;
-      right: -4px;
-      font-size: 0.72rem;
+      right: -6px;
+      font-size: 0.78rem;
       line-height: 1;
       color: #fde047;
-      text-shadow: 0 0 8px rgba(253, 224, 71, 0.85), 0 0 14px rgba(186, 230, 253, 0.45);
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.9), 0 0 14px rgba(186, 230, 253, 0.55);
       pointer-events: none;
       z-index: 5;
       animation: cpLogoSparklePulse 2.8s ease-in-out infinite;
     }
 
-    /* Subtelny zimowy połysk na napisie POLSKA pod logo */
+    .cp-logo-flake-accent {
+      position: absolute;
+      bottom: 1px;
+      left: -6px;
+      font-size: 0.62rem;
+      line-height: 1;
+      color: #bae6fd;
+      text-shadow: 0 0 8px rgba(186, 230, 253, 0.85);
+      pointer-events: none;
+      z-index: 5;
+      animation: cpLogoSparklePulse 3.6s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    /* Subtelny złoto-lodowy połysk na nazwie CYWILIZACJA i poświata POLSKA */
+    .cp-christmas-active:not(.winter-mode-off) .brand-title {
+      background: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #ffffff 38%,
+        #fef08a 48%,
+        #e0f2fe 54%,
+        #ffffff 64%,
+        #ffffff 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cpLogoTitleShimmer 6.5s ease-in-out infinite;
+    }
+
     .cp-christmas-active:not(.winter-mode-off) .brand-subtitle {
-      text-shadow: 0 0 12px rgba(229, 185, 78, 0.35), 0 0 18px rgba(186, 230, 253, 0.16);
+      text-shadow: 0 0 12px rgba(229, 185, 78, 0.36), 0 0 18px rgba(186, 230, 253, 0.16);
+    }
+
+    @keyframes cpLogoSantaHatSway {
+      0%, 100% {
+        transform: rotate(-4deg);
+      }
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes cpLogoSantaPomBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(1.4px);
+      }
     }
 
     @keyframes cpLogoSparklePulse {
@@ -1249,13 +1257,33 @@
       }
     }
 
-    html.winter-mode-off .cp-logo-snow-cap,
-    html.winter-mode-off .cp-logo-sparkle {
+    @keyframes cpLogoTitleShimmer {
+      0%, 62% {
+        background-position: 100% 0;
+      }
+      100% {
+        background-position: -100% 0;
+      }
+    }
+
+    html.winter-mode-off .cp-logo-santa-hat,
+    html.winter-mode-off .cp-logo-sparkle,
+    html.winter-mode-off .cp-logo-flake-accent {
       display: none !important;
     }
 
+    html.winter-mode-off .brand-title {
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+      animation: none !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .cp-logo-sparkle {
+      .cp-logo-santa-hat,
+      .cp-logo-santa-pom,
+      .cp-logo-sparkle,
+      .cp-logo-flake-accent,
+      .brand-title {
         animation: none;
       }
     }
@@ -1314,7 +1342,7 @@
   }
 
   function attachSnowCap(el, subtle) {
-    if (!el || isDiscordUserCard(el) || el.querySelector(':scope > .cp-snow-cap-overlay')) return;
+    if (!el || el.classList.contains('brand-shield') || el.closest('.brand-shield') || isDiscordUserCard(el) || el.querySelector(':scope > .cp-snow-cap-overlay')) return;
     el.classList.add('cp-snow-drift-box');
     const cap = document.createElement('div');
     cap.className = subtle ? 'cp-snow-cap-overlay cp-snow-cap-overlay--subtle' : 'cp-snow-cap-overlay';
@@ -1505,7 +1533,7 @@
 
   if (CP_CHRISTMAS_CONFIG.enableCtaShimmer) {
     document.querySelectorAll(
-      '.hero-discord-btn, .voice-zone-btn, .discord-banner-cta, .yt-live-cta, .cp-forge-btn, .button-primary, .cp-join-btn, .game-join-btn'
+      '.hero-discord-btn, .voice-zone-btn, .discord-banner-cta, .yt-live-cta, .button-primary'
     ).forEach((btnEl) => {
       btnEl.classList.add('cp-xmas-cta-shimmer');
     });
@@ -1605,7 +1633,7 @@
 
     if (CP_CHRISTMAS_CONFIG.enableCtaShimmer) {
       document.querySelectorAll(
-        '.game-join-btn, .cp-join-btn, .button-primary, .button-discord'
+        '.button-primary, .button-discord'
       ).forEach((btnEl) => {
         btnEl.classList.add('cp-xmas-cta-shimmer');
       });
@@ -1617,18 +1645,54 @@
   function decorateBrandLogos() {
     if (!CP_CHRISTMAS_CONFIG.enableLogoWinterFx) return;
     document.querySelectorAll('.brand-shield').forEach((shield, idx) => {
-      if (!shield.querySelector(':scope > .cp-logo-snow-cap')) {
-        const cap = document.createElement('span');
-        cap.className = 'cp-logo-snow-cap';
-        cap.setAttribute('aria-hidden', 'true');
-        shield.appendChild(cap);
+      const legacyCap = shield.querySelector(':scope > .cp-logo-snow-cap');
+      if (legacyCap) legacyCap.remove();
+
+      const legacyOverlay = shield.querySelector(':scope > .cp-snow-cap-overlay');
+      if (legacyOverlay) legacyOverlay.remove();
+
+      if (!shield.querySelector(':scope > .cp-logo-santa-hat')) {
+        const hat = document.createElement('span');
+        hat.className = 'cp-logo-santa-hat';
+        hat.setAttribute('aria-hidden', 'true');
+        hat.innerHTML = `
+          <svg viewBox="0 0 44 36" width="34" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cpLogoHatRed" x1="8" y1="4" x2="34" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="55%" stop-color="#b91c1c"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <linearGradient id="cpLogoHatFur" x1="10" y1="20" x2="36" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#cbd5e1"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 22C13.5 11.5 20.5 5 29.5 6.2C33.5 6.8 36 10.5 35.5 16.5L35 23L12 22Z" fill="url(#cpLogoHatRed)"/>
+            <path d="M12 22C10.2 17 6.8 15.8 5.2 18.2C4.2 19.7 5.5 22 8.2 22.3L12 22Z" fill="#991b1b"/>
+            <path d="M12.5 21.2C20 19.8 28 20.4 35.2 22.5" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+            <rect x="10.5" y="20.5" width="26.5" height="6.8" rx="3.4" transform="rotate(6 10.5 20.5)" fill="url(#cpLogoHatFur)"/>
+            <circle class="cp-logo-santa-pom" cx="5.6" cy="20.4" r="3.6" fill="url(#cpLogoHatFur)"/>
+          </svg>
+        `;
+        shield.appendChild(hat);
       }
+
       if (idx === 0 && !shield.querySelector(':scope > .cp-logo-sparkle')) {
         const sparkle = document.createElement('span');
         sparkle.className = 'cp-logo-sparkle';
         sparkle.setAttribute('aria-hidden', 'true');
         sparkle.textContent = '✦';
         shield.appendChild(sparkle);
+      }
+
+      if (idx === 0 && !shield.querySelector(':scope > .cp-logo-flake-accent')) {
+        const flake = document.createElement('span');
+        flake.className = 'cp-logo-flake-accent';
+        flake.setAttribute('aria-hidden', 'true');
+        flake.textContent = '❄';
+        shield.appendChild(flake);
       }
     });
   }
