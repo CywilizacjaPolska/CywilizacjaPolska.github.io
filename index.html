@@ -2255,7 +2255,7 @@
           </a>
         </div>
         <div class="cp-discord-auth-slot" id="cp-discord-auth-slot">
-          <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn" onclick="cpDiscordOpenLogin()">
+          <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn" onclick="cpDiscordLoginDirectOrModal()">
             <i data-lucide="log-in"></i>
             <span>Zaloguj przez Discord</span>
           </button>
@@ -3052,7 +3052,7 @@
       window.__cpDiscordAuthInit = true;
 
       // Wpisz tutaj swój stały Discord Application Client ID (lub podaj go w oknie logowania na stronie)
-      const DEFAULT_DISCORD_CLIENT_ID = '';
+      const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
       const STORAGE_CLIENT_ID_KEY = 'cp_discord_client_id_v1';
       const STORAGE_USER_KEY = 'cp_discord_user_v1';
       const STORAGE_OAUTH_STATE_KEY = 'cp_discord_oauth_state_v1';
@@ -3190,7 +3190,14 @@
             `;
             const loginBtn = document.getElementById('cp-discord-login-btn');
             if (loginBtn) {
-              loginBtn.addEventListener('click', () => openLoginModal());
+              loginBtn.addEventListener('click', () => {
+                const clientId = getClientId();
+                if (clientId) {
+                  startDiscordOAuth(clientId);
+                } else {
+                  openLoginModal();
+                }
+              });
             }
           }
         }
@@ -3436,6 +3443,14 @@
       }
 
       window.cpDiscordOpenLogin = openLoginModal;
+      window.cpDiscordLoginDirectOrModal = function() {
+        const clientId = getClientId();
+        if (clientId) {
+          startDiscordOAuth(clientId);
+        } else {
+          openLoginModal();
+        }
+      };
       window.cpDiscordLogout = logoutDiscord;
 
       document.addEventListener('DOMContentLoaded', () => {
