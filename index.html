@@ -1791,63 +1791,6 @@
       border: 1px solid rgba(229, 185, 78, 0.35);
     }
 
-    .cp-discord-profile-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.72rem 0.85rem;
-      margin-bottom: 0.85rem;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.14), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(229, 185, 78, 0.38);
-    }
-
-    .cp-discord-profile-left {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .cp-discord-profile-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #e5b94e;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-profile-meta {
-      min-width: 0;
-    }
-
-    .cp-discord-profile-name {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cp-discord-profile-sub {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.74rem;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cp-discord-profile-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
 
     .cp-discord-mini-btn {
       padding: 0.32rem 0.6rem;
@@ -2065,146 +2008,6 @@
       }
     }
 
-    /* POWIADOMIENIE DLA GOŚCI (NIEZALOGOWANYCH) */
-    .cp-guest-notice-wrap {
-      padding: 0.95rem 0 0.35rem;
-    }
-    .cp-guest-notice-wrap.is-hidden {
-      display: none;
-    }
-    .cp-guest-notice {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.1rem;
-      flex-wrap: wrap;
-      padding: 0.95rem 1.25rem;
-      border-radius: 12px;
-      background:
-        radial-gradient(circle at 0% 50%, rgba(229, 185, 78, 0.14), transparent 48%),
-        linear-gradient(95deg, rgba(14, 19, 30, 0.97) 0%, rgba(22, 27, 40, 0.98) 55%, rgba(13, 17, 27, 0.97) 100%);
-      border: 1px solid rgba(229, 185, 78, 0.5);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-    }
-    .cp-guest-notice::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 10px;
-      bottom: 10px;
-      width: 3px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #f3c64f, #b48216);
-    }
-    .cp-guest-notice.is-hidden {
-      display: none;
-    }
-    .cp-guest-notice__left {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      flex: 1 1 380px;
-      min-width: 240px;
-    }
-    .cp-guest-notice__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.36rem 0.68rem;
-      border-radius: 7px;
-      background: rgba(229, 185, 78, 0.15);
-      border: 1px solid rgba(229, 185, 78, 0.5);
-      color: #f3c64f;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .cp-guest-notice__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #f3c64f;
-      box-shadow: 0 0 8px rgba(243, 198, 79, 0.85);
-    }
-    .cp-guest-notice__title {
-      margin: 0 0 0.16rem;
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.3;
-    }
-    .cp-guest-notice__greeting {
-      color: #f3c64f;
-    }
-    .cp-guest-notice__desc {
-      margin: 0;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      line-height: 1.42;
-    }
-    .cp-guest-notice__actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
-    .cp-guest-notice__login {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.56rem 1.05rem;
-      border-radius: 8px;
-      border: 1px solid #f3c64f;
-      background: linear-gradient(180deg, #f0c95c 0%, #d5a22c 60%, #b48216 100%);
-      color: #14171f;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(212, 160, 23, 0.25);
-      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
-    }
-    .cp-guest-notice__login:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 6px 18px rgba(212, 160, 23, 0.36);
-    }
-    .cp-guest-notice__hide {
-      padding: 0.54rem 0.8rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-    .cp-guest-notice__hide:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(148, 163, 184, 0.45);
-      color: #ffffff;
-    }
-    @media (max-width: 640px) {
-      .cp-guest-notice {
-        padding: 0.85rem 1rem;
-      }
-      .cp-guest-notice__actions {
-        width: 100%;
-        justify-content: flex-end;
-      }
-    }
   
     /* ==========================================================
        PEWNE WYRÓWNANIE LIVE + DISCORD DO PRAWEJ (BEZ NACHODZENIA)
@@ -2415,9 +2218,6 @@
           <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5;">
             Masz pytanie do administracji lub szukasz ekipy do gry? Zobacz kto jest online i dołącz bezpośrednio na nasz serwer głosowy.
           </p>
-
-          <!-- KARTA ZALOGOWANEGO GRACZA DISCORD -->
-          <div id="cp-discord-logged-panel" style="display: none;"></div>
 
           <!-- WIDGET DISCORDA (DWÓCH UŻYTKOWNIKÓW) -->
           <div class="discord-widget-slot" id="discord-widgets-container" style="background: transparent; border: none; padding: 0;">
@@ -2987,28 +2787,7 @@
         </div>
       </div>
     </section>
-    <!-- POWIADOMIENIE DLA GOŚCI (NIEZALOGOWANYCH) -->
-    <div class="cp-guest-notice-wrap container" id="cp-guest-notice-wrap">
-      <div class="cp-guest-notice" id="cp-guest-notice" role="region" aria-label="Powiadomienie dla gości">
-        <div class="cp-guest-notice__left">
-          <span class="cp-guest-notice__badge" aria-hidden="true">
-            <span class="cp-guest-notice__dot"></span>
-            TRYB GOŚCIA
-          </span>
-          <div>
-            <p class="cp-guest-notice__title"><span class="cp-guest-notice__greeting">Witaj Gościu</span> — zaloguj się przez Discorda, aby połączyć konto</p>
-            <p class="cp-guest-notice__desc">Konto Discord pozwala spersonalizować powitanie, podejrzeć swój profil na stronie oraz szybko dołączyć do ekipy.</p>
-          </div>
-        </div>
-        <div class="cp-guest-notice__actions">
-          <button type="button" class="cp-guest-notice__login" id="cp-guest-notice-login" onclick="event.preventDefault(); if (typeof cpDiscordOpenLogin === 'function') cpDiscordOpenLogin();">
-            <i data-lucide="log-in" style="width: 15px; height: 15px;"></i>
-            <span>Zaloguj przez Discord</span>
-          </button>
-          <button type="button" class="cp-guest-notice__hide" id="cp-guest-notice-hide">Ukryj</button>
-        </div>
-      </div>
-    </div>
+
   </main>
 
   <!-- FOOTER -->
@@ -3059,50 +2838,7 @@
       <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
     </div>
   </footer>
-  <!-- OBSŁUGA POWIADOMIENIA DLA GOŚCI -->
-  <script>
-    (function initGuestNoticeController() {
-      const wrap = document.getElementById('cp-guest-notice-wrap');
-      const notice = document.getElementById('cp-guest-notice');
-      const hideBtn = document.getElementById('cp-guest-notice-hide');
-      if (!wrap || !notice) return;
 
-      function isHidden() {
-        try {
-          if (localStorage.getItem('cp_discord_user_v1')) return true;
-        } catch (e) {}
-        try {
-          if (sessionStorage.getItem('cp_guest_notice_hidden_v1') === '1') return true;
-        } catch (e) {}
-        return false;
-      }
-
-      function syncGuestNotice() {
-        const hidden = isHidden();
-        notice.classList.toggle('is-hidden', hidden);
-        wrap.classList.toggle('is-hidden', hidden);
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
-      }
-
-      window.cpSyncGuestNotice = syncGuestNotice;
-
-      if (hideBtn) {
-        hideBtn.addEventListener('click', () => {
-          try {
-            sessionStorage.setItem('cp_guest_notice_hidden_v1', '1');
-          } catch (e) {}
-          syncGuestNotice();
-        });
-      }
-
-      window.addEventListener('storage', syncGuestNotice);
-      window.addEventListener('cp:discord-auth-change', syncGuestNotice);
-      document.addEventListener('DOMContentLoaded', syncGuestNotice);
-      syncGuestNotice();
-    })();
-  </script>
 
 
   <!-- MODAL LOGOWANIA / PROFILU DISCORD -->
@@ -3259,7 +2995,6 @@
       function renderDiscordUI() {
         const user = getStoredUser();
         const navSlot = document.getElementById('cp-discord-auth-slot');
-        const loggedPanel = document.getElementById('cp-discord-logged-panel');
 
         if (navSlot) {
           if (user) {
@@ -3294,36 +3029,6 @@
                 }
               });
             }
-          }
-        }
-
-        if (loggedPanel) {
-          if (user) {
-            const avatar = escapeHtml(getAvatarUrl(user));
-            const name = escapeHtml(getDisplayName(user));
-            const handle = escapeHtml(user.username ? `@${user.username}` : `ID: ${user.id}`);
-            loggedPanel.style.display = 'block';
-            loggedPanel.innerHTML = `
-              <div class="cp-discord-profile-card">
-                <div class="cp-discord-profile-left">
-                  <img src="${avatar}" alt="${name}" class="cp-discord-profile-avatar" />
-                  <div class="cp-discord-profile-meta">
-                    <div class="cp-discord-profile-name">${name}</div>
-                    <div class="cp-discord-profile-sub">Zalogowano przez Discord · ${handle}</div>
-                  </div>
-                </div>
-                <div class="cp-discord-profile-actions">
-                  <button type="button" class="cp-discord-mini-btn is-danger" id="cp-discord-panel-logout">Wyloguj</button>
-                </div>
-              </div>
-            `;
-            const panelLogout = document.getElementById('cp-discord-panel-logout');
-            if (panelLogout) {
-              panelLogout.addEventListener('click', () => logoutDiscord());
-            }
-          } else {
-            loggedPanel.style.display = 'none';
-            loggedPanel.innerHTML = '';
           }
         }
 
