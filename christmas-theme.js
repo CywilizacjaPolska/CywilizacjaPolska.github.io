@@ -22,6 +22,7 @@
     enableBannerGarland: true,
     enableMidAndFooterBgFx: true,   // świąteczna atmosfera tła w środkowej sekcji strony i w footerze
     enableHolidayPreloader: true,     // świąteczny efekt preloadera przy wejściu na stronę
+    enableLogoWinterFx: true,         // zimowo-świąteczna oprawa tarczy logo (czapka śnieżna, szron i gwiazdki)
     storageKey: 'cp_holiday_climate_enabled',
     legacyKey: 'cp_holiday_snow_enabled'
   };
@@ -1161,12 +1162,102 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(186, 230, 253, 0.12);
     }
 
-    .photo-thumb .cp-snow-cap-overlay,
-    .member-avatar-wrap .cp-snow-cap-overlay,
-    .gallery-img .cp-snow-cap-overlay,
-    .chronicle-img .cp-snow-cap-overlay,
-    .featured-event-media .cp-snow-cap-overlay {
+
+    /* ==========================================================
+       ZIMOWO-ŚWIĄTECZNA OPRAWA LOGO (.brand-shield)
+       ========================================================== */
+    .cp-christmas-active:not(.winter-mode-off) .brand-shield {
+      position: relative;
+      overflow: visible !important;
+      filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.28)) drop-shadow(0 4px 12px rgba(229, 185, 78, 0.22));
+      transition: filter 0.28s ease, transform 0.28s ease;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .brand:hover .brand-shield {
+      transform: translateY(-1px) scale(1.03);
+      filter: drop-shadow(0 0 14px rgba(186, 230, 253, 0.48)) drop-shadow(0 6px 16px rgba(250, 204, 21, 0.35));
+    }
+
+    /* Śnieżna czapeczka na górze tarczy herbu */
+    .cp-logo-snow-cap {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 4;
+      border-radius: 10px 10px 6px 6px;
+      background:
+        radial-gradient(circle at 22% 45%, #ffffff 0%, rgba(224, 242, 254, 0.96) 65%, rgba(186, 230, 253, 0.85) 100%);
+      box-shadow:
+        0 2px 7px rgba(125, 211, 252, 0.45),
+        inset 0 -1px 2px rgba(14, 165, 233, 0.25);
+    }
+
+    /* Dwie drobne soplowe/śnieżne kropki pod czapeczką po bokach */
+    .cp-logo-snow-cap::before,
+    .cp-logo-snow-cap::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      width: 4px;
+      height: 5px;
+      border-radius: 0 0 4px 4px;
+      background: rgba(224, 242, 254, 0.9);
+      box-shadow: 0 0 5px rgba(186, 230, 253, 0.6);
+    }
+
+    .cp-logo-snow-cap::before {
+      left: 6px;
+      height: 4px;
+    }
+
+    .cp-logo-snow-cap::after {
+      right: 7px;
+      height: 6px;
+    }
+
+    /* Delikatna świąteczna gwiazdka / płatek obok tarczy */
+    .cp-logo-sparkle {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 0.72rem;
+      line-height: 1;
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.85), 0 0 14px rgba(186, 230, 253, 0.45);
+      pointer-events: none;
+      z-index: 5;
+      animation: cpLogoSparklePulse 2.8s ease-in-out infinite;
+    }
+
+    /* Subtelny zimowy połysk na napisie POLSKA pod logo */
+    .cp-christmas-active:not(.winter-mode-off) .brand-subtitle {
+      text-shadow: 0 0 12px rgba(229, 185, 78, 0.35), 0 0 18px rgba(186, 230, 253, 0.16);
+    }
+
+    @keyframes cpLogoSparklePulse {
+      0%, 100% {
+        transform: scale(0.88) rotate(-8deg);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.14) rotate(12deg);
+        opacity: 1;
+      }
+    }
+
+    html.winter-mode-off .cp-logo-snow-cap,
+    html.winter-mode-off .cp-logo-sparkle {
       display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cp-logo-sparkle {
+        animation: none;
+      }
     }
 
   `;
@@ -1522,6 +1613,28 @@
   }
 
   decorateAllSubpages();
+
+  function decorateBrandLogos() {
+    if (!CP_CHRISTMAS_CONFIG.enableLogoWinterFx) return;
+    document.querySelectorAll('.brand-shield').forEach((shield, idx) => {
+      if (!shield.querySelector(':scope > .cp-logo-snow-cap')) {
+        const cap = document.createElement('span');
+        cap.className = 'cp-logo-snow-cap';
+        cap.setAttribute('aria-hidden', 'true');
+        shield.appendChild(cap);
+      }
+      if (idx === 0 && !shield.querySelector(':scope > .cp-logo-sparkle')) {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'cp-logo-sparkle';
+        sparkle.setAttribute('aria-hidden', 'true');
+        sparkle.textContent = '✦';
+        shield.appendChild(sparkle);
+      }
+    });
+  }
+
+  decorateBrandLogos();
+
   applyChristmasGalleryShowcase();
 
   if (typeof MutationObserver !== 'undefined' && document.body) {
@@ -1531,6 +1644,7 @@
       subScheduled = true;
       requestAnimationFrame(() => {
         decorateAllSubpages();
+        decorateBrandLogos();
         applyChristmasGalleryShowcase();
         subScheduled = false;
       });
