@@ -1515,6 +1515,186 @@
         0 0 26px rgba(77, 163, 255, 0.28);
     }
 
+
+    /* POWITALNY BANER W SEKCJI HERO (PIERWSZA WIZYTA VS POWRÓT) */
+    .cp-hero-welcome {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.78rem 0.95rem;
+      margin-bottom: 1.05rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(229, 185, 78, 0.14), rgba(15, 23, 42, 0.86));
+      border: 1px solid rgba(229, 185, 78, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      max-width: 580px;
+    }
+
+    .cp-hero-welcome--returning {
+      align-items: center;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(15, 23, 42, 0.88));
+      border-color: rgba(74, 222, 128, 0.38);
+    }
+
+    .cp-hero-welcome-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .cp-hero-welcome--returning .cp-hero-welcome-main {
+      align-items: center;
+    }
+
+    .cp-hero-welcome-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(229, 185, 78, 0.18);
+      border: 1px solid rgba(229, 185, 78, 0.45);
+      color: #f3c64f;
+      margin-top: 0.08rem;
+    }
+
+    .cp-hero-welcome--returning .cp-hero-welcome-icon {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.42);
+      color: #4ade80;
+      margin-top: 0;
+    }
+
+    .cp-hero-welcome-icon svg,
+    .cp-hero-welcome-icon i {
+      width: 16px;
+      height: 16px;
+    }
+
+    .cp-hero-welcome-body {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .cp-hero-welcome-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      margin: 0 0 0.22rem;
+    }
+
+    .cp-hero-welcome-user {
+      color: #f3c64f;
+    }
+
+    .cp-hero-welcome-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: #cbd5e1;
+    }
+
+    .cp-hero-welcome-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .cp-hero-welcome-nick-btn,
+    .cp-hero-welcome-close {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cp-hero-welcome-nick-btn {
+      padding: 0.24rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    .cp-hero-welcome-close {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+
+    .cp-hero-welcome-nick-btn:hover,
+    .cp-hero-welcome-close:hover {
+      background: rgba(229, 185, 78, 0.16);
+      border-color: rgba(229, 185, 78, 0.5);
+      color: #ffffff;
+    }
+
+    .cp-hero-welcome-editor {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-hero-welcome-editor.is-open {
+      display: flex;
+    }
+
+    .cp-hero-welcome-input {
+      background: rgba(7, 10, 17, 0.9);
+      border: 1px solid rgba(229, 185, 78, 0.45);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      min-width: 150px;
+      outline: none;
+    }
+
+    .cp-hero-welcome-save {
+      background: #e5b94e;
+      color: #0b0c10;
+      border: none;
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .cp-hero-welcome {
+        padding: 0.7rem 0.8rem;
+      }
+      .cp-hero-welcome-title {
+        font-size: 0.86rem;
+      }
+      .cp-hero-welcome-lines {
+        font-size: 0.78rem;
+      }
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1579,6 +1759,26 @@
 
         <!-- LEWA KOLUMNA: NAGŁÓWEK -->
         <div class="hero-content">
+          <div class="cp-hero-welcome" id="cp-hero-welcome" role="region" aria-label="Powitanie">
+            <div class="cp-hero-welcome-main">
+              <div class="cp-hero-welcome-icon" id="cp-hero-welcome-icon" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <div class="cp-hero-welcome-body">
+                <div class="cp-hero-welcome-title" id="cp-hero-welcome-title"></div>
+                <div class="cp-hero-welcome-lines" id="cp-hero-welcome-lines"></div>
+                <div class="cp-hero-welcome-editor" id="cp-hero-welcome-editor">
+                  <input type="text" class="cp-hero-welcome-input" id="cp-hero-welcome-input" maxlength="32" placeholder="Twój nick z Discorda..." aria-label="Twój nick z Discorda">
+                  <button type="button" class="cp-hero-welcome-save" id="cp-hero-welcome-save">Zapisz</button>
+                </div>
+              </div>
+            </div>
+            <div class="cp-hero-welcome-controls">
+              <button type="button" class="cp-hero-welcome-nick-btn" id="cp-hero-welcome-nick-btn" title="Ustaw swój nick z Discorda">Nick DC</button>
+              <button type="button" class="cp-hero-welcome-close" id="cp-hero-welcome-close" title="Ukryj powitanie" aria-label="Ukryj powitanie">×</button>
+            </div>
+          </div>
+
           <h1><span class="hero-gold-word">TWÓJ</span> ŚWIAT.<br>TWOJA <span class="hero-gold-word">EKIPA.</span></h1>
           <p>Wysokiej jakości serwery Valheim, Conan Exiles oraz Enshrouded. Surowy klimat, epickie fortece i zgrana społeczność, do której chce się wracać.</p>
           <div class="button-row">
@@ -2750,6 +2950,146 @@
       } else {
         updateVisitorCounter();
       }
+    })();
+  </script>
+
+
+  <!-- POWITANIE W SEKCJI HERO: PIERWSZA WIZYTA VS POWRÓT -->
+  <script>
+    (function initHeroWelcomeBanner() {
+      if (window.__cpHeroWelcomeInit) return;
+      window.__cpHeroWelcomeInit = true;
+
+      const VISITED_KEY = 'cp_has_visited_v1';
+      const DISCORD_NICK_KEY = 'cp_discord_username_v1';
+
+      const banner = document.getElementById('cp-hero-welcome');
+      if (!banner) return;
+
+      const titleEl = document.getElementById('cp-hero-welcome-title');
+      const linesEl = document.getElementById('cp-hero-welcome-lines');
+      const iconEl = document.getElementById('cp-hero-welcome-icon');
+      const nickBtn = document.getElementById('cp-hero-welcome-nick-btn');
+      const closeBtn = document.getElementById('cp-hero-welcome-close');
+      const editorEl = document.getElementById('cp-hero-welcome-editor');
+      const inputEl = document.getElementById('cp-hero-welcome-input');
+      const saveBtn = document.getElementById('cp-hero-welcome-save');
+
+      function getDiscordUsername() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const fromUrl = (params.get('dc') || params.get('discord') || params.get('nick') || '').trim();
+          if (fromUrl) {
+            localStorage.setItem(DISCORD_NICK_KEY, fromUrl.slice(0, 32));
+            return fromUrl.slice(0, 32);
+          }
+        } catch (e) {}
+
+        try {
+          const saved = (localStorage.getItem(DISCORD_NICK_KEY) || '').trim();
+          if (saved) return saved;
+        } catch (e) {}
+
+        return 'Wędrowcze';
+      }
+
+      function hasVisitedBefore() {
+        try {
+          return localStorage.getItem(VISITED_KEY) === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function markVisited() {
+        try {
+          localStorage.setItem(VISITED_KEY, '1');
+        } catch (e) {}
+      }
+
+      function renderBanner() {
+        const returning = hasVisitedBefore();
+        const username = getDiscordUsername();
+
+        banner.classList.toggle('cp-hero-welcome--returning', returning);
+
+        if (returning) {
+          if (iconEl) iconEl.innerHTML = '<i data-lucide="rotate-ccw"></i>';
+          if (titleEl) {
+            titleEl.innerHTML = `Witamy ponownie, <span class="cp-hero-welcome-user">${escapeHtml(username)}</span>!`;
+          }
+          if (linesEl) {
+            linesEl.innerHTML = `<span>Cieszymy się, że wracasz do Cywilizacji — ekipa i serwery czekają.</span>`;
+          }
+        } else {
+          if (iconEl) iconEl.innerHTML = '<i data-lucide="sparkles"></i>';
+          if (titleEl) {
+            titleEl.innerHTML = `Witamy, <span class="cp-hero-welcome-user">${escapeHtml(username)}</span>`;
+          }
+          if (linesEl) {
+            linesEl.innerHTML = `
+              <span>Miło Ciebie gościć w Cywilizacji, zanim dołączysz na Discord.</span>
+              <span>Zapoznaj się ze stroną, zanim ruszysz na wyprawę lub pogadanki społecznościowe.</span>
+            `;
+          }
+        }
+
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      if (nickBtn && editorEl && inputEl && saveBtn) {
+        nickBtn.addEventListener('click', () => {
+          const isOpen = editorEl.classList.toggle('is-open');
+          if (isOpen) {
+            try {
+              inputEl.value = localStorage.getItem(DISCORD_NICK_KEY) || '';
+            } catch (e) {}
+            inputEl.focus();
+          }
+        });
+
+        const saveNick = () => {
+          const val = (inputEl.value || '').trim().slice(0, 32);
+          try {
+            if (val) {
+              localStorage.setItem(DISCORD_NICK_KEY, val);
+            } else {
+              localStorage.removeItem(DISCORD_NICK_KEY);
+            }
+          } catch (e) {}
+          editorEl.classList.remove('is-open');
+          renderBanner();
+        };
+
+        saveBtn.addEventListener('click', saveNick);
+        inputEl.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            saveNick();
+          }
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          banner.style.display = 'none';
+        });
+      }
+
+      renderBanner();
+      // Ustawiamy flagę po pierwszym wyrenderowaniu, aby przy odświeżeniu strona rozpoznała powrót
+      markVisited();
     })();
   </script>
 
