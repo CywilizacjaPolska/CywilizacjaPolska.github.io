@@ -67,6 +67,32 @@
     .gallery-hero p {
       margin: 0 auto 1.75rem;
     }
+    .gal-filters-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      max-width: 780px;
+      margin: 1.5rem auto 0;
+      padding: 0.7rem 0.9rem;
+      border-radius: 16px;
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid rgba(229, 185, 78, 0.22);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+    .gal-filter-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .gal-filter-row--types {
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
     .gal-filters {
       display: flex;
       justify-content: center;
@@ -75,28 +101,51 @@
       margin-top: 1.5rem;
     }
     .gal-filter-btn {
-      background: rgba(15, 22, 36, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 22, 36, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       color: #e2e8f0;
-      padding: 0.6rem 1.2rem;
-      border-radius: 10px;
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
       cursor: pointer;
       font-family: 'Manrope', sans-serif;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
       backdrop-filter: blur(8px);
       transition: all 0.2s ease;
     }
+    .gal-filter-btn.is-type-btn {
+      border-radius: 10px;
+      background: rgba(20, 29, 47, 0.9);
+      border-color: rgba(229, 185, 78, 0.26);
+    }
+    .gal-filter-btn.is-witcher-btn:not(.active):hover {
+      border-color: rgba(212, 160, 23, 0.75);
+      color: #fde68a;
+    }
     .gal-filter-btn:hover {
-      border-color: rgba(212, 160, 23, 0.5);
+      border-color: rgba(212, 160, 23, 0.55);
       color: #fff;
       transform: translateY(-1px);
     }
     .gal-filter-btn.active {
       background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
       color: #090d16;
-      border-color: rgba(253, 224, 71, 0.65);
-      box-shadow: 0 6px 20px rgba(212, 160, 23, 0.3);
+      border-color: rgba(253, 224, 71, 0.75);
+      box-shadow: 0 6px 20px rgba(212, 160, 23, 0.32);
+    }
+    @media (max-width: 640px) {
+      .gal-filters-wrap {
+        border-radius: 14px;
+        padding: 0.6rem;
+        gap: 0.55rem;
+      }
+      .gal-filter-btn {
+        padding: 0.46rem 0.85rem;
+        font-size: 0.79rem;
+      }
     }
 
     /* Wyróżniona budowla miesiąca */
@@ -1009,15 +1058,19 @@
         <h1>Galeria <span class="hero-gold-word">naszych światów.</span></h1>
         <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej. Kliknij dowolne zdjęcie lub klip, aby powiększyć.</p>
 
-        <div class="gal-filters">
-          <button type="button" class="gal-filter-btn active" data-filter="all" onclick="filterGallery('all', event)">Wszystkie ujęcia</button>
-          <button type="button" class="gal-filter-btn" data-filter="medal" onclick="filterGallery('medal', event)">🎬 Klipy Medal</button>
-          <button type="button" class="gal-filter-btn" data-filter="image" onclick="filterGallery('image', event)">🖼️ Screeny</button>
-          <button type="button" class="gal-filter-btn" data-filter="valheim" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
-          <button type="button" class="gal-filter-btn" data-filter="conan" onclick="filterGallery('conan', event)">⚔️ Conan Exiles</button>
-          <button type="button" class="gal-filter-btn" data-filter="enshrouded" onclick="filterGallery('enshrouded', event)">🌲 Enshrouded</button>
-          <button type="button" class="gal-filter-btn" data-filter="bannerlord" onclick="filterGallery('bannerlord', event)">🛡️ Bannerlord</button>
-          <button type="button" class="gal-filter-btn" data-filter="witcher3" onclick="filterGallery('witcher3', event)">⚔️ Wiedźmin 3</button>
+                <div class="gal-filters-wrap" role="group" aria-label="Filtrowanie galerii">
+          <div class="gal-filter-row gal-filter-row--types">
+            <button type="button" class="gal-filter-btn is-type-btn active" data-filter="all" onclick="filterGallery('all', event)">✦ Wszystkie ujęcia</button>
+            <button type="button" class="gal-filter-btn is-type-btn" data-filter="medal" onclick="filterGallery('medal', event)">🎬 Klipy Medal</button>
+            <button type="button" class="gal-filter-btn is-type-btn" data-filter="image" onclick="filterGallery('image', event)">🖼️ Screeny</button>
+          </div>
+          <div class="gal-filter-row gal-filter-row--games">
+            <button type="button" class="gal-filter-btn" data-filter="valheim" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
+            <button type="button" class="gal-filter-btn" data-filter="conan" onclick="filterGallery('conan', event)">⚔️ Conan Exiles</button>
+            <button type="button" class="gal-filter-btn" data-filter="enshrouded" onclick="filterGallery('enshrouded', event)">🌲 Enshrouded</button>
+            <button type="button" class="gal-filter-btn" data-filter="bannerlord" onclick="filterGallery('bannerlord', event)">🛡️ Bannerlord</button>
+            <button type="button" class="gal-filter-btn is-witcher-btn" data-filter="witcher3" onclick="filterGallery('witcher3', event)">🐺 Wiedźmin 3</button>
+          </div>
         </div>
       </div>
     </section>
