@@ -104,7 +104,7 @@
 
     .site-header.is-scrolled,
     .site-header:not(.site-header--hero) {
-      background: rgba(7, 10, 17, 0.88);
+      background: rgba(7, 10, 17, 0.9);
       backdrop-filter: blur(12px);
       border-bottom-color: rgba(148, 163, 184, 0.14);
     }
@@ -272,9 +272,9 @@
     /* SEKCJA HERO */
     .world-hero {
       position: relative;
-      padding: calc(var(--cp-header-height) + 3.2rem) 0 3.5rem;
+      padding: calc(var(--cp-header-height) + 3rem) 0 3.25rem;
       overflow: hidden;
-      min-height: 560px;
+      min-height: 540px;
       display: flex;
       align-items: center;
     }
@@ -618,14 +618,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 440px;
-      padding: 1.4rem;
+      min-height: 430px;
+      padding: 1.35rem;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(148, 163, 184, 0.25);
       background-color: #090d16;
       background-size: cover;
       background-position: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cp-forge-card:hover {
+      transform: translateY(-4px);
     }
 
     .cp-forge-corner {
@@ -642,42 +647,45 @@
     .cp-forge-corner.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
     .cp-forge-corner.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
 
-    .cp-forge-mode-badge {
+    .cp-forge-top-bar {
       position: relative;
-      z-index: 2;
-      align-self: flex-start;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cp-forge-mode-badge {
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      background: rgba(7, 10, 17, 0.85);
+      background: rgba(7, 10, 17, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #f8fafc;
     }
 
     .cp-forge-info-link {
-      position: absolute;
-      top: 1.15rem;
-      right: 1.15rem;
-      z-index: 4;
       width: 32px;
       height: 32px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(7, 10, 17, 0.78);
+      background: rgba(7, 10, 17, 0.84);
       border: 1px solid rgba(148, 163, 184, 0.28);
       color: #e2e8f0;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .cp-forge-hero {
       position: relative;
       z-index: 2;
       text-align: center;
-      margin: 2.2rem 0 1.4rem;
+      margin: 2rem 0 1.25rem;
     }
 
     .cp-forge-crest {
@@ -695,6 +703,8 @@
     .cp-forge-title-block p {
       margin: 0;
       font-size: 0.9rem;
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .cp-forge-content {
@@ -713,7 +723,7 @@
       gap: 0.5rem;
       padding: 0.65rem 0.85rem;
       border-radius: 10px;
-      background: rgba(7, 10, 17, 0.9);
+      background: rgba(7, 10, 17, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.25);
       cursor: pointer;
       user-select: none;
@@ -1056,6 +1066,7 @@
     .cp-forge-card.card-valheim,
     .cp-server-card.card-valheim {
       border-color: rgba(56, 176, 120, 0.58);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 176, 120, 0.14);
     }
 
     .cp-forge-card.card-valheim .cp-forge-corner { border-color: #4ade80; }
@@ -1064,6 +1075,7 @@
     .cp-forge-card.card-conan,
     .cp-server-card.card-conan {
       border-color: rgba(217, 119, 36, 0.6);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 16px rgba(217, 119, 36, 0.14);
     }
 
     .cp-forge-card.card-conan .cp-forge-corner { border-color: #f59e0b; }
@@ -1072,6 +1084,7 @@
     .cp-forge-card.card-enshrouded,
     .cp-server-card.card-enshrouded {
       border-color: rgba(77, 163, 255, 0.58);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 16px rgba(77, 163, 255, 0.14);
     }
 
     .cp-forge-card.card-enshrouded .cp-forge-corner { border-color: #60a5fa; }
@@ -1829,11 +1842,12 @@
               <div class="cp-forge-corner bl" aria-hidden="true"></div>
               <div class="cp-forge-corner br" aria-hidden="true"></div>
 
-              <span class="cp-forge-mode-badge cp-forge-mode-badge--valheim" data-server-badge="valheim">PVE SURVIVAL</span>
-
-              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Valheim" aria-label="Szczegóły serwera Valheim">
-                <i data-lucide="info"></i>
-              </a>
+              <div class="cp-forge-top-bar">
+                <span class="cp-forge-mode-badge cp-forge-mode-badge--valheim" data-server-badge="valheim">PVE SURVIVAL</span>
+                <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Valheim" aria-label="Szczegóły serwera Valheim">
+                  <i data-lucide="info"></i>
+                </a>
+              </div>
 
               <div class="cp-forge-hero">
                 <div class="cp-forge-crest" aria-hidden="true">
@@ -1881,11 +1895,12 @@
               <div class="cp-forge-corner bl" aria-hidden="true"></div>
               <div class="cp-forge-corner br" aria-hidden="true"></div>
 
-              <span class="cp-forge-mode-badge cp-forge-mode-badge--conan" data-server-badge="conan">PVP / PVE</span>
-
-              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Conan Exiles" aria-label="Szczegóły serwera Conan Exiles">
-                <i data-lucide="info"></i>
-              </a>
+              <div class="cp-forge-top-bar">
+                <span class="cp-forge-mode-badge cp-forge-mode-badge--conan" data-server-badge="conan">PVP / PVE</span>
+                <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Conan Exiles" aria-label="Szczegóły serwera Conan Exiles">
+                  <i data-lucide="info"></i>
+                </a>
+              </div>
 
               <div class="cp-forge-hero">
                 <div class="cp-forge-crest" aria-hidden="true">
@@ -1933,11 +1948,12 @@
               <div class="cp-forge-corner bl" aria-hidden="true"></div>
               <div class="cp-forge-corner br" aria-hidden="true"></div>
 
-              <span class="cp-forge-mode-badge cp-forge-mode-badge--enshrouded" data-server-badge="enshrouded">PVE SURVIVAL</span>
-
-              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Enshrouded" aria-label="Szczegóły serwera Enshrouded">
-                <i data-lucide="info"></i>
-              </a>
+              <div class="cp-forge-top-bar">
+                <span class="cp-forge-mode-badge cp-forge-mode-badge--enshrouded" data-server-badge="enshrouded">PVE SURVIVAL</span>
+                <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Enshrouded" aria-label="Szczegóły serwera Enshrouded">
+                  <i data-lucide="info"></i>
+                </a>
+              </div>
 
               <div class="cp-forge-hero">
                 <div class="cp-forge-crest" aria-hidden="true">
@@ -2866,7 +2882,7 @@
       if (window.__cpHeroWelcomeInit) return;
       window.__cpHeroWelcomeInit = true;
 
-      const DEFAULT_DISCORD_CLIENT_ID = '';
+      const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
       const DEFAULT_DISCORD_USER_ID = '879347951506440222';
 
       const VISITED_KEY = 'cp_has_visited_v1';
