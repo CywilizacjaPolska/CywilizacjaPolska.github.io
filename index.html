@@ -2994,6 +2994,8 @@
         }
       }
 
+      window.cpSyncGuestNotice = syncGuestNotice;
+
       if (hideBtn) {
         hideBtn.addEventListener('click', () => {
           try {
@@ -3004,6 +3006,7 @@
       }
 
       window.addEventListener('storage', syncGuestNotice);
+      window.addEventListener('cp:discord-auth-change', syncGuestNotice);
       document.addEventListener('DOMContentLoaded', syncGuestNotice);
       syncGuestNotice();
     })();
@@ -3235,9 +3238,15 @@
         if (user) {
           syncWelcomeWithDiscord(user);
         }
+        if (typeof window.cpSyncGuestNotice === 'function') {
+          window.cpSyncGuestNotice();
+        }
         if (typeof window.cpRefreshHeroWelcome === 'function') {
           window.cpRefreshHeroWelcome();
         }
+        try {
+          window.dispatchEvent(new CustomEvent('cp:discord-auth-change', { detail: { user } }));
+        } catch (e) {}
 
         if (typeof lucide !== 'undefined') {
           lucide.createIcons();
@@ -3434,7 +3443,10 @@
               Authorization: `${tokenType} ${accessToken}`
             }
           });
-          if (!resp.ok) throw new Error('Discord API HTTP ' + resp.status);
+          if (!resp.ok) {
+            const errText = await resp.text().catch(() => '');
+            throw new Error(`Discord API HTTP ${resp.status}: ${errText}`);
+          }
           const profile = await resp.json();
           if (profile && profile.id) {
             setStoredUser({
@@ -3446,10 +3458,12 @@
             });
             renderDiscordUI();
             showToast(`Zalogowano jako ${getDisplayName(profile)}`);
+          } else {
+            throw new Error('Brak pola id w odpowiedzi profilu Discord');
           }
         } catch (err) {
           console.error('Błąd pobierania profilu Discord:', err);
-          showToast('Nie udało się pobrać danych konta Discord');
+          showToast('Błąd pobierania profilu Discord — sprawdź konsolę (F12)');
         }
       }
 
