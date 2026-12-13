@@ -11,63 +11,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <link rel="stylesheet" href="style.css?v=3.1.0" />
   <style>
-    .subpage-hero {
+.subpage-hero {
       position: relative;
       padding: 9.2rem 0 4.5rem;
       overflow: hidden;
     }
-    .subpage-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      filter: brightness(0.88) contrast(1.06) saturate(1.1);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
-      z-index: -2;
-    }
-    .subpage-hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(6, 10, 18, 0.86) 0%, rgba(6, 10, 18, 0.56) 55%, rgba(6, 10, 18, 0.42) 100%),
-        linear-gradient(180deg, rgba(6, 10, 18, 0.42) 0%, rgba(6, 10, 18, 0.25) 55%, rgba(9, 13, 22, 0.92) 88%, #090d16 100%);
-      z-index: -1;
-      pointer-events: none;
-    }
-    .subpage-hero h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.3rem, 4.4vw, 3.5rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      margin: 0.35rem 0 0.85rem;
-      line-height: 1.1;
-      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
-    }
-    .subpage-hero h1 .hero-gold-word {
-      color: #e5b94e;
-      text-shadow: 0 0 24px rgba(212, 160, 23, 0.35), 0 6px 24px rgba(0, 0, 0, 0.85);
-    }
-    .subpage-hero p {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      line-height: 1.62;
-      max-width: 620px;
-      margin: 0;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
-    }
-    .gallery-hero {
+
+.gallery-hero {
       text-align: center;
     }
-    .gallery-hero p {
+
+.gallery-hero p {
       margin: 0 auto 1.75rem;
     }
-    .gal-filters-wrap {
+
+.gal-filters-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -81,7 +41,8 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
     }
-    .gal-filter-row {
+
+.gal-filter-row {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -89,25 +50,28 @@
       gap: 0.5rem;
       width: 100%;
     }
-    .gal-filter-row--types {
+
+.gal-filter-row--types {
       padding-bottom: 0.6rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .gal-filters {
+
+.gal-filters {
       display: flex;
       justify-content: center;
       gap: 0.7rem;
       flex-wrap: wrap;
       margin-top: 1.5rem;
     }
-    .gal-filter-btn {
+
+.gal-filter-btn {
       background: rgba(15, 22, 36, 0.86);
       border: 1px solid rgba(255, 255, 255, 0.13);
       color: #e2e8f0;
       padding: 0.52rem 1.05rem;
       border-radius: 999px;
       cursor: pointer;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-weight: 700;
       font-size: 0.83rem;
       letter-spacing: 0.01em;
@@ -116,27 +80,32 @@
       backdrop-filter: blur(8px);
       transition: all 0.2s ease;
     }
-    .gal-filter-btn.is-type-btn {
+
+.gal-filter-btn.is-type-btn {
       border-radius: 10px;
       background: rgba(20, 29, 47, 0.9);
       border-color: rgba(229, 185, 78, 0.26);
     }
-    .gal-filter-btn.is-witcher-btn:not(.active):hover {
+
+.gal-filter-btn.is-witcher-btn:not(.active):hover {
       border-color: rgba(212, 160, 23, 0.75);
       color: #fde68a;
     }
-    .gal-filter-btn:hover {
+
+.gal-filter-btn:hover {
       border-color: rgba(212, 160, 23, 0.55);
       color: #fff;
       transform: translateY(-1px);
     }
-    .gal-filter-btn.active {
+
+.gal-filter-btn.active {
       background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
       color: #090d16;
       border-color: rgba(253, 224, 71, 0.75);
       box-shadow: 0 6px 20px rgba(212, 160, 23, 0.32);
     }
-    @media (max-width: 640px) {
+
+@media (max-width: 640px) {
       .gal-filters-wrap {
         border-radius: 14px;
         padding: 0.6rem;
@@ -148,8 +117,7 @@
       }
     }
 
-    /* Wyróżniona budowla miesiąca */
-    .showcase-spot {
+.showcase-spot {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
       background: linear-gradient(155deg, rgba(18, 25, 40, 0.96), rgba(9, 13, 22, 0.99));
@@ -159,49 +127,55 @@
       margin-bottom: 3rem;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
-    @media (max-width: 900px) {
+
+@media (max-width: 900px) {
       .showcase-spot { grid-template-columns: 1fr; }
     }
-    .showcase-img {
+
+.showcase-img {
       min-height: 290px;
       background-size: cover;
       background-position: center;
       cursor: zoom-in;
       position: relative;
     }
-    .showcase-body {
+
+.showcase-body {
       padding: 2rem 2.2rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .showcase-body h2 {
-      font-family: 'Cinzel', serif;
+
+.showcase-body h2 {
+      font-family: "Cinzel", serif;
       color: #fff;
       font-size: 1.7rem;
       margin: 0.35rem 0 0.75rem;
     }
-    .showcase-body p {
+
+.showcase-body p {
       color: #cbd5e1;
       font-size: 0.92rem;
       line-height: 1.65;
       margin: 0 0 1.25rem;
     }
 
-    /* Siatka galerii */
-    .photo-grid {
+.photo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.4rem;
     }
-    @media (max-width: 960px) {
+
+@media (max-width: 960px) {
       .photo-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 620px) {
+
+@media (max-width: 620px) {
       .photo-grid { grid-template-columns: 1fr; }
     }
 
-    .photo-card {
+.photo-card {
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
@@ -211,15 +185,18 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .photo-card.is-hidden {
+
+.photo-card.is-hidden {
       display: none;
     }
-    .photo-card:hover {
+
+.photo-card:hover {
       transform: translateY(-4px);
       border-color: rgba(212, 160, 23, 0.48);
       box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58);
     }
-    .photo-thumb {
+
+.photo-thumb {
       position: relative;
       height: 210px;
       background-size: cover;
@@ -230,13 +207,15 @@
       align-items: center;
       justify-content: center;
     }
-    .photo-thumb--clip {
+
+.photo-thumb--clip {
       aspect-ratio: 16 / 9;
       height: auto;
       background-color: #090d16;
       cursor: pointer;
     }
-    .medal-discord-frame {
+
+.medal-discord-frame {
       position: relative;
       z-index: 1;
       width: 100%;
@@ -249,13 +228,15 @@
       align-items: center;
       justify-content: center;
     }
-    .medal-discord-cover {
+
+.medal-discord-cover {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .medal-discord-play {
+
+.medal-discord-play {
       position: absolute;
       z-index: 3;
       width: 56px;
@@ -272,13 +253,15 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .photo-thumb--clip:hover .medal-discord-play {
+
+.photo-thumb--clip:hover .medal-discord-play {
       transform: scale(1.08);
       background: rgba(24, 29, 42, 0.94);
       border-color: rgba(250, 204, 21, 0.65);
       color: #facc15;
     }
-    .photo-thumb::after {
+
+.photo-thumb::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -286,7 +269,8 @@
       pointer-events: none;
       z-index: 2;
     }
-    .photo-badge {
+
+.photo-badge {
       position: absolute;
       top: 12px;
       left: 12px;
@@ -300,14 +284,20 @@
       backdrop-filter: blur(6px);
       pointer-events: none;
     }
-    .badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
-    .badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
-    .badge-e { background: rgba(11, 25, 46, 0.9); border: 1px solid #4da3ff; color: #dbeafe; }
-    .badge-m { background: linear-gradient(135deg, rgba(120, 53, 15, 0.94), rgba(69, 26, 3, 0.96)); border: 1px solid #f59e0b; color: #fde68a; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25); }
-    .badge-b { background: rgba(62, 16, 24, 0.92); border: 1px solid #d9485f; color: #ffe4e8; }
-    .badge-w { background: linear-gradient(135deg, rgba(69, 10, 18, 0.95), rgba(28, 7, 12, 0.97)); border: 1px solid #d4a017; color: #f8e3a1; box-shadow: 0 4px 14px rgba(153, 27, 27, 0.35); }
 
-    .photo-zoom-hint {
+.badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
+
+.badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
+
+.badge-e { background: rgba(11, 25, 46, 0.9); border: 1px solid #4da3ff; color: #dbeafe; }
+
+.badge-m { background: linear-gradient(135deg, rgba(120, 53, 15, 0.94), rgba(69, 26, 3, 0.96)); border: 1px solid #f59e0b; color: #fde68a; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25); }
+
+.badge-b { background: rgba(62, 16, 24, 0.92); border: 1px solid #d9485f; color: #ffe4e8; }
+
+.badge-w { background: linear-gradient(135deg, rgba(69, 10, 18, 0.95), rgba(28, 7, 12, 0.97)); border: 1px solid #d4a017; color: #f8e3a1; box-shadow: 0 4px 14px rgba(153, 27, 27, 0.35); }
+
+.photo-zoom-hint {
       position: absolute;
       bottom: 10px;
       right: 12px;
@@ -323,26 +313,29 @@
       gap: 4px;
     }
 
-    .photo-body {
+.photo-body {
       padding: 1.15rem 1.3rem 1.3rem;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
-    .photo-body h3 {
-      font-family: 'Cinzel', serif;
+
+.photo-body h3 {
+      font-family: "Cinzel", serif;
       color: #fff;
       font-size: 1.08rem;
       margin: 0 0 0.4rem;
       line-height: 1.35;
     }
-    .photo-body p {
+
+.photo-body p {
       color: #94a3b8;
       font-size: 0.85rem;
       line-height: 1.5;
       margin: 0 0 1rem;
     }
-    .photo-author {
+
+.photo-author {
       margin-top: auto;
       padding-top: 0.75rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -353,8 +346,7 @@
       color: #cbd5e1;
     }
 
-    /* Lightbox */
-    .cp-lightbox {
+.cp-lightbox {
       position: fixed;
       inset: 0;
       background: rgba(5, 8, 15, 0.92);
@@ -365,10 +357,12 @@
       justify-content: center;
       padding: 1.5rem;
     }
-    .cp-lightbox.is-open {
+
+.cp-lightbox.is-open {
       display: flex;
     }
-    .cp-lightbox-inner {
+
+.cp-lightbox-inner {
       max-width: 1040px;
       width: 100%;
       background: #0d1320;
@@ -377,36 +371,42 @@
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
-    .cp-lightbox-media {
+
+.cp-lightbox-media {
       width: 100%;
       background: #070b13;
     }
-    .cp-lightbox-img {
+
+.cp-lightbox-img {
       width: 100%;
       max-height: 72vh;
       object-fit: cover;
       display: block;
     }
-    .cp-lightbox-player-box {
+
+.cp-lightbox-player-box {
       width: 100%;
       aspect-ratio: 16 / 9;
       max-height: 70vh;
       background: #05080f;
       position: relative;
     }
-    .cp-lightbox-iframe {
+
+.cp-lightbox-iframe {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
     }
-    .cp-lightbox-footer-actions {
+
+.cp-lightbox-footer-actions {
       display: flex;
       align-items: center;
       gap: 0.65rem;
       flex-shrink: 0;
     }
-    .cp-lightbox-open-btn {
+
+.cp-lightbox-open-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -419,14 +419,16 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .cp-lightbox-bar {
+
+.cp-lightbox-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       padding: 1rem 1.4rem;
     }
-    .cp-lightbox-close {
+
+.cp-lightbox-close {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
@@ -436,18 +438,7 @@
       font-weight: 700;
     }
 
-    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
-    .site-header .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .site-header .brand {
-      flex: 0 0 auto;
-      z-index: 2;
-    }
-    @media (min-width: 981px) {
+@media (min-width: 981px) {
       .site-header .main-nav {
         position: static !important;
         display: flex !important;
@@ -475,89 +466,7 @@
       }
     }
 
-    /* Spójna stopka */
-    .site-footer {
-      background: #07090e;
-      color: #94a3b8;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .site-footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
-      gap: 2.5rem;
-      padding: 3.5rem 0 2.5rem;
-      align-items: start;
-    }
-    .site-footer .footer-brand p {
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) h2 {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #f8fafc;
-      margin: 0 0 1rem;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.58rem;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) a {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      transition: color 0.2s ease;
-      width: fit-content;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) a:hover {
-      color: #e5b94e;
-    }
-    .site-footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-    .site-footer .footer-bottom .discord-link {
-      color: #e5b94e;
-      font-weight: 700;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .site-footer .footer-bottom .discord-link:hover {
-      color: #f3d06b;
-    }
-    @media (max-width: 900px) {
-      .site-footer .footer-top {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2rem;
-      }
-    }
-    @media (max-width: 560px) {
-      .site-footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-      }
-      .site-footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  
-    /* Tymczasowe efekty świąteczne */
-    #cp-snow-canvas {
+#cp-snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -565,7 +474,8 @@
       pointer-events: none;
       z-index: 9000;
     }
-    .cp-holiday-toggle {
+
+.cp-holiday-toggle {
       position: fixed;
       bottom: 84px;
       right: 22px;
@@ -575,7 +485,7 @@
       color: #fde68a;
       padding: 0.52rem 0.85rem;
       border-radius: 999px;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -583,16 +493,19 @@
       backdrop-filter: blur(8px);
       transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
-    .cp-holiday-toggle:hover {
+
+.cp-holiday-toggle:hover {
       transform: translateY(-2px);
       border-color: #facc15;
     }
-    .cp-holiday-toggle.is-off {
+
+.cp-holiday-toggle.is-off {
       opacity: 0.68;
       color: #cbd5e1;
       border-color: rgba(255, 255, 255, 0.18);
     }
-    .cp-holiday-ribbon {
+
+.cp-holiday-ribbon {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -608,8 +521,7 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-  
-    .cp-holiday-toggle {
+.cp-holiday-toggle {
       position: fixed !important;
       bottom: 24px !important;
       left: 24px !important;
@@ -625,377 +537,7 @@
       box-sizing: border-box !important;
       z-index: 9999 !important;
     }
-
-  
-
-/* ==========================================================
-       SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW + MODAL)
-       ========================================================== */
-    .cp-discord-auth-slot {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-login-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(88, 101, 242, 0.72);
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.28), rgba(71, 82, 196, 0.42));
-      color: #ffffff;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 0 14px rgba(88, 101, 242, 0.25);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .cp-discord-login-btn:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.45), rgba(71, 82, 196, 0.62));
-      border-color: #818cf8;
-      box-shadow: 0 0 20px rgba(88, 101, 242, 0.45);
-    }
-
-    .cp-discord-login-btn svg,
-    .cp-discord-login-btn i {
-      width: 14px;
-      height: 14px;
-      color: #c7d2fe;
-    }
-
-    .cp-discord-user-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.48rem;
-      padding: 0.24rem 0.65rem 0.24rem 0.28rem;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(229, 185, 78, 0.55);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    }
-
-    .cp-discord-user-chip:hover {
-      border-color: #f3c64f;
-      background: rgba(23, 33, 56, 0.96);
-      transform: translateY(-1px);
-    }
-
-    .cp-discord-user-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      flex-shrink: 0;
-    }
-
-    .cp-discord-user-name {
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #ffffff;
-    }
-
-    .cp-discord-user-badge {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 0.1rem 0.4rem;
-      border-radius: 999px;
-      background: rgba(229, 185, 78, 0.18);
-      color: #f3c64f;
-      border: 1px solid rgba(229, 185, 78, 0.35);
-    }
-
-    .cp-discord-profile-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.72rem 0.85rem;
-      margin-bottom: 0.85rem;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.14), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(229, 185, 78, 0.38);
-    }
-
-    .cp-discord-profile-left {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .cp-discord-profile-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #e5b94e;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-profile-meta {
-      min-width: 0;
-    }
-
-    .cp-discord-profile-name {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cp-discord-profile-sub {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.74rem;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cp-discord-profile-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-mini-btn {
-      padding: 0.32rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(255, 255, 255, 0.05);
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.73rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cp-discord-mini-btn:hover {
-      background: rgba(229, 185, 78, 0.16);
-      border-color: rgba(229, 185, 78, 0.55);
-      color: #ffffff;
-    }
-
-    .cp-discord-mini-btn.is-danger:hover {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(248, 113, 113, 0.6);
-      color: #fca5a5;
-    }
-
-    .cp-discord-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(4, 7, 13, 0.82);
-      backdrop-filter: blur(6px);
-    }
-
-    .cp-discord-modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .cp-discord-modal {
-      width: 100%;
-      max-width: 470px;
-      border-radius: 14px;
-      background: linear-gradient(165deg, rgba(19, 26, 42, 0.98), rgba(9, 13, 22, 0.99));
-      border: 1.5px solid rgba(229, 185, 78, 0.5);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-      padding: 1.45rem 1.5rem;
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-    }
-
-    .cp-discord-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .cp-discord-modal-head h3 {
-      margin: 0;
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #f3c64f;
-    }
-
-    .cp-discord-modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      font-size: 1.1rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .cp-discord-modal-close:hover {
-      border-color: rgba(229, 185, 78, 0.6);
-      color: #ffffff;
-    }
-
-    .cp-discord-modal p {
-      margin: 0 0 0.85rem;
-      font-size: 0.86rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-
-    .cp-discord-field {
-      margin-bottom: 0.85rem;
-    }
-
-    .cp-discord-field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 0.35rem;
-    }
-
-    .cp-discord-field input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0.58rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(7, 10, 17, 0.92);
-      color: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      outline: none;
-    }
-
-    .cp-discord-field input:focus {
-      border-color: #e5b94e;
-    }
-
-    .cp-discord-redirect-box {
-      padding: 0.55rem 0.72rem;
-      border-radius: 8px;
-      background: rgba(7, 10, 17, 0.85);
-      border: 1px dashed rgba(229, 185, 78, 0.4);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #f3c64f;
-      word-break: break-all;
-      margin-bottom: 0.9rem;
-    }
-
-    .cp-discord-modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .cp-discord-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.58rem 1rem;
-      border-radius: 8px;
-      border: none;
-      background: linear-gradient(135deg, #5865f2, #4752c4);
-      color: #ffffff;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .cp-discord-btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .cp-discord-btn-secondary {
-      padding: 0.56rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cp-discord-btn-secondary:hover {
-      border-color: rgba(229, 185, 78, 0.5);
-      color: #ffffff;
-    }
-
-    .cp-discord-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 10000;
-      padding: 0.6rem 1.05rem;
-      border-radius: 10px;
-      background: rgba(12, 18, 30, 0.96);
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .cp-discord-toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 980px) {
-      .site-header .main-nav:not(.active) .cp-discord-auth-slot {
-        display: none;
-      }
-      .site-header .main-nav.active .cp-discord-auth-slot {
-        display: flex;
-        justify-content: center;
-        padding-top: 0.25rem;
-      }
-    }
-  </style>
+</style>
 </head>
 <body class="cywilizacja-world-site">
 

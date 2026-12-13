@@ -24,18 +24,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=3.0.1" />
+  <link rel="stylesheet" href="style.css?v=3.1.0" />
   <style>
-    .yt-live-stage {
+.yt-live-stage {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
       align-items: stretch;
     }
-    .yt-live-stage.has-chat {
+
+.yt-live-stage.has-chat {
       grid-template-columns: minmax(0, 1fr) 380px;
     }
-    .yt-live-chat-wrap {
+
+.yt-live-chat-wrap {
       display: none;
       flex-direction: column;
       min-height: 460px;
@@ -45,16 +47,19 @@
       background: linear-gradient(165deg, rgba(17, 24, 39, 0.96), rgba(8, 12, 20, 0.99));
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     }
-    .yt-live-stage.has-chat .yt-live-chat-wrap {
+
+.yt-live-stage.has-chat .yt-live-chat-wrap {
       display: flex;
     }
-    .yt-live-chat-frame {
+
+.yt-live-chat-frame {
       position: relative;
       flex: 1 1 auto;
       min-height: 415px;
       background: #0f0f0f;
     }
-    .yt-live-chat-frame iframe {
+
+.yt-live-chat-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -63,7 +68,8 @@
       display: block;
       filter: none;
     }
-    @media (max-width: 980px) {
+
+@media (max-width: 980px) {
       .yt-live-stage.has-chat {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -73,8 +79,7 @@
       }
     }
 
-    /* PŁYNNY PEŁNY EKRAN DLA SEKCJI #LIVE */
-    #live .yt-live-frame-wrap,
+#live .yt-live-frame-wrap,
     #live .yt-live-frame-wrap iframe {
       filter: none !important;
       backdrop-filter: none !important;
@@ -84,7 +89,7 @@
       contain: layout style paint;
     }
 
-    #live .yt-live-frame-wrap:fullscreen,
+#live .yt-live-frame-wrap:fullscreen,
     #live .yt-live-frame-wrap:-webkit-full-screen {
       width: 100vw !important;
       height: 100vh !important;
@@ -94,10 +99,9 @@
       background: #000 !important;
     }
 
-    /* NOWY STYL DLA SEKCJI WSPARCIA / BANERU DISCORD (img/footer.jpg) */
-    .discord-banner-illustrated {
+.discord-banner-illustrated {
       position: relative;
-      background: url('img/footer.jpg') no-repeat center center / cover !important;
+      background: url("img/footer.jpg") no-repeat center center / cover !important;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(212, 160, 23, 0.15);
@@ -106,22 +110,22 @@
       margin-bottom: 2rem;
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
-    
-    .discord-banner-illustrated:hover {
+
+.discord-banner-illustrated:hover {
       border-color: rgba(212, 160, 23, 0.35);
       box-shadow: 0 25px 60px rgba(212, 160, 23, 0.05);
     }
 
-    .discord-banner-illustrated::before {
-      content: '';
+.discord-banner-illustrated::before {
+      content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(90deg, rgba(10, 10, 12, 0.95) 20%, rgba(10, 10, 12, 0.8) 45%, rgba(10, 10, 12, 0.3) 100%);
       z-index: 1;
     }
 
-    .discord-banner-illustrated::after {
-      content: '';
+.discord-banner-illustrated::after {
+      content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(circle at right, rgba(88, 101, 242, 0.08), transparent 70%);
@@ -129,15 +133,15 @@
       pointer-events: none;
     }
 
-    .discord-banner-illustrated .discord-copy {
+.discord-banner-illustrated .discord-copy {
       position: relative;
       z-index: 3;
       max-width: 580px;
       text-align: left;
     }
 
-    .discord-banner-illustrated .eyebrow {
-      font-family: 'Manrope', sans-serif;
+.discord-banner-illustrated .eyebrow {
+      font-family: "Manrope", sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -147,8 +151,8 @@
       display: inline-block;
     }
 
-    .discord-banner-illustrated h2 {
-      font-family: 'Cinzel', serif;
+.discord-banner-illustrated h2 {
+      font-family: "Cinzel", serif;
       font-size: 2.35rem;
       font-weight: 700;
       line-height: 1.25;
@@ -157,15 +161,15 @@
       letter-spacing: -0.01em;
     }
 
-    .discord-banner-illustrated p {
-      font-family: 'Manrope', sans-serif;
+.discord-banner-illustrated p {
+      font-family: "Manrope", sans-serif;
       font-size: 1rem;
       line-height: 1.65;
       color: #94a3b8;
       margin-bottom: 2rem;
     }
 
-    .discord-banner-illustrated .button-discord {
+.discord-banner-illustrated .button-discord {
       background: #e5b94e !important;
       color: #0b0c10 !important;
       font-weight: 700;
@@ -181,18 +185,18 @@
       text-decoration: none;
     }
 
-    .discord-banner-illustrated .button-discord:hover {
+.discord-banner-illustrated .button-discord:hover {
       background: #f1ca6a !important;
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(229, 185, 78, 0.4);
     }
 
-    .discord-banner-illustrated .button-discord i {
+.discord-banner-illustrated .button-discord i {
       width: 19px;
       height: 19px;
     }
 
-    @media (max-width: 768px) {
+@media (max-width: 768px) {
       .discord-banner-illustrated {
         padding: 3rem 2rem;
         background-position: 35% center !important;
@@ -212,8 +216,7 @@
       }
     }
 
-    /* WSKAŹNIK TRANSMISJI LIVE PO PRAWEJ I WYŚRODKOWANE PRZYCISKI */
-    @media (min-width: 981px) {
+@media (min-width: 981px) {
       .site-header .header-inner {
         position: relative;
         display: flex;
@@ -262,7 +265,7 @@
       }
     }
 
-    @media (max-width: 1280px) and (min-width: 981px) {
+@media (max-width: 1280px) and (min-width: 981px) {
       .site-header .nav-links-group {
         position: static;
         left: auto;
@@ -271,8 +274,8 @@
       }
     }
 
-    .nav-live-caption {
-      font-family: 'Manrope', sans-serif;
+.nav-live-caption {
+      font-family: "Manrope", sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -283,19 +286,19 @@
       pointer-events: none;
     }
 
-    .nav-live-wrap.is-live .nav-live-caption {
+.nav-live-wrap.is-live .nav-live-caption {
       opacity: 1;
       color: #fca5a5;
     }
 
-    .nav-live-badge {
+.nav-live-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
       text-decoration: none;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -306,50 +309,50 @@
       cursor: pointer;
     }
 
-    .nav-live-badge.is-offline {
+.nav-live-badge.is-offline {
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.26);
       color: #94a3b8;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    .nav-live-badge.is-offline:hover {
+.nav-live-badge.is-offline:hover {
       border-color: rgba(212, 160, 23, 0.45);
       color: #e2e8f0;
       transform: translateY(-1px);
     }
 
-    .nav-live-badge.is-live {
+.nav-live-badge.is-live {
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(153, 27, 27, 0.42));
       border: 1px solid rgba(248, 113, 113, 0.75);
       color: #ffffff;
       box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 10px rgba(248, 113, 113, 0.22);
     }
 
-    .nav-live-badge.is-live:hover {
+.nav-live-badge.is-live:hover {
       transform: translateY(-1px);
       box-shadow: 0 0 24px rgba(239, 68, 68, 0.68), inset 0 0 12px rgba(248, 113, 113, 0.32);
     }
 
-    .nav-live-dot {
+.nav-live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .nav-live-badge.is-offline .nav-live-dot {
+.nav-live-badge.is-offline .nav-live-dot {
       background: #64748b;
       box-shadow: none;
     }
 
-    .nav-live-badge.is-live .nav-live-dot {
+.nav-live-badge.is-live .nav-live-dot {
       background: #ef4444;
       box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
       animation: navLivePulse 1.6s infinite;
     }
 
-    @keyframes navLivePulse {
+@keyframes navLivePulse {
       0% {
         transform: scale(0.95);
         box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
@@ -364,7 +367,7 @@
       }
     }
 
-    @media (max-width: 980px) {
+@media (max-width: 980px) {
       .site-header .main-nav:not(.active) .nav-live-wrap {
         display: none;
       }
@@ -383,18 +386,7 @@
       }
     }
 
-    /* Ujednolicony układ paska nawigacji (navbar) */
-    .site-header .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .site-header .brand {
-      flex: 0 0 auto;
-      z-index: 2;
-    }
-    @media (min-width: 981px) {
+@media (min-width: 981px) {
       .site-header .main-nav {
         position: static !important;
         display: flex !important;
@@ -432,8 +424,8 @@
         z-index: 2 !important;
       }
     }
-    /* SUBTELNY LICZNIK ODWIEDZAJĄCYCH W DOLNYM PASKU STOPKI */
-    .cp-visitor-counter {
+
+.cp-visitor-counter {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -441,14 +433,14 @@
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.8rem;
       color: #94a3b8;
       line-height: 1.3;
       white-space: nowrap;
     }
 
-    .cp-visitor-dot {
+.cp-visitor-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -457,118 +449,35 @@
       flex-shrink: 0;
     }
 
-    .cp-visitor-label {
+.cp-visitor-label {
       color: #94a3b8;
       font-weight: 500;
     }
 
-    .cp-visitor-count {
+.cp-visitor-count {
       color: #e5b94e;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
-    .cp-visitor-sep {
+.cp-visitor-sep {
       color: rgba(148, 163, 184, 0.4);
     }
 
-    .cp-visitor-today {
+.cp-visitor-today {
       color: #cbd5e1;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
-
-    /* Spójna stopka */
-    .site-footer {
-      background: #07090e;
-      color: #94a3b8;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .site-footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
-      gap: 2.5rem;
-      padding: 3.5rem 0 2.5rem;
-      align-items: start;
-    }
-    .site-footer .footer-brand p {
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) h2 {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #f8fafc;
-      margin: 0 0 1rem;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.58rem;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) a {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      transition: color 0.2s ease;
-      width: fit-content;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) a:hover {
-      color: #e5b94e;
-    }
-    .site-footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-    .site-footer .footer-bottom .discord-link {
-      color: #e5b94e;
-      font-weight: 700;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .site-footer .footer-bottom .discord-link:hover {
-      color: #f3d06b;
-    }
-    @media (max-width: 900px) {
-      .site-footer .footer-top {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2rem;
-      }
-    }
-    @media (max-width: 560px) {
-      .site-footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-      }
-      .site-footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    /* NOWY STYL KART SERWERÓW WG SCREENSHOTU */
-    .cp-servers-showcase {
+.cp-servers-showcase {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.35rem;
       align-items: stretch;
     }
 
-    @media (max-width: 1024px) {
+@media (max-width: 1024px) {
       .cp-servers-showcase {
         grid-template-columns: minmax(0, 1fr);
         max-width: 520px;
@@ -576,7 +485,7 @@
       }
     }
 
-    .cp-forge-card {
+.cp-forge-card {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -604,7 +513,7 @@
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cp-forge-card:hover {
+.cp-forge-card:hover {
       transform: translateY(-4px);
       border-color: rgba(245, 196, 56, 0.85);
       box-shadow:
@@ -612,11 +521,11 @@
         0 0 24px rgba(212, 160, 23, 0.2);
     }
 
-    .cp-forge-card.is-online {
+.cp-forge-card.is-online {
       border-color: rgba(245, 196, 56, 0.72);
     }
 
-    .cp-forge-corner {
+.cp-forge-corner {
       position: absolute;
       width: 24px;
       height: 24px;
@@ -627,41 +536,40 @@
       opacity: 0.92;
     }
 
-    .cp-forge-corner.tl {
+.cp-forge-corner.tl {
       top: 0;
       left: 0;
       border-width: 2.5px 0 0 2.5px;
       border-top-left-radius: 10px;
     }
 
-    .cp-forge-corner.tr {
+.cp-forge-corner.tr {
       top: 0;
       right: 0;
       border-width: 2.5px 2.5px 0 0;
       border-top-right-radius: 10px;
     }
 
-    .cp-forge-corner.bl {
+.cp-forge-corner.bl {
       bottom: 0;
       left: 0;
       border-width: 0 0 2.5px 2.5px;
       border-bottom-left-radius: 10px;
     }
 
-    .cp-forge-corner.br {
+.cp-forge-corner.br {
       bottom: 0;
       right: 0;
       border-width: 0 2.5px 2.5px 0;
       border-bottom-right-radius: 10px;
     }
 
-    /* Plakietki PVE / PVP w lewym górnym rogu w kolorystyce stylu */
-    .cp-forge-mode-badge {
+.cp-forge-mode-badge {
       position: absolute;
       top: 12px;
       left: 12px;
       z-index: 5;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.07em;
@@ -673,28 +581,28 @@
       pointer-events: none;
     }
 
-    .cp-forge-mode-badge--valheim {
+.cp-forge-mode-badge--valheim {
       color: #dcfce7;
       background: rgba(12, 34, 24, 0.92);
       border: 1.5px solid #38b078;
       box-shadow: 0 0 12px rgba(56, 176, 120, 0.3);
     }
 
-    .cp-forge-mode-badge--conan {
+.cp-forge-mode-badge--conan {
       color: #ffedd5;
       background: rgba(42, 20, 9, 0.92);
       border: 1.5px solid #d97724;
       box-shadow: 0 0 12px rgba(217, 119, 36, 0.3);
     }
 
-    .cp-forge-mode-badge--enshrouded {
+.cp-forge-mode-badge--enshrouded {
       color: #dbeafe;
       background: rgba(11, 25, 46, 0.92);
       border: 1.5px solid #4da3ff;
       box-shadow: 0 0 12px rgba(77, 163, 255, 0.3);
     }
 
-    .cp-forge-info-link {
+.cp-forge-info-link {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -713,21 +621,21 @@
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .cp-forge-info-link svg,
+.cp-forge-info-link svg,
     .cp-forge-info-link i {
       width: 14px;
       height: 14px;
       stroke-width: 2.2;
     }
 
-    .cp-forge-info-link:hover {
+.cp-forge-info-link:hover {
       background: rgba(229, 185, 78, 0.22);
       border-color: #facc15;
       color: #fef08a;
       transform: scale(1.06);
     }
 
-    .cp-forge-hero {
+.cp-forge-hero {
       position: relative;
       z-index: 3;
       display: flex;
@@ -737,7 +645,7 @@
       margin-bottom: 0.9rem;
     }
 
-    .cp-forge-crest {
+.cp-forge-crest {
       width: 62px;
       height: 62px;
       border-radius: 50%;
@@ -753,16 +661,16 @@
       color: #f3c64f;
     }
 
-    .cp-forge-crest svg,
+.cp-forge-crest svg,
     .cp-forge-crest i {
       width: 26px;
       height: 26px;
       stroke-width: 1.9;
     }
 
-    .cp-forge-title-block h3 {
+.cp-forge-title-block h3 {
       margin: 0 0 0.2rem;
-      font-family: 'Cinzel', serif;
+      font-family: "Cinzel", serif;
       font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -771,16 +679,16 @@
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.92);
     }
 
-    .cp-forge-title-block p {
+.cp-forge-title-block p {
       margin: 0;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.88rem;
       font-weight: 500;
       color: #cbd5e1;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    .cp-forge-content {
+.cp-forge-content {
       position: relative;
       z-index: 3;
       display: flex;
@@ -788,7 +696,7 @@
       gap: 0.72rem;
     }
 
-    .cp-forge-ip-bar {
+.cp-forge-ip-bar {
       position: relative;
       display: flex;
       align-items: center;
@@ -803,12 +711,12 @@
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .cp-forge-ip-bar:hover {
+.cp-forge-ip-bar:hover {
       border-color: rgba(229, 185, 78, 0.65);
       background: rgba(14, 20, 33, 0.96);
     }
 
-    .cp-forge-ip-left {
+.cp-forge-ip-left {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -816,7 +724,7 @@
       flex: 1 1 auto;
     }
 
-    .cp-forge-ip-text {
+.cp-forge-ip-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
       font-weight: 700;
@@ -826,18 +734,18 @@
       text-overflow: ellipsis;
     }
 
-    .cp-forge-copy-icon {
+.cp-forge-copy-icon {
       width: 14px;
       height: 14px;
       color: #94a3b8;
       flex-shrink: 0;
     }
 
-    .cp-forge-ip-bar:hover .cp-forge-copy-icon {
+.cp-forge-ip-bar:hover .cp-forge-copy-icon {
       color: #f3c64f;
     }
 
-    .cp-forge-status-right {
+.cp-forge-status-right {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -845,13 +753,13 @@
       font-size: 0.76rem;
     }
 
-    .cp-forge-players {
+.cp-forge-players {
       color: #94a3b8;
       font-size: 0.74rem;
       white-space: nowrap;
     }
 
-    .cp-forge-ip-bar .status {
+.cp-forge-ip-bar .status {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
@@ -860,15 +768,15 @@
       white-space: nowrap;
     }
 
-    .cp-forge-ip-bar .status.offline {
+.cp-forge-ip-bar .status.offline {
       color: #ef4444;
     }
 
-    .cp-forge-ip-bar .status.online {
+.cp-forge-ip-bar .status.online {
       color: #22c55e;
     }
 
-    .cp-forge-ip-bar .status .dot {
+.cp-forge-ip-bar .status .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -876,7 +784,7 @@
       display: inline-block;
     }
 
-    .cp-forge-ip-bar .copy-tooltip {
+.cp-forge-ip-bar .copy-tooltip {
       position: absolute;
       bottom: calc(100% + 8px);
       left: 50%;
@@ -895,12 +803,12 @@
       z-index: 20;
     }
 
-    .cp-forge-ip-bar.copied .copy-tooltip {
+.cp-forge-ip-bar.copied .copy-tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    .cp-forge-cta {
+.cp-forge-cta {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -910,7 +818,7 @@
       padding: 0.74rem 1rem;
       border-radius: 7px;
       text-decoration: none;
-      font-family: 'Cinzel', serif;
+      font-family: "Cinzel", serif;
       font-size: 0.9rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -924,7 +832,7 @@
       transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .cp-forge-cta svg,
+.cp-forge-cta svg,
     .cp-forge-cta i {
       width: 16px;
       height: 16px;
@@ -933,7 +841,7 @@
       flex-shrink: 0;
     }
 
-    .cp-forge-cta:hover {
+.cp-forge-cta:hover {
       transform: translateY(-1px);
       filter: brightness(1.07);
       box-shadow:
@@ -941,8 +849,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
-    /* Ciemne, stonowane przyciski jak "Wejdź do Valheim" z obramowaniem pod kolor karty */
-    .cp-forge-card.card-valheim .cp-forge-cta {
+.cp-forge-card.card-valheim .cp-forge-cta {
       color: #e2e8f0;
       background: linear-gradient(180deg, rgba(16, 34, 28, 0.94) 0%, rgba(10, 22, 18, 0.98) 100%);
       border: 1.5px solid rgba(56, 176, 120, 0.75);
@@ -951,12 +858,12 @@
         inset 0 1px 0 rgba(74, 222, 128, 0.14);
     }
 
-    .cp-forge-card.card-valheim .cp-forge-cta svg,
+.cp-forge-card.card-valheim .cp-forge-cta svg,
     .cp-forge-card.card-valheim .cp-forge-cta i {
       color: #4ade80;
     }
 
-    .cp-forge-card.card-valheim .cp-forge-cta:hover {
+.cp-forge-card.card-valheim .cp-forge-cta:hover {
       color: #ffffff;
       background: linear-gradient(180deg, rgba(22, 48, 39, 0.96) 0%, rgba(12, 28, 22, 0.99) 100%);
       border-color: #4ade80;
@@ -965,7 +872,7 @@
         0 0 14px rgba(56, 176, 120, 0.22);
     }
 
-    .cp-forge-card.card-conan .cp-forge-cta {
+.cp-forge-card.card-conan .cp-forge-cta {
       color: #e2e8f0;
       background: linear-gradient(180deg, rgba(36, 22, 12, 0.94) 0%, rgba(22, 13, 7, 0.98) 100%);
       border: 1.5px solid rgba(217, 119, 36, 0.78);
@@ -974,12 +881,12 @@
         inset 0 1px 0 rgba(245, 158, 11, 0.14);
     }
 
-    .cp-forge-card.card-conan .cp-forge-cta svg,
+.cp-forge-card.card-conan .cp-forge-cta svg,
     .cp-forge-card.card-conan .cp-forge-cta i {
       color: #f59e0b;
     }
 
-    .cp-forge-card.card-conan .cp-forge-cta:hover {
+.cp-forge-card.card-conan .cp-forge-cta:hover {
       color: #ffffff;
       background: linear-gradient(180deg, rgba(48, 29, 15, 0.96) 0%, rgba(28, 17, 9, 0.99) 100%);
       border-color: #f59e0b;
@@ -988,7 +895,7 @@
         0 0 14px rgba(217, 119, 36, 0.24);
     }
 
-    .cp-forge-card.card-enshrouded .cp-forge-cta {
+.cp-forge-card.card-enshrouded .cp-forge-cta {
       color: #e2e8f0;
       background: linear-gradient(180deg, rgba(15, 28, 46, 0.94) 0%, rgba(9, 18, 31, 0.98) 100%);
       border: 1.5px solid rgba(77, 163, 255, 0.75);
@@ -997,12 +904,12 @@
         inset 0 1px 0 rgba(96, 165, 250, 0.14);
     }
 
-    .cp-forge-card.card-enshrouded .cp-forge-cta svg,
+.cp-forge-card.card-enshrouded .cp-forge-cta svg,
     .cp-forge-card.card-enshrouded .cp-forge-cta i {
       color: #60a5fa;
     }
 
-    .cp-forge-card.card-enshrouded .cp-forge-cta:hover {
+.cp-forge-card.card-enshrouded .cp-forge-cta:hover {
       color: #ffffff;
       background: linear-gradient(180deg, rgba(20, 38, 62, 0.96) 0%, rgba(12, 23, 39, 0.99) 100%);
       border-color: #60a5fa;
@@ -1011,8 +918,7 @@
         0 0 14px rgba(77, 163, 255, 0.22);
     }
 
-    /* Tagi rozgrywki na dole nowego stylu (jak w sekcji "O rozgrywce" starego wyglądu) */
-    .cp-forge-gameplay-row {
+.cp-forge-gameplay-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1023,8 +929,7 @@
       border-top: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    /* PRZEŁĄCZNIK STYLU KART SERWERÓW (NOWY / STARY) */
-    .cp-style-switcher {
+.cp-style-switcher {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -1035,7 +940,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .cp-style-btn {
+.cp-style-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -1044,7 +949,7 @@
       border: 1px solid transparent;
       background: transparent;
       color: #cbd5e1;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
@@ -1052,41 +957,40 @@
       white-space: nowrap;
     }
 
-    .cp-style-btn:hover {
+.cp-style-btn:hover {
       color: #ffffff;
       background: rgba(255, 255, 255, 0.05);
     }
 
-    .cp-style-btn.is-active {
+.cp-style-btn.is-active {
       background: linear-gradient(180deg, #f0c95c 0%, #d5a22c 60%, #b48216 100%);
       color: #161106;
       border-color: rgba(254, 240, 138, 0.65);
       box-shadow: 0 3px 12px rgba(212, 160, 23, 0.28);
     }
 
-    .cp-style-btn svg,
+.cp-style-btn svg,
     .cp-style-btn i {
       width: 14px;
       height: 14px;
     }
 
-    .cp-servers-variant {
+.cp-servers-variant {
       display: none;
     }
 
-    .cp-servers-variant.is-visible {
+.cp-servers-variant.is-visible {
       display: block;
     }
 
-    /* STYL KLASYCZNY (STARY WYGLĄD KART SERWERÓW) */
-    .cp-classic-grid {
+.cp-classic-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.35rem;
       align-items: stretch;
     }
 
-    @media (max-width: 1024px) {
+@media (max-width: 1024px) {
       .cp-classic-grid {
         grid-template-columns: minmax(0, 1fr);
         max-width: 520px;
@@ -1094,7 +998,7 @@
       }
     }
 
-    .cp-classic-card {
+.cp-classic-card {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -1109,16 +1013,16 @@
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .cp-classic-card:hover {
+.cp-classic-card:hover {
       transform: translateY(-3px);
       border-color: rgba(212, 160, 23, 0.55);
     }
 
-    .cp-classic-card.is-online {
+.cp-classic-card.is-online {
       border-color: rgba(34, 197, 94, 0.45);
     }
 
-    .cp-classic-top {
+.cp-classic-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1126,7 +1030,7 @@
       margin-bottom: 1rem;
     }
 
-    .cp-classic-badge {
+.cp-classic-badge {
       display: inline-flex;
       align-items: center;
       padding: 0.28rem 0.7rem;
@@ -1138,39 +1042,39 @@
       border: 1px solid rgba(212, 160, 23, 0.35);
     }
 
-    .cp-classic-link {
+.cp-classic-link {
       font-size: 0.8rem;
       font-weight: 700;
       color: #cbd5e1;
       text-decoration: none;
     }
 
-    .cp-classic-link:hover {
+.cp-classic-link:hover {
       color: #f3c64f;
     }
 
-    .cp-classic-body h3 {
+.cp-classic-body h3 {
       margin: 0 0 0.45rem;
-      font-family: 'Cinzel', serif;
+      font-family: "Cinzel", serif;
       font-size: 1.45rem;
       font-weight: 800;
       color: #ffffff;
     }
 
-    .cp-classic-body p {
+.cp-classic-body p {
       margin: 0 0 1.2rem;
       font-size: 0.9rem;
       line-height: 1.55;
       color: #94a3b8;
     }
 
-    .cp-classic-footer {
+.cp-classic-footer {
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
     }
 
-    .cp-classic-ip {
+.cp-classic-ip {
       position: relative;
       display: flex;
       align-items: center;
@@ -1185,18 +1089,18 @@
       transition: border-color 0.2s ease;
     }
 
-    .cp-classic-ip:hover {
+.cp-classic-ip:hover {
       border-color: rgba(212, 160, 23, 0.6);
     }
 
-    .cp-classic-ip code {
+.cp-classic-ip code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
       font-weight: 700;
       color: #f8fafc;
     }
 
-    .cp-classic-ip .copy-tooltip {
+.cp-classic-ip .copy-tooltip {
       position: absolute;
       bottom: calc(100% + 8px);
       left: 50%;
@@ -1215,12 +1119,12 @@
       z-index: 20;
     }
 
-    .cp-classic-ip.copied .copy-tooltip {
+.cp-classic-ip.copied .copy-tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    .cp-classic-status-row {
+.cp-classic-status-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1228,22 +1132,22 @@
       padding: 0 0.15rem;
     }
 
-    .cp-classic-status-row .status {
+.cp-classic-status-row .status {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       font-weight: 700;
     }
 
-    .cp-classic-status-row .status.offline {
+.cp-classic-status-row .status.offline {
       color: #ef4444;
     }
 
-    .cp-classic-status-row .status.online {
+.cp-classic-status-row .status.online {
       color: #22c55e;
     }
 
-    .cp-classic-status-row .status .dot {
+.cp-classic-status-row .status .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -1251,7 +1155,7 @@
       display: inline-block;
     }
 
-    .cp-classic-meta {
+.cp-classic-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1262,95 +1166,101 @@
       padding-top: 0.55rem;
     }
 
-    /* ==========================================================
-       KOLOROWE OBRAMÓWKI I AKCENTY DLA OBU STYLÓW KART SERWERÓW
-       ========================================================== */
-    .cp-forge-card.card-valheim,
+.cp-forge-card.card-valheim,
     .cp-classic-card.card-valheim {
       border-color: rgba(56, 176, 120, 0.58);
       box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.65),
         0 0 18px rgba(56, 176, 120, 0.14);
     }
-    .cp-forge-card.card-valheim:hover,
+
+.cp-forge-card.card-valheim:hover,
     .cp-classic-card.card-valheim:hover {
       border-color: #4ade80;
       box-shadow:
         0 24px 48px rgba(0, 0, 0, 0.75),
         0 0 26px rgba(56, 176, 120, 0.28);
     }
-    .cp-forge-card.card-valheim .cp-forge-corner {
+
+.cp-forge-card.card-valheim .cp-forge-corner {
       border-color: #4ade80;
     }
-    .cp-forge-card.card-valheim .cp-forge-crest {
+
+.cp-forge-card.card-valheim .cp-forge-crest {
       border-color: rgba(74, 222, 128, 0.7);
       color: #4ade80;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(56, 176, 120, 0.25);
     }
-    .cp-forge-card.card-valheim .cp-forge-ip-bar:hover,
+
+.cp-forge-card.card-valheim .cp-forge-ip-bar:hover,
     .cp-classic-card.card-valheim .cp-classic-ip:hover {
       border-color: rgba(74, 222, 128, 0.72);
     }
 
-    .cp-forge-card.card-conan,
+.cp-forge-card.card-conan,
     .cp-classic-card.card-conan {
       border-color: rgba(217, 119, 36, 0.6);
       box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.65),
         0 0 18px rgba(217, 119, 36, 0.15);
     }
-    .cp-forge-card.card-conan:hover,
+
+.cp-forge-card.card-conan:hover,
     .cp-classic-card.card-conan:hover {
       border-color: #f59e0b;
       box-shadow:
         0 24px 48px rgba(0, 0, 0, 0.75),
         0 0 26px rgba(217, 119, 36, 0.3);
     }
-    .cp-forge-card.card-conan .cp-forge-corner {
+
+.cp-forge-card.card-conan .cp-forge-corner {
       border-color: #f59e0b;
     }
-    .cp-forge-card.card-conan .cp-forge-crest {
+
+.cp-forge-card.card-conan .cp-forge-crest {
       border-color: rgba(245, 158, 11, 0.72);
       color: #f59e0b;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(217, 119, 36, 0.26);
     }
-    .cp-forge-card.card-conan .cp-forge-ip-bar:hover,
+
+.cp-forge-card.card-conan .cp-forge-ip-bar:hover,
     .cp-classic-card.card-conan .cp-classic-ip:hover {
       border-color: rgba(245, 158, 11, 0.75);
     }
 
-    .cp-forge-card.card-enshrouded,
+.cp-forge-card.card-enshrouded,
     .cp-classic-card.card-enshrouded {
       border-color: rgba(77, 163, 255, 0.58);
       box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.65),
         0 0 18px rgba(77, 163, 255, 0.14);
     }
-    .cp-forge-card.card-enshrouded:hover,
+
+.cp-forge-card.card-enshrouded:hover,
     .cp-classic-card.card-enshrouded:hover {
       border-color: #60a5fa;
       box-shadow:
         0 24px 48px rgba(0, 0, 0, 0.75),
         0 0 26px rgba(77, 163, 255, 0.28);
     }
-    .cp-forge-card.card-enshrouded .cp-forge-corner {
+
+.cp-forge-card.card-enshrouded .cp-forge-corner {
       border-color: #60a5fa;
     }
-    .cp-forge-card.card-enshrouded .cp-forge-crest {
+
+.cp-forge-card.card-enshrouded .cp-forge-crest {
       border-color: rgba(96, 165, 250, 0.7);
       color: #60a5fa;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(77, 163, 255, 0.25);
     }
-    .cp-forge-card.card-enshrouded .cp-forge-ip-bar:hover,
+
+.cp-forge-card.card-enshrouded .cp-forge-ip-bar:hover,
     .cp-classic-card.card-enshrouded .cp-classic-ip:hover {
       border-color: rgba(96, 165, 250, 0.72);
     }
 
-    /* ==========================================================
-       NAPISY GIER I KOLORYSTYKA JAK NA SCREENIE
-       ========================================================== */
-    .cp-forge-title-block h3.cp-game-wordmark--valheim {
-      font-family: 'Cinzel', serif;
+.cp-forge-title-block h3.cp-game-wordmark--valheim {
+      font-family: "Cinzel", serif;
       font-size: 1.56rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -1366,8 +1276,8 @@
       margin-bottom: 0.22rem;
     }
 
-    .cp-forge-title-block h3.cp-game-wordmark--conan {
-      font-family: 'Cinzel', serif;
+.cp-forge-title-block h3.cp-game-wordmark--conan {
+      font-family: "Cinzel", serif;
       font-size: 1.56rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -1383,8 +1293,8 @@
       margin-bottom: 0.22rem;
     }
 
-    .cp-forge-title-block h3.cp-game-wordmark--enshrouded {
-      font-family: 'Cinzel', serif;
+.cp-forge-title-block h3.cp-game-wordmark--enshrouded {
+      font-family: "Cinzel", serif;
       font-size: 1.52rem;
       font-weight: 700;
       letter-spacing: 0.07em;
@@ -1400,7 +1310,7 @@
       margin-bottom: 0.22rem;
     }
 
-    .cp-forge-card.card-valheim .cp-forge-title-block p,
+.cp-forge-card.card-valheim .cp-forge-title-block p,
     .cp-forge-card.card-conan .cp-forge-title-block p,
     .cp-forge-card.card-enshrouded .cp-forge-title-block p {
       color: #e2e8f0;
@@ -1408,10 +1318,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* ==========================================================
-       EPICKIE DETALE KART SERWERÓW — GŁĘBIA, MEDALIONY, HOVER I STAN ONLINE
-       ========================================================== */
-    .cp-forge-card {
+.cp-forge-card {
       background-image:
         radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.06) 0%, transparent 56%),
         linear-gradient(
@@ -1425,17 +1332,16 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
     }
 
-    .cp-forge-card:hover {
+.cp-forge-card:hover {
       transform: translateY(-6px) scale(1.01);
     }
 
-    /* Podwójny pierścień i głębia medalionu */
-    .cp-forge-crest {
+.cp-forge-crest {
       position: relative;
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.25s ease;
     }
 
-    .cp-forge-crest::before {
+.cp-forge-crest::before {
       content: "";
       position: absolute;
       inset: 4px;
@@ -1444,12 +1350,11 @@
       pointer-events: none;
     }
 
-    .cp-forge-card:hover .cp-forge-crest {
+.cp-forge-card:hover .cp-forge-crest {
       transform: scale(1.07);
     }
 
-    /* Subtelna linia zanikająca pod podtytułem gry */
-    .cp-forge-title-block p::after {
+.cp-forge-title-block p::after {
       content: "";
       display: block;
       width: 64%;
@@ -1458,13 +1363,12 @@
       background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28), transparent);
     }
 
-    /* Płynniejszy połysk przycisku GRAJ TERAZ przy najechaniu */
-    .cp-forge-cta {
+.cp-forge-cta {
       position: relative;
       overflow: hidden;
     }
 
-    .cp-forge-cta::after {
+.cp-forge-cta::after {
       content: "";
       position: absolute;
       top: 0;
@@ -1477,47 +1381,44 @@
       pointer-events: none;
     }
 
-    .cp-forge-cta:hover::after {
+.cp-forge-cta:hover::after {
       left: 155%;
     }
 
-    .cp-forge-cta:hover svg:first-of-type,
+.cp-forge-cta:hover svg:first-of-type,
     .cp-forge-cta:hover i:first-of-type {
       transform: translateX(-2px) rotate(-6deg);
       transition: transform 0.2s ease;
     }
 
-    .cp-forge-cta:hover svg:last-of-type,
+.cp-forge-cta:hover svg:last-of-type,
     .cp-forge-cta:hover i:last-of-type {
       transform: translateX(2px) rotate(6deg);
       transition: transform 0.2s ease;
     }
 
-    /* Akcent poświaty, gdy serwer ma status Online */
-    .cp-forge-card.card-valheim.is-online {
+.cp-forge-card.card-valheim.is-online {
       border-color: #4ade80;
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.72),
         0 0 26px rgba(56, 176, 120, 0.28);
     }
 
-    .cp-forge-card.card-conan.is-online {
+.cp-forge-card.card-conan.is-online {
       border-color: #f59e0b;
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.72),
         0 0 26px rgba(217, 119, 36, 0.3);
     }
 
-    .cp-forge-card.card-enshrouded.is-online {
+.cp-forge-card.card-enshrouded.is-online {
       border-color: #60a5fa;
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.72),
         0 0 26px rgba(77, 163, 255, 0.28);
     }
 
-
-    /* POWITALNY BANER W SEKCJI HERO (PIERWSZA WIZYTA VS POWRÓT) */
-    .cp-hero-welcome {
+.cp-hero-welcome {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -1532,14 +1433,14 @@
       max-width: 580px;
     }
 
-    .cp-hero-welcome--returning {
+.cp-hero-welcome--returning {
       align-items: center;
       background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(15, 23, 42, 0.92));
       border-color: #4ade80;
       box-shadow: 0 10px 26px rgba(34, 197, 94, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    .cp-hero-welcome-main {
+.cp-hero-welcome-main {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
@@ -1547,11 +1448,11 @@
       flex: 1 1 auto;
     }
 
-    .cp-hero-welcome--returning .cp-hero-welcome-main {
+.cp-hero-welcome--returning .cp-hero-welcome-main {
       align-items: center;
     }
 
-    .cp-hero-welcome-icon {
+.cp-hero-welcome-icon {
       width: 30px;
       height: 30px;
       border-radius: 8px;
@@ -1565,26 +1466,26 @@
       margin-top: 0.08rem;
     }
 
-    .cp-hero-welcome--returning .cp-hero-welcome-icon {
+.cp-hero-welcome--returning .cp-hero-welcome-icon {
       background: rgba(34, 197, 94, 0.16);
       border-color: rgba(74, 222, 128, 0.42);
       color: #4ade80;
       margin-top: 0;
     }
 
-    .cp-hero-welcome-icon svg,
+.cp-hero-welcome-icon svg,
     .cp-hero-welcome-icon i {
       width: 16px;
       height: 16px;
     }
 
-    .cp-hero-welcome-body {
+.cp-hero-welcome-body {
       min-width: 0;
       flex: 1 1 auto;
     }
 
-    .cp-hero-welcome-title {
-      font-family: 'Manrope', sans-serif;
+.cp-hero-welcome-title {
+      font-family: "Manrope", sans-serif;
       font-size: 0.92rem;
       font-weight: 800;
       color: #ffffff;
@@ -1592,46 +1493,46 @@
       margin: 0 0 0.22rem;
     }
 
-    .cp-hero-welcome-user {
+.cp-hero-welcome-user {
       color: #f3c64f;
     }
 
-    .cp-hero-welcome-lines {
+.cp-hero-welcome-lines {
       display: flex;
       flex-direction: column;
       gap: 0.14rem;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.82rem;
       line-height: 1.42;
       color: #cbd5e1;
     }
 
-    .cp-hero-welcome-controls {
+.cp-hero-welcome-controls {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       flex-shrink: 0;
     }
 
-    .cp-hero-welcome-nick-btn,
+.cp-hero-welcome-nick-btn,
     .cp-hero-welcome-close {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(148, 163, 184, 0.24);
       color: #cbd5e1;
       border-radius: 6px;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .cp-hero-welcome-nick-btn {
+.cp-hero-welcome-nick-btn {
       padding: 0.24rem 0.5rem;
       white-space: nowrap;
     }
 
-    .cp-hero-welcome-close {
+.cp-hero-welcome-close {
       width: 24px;
       height: 24px;
       display: inline-flex;
@@ -1641,14 +1542,14 @@
       line-height: 1;
     }
 
-    .cp-hero-welcome-nick-btn:hover,
+.cp-hero-welcome-nick-btn:hover,
     .cp-hero-welcome-close:hover {
       background: rgba(229, 185, 78, 0.16);
       border-color: rgba(229, 185, 78, 0.5);
       color: #ffffff;
     }
 
-    .cp-hero-welcome-editor {
+.cp-hero-welcome-editor {
       display: none;
       align-items: center;
       gap: 0.4rem;
@@ -1656,35 +1557,35 @@
       flex-wrap: wrap;
     }
 
-    .cp-hero-welcome-editor.is-open {
+.cp-hero-welcome-editor.is-open {
       display: flex;
     }
 
-    .cp-hero-welcome-input {
+.cp-hero-welcome-input {
       background: rgba(7, 10, 17, 0.9);
       border: 1px solid rgba(229, 185, 78, 0.45);
       color: #ffffff;
       border-radius: 6px;
       padding: 0.28rem 0.55rem;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.78rem;
       min-width: 150px;
       outline: none;
     }
 
-    .cp-hero-welcome-save {
+.cp-hero-welcome-save {
       background: #e5b94e;
       color: #0b0c10;
       border: none;
       border-radius: 6px;
       padding: 0.3rem 0.65rem;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    @media (max-width: 640px) {
+@media (max-width: 640px) {
       .cp-hero-welcome {
         padding: 0.7rem 0.8rem;
       }
@@ -1696,323 +1597,7 @@
       }
     }
 
-
-    /* ==========================================================
-       SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW + MODAL)
-       ========================================================== */
-    .cp-discord-auth-slot {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-login-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(88, 101, 242, 0.72);
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.28), rgba(71, 82, 196, 0.42));
-      color: #ffffff;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 0 14px rgba(88, 101, 242, 0.25);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .cp-discord-login-btn:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.45), rgba(71, 82, 196, 0.62));
-      border-color: #818cf8;
-      box-shadow: 0 0 20px rgba(88, 101, 242, 0.45);
-    }
-
-    .cp-discord-login-btn svg,
-    .cp-discord-login-btn i {
-      width: 14px;
-      height: 14px;
-      color: #c7d2fe;
-    }
-
-    .cp-discord-user-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.48rem;
-      padding: 0.24rem 0.65rem 0.24rem 0.28rem;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(229, 185, 78, 0.55);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    }
-
-    .cp-discord-user-chip:hover {
-      border-color: #f3c64f;
-      background: rgba(23, 33, 56, 0.96);
-      transform: translateY(-1px);
-    }
-
-    .cp-discord-user-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      flex-shrink: 0;
-    }
-
-    .cp-discord-user-name {
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #ffffff;
-    }
-
-    .cp-discord-user-badge {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 0.1rem 0.4rem;
-      border-radius: 999px;
-      background: rgba(229, 185, 78, 0.18);
-      color: #f3c64f;
-      border: 1px solid rgba(229, 185, 78, 0.35);
-    }
-
-
-    .cp-discord-mini-btn {
-      padding: 0.32rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(255, 255, 255, 0.05);
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.73rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cp-discord-mini-btn:hover {
-      background: rgba(229, 185, 78, 0.16);
-      border-color: rgba(229, 185, 78, 0.55);
-      color: #ffffff;
-    }
-
-    .cp-discord-mini-btn.is-danger:hover {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(248, 113, 113, 0.6);
-      color: #fca5a5;
-    }
-
-    .cp-discord-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(4, 7, 13, 0.82);
-      backdrop-filter: blur(6px);
-    }
-
-    .cp-discord-modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .cp-discord-modal {
-      width: 100%;
-      max-width: 470px;
-      border-radius: 14px;
-      background: linear-gradient(165deg, rgba(19, 26, 42, 0.98), rgba(9, 13, 22, 0.99));
-      border: 1.5px solid rgba(229, 185, 78, 0.5);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-      padding: 1.45rem 1.5rem;
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-    }
-
-    .cp-discord-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .cp-discord-modal-head h3 {
-      margin: 0;
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #f3c64f;
-    }
-
-    .cp-discord-modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      font-size: 1.1rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .cp-discord-modal-close:hover {
-      border-color: rgba(229, 185, 78, 0.6);
-      color: #ffffff;
-    }
-
-    .cp-discord-modal p {
-      margin: 0 0 0.85rem;
-      font-size: 0.86rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-
-    .cp-discord-field {
-      margin-bottom: 0.85rem;
-    }
-
-    .cp-discord-field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 0.35rem;
-    }
-
-    .cp-discord-field input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0.58rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(7, 10, 17, 0.92);
-      color: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      outline: none;
-    }
-
-    .cp-discord-field input:focus {
-      border-color: #e5b94e;
-    }
-
-    .cp-discord-redirect-box {
-      padding: 0.55rem 0.72rem;
-      border-radius: 8px;
-      background: rgba(7, 10, 17, 0.85);
-      border: 1px dashed rgba(229, 185, 78, 0.4);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #f3c64f;
-      word-break: break-all;
-      margin-bottom: 0.9rem;
-    }
-
-    .cp-discord-modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .cp-discord-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.58rem 1rem;
-      border-radius: 8px;
-      border: none;
-      background: linear-gradient(135deg, #5865f2, #4752c4);
-      color: #ffffff;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .cp-discord-btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .cp-discord-btn-secondary {
-      padding: 0.56rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cp-discord-btn-secondary:hover {
-      border-color: rgba(229, 185, 78, 0.5);
-      color: #ffffff;
-    }
-
-    .cp-discord-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 10000;
-      padding: 0.6rem 1.05rem;
-      border-radius: 10px;
-      background: rgba(12, 18, 30, 0.96);
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .cp-discord-toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 980px) {
-      .site-header .main-nav:not(.active) .cp-discord-auth-slot {
-        display: none;
-      }
-      .site-header .main-nav.active .cp-discord-auth-slot {
-        display: flex;
-        justify-content: center;
-        padding-top: 0.25rem;
-      }
-    }
-
-  
-    /* ==========================================================
-       PEWNE WYRÓWNANIE LIVE + DISCORD DO PRAWEJ (BEZ NACHODZENIA)
-       ========================================================== */
-    @media (min-width: 981px) {
+@media (min-width: 981px) {
       .site-header .header-inner {
         display: flex !important;
         align-items: center !important;
@@ -2077,7 +1662,7 @@
       }
     }
 
-    @media (max-width: 1220px) and (min-width: 981px) {
+@media (max-width: 1220px) and (min-width: 981px) {
       .site-header .main-nav {
         gap: 0.5rem !important;
       }
@@ -2100,8 +1685,7 @@
       }
     }
 
-    /* PRZEŁĄCZNIK KONTAKT / REGULAMIN W PANELU HERO */
-    .cp-hero-panel-tabs {
+.cp-hero-panel-tabs {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
@@ -2111,11 +1695,11 @@
       border: 1px solid rgba(212, 160, 23, 0.28);
     }
 
-    .cp-hero-panel-tab {
+.cp-hero-panel-tab {
       border: 1px solid transparent;
       background: transparent;
       color: #cbd5e1;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 0.26rem 0.58rem;
@@ -2125,24 +1709,24 @@
       white-space: nowrap;
     }
 
-    .cp-hero-panel-tab:hover {
+.cp-hero-panel-tab:hover {
       color: #ffffff;
       background: rgba(255, 255, 255, 0.05);
     }
 
-    .cp-hero-panel-tab.is-active {
+.cp-hero-panel-tab.is-active {
       background: rgba(229, 185, 78, 0.2);
       border-color: rgba(229, 185, 78, 0.6);
       color: #f3c64f;
     }
 
-    .cp-hero-rules-box {
+.cp-hero-rules-box {
       display: none;
       flex-direction: column;
       gap: 0.65rem;
     }
 
-    .cp-hero-rules-list {
+.cp-hero-rules-list {
       margin: 0;
       padding-left: 1.15rem;
       display: flex;
@@ -2153,11 +1737,11 @@
       line-height: 1.48;
     }
 
-    .cp-hero-rules-list li strong {
+.cp-hero-rules-list li strong {
       color: #f8fafc;
     }
 
-    .cp-hero-rules-link {
+.cp-hero-rules-link {
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
@@ -2172,14 +1756,12 @@
       transition: background 0.18s ease, border-color 0.18s ease;
     }
 
-    .cp-hero-rules-link:hover {
+.cp-hero-rules-link:hover {
       background: rgba(229, 185, 78, 0.16);
       border-color: rgba(229, 185, 78, 0.55);
     }
 
-  
-    /* POPRAWIONA PLAKIETKA 24/7 LIVE W PANELU KONTAKT I DISCORD */
-    .hero-discord-header {
+.hero-discord-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2187,7 +1769,7 @@
       gap: 0.55rem;
     }
 
-    .hero-discord-header h3 {
+.hero-discord-header h3 {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -2195,7 +1777,7 @@
       line-height: 1.25;
     }
 
-    .cp-live-pill-badge {
+.cp-live-pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
@@ -2204,7 +1786,7 @@
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(74, 222, 128, 0.42);
       color: #4ade80;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -2214,7 +1796,7 @@
       box-shadow: 0 0 12px rgba(34, 197, 94, 0.16);
     }
 
-    .cp-live-pill-dot {
+.cp-live-pill-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -2222,8 +1804,7 @@
       box-shadow: 0 0 6px rgba(74, 222, 128, 0.85);
       flex-shrink: 0;
     }
-
-  </style>
+</style>
 </head>
 <body class="cywilizacja-world-site">
 

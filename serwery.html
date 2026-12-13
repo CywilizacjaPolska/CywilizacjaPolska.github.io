@@ -11,98 +11,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <link rel="stylesheet" href="style.css?v=3.1.0" />
   <style>
-    .subpage-hero {
-      position: relative;
-      padding: 8.5rem 0 4.5rem;
-      overflow: hidden;
-    }
-    .subpage-hero-bg {
-      position: absolute;
-      inset: 0;
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      filter: brightness(0.88) contrast(1.06) saturate(1.1);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
-      z-index: -2;
-    }
-    .subpage-hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(6, 10, 18, 0.86) 0%, rgba(6, 10, 18, 0.56) 55%, rgba(6, 10, 18, 0.42) 100%),
-        linear-gradient(180deg, rgba(6, 10, 18, 0.42) 0%, rgba(6, 10, 18, 0.25) 55%, rgba(9, 13, 22, 0.92) 88%, #090d16 100%);
-      z-index: -1;
-      pointer-events: none;
-    }
-    .subpage-hero h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.3rem, 4.4vw, 3.5rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      margin: 0.35rem 0 0.85rem;
-      line-height: 1.1;
-      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
-    }
-    .subpage-hero h1 .hero-gold-word {
-      color: #e5b94e;
-      text-shadow: 0 0 24px rgba(212, 160, 23, 0.35), 0 6px 24px rgba(0, 0, 0, 0.85);
-    }
-    .subpage-hero p {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      line-height: 1.62;
-      max-width: 620px;
-      margin: 0;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
-    }
-    .breadcrumb {
-      display: inline-flex;
-      gap: 0.5rem;
-      align-items: center;
-      color: #94a3b8;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      background: rgba(13, 19, 31, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-    .breadcrumb a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
-    .breadcrumb a:hover { color: var(--gold, #d4a017); }
-    .servers-hero { text-align: center; }
-    .servers-hero p { margin: 0 auto 1.75rem; }
-    .category-filters { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
-    .cat-btn {
+.servers-hero { text-align: center; }
+
+.servers-hero p { margin: 0 auto 1.75rem; }
+
+.category-filters { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+
+.cat-btn {
       background: rgba(15, 22, 36, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #e2e8f0;
       padding: 0.62rem 1.3rem;
       border-radius: 10px;
       cursor: pointer;
-      font-family: 'Manrope', sans-serif;
+      font-family: "Manrope", sans-serif;
       font-weight: 700;
       font-size: 0.88rem;
       backdrop-filter: blur(8px);
       transition: all 0.2s ease;
     }
-    .cat-btn:hover { border-color: rgba(212, 160, 23, 0.5); color: #fff; transform: translateY(-1px); }
-    .cat-btn.active {
+
+.cat-btn:hover { border-color: rgba(212, 160, 23, 0.5); color: #fff; transform: translateY(-1px); }
+
+.cat-btn.active {
       background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
       color: #090d16;
       border-color: rgba(253, 224, 71, 0.65);
       box-shadow: 0 6px 20px rgba(212, 160, 23, 0.3);
     }
-    .cp-server-card { cursor: pointer; }
-    .cp-server-card.is-hidden { display: none; }
-    .cp-card-bullet-list {
+
+.cp-server-card { cursor: pointer; }
+
+.cp-server-card.is-hidden { display: none; }
+
+.cp-card-bullet-list {
       list-style: none;
       margin: 0.15rem 0 0.2rem;
       padding: 0.85rem 0;
@@ -112,7 +56,8 @@
       flex-direction: column;
       gap: 0.55rem;
     }
-    .cp-card-bullet-list li {
+
+.cp-card-bullet-list li {
       color: #cbd5e1;
       font-size: 0.86rem;
       line-height: 1.45;
@@ -120,516 +65,16 @@
       align-items: flex-start;
       gap: 0.55rem;
     }
-    .cp-card-bullet-list li::before {
+
+.cp-card-bullet-list li::before {
       content: "•";
       color: var(--gold, #d4a017);
       font-weight: 800;
       line-height: 1.4;
     }
-    .cp-server-body .cp-server-ip-panel { margin-top: auto; }
-  
-    /* Ujednolicony układ paska nawigacji (navbar) na wszystkich podstronach */
-    .site-header .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .site-header .brand {
-      flex: 0 0 auto;
-      z-index: 2;
-    }
-    @media (min-width: 981px) {
-      .site-header .main-nav {
-        position: static !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        gap: 0.75rem !important;
-      }
-      .site-header .nav-links-group {
-        position: static !important;
-        left: auto !important;
-        transform: none !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-wrap: nowrap !important;
-        gap: 0.25rem !important;
-        margin: 0 auto !important;
-      }
-      .site-header .main-nav a {
-        white-space: nowrap !important;
-        font-size: 0.86rem !important;
-        padding: 0.45rem 0.68rem !important;
-      }
-      .site-header .nav-live-wrap {
-        position: relative !important;
-        margin-left: auto !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: flex-end !important;
-        gap: 0.55rem !important;
-        flex: 0 0 auto !important;
-        flex-shrink: 0 !important;
-        z-index: 2 !important;
-      }
-    }
 
-  
-    /* Spójna stopka zgodna z układem z grafiki */
-    .site-footer {
-      background: #07090e;
-      color: #94a3b8;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .site-footer .footer-top {
-      display: grid;
-      grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
-      gap: 2.5rem;
-      padding: 3.5rem 0 2.5rem;
-      align-items: start;
-    }
-    .site-footer .footer-brand p {
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) h2 {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #f8fafc;
-      margin: 0 0 1rem;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.58rem;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) a {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      transition: color 0.2s ease;
-      width: fit-content;
-    }
-    .site-footer .footer-top > div:not(.footer-brand) a:hover {
-      color: #e5b94e;
-    }
-    .site-footer .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-    .site-footer .footer-bottom .discord-link {
-      color: #e5b94e;
-      font-weight: 700;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .site-footer .footer-bottom .discord-link:hover {
-      color: #f3d06b;
-    }
-    @media (max-width: 900px) {
-      .site-footer .footer-top {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2rem;
-      }
-    }
-    @media (max-width: 560px) {
-      .site-footer .footer-top {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-      }
-      .site-footer .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-  
-
-/* ==========================================================
-       SYSTEM LOGOWANIA DISCORD (OAUTH2 IMPLICIT FLOW + MODAL)
-       ========================================================== */
-    .cp-discord-auth-slot {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-login-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(88, 101, 242, 0.72);
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.28), rgba(71, 82, 196, 0.42));
-      color: #ffffff;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 0 14px rgba(88, 101, 242, 0.25);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .cp-discord-login-btn:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.45), rgba(71, 82, 196, 0.62));
-      border-color: #818cf8;
-      box-shadow: 0 0 20px rgba(88, 101, 242, 0.45);
-    }
-
-    .cp-discord-login-btn svg,
-    .cp-discord-login-btn i {
-      width: 14px;
-      height: 14px;
-      color: #c7d2fe;
-    }
-
-    .cp-discord-user-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.48rem;
-      padding: 0.24rem 0.65rem 0.24rem 0.28rem;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(229, 185, 78, 0.55);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    }
-
-    .cp-discord-user-chip:hover {
-      border-color: #f3c64f;
-      background: rgba(23, 33, 56, 0.96);
-      transform: translateY(-1px);
-    }
-
-    .cp-discord-user-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      flex-shrink: 0;
-    }
-
-    .cp-discord-user-name {
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #ffffff;
-    }
-
-    .cp-discord-user-badge {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 0.1rem 0.4rem;
-      border-radius: 999px;
-      background: rgba(229, 185, 78, 0.18);
-      color: #f3c64f;
-      border: 1px solid rgba(229, 185, 78, 0.35);
-    }
-
-    .cp-discord-profile-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.72rem 0.85rem;
-      margin-bottom: 0.85rem;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.14), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(229, 185, 78, 0.38);
-    }
-
-    .cp-discord-profile-left {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .cp-discord-profile-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #e5b94e;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-profile-meta {
-      min-width: 0;
-    }
-
-    .cp-discord-profile-name {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cp-discord-profile-sub {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.74rem;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cp-discord-profile-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
-
-    .cp-discord-mini-btn {
-      padding: 0.32rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(255, 255, 255, 0.05);
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.73rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cp-discord-mini-btn:hover {
-      background: rgba(229, 185, 78, 0.16);
-      border-color: rgba(229, 185, 78, 0.55);
-      color: #ffffff;
-    }
-
-    .cp-discord-mini-btn.is-danger:hover {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(248, 113, 113, 0.6);
-      color: #fca5a5;
-    }
-
-    .cp-discord-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(4, 7, 13, 0.82);
-      backdrop-filter: blur(6px);
-    }
-
-    .cp-discord-modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .cp-discord-modal {
-      width: 100%;
-      max-width: 470px;
-      border-radius: 14px;
-      background: linear-gradient(165deg, rgba(19, 26, 42, 0.98), rgba(9, 13, 22, 0.99));
-      border: 1.5px solid rgba(229, 185, 78, 0.5);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-      padding: 1.45rem 1.5rem;
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-    }
-
-    .cp-discord-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .cp-discord-modal-head h3 {
-      margin: 0;
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #f3c64f;
-    }
-
-    .cp-discord-modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      font-size: 1.1rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .cp-discord-modal-close:hover {
-      border-color: rgba(229, 185, 78, 0.6);
-      color: #ffffff;
-    }
-
-    .cp-discord-modal p {
-      margin: 0 0 0.85rem;
-      font-size: 0.86rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-
-    .cp-discord-field {
-      margin-bottom: 0.85rem;
-    }
-
-    .cp-discord-field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 0.35rem;
-    }
-
-    .cp-discord-field input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0.58rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(7, 10, 17, 0.92);
-      color: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      outline: none;
-    }
-
-    .cp-discord-field input:focus {
-      border-color: #e5b94e;
-    }
-
-    .cp-discord-redirect-box {
-      padding: 0.55rem 0.72rem;
-      border-radius: 8px;
-      background: rgba(7, 10, 17, 0.85);
-      border: 1px dashed rgba(229, 185, 78, 0.4);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #f3c64f;
-      word-break: break-all;
-      margin-bottom: 0.9rem;
-    }
-
-    .cp-discord-modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .cp-discord-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.58rem 1rem;
-      border-radius: 8px;
-      border: none;
-      background: linear-gradient(135deg, #5865f2, #4752c4);
-      color: #ffffff;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .cp-discord-btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .cp-discord-btn-secondary {
-      padding: 0.56rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cp-discord-btn-secondary:hover {
-      border-color: rgba(229, 185, 78, 0.5);
-      color: #ffffff;
-    }
-
-    .cp-discord-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 10000;
-      padding: 0.6rem 1.05rem;
-      border-radius: 10px;
-      background: rgba(12, 18, 30, 0.96);
-      border: 1px solid rgba(229, 185, 78, 0.65);
-      color: #f8fafc;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .cp-discord-toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 980px) {
-      .site-header .main-nav:not(.active) .cp-discord-auth-slot {
-        display: none;
-      }
-      .site-header .main-nav.active .cp-discord-auth-slot {
-        display: flex;
-        justify-content: center;
-        padding-top: 0.25rem;
-      }
-    }
-  </style>
+.cp-server-body .cp-server-ip-panel { margin-top: auto; }
+</style>
 </head>
 <body class="cywilizacja-world-site">
 
