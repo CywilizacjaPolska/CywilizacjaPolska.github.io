@@ -1,615 +1,578 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cywilizacja Polska — Twój świat. Twoja ekipa.</title>
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, null, window.location.pathname);
+    }
+    window.scrollTo(0, 0);
+    document.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo(0, 0);
+    });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Cywilizacja Polska — Valheim, Conan Exiles i Enshrouded</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css?v=3.0.1" />
   <style>
-    :root {
-      --bg-dark: #070a11;
-      --gold: #e5b94e;
-      --gold-dim: rgba(229, 185, 78, 0.35);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --cp-header-height: 76px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body.cywilizacja-world-site {
-      margin: 0;
-      padding: 0;
-      font-family: 'Manrope', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* PŁYWAJĄCY PRZYCISK DISCORDA */
-    .floating-discord-btn {
-      position: fixed;
-      right: 1.5rem;
-      bottom: 1.5rem;
-      z-index: 90;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #5865f2, #4752c4);
-      color: #ffffff;
-      text-decoration: none;
-      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .floating-discord-btn:hover {
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 14px 34px rgba(88, 101, 242, 0.6);
-    }
-
-    .floating-discord-btn .tooltip {
-      position: absolute;
-      right: calc(100% + 10px);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .floating-discord-btn:hover .tooltip {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* GÓRNA NAWIGACJA */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 80;
-      padding: 0.9rem 0;
-      transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
-      border-bottom: 1px solid transparent;
-    }
-
-    .site-header.is-scrolled,
-    .site-header:not(.site-header--hero) {
-      background: rgba(7, 10, 17, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom-color: rgba(148, 163, 184, 0.14);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    .yt-live-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
+      align-items: stretch;
     }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: #ffffff;
+    .yt-live-stage.has-chat {
+      grid-template-columns: minmax(0, 1fr) 380px;
     }
-
-    .brand-text {
-      display: flex;
+    .yt-live-chat-wrap {
+      display: none;
       flex-direction: column;
-      line-height: 1.05;
+      min-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 160, 23, 0.25);
+      background: linear-gradient(165deg, rgba(17, 24, 39, 0.96), rgba(8, 12, 20, 0.99));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+    .yt-live-stage.has-chat .yt-live-chat-wrap {
+      display: flex;
+    }
+    .yt-live-chat-frame {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 415px;
+      background: #0f0f0f;
+    }
+    .yt-live-chat-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: none;
+    }
+    @media (max-width: 980px) {
+      .yt-live-stage.has-chat {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .yt-live-chat-wrap,
+      .yt-live-chat-frame {
+        min-height: 380px;
+      }
     }
 
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      color: #ffffff;
+    /* PŁYNNY PEŁNY EKRAN DLA SEKCJI #LIVE */
+    #live .yt-live-frame-wrap,
+    #live .yt-live-frame-wrap iframe {
+      filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transform: translateZ(0);
+      will-change: transform;
+      contain: layout style paint;
     }
 
-    .brand-subtitle {
-      font-size: 0.7rem;
+    #live .yt-live-frame-wrap:fullscreen,
+    #live .yt-live-frame-wrap:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      background: #000 !important;
+    }
+
+    /* NOWY STYL DLA SEKCJI WSPARCIA / BANERU DISCORD (img/footer.jpg) */
+    .discord-banner-illustrated {
+      position: relative;
+      background: url('img/footer.jpg') no-repeat center center / cover !important;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 160, 23, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      padding: 4.5rem 4rem;
+      margin-bottom: 2rem;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    
+    .discord-banner-illustrated:hover {
+      border-color: rgba(212, 160, 23, 0.35);
+      box-shadow: 0 25px 60px rgba(212, 160, 23, 0.05);
+    }
+
+    .discord-banner-illustrated::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 10, 12, 0.95) 20%, rgba(10, 10, 12, 0.8) 45%, rgba(10, 10, 12, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .discord-banner-illustrated::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at right, rgba(88, 101, 242, 0.08), transparent 70%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .discord-banner-illustrated .discord-copy {
+      position: relative;
+      z-index: 3;
+      max-width: 580px;
+      text-align: left;
+    }
+
+    .discord-banner-illustrated .eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.22em;
-      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #e5b94e;
+      margin-bottom: 1rem;
+      display: inline-block;
     }
 
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .nav-links-group {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .nav-links-group a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      text-decoration: none;
-      color: #cbd5e1;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: color 0.18s ease, background 0.18s ease;
-    }
-
-    .nav-links-group a:hover,
-    .nav-links-group a.active {
+    .discord-banner-illustrated h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.25;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
     }
 
-    .nav-links-group a.active {
-      color: var(--gold);
+    .discord-banner-illustrated p {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #94a3b8;
+      margin-bottom: 2rem;
     }
 
-    .nav-symbol {
-      width: 15px;
-      height: 15px;
-    }
-
-    .nav-live-wrap {
+    .discord-banner-illustrated .button-discord {
+      background: #e5b94e !important;
+      color: #0b0c10 !important;
+      font-weight: 700;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 0.95rem;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      box-shadow: 0 4px 15px rgba(229, 185, 78, 0.25);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .discord-banner-illustrated .button-discord:hover {
+      background: #f1ca6a !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(229, 185, 78, 0.4);
+    }
+
+    .discord-banner-illustrated .button-discord i {
+      width: 19px;
+      height: 19px;
+    }
+
+    @media (max-width: 768px) {
+      .discord-banner-illustrated {
+        padding: 3rem 2rem;
+        background-position: 35% center !important;
+      }
+      
+      .discord-banner-illustrated::before {
+        background: linear-gradient(180deg, rgba(10, 10, 12, 0.96) 30%, rgba(10, 10, 12, 0.75) 100%);
+      }
+
+      .discord-banner-illustrated h2 {
+        font-size: 1.8rem;
+      }
+      
+      .discord-banner-illustrated p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    /* WSKAŹNIK TRANSMISJI LIVE PO PRAWEJ I WYŚRODKOWANE PRZYCISKI */
+    @media (min-width: 981px) {
+      .site-header .header-inner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .site-header .header-inner > .brand {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .site-header .main-nav {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 1rem;
+      }
+
+      .site-header .nav-links-group {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        z-index: 1;
+      }
+
+      .site-header .nav-live-wrap {
+        position: relative;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        flex: 0 0 auto;
+        flex-shrink: 0;
+        z-index: 2;
+      }
+    }
+
+    @media (max-width: 1280px) and (min-width: 981px) {
+      .site-header .nav-links-group {
+        position: static;
+        left: auto;
+        transform: none;
+        margin: 0 auto;
+      }
     }
 
     .nav-live-caption {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #64748b;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      opacity: 0;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      pointer-events: none;
+    }
+
+    .nav-live-wrap.is-live .nav-live-caption {
+      opacity: 1;
+      color: #fca5a5;
     }
 
     .nav-live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.32rem 0.7rem;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
       text-decoration: none;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.75);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .nav-live-badge.is-offline {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.26);
       color: #94a3b8;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-live-badge.is-offline:hover {
+      border-color: rgba(212, 160, 23, 0.45);
+      color: #e2e8f0;
+      transform: translateY(-1px);
     }
 
     .nav-live-badge.is-live {
-      border-color: rgba(239, 68, 68, 0.5);
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(153, 27, 27, 0.42));
+      border: 1px solid rgba(248, 113, 113, 0.75);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 10px rgba(248, 113, 113, 0.22);
+    }
+
+    .nav-live-badge.is-live:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.68), inset 0 0 12px rgba(248, 113, 113, 0.32);
     }
 
     .nav-live-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: currentColor;
-    }
-
-    .mobile-menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      cursor: pointer;
-    }
-
-    @media (max-width: 960px) {
-      .mobile-menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .main-nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        background: rgba(7, 10, 17, 0.97);
-        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-        padding: 1rem 1.5rem 1.25rem;
-        gap: 0.85rem;
-      }
-
-      .main-nav.active {
-        display: flex;
-      }
-
-      .nav-links-group {
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-
-    /* SEKCJA HERO */
-    .world-hero {
-      position: relative;
-      padding: calc(var(--cp-header-height) + 3rem) 0 3.25rem;
-      overflow: hidden;
-      min-height: 540px;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(229, 185, 78, 0.14), transparent 52%),
-        radial-gradient(circle at 80% 35%, rgba(56, 189, 248, 0.1), transparent 48%),
-        linear-gradient(180deg, rgba(7, 10, 17, 0.72) 0%, rgba(7, 10, 17, 0.96) 100%),
-        url('img/valheim.jpg') center/cover no-repeat;
-      z-index: 0;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(7, 10, 17, 0.88) 0%, rgba(7, 10, 17, 0.55) 55%, rgba(7, 10, 17, 0.85) 100%);
-      z-index: 0;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    @media (max-width: 960px) {
-      .hero-inner {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .hero-content h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.08;
-      margin: 0 0 1rem;
-      letter-spacing: 0.03em;
-    }
-
-    .hero-gold-word {
-      color: var(--gold);
-    }
-
-    .hero-content > p {
-      color: #cbd5e1;
-      font-size: 1rem;
-      max-width: 560px;
-      margin: 0 0 1.5rem;
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.78rem 1.35rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button-discord {
-      background: linear-gradient(135deg, #5865f2, #4752c4);
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(88, 101, 242, 0.35);
-    }
-
-    .button-secondary {
-      background: rgba(15, 23, 42, 0.75);
-      border-color: rgba(148, 163, 184, 0.3);
-      color: #f8fafc;
-    }
-
-    .button-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .hero-foot {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      color: #94a3b8;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .hero-foot-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .hero-foot-item svg {
-      width: 16px;
-      height: 16px;
-      color: var(--gold);
-    }
-
-    /* PRAWA KOLUMNA HERO — DISCORD & LANYARD */
-    .hero-discord-box {
-      background: rgba(12, 17, 29, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 1.35rem;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-    }
-
-    .hero-discord-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-discord-header h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .discord-banners-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .discord-custom-banner {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0.75rem 0.9rem;
-      border-radius: 12px;
-      background: rgba(7, 10, 17, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .dcb-avatar-wrap {
-      position: relative;
-      width: 44px;
-      height: 44px;
       flex-shrink: 0;
     }
 
-    .dcb-avatar-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .dcb-status-dot {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
+    .nav-live-badge.is-offline .nav-live-dot {
       background: #64748b;
-      border: 2px solid #070a11;
+      box-shadow: none;
     }
 
-    .dcb-info {
-      min-width: 0;
-      flex: 1;
+    .nav-live-badge.is-live .nav-live-dot {
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+      animation: navLivePulse 1.6s infinite;
     }
 
-    .dcb-top-row {
+    @keyframes navLivePulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+      }
+      70% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .site-header .main-nav:not(.active) .nav-live-wrap {
+        display: none;
+      }
+
+      .site-header .main-nav.active {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+
+      .site-header .main-nav.active .nav-live-wrap {
+        display: flex;
+        justify-content: center;
+        margin-left: 0;
+        padding-top: 0.35rem;
+      }
+    }
+
+    /* Ujednolicony układ paska nawigacji (navbar) */
+    .site-header .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .dcb-username {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #f8fafc;
-    }
-
-    .dcb-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-      background: rgba(229, 185, 78, 0.14);
-      color: var(--gold);
-      border: 1px solid rgba(229, 185, 78, 0.3);
-    }
-
-    .dcb-activity {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 0.15rem;
-    }
-
-    /* PASEK SZYBKIEGO WYBORU */
-    .world-selector {
-      padding: 1.5rem 0 0.5rem;
-    }
-
-    .world-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
     }
-
-    @media (max-width: 860px) {
-      .world-strip {
-        grid-template-columns: minmax(0, 1fr);
+    .site-header .brand {
+      flex: 0 0 auto;
+      z-index: 2;
+    }
+    @media (min-width: 981px) {
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 0.75rem !important;
+      }
+      .site-header .nav-links-group {
+        position: absolute !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+        margin: 0 auto !important;
+      }
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.86rem !important;
+        padding: 0.45rem 0.68rem !important;
+      }
+      .site-header .nav-live-wrap {
+        position: relative !important;
+        margin-left: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.55rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
       }
     }
-
-    .world-tile {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.95rem 1.1rem;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      text-decoration: none;
-      color: #f8fafc;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .world-tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-dim);
-    }
-
-    .world-tile .cube {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+    /* SUBTELNY LICZNIK ODWIEDZAJĄCYCH W DOLNYM PASKU STOPKI */
+    .cp-visitor-counter {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: rgba(229, 185, 78, 0.12);
-      color: var(--gold);
+      gap: 0.45rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .cp-visitor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
       flex-shrink: 0;
     }
 
-    .world-tile h2 {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
-
-    .world-tile p {
-      margin: 0.1rem 0 0;
-      font-size: 0.78rem;
+    .cp-visitor-label {
       color: #94a3b8;
+      font-weight: 500;
     }
 
-    .world-tile .arrow {
-      margin-left: auto;
-      color: #64748b;
+    .cp-visitor-count {
+      color: #e5b94e;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* SEKCJE OGÓLNE */
-    .section {
-      padding: 3.5rem 0;
+    .cp-visitor-sep {
+      color: rgba(148, 163, 184, 0.4);
     }
 
-    .section-heading .eyebrow {
-      font-size: 0.76rem;
+    .cp-visitor-today {
+      color: #cbd5e1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* Spójna stopka */
+    .site-footer {
+      background: #07090e;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .site-footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding: 3.5rem 0 2.5rem;
+      align-items: start;
+    }
+    .site-footer .footer-brand p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .site-footer .footer-top > div:not(.footer-brand) h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      margin-bottom: 0.35rem;
+      letter-spacing: 0.12em;
+      color: #f8fafc;
+      margin: 0 0 1rem;
     }
-
-    .section-heading h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 3.4vw, 2.55rem);
-      line-height: 1.14;
-      margin: 0 0 0.5rem;
+    .site-footer .footer-top > div:not(.footer-brand) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
     }
-
-    .section-heading h2 .gold {
-      color: var(--gold);
-    }
-
-    .section-heading p {
+    .site-footer .footer-top > div:not(.footer-brand) a {
       color: #94a3b8;
-      margin: 0;
-      max-width: 580px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: color 0.2s ease;
+      width: fit-content;
+    }
+    .site-footer .footer-top > div:not(.footer-brand) a:hover {
+      color: #e5b94e;
+    }
+    .site-footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .site-footer .footer-bottom .discord-link {
+      color: #e5b94e;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-footer .footer-bottom .discord-link:hover {
+      color: #f3d06b;
+    }
+    @media (max-width: 900px) {
+      .site-footer .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 560px) {
+      .site-footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .site-footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
-    /* KARTY NOWEGO STYLU (FORGE) */
+    /* NOWY STYL KART SERWERÓW WG SCREENSHOTU */
     .cp-servers-showcase {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
+      gap: 1.35rem;
+      align-items: stretch;
     }
 
     @media (max-width: 1024px) {
       .cp-servers-showcase {
         grid-template-columns: minmax(0, 1fr);
         max-width: 520px;
-        margin-left: auto;
-        margin-right: auto;
+        margin: 0 auto;
       }
     }
 
@@ -617,102 +580,212 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       min-height: 430px;
-      padding: 1.35rem;
-      border-radius: 16px;
+      padding: 1.25rem 1.2rem 1.15rem;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background-color: #090d16;
+      background-color: #0b0f18;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(9, 13, 22, 0.14) 0%,
+          rgba(9, 13, 22, 0.34) 36%,
+          rgba(8, 11, 19, 0.86) 64%,
+          rgba(7, 10, 17, 0.98) 100%
+        ),
+        var(--cp-bg);
       background-size: cover;
-      background-position: center;
+      background-position: center 22%;
+      border: 1.5px solid rgba(212, 160, 23, 0.45);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(253, 224, 71, 0.08);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .cp-forge-card:hover {
       transform: translateY(-4px);
+      border-color: rgba(245, 196, 56, 0.85);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(212, 160, 23, 0.2);
+    }
+
+    .cp-forge-card.is-online {
+      border-color: rgba(245, 196, 56, 0.72);
     }
 
     .cp-forge-corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--gold);
+      width: 24px;
+      height: 24px;
       pointer-events: none;
-      z-index: 3;
-    }
-
-    .cp-forge-corner.tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
-    .cp-forge-corner.tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
-    .cp-forge-corner.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
-    .cp-forge-corner.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
-
-    .cp-forge-top-bar {
-      position: relative;
       z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      border-color: #eab308;
+      border-style: solid;
+      opacity: 0.92;
     }
 
+    .cp-forge-corner.tl {
+      top: 0;
+      left: 0;
+      border-width: 2.5px 0 0 2.5px;
+      border-top-left-radius: 10px;
+    }
+
+    .cp-forge-corner.tr {
+      top: 0;
+      right: 0;
+      border-width: 2.5px 2.5px 0 0;
+      border-top-right-radius: 10px;
+    }
+
+    .cp-forge-corner.bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 2.5px 2.5px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .cp-forge-corner.br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 2.5px 2.5px 0;
+      border-bottom-right-radius: 10px;
+    }
+
+    /* Plakietki PVE / PVP w lewym górnym rogu w kolorystyce stylu */
     .cp-forge-mode-badge {
-      font-size: 0.7rem;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(7, 10, 17, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #f8fafc;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.26rem 0.64rem;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .cp-forge-mode-badge--valheim {
+      color: #dcfce7;
+      background: rgba(12, 34, 24, 0.92);
+      border: 1.5px solid #38b078;
+      box-shadow: 0 0 12px rgba(56, 176, 120, 0.3);
+    }
+
+    .cp-forge-mode-badge--conan {
+      color: #ffedd5;
+      background: rgba(42, 20, 9, 0.92);
+      border: 1.5px solid #d97724;
+      box-shadow: 0 0 12px rgba(217, 119, 36, 0.3);
+    }
+
+    .cp-forge-mode-badge--enshrouded {
+      color: #dbeafe;
+      background: rgba(11, 25, 46, 0.92);
+      border: 1.5px solid #4da3ff;
+      box-shadow: 0 0 12px rgba(77, 163, 255, 0.3);
     }
 
     .cp-forge-info-link {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(7, 10, 17, 0.84);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(11, 15, 24, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.45);
       color: #e2e8f0;
       text-decoration: none;
-      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cp-forge-info-link svg,
+    .cp-forge-info-link i {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+    }
+
+    .cp-forge-info-link:hover {
+      background: rgba(229, 185, 78, 0.22);
+      border-color: #facc15;
+      color: #fef08a;
+      transform: scale(1.06);
     }
 
     .cp-forge-hero {
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      margin: 2rem 0 1.25rem;
+      margin-bottom: 0.9rem;
     }
 
     .cp-forge-crest {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 0.85rem;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(7, 10, 17, 0.88);
-      border: 2px solid var(--gold);
+      margin-bottom: 0.75rem;
+      background: radial-gradient(circle at 35% 30%, rgba(28, 36, 54, 0.94), rgba(10, 14, 23, 0.98));
+      border: 1.5px solid rgba(229, 185, 78, 0.68);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.7),
+        0 0 16px rgba(212, 160, 23, 0.22);
+      color: #f3c64f;
+    }
+
+    .cp-forge-crest svg,
+    .cp-forge-crest i {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.9;
+    }
+
+    .cp-forge-title-block h3 {
+      margin: 0 0 0.2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.92);
     }
 
     .cp-forge-title-block p {
       margin: 0;
-      font-size: 0.9rem;
-      color: #e2e8f0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cbd5e1;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .cp-forge-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.72rem;
     }
 
     .cp-forge-ip-bar {
@@ -720,59 +793,90 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 10px;
-      background: rgba(7, 10, 17, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      gap: 0.55rem;
+      padding: 0.62rem 0.82rem;
+      border-radius: 8px;
+      background: rgba(9, 13, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       cursor: pointer;
       user-select: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cp-forge-ip-bar:hover {
+      border-color: rgba(229, 185, 78, 0.65);
+      background: rgba(14, 20, 33, 0.96);
     }
 
     .cp-forge-ip-left {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.82rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .cp-forge-ip-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cp-forge-copy-icon {
       width: 14px;
       height: 14px;
       color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .cp-forge-ip-bar:hover .cp-forge-copy-icon {
+      color: #f3c64f;
     }
 
     .cp-forge-status-right {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
+      flex-shrink: 0;
       font-size: 0.76rem;
     }
 
     .cp-forge-players {
-      color: #cbd5e1;
+      color: #94a3b8;
+      font-size: 0.74rem;
+      white-space: nowrap;
     }
 
-    .status {
+    .cp-forge-ip-bar .status {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
+      gap: 0.3rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
-    .status.offline { color: #ef4444; }
-    .status.online { color: #22c55e; }
+    .cp-forge-ip-bar .status.offline {
+      color: #ef4444;
+    }
 
-    .status .dot {
-      width: 7px;
-      height: 7px;
+    .cp-forge-ip-bar .status.online {
+      color: #22c55e;
+    }
+
+    .cp-forge-ip-bar .status .dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: currentColor;
+      display: inline-block;
     }
 
-    .cp-forge-ip-bar .copy-tooltip,
-    .cp-server-ip-panel .copy-tooltip {
+    .cp-forge-ip-bar .copy-tooltip {
       position: absolute;
       bottom: calc(100% + 8px);
       left: 50%;
@@ -791,8 +895,7 @@
       z-index: 20;
     }
 
-    .cp-forge-ip-bar.copied .copy-tooltip,
-    .cp-server-ip-panel.copied .copy-tooltip {
+    .cp-forge-ip-bar.copied .copy-tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
@@ -801,225 +904,135 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
-      padding: 0.78rem 1rem;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(229, 185, 78, 0.22), rgba(212, 160, 23, 0.12));
-      border: 1px solid rgba(229, 185, 78, 0.55);
-      color: #fde68a;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      gap: 0.6rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.74rem 1rem;
+      border-radius: 7px;
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #161106;
+      background: linear-gradient(180deg, #f0c95c 0%, #d5a22c 52%, #b48216 100%);
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cp-forge-cta svg,
+    .cp-forge-cta i {
+      width: 16px;
+      height: 16px;
+      color: #161106;
+      stroke-width: 2.2;
+      flex-shrink: 0;
     }
 
     .cp-forge-cta:hover {
-      background: linear-gradient(135deg, rgba(229, 185, 78, 0.35), rgba(212, 160, 23, 0.2));
       transform: translateY(-1px);
+      filter: brightness(1.07);
+      box-shadow:
+        0 8px 22px rgba(212, 160, 23, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
+    /* Ciemne, stonowane przyciski jak "Wejdź do Valheim" z obramowaniem pod kolor karty */
+    .cp-forge-card.card-valheim .cp-forge-cta {
+      color: #e2e8f0;
+      background: linear-gradient(180deg, rgba(16, 34, 28, 0.94) 0%, rgba(10, 22, 18, 0.98) 100%);
+      border: 1.5px solid rgba(56, 176, 120, 0.75);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(74, 222, 128, 0.14);
+    }
+
+    .cp-forge-card.card-valheim .cp-forge-cta svg,
+    .cp-forge-card.card-valheim .cp-forge-cta i {
+      color: #4ade80;
+    }
+
+    .cp-forge-card.card-valheim .cp-forge-cta:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(22, 48, 39, 0.96) 0%, rgba(12, 28, 22, 0.99) 100%);
+      border-color: #4ade80;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(56, 176, 120, 0.22);
+    }
+
+    .cp-forge-card.card-conan .cp-forge-cta {
+      color: #e2e8f0;
+      background: linear-gradient(180deg, rgba(36, 22, 12, 0.94) 0%, rgba(22, 13, 7, 0.98) 100%);
+      border: 1.5px solid rgba(217, 119, 36, 0.78);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(245, 158, 11, 0.14);
+    }
+
+    .cp-forge-card.card-conan .cp-forge-cta svg,
+    .cp-forge-card.card-conan .cp-forge-cta i {
+      color: #f59e0b;
+    }
+
+    .cp-forge-card.card-conan .cp-forge-cta:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(48, 29, 15, 0.96) 0%, rgba(28, 17, 9, 0.99) 100%);
+      border-color: #f59e0b;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(217, 119, 36, 0.24);
+    }
+
+    .cp-forge-card.card-enshrouded .cp-forge-cta {
+      color: #e2e8f0;
+      background: linear-gradient(180deg, rgba(15, 28, 46, 0.94) 0%, rgba(9, 18, 31, 0.98) 100%);
+      border: 1.5px solid rgba(77, 163, 255, 0.75);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(96, 165, 250, 0.14);
+    }
+
+    .cp-forge-card.card-enshrouded .cp-forge-cta svg,
+    .cp-forge-card.card-enshrouded .cp-forge-cta i {
+      color: #60a5fa;
+    }
+
+    .cp-forge-card.card-enshrouded .cp-forge-cta:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(20, 38, 62, 0.96) 0%, rgba(12, 23, 39, 0.99) 100%);
+      border-color: #60a5fa;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 14px rgba(77, 163, 255, 0.22);
+    }
+
+    /* Tagi rozgrywki na dole nowego stylu (jak w sekcji "O rozgrywce" starego wyglądu) */
     .cp-forge-gameplay-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      padding-top: 0.25rem;
+      gap: 0.25rem;
+      margin-top: 0.05rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .cp-gameplay-sep {
-      color: #64748b;
-    }
-
-    /* KARTY STAREGO STYLU (CLASSIC) */
-    .cp-servers-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 1024px) {
-      .cp-servers-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 520px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
-
-    .cp-server-card {
-      border-radius: 14px;
-      overflow: hidden;
-      background: rgba(12, 17, 29, 0.94);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cp-server-banner {
-      padding: 1.25rem;
-      background: linear-gradient(180deg, rgba(8, 12, 20, 0.35), rgba(8, 12, 20, 0.92)), var(--cp-bg) center/cover no-repeat;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .cp-server-badge {
-      align-self: flex-start;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(7, 10, 17, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .cp-server-title-wrap h3 {
-      margin: 0.6rem 0 0.15rem;
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-    }
-
-    .cp-server-title-wrap p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .cp-divider {
-      height: 1px;
-      background: rgba(148, 163, 184, 0.14);
-    }
-
-    .cp-server-body {
-      padding: 1.15rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      flex: 1;
-    }
-
-    .cp-server-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-    }
-
-    .cp-players-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: #cbd5e1;
-    }
-
-    .cp-server-ip-panel {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.6rem 0.8rem;
-      border-radius: 8px;
-      background: rgba(7, 10, 17, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      cursor: pointer;
-    }
-
-    .cp-server-ip-panel small {
-      display: block;
-      font-size: 0.68rem;
-      color: #94a3b8;
-    }
-
-    .cp-server-ip-panel strong {
-      font-size: 0.84rem;
-    }
-
-    .cp-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #f8fafc;
-      border-radius: 6px;
-      padding: 0.35rem 0.6rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cp-server-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .cp-join-btn {
-      flex: 1;
-      text-align: center;
-      padding: 0.65rem 0.9rem;
-      border-radius: 8px;
-      background: rgba(229, 185, 78, 0.16);
-      border: 1px solid rgba(229, 185, 78, 0.45);
-      color: #fde68a;
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-decoration: none;
-    }
-
-    .cp-details-link {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #94a3b8;
-      text-decoration: none;
-    }
-
-    .cp-details-link:hover {
-      color: var(--gold);
-    }
-
-    .cp-server-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-
-    .cp-server-details {
-      margin-top: 0.55rem;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
-
-    .cp-server-details summary {
-      cursor: pointer;
-      color: #94a3b8;
-    }
-
-    .cp-gameplay-tags {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.4rem;
-    }
-
-    /* PRZEŁĄCZNIK STYLU KART */
+    /* PRZEŁĄCZNIK STYLU KART SERWERÓW (NOWY / STARY) */
     .cp-style-switcher {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       padding: 0.28rem;
       border-radius: 10px;
-      background: rgba(10, 15, 26, 0.88);
-      border: 1px solid rgba(212, 160, 23, 0.3);
+      background: rgba(11, 15, 24, 0.9);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .cp-style-btn {
@@ -1030,26 +1043,29 @@
       border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
-      color: #94a3b8;
+      color: #cbd5e1;
       font-family: 'Manrope', sans-serif;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .cp-style-btn:hover {
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .cp-style-btn.is-active {
-      background: linear-gradient(135deg, rgba(212, 160, 23, 0.26), rgba(212, 160, 23, 0.12));
-      color: #f3c64f;
-      border-color: rgba(212, 160, 23, 0.65);
+      background: linear-gradient(180deg, #f0c95c 0%, #d5a22c 60%, #b48216 100%);
+      color: #161106;
+      border-color: rgba(254, 240, 138, 0.65);
+      box-shadow: 0 3px 12px rgba(212, 160, 23, 0.28);
     }
 
-    .cp-style-btn svg {
+    .cp-style-btn svg,
+    .cp-style-btn i {
       width: 14px;
       height: 14px;
     }
@@ -1062,398 +1078,445 @@
       display: block;
     }
 
-    /* AKCENTY KOLORYSTYCZNE GIER */
-    .cp-forge-card.card-valheim,
-    .cp-server-card.card-valheim {
-      border-color: rgba(56, 176, 120, 0.58);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 176, 120, 0.14);
+    /* STYL KLASYCZNY (STARY WYGLĄD KART SERWERÓW) */
+    .cp-classic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
     }
 
-    .cp-forge-card.card-valheim .cp-forge-corner { border-color: #4ade80; }
-    .cp-forge-card.card-valheim .cp-forge-crest { border-color: rgba(74, 222, 128, 0.7); color: #4ade80; }
+    @media (max-width: 1024px) {
+      .cp-classic-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    .cp-classic-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 390px;
+      padding: 1.35rem;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(18, 24, 38, 0.96), rgba(9, 13, 21, 0.99));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cp-classic-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 160, 23, 0.55);
+    }
+
+    .cp-classic-card.is-online {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .cp-classic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cp-classic-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #f3c64f;
+      background: rgba(212, 160, 23, 0.14);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+    }
+
+    .cp-classic-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .cp-classic-link:hover {
+      color: #f3c64f;
+    }
+
+    .cp-classic-body h3 {
+      margin: 0 0 0.45rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cp-classic-body p {
+      margin: 0 0 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #94a3b8;
+    }
+
+    .cp-classic-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cp-classic-ip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(7, 10, 17, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .cp-classic-ip:hover {
+      border-color: rgba(212, 160, 23, 0.6);
+    }
+
+    .cp-classic-ip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .cp-classic-ip .copy-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #0b0f18;
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+    }
+
+    .cp-classic-ip.copied .copy-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cp-classic-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 0 0.15rem;
+    }
+
+    .cp-classic-status-row .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+    }
+
+    .cp-classic-status-row .status.offline {
+      color: #ef4444;
+    }
+
+    .cp-classic-status-row .status.online {
+      color: #22c55e;
+    }
+
+    .cp-classic-status-row .status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .cp-classic-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 0.55rem;
+    }
+
+    /* ==========================================================
+       KOLOROWE OBRAMÓWKI I AKCENTY DLA OBU STYLÓW KART SERWERÓW
+       ========================================================== */
+    .cp-forge-card.card-valheim,
+    .cp-classic-card.card-valheim {
+      border-color: rgba(56, 176, 120, 0.58);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(56, 176, 120, 0.14);
+    }
+    .cp-forge-card.card-valheim:hover,
+    .cp-classic-card.card-valheim:hover {
+      border-color: #4ade80;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(56, 176, 120, 0.28);
+    }
+    .cp-forge-card.card-valheim .cp-forge-corner {
+      border-color: #4ade80;
+    }
+    .cp-forge-card.card-valheim .cp-forge-crest {
+      border-color: rgba(74, 222, 128, 0.7);
+      color: #4ade80;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(56, 176, 120, 0.25);
+    }
+    .cp-forge-card.card-valheim .cp-forge-ip-bar:hover,
+    .cp-classic-card.card-valheim .cp-classic-ip:hover {
+      border-color: rgba(74, 222, 128, 0.72);
+    }
 
     .cp-forge-card.card-conan,
-    .cp-server-card.card-conan {
+    .cp-classic-card.card-conan {
       border-color: rgba(217, 119, 36, 0.6);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 16px rgba(217, 119, 36, 0.14);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(217, 119, 36, 0.15);
     }
-
-    .cp-forge-card.card-conan .cp-forge-corner { border-color: #f59e0b; }
-    .cp-forge-card.card-conan .cp-forge-crest { border-color: rgba(245, 158, 11, 0.72); color: #f59e0b; }
+    .cp-forge-card.card-conan:hover,
+    .cp-classic-card.card-conan:hover {
+      border-color: #f59e0b;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(217, 119, 36, 0.3);
+    }
+    .cp-forge-card.card-conan .cp-forge-corner {
+      border-color: #f59e0b;
+    }
+    .cp-forge-card.card-conan .cp-forge-crest {
+      border-color: rgba(245, 158, 11, 0.72);
+      color: #f59e0b;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(217, 119, 36, 0.26);
+    }
+    .cp-forge-card.card-conan .cp-forge-ip-bar:hover,
+    .cp-classic-card.card-conan .cp-classic-ip:hover {
+      border-color: rgba(245, 158, 11, 0.75);
+    }
 
     .cp-forge-card.card-enshrouded,
-    .cp-server-card.card-enshrouded {
+    .cp-classic-card.card-enshrouded {
       border-color: rgba(77, 163, 255, 0.58);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 16px rgba(77, 163, 255, 0.14);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(77, 163, 255, 0.14);
+    }
+    .cp-forge-card.card-enshrouded:hover,
+    .cp-classic-card.card-enshrouded:hover {
+      border-color: #60a5fa;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(77, 163, 255, 0.28);
+    }
+    .cp-forge-card.card-enshrouded .cp-forge-corner {
+      border-color: #60a5fa;
+    }
+    .cp-forge-card.card-enshrouded .cp-forge-crest {
+      border-color: rgba(96, 165, 250, 0.7);
+      color: #60a5fa;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 16px rgba(77, 163, 255, 0.25);
+    }
+    .cp-forge-card.card-enshrouded .cp-forge-ip-bar:hover,
+    .cp-classic-card.card-enshrouded .cp-classic-ip:hover {
+      border-color: rgba(96, 165, 250, 0.72);
     }
 
-    .cp-forge-card.card-enshrouded .cp-forge-corner { border-color: #60a5fa; }
-    .cp-forge-card.card-enshrouded .cp-forge-crest { border-color: rgba(96, 165, 250, 0.7); color: #60a5fa; }
-
-    .cp-game-wordmark--valheim {
+    /* ==========================================================
+       NAPISY GIER I KOLORYSTYKA JAK NA SCREENIE
+       ========================================================== */
+    .cp-forge-title-block h3.cp-game-wordmark--valheim {
       font-family: 'Cinzel', serif;
       font-size: 1.56rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      font-variant: normal;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #f3d27a;
       color: #f3d27a;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
-      margin: 0 0 0.22rem;
+      filter: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 14px rgba(234, 179, 8, 0.22);
+      margin-bottom: 0.22rem;
     }
 
-    .cp-game-wordmark--conan {
+    .cp-forge-title-block h3.cp-game-wordmark--conan {
       font-family: 'Cinzel', serif;
       font-size: 1.56rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      font-variant: normal;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #f8fafc;
       color: #f8fafc;
+      filter: none;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
-      margin: 0 0 0.22rem;
+      margin-bottom: 0.22rem;
     }
 
-    .cp-game-wordmark--enshrouded {
+    .cp-forge-title-block h3.cp-game-wordmark--enshrouded {
       font-family: 'Cinzel', serif;
       font-size: 1.52rem;
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
+      font-variant: normal;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #f1f5f9;
       color: #f1f5f9;
+      filter: none;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
-      margin: 0 0 0.22rem;
+      margin-bottom: 0.22rem;
     }
 
+    .cp-forge-card.card-valheim .cp-forge-title-block p,
+    .cp-forge-card.card-conan .cp-forge-title-block p,
+    .cp-forge-card.card-enshrouded .cp-forge-title-block p {
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* ==========================================================
+       EPICKIE DETALE KART SERWERÓW — GŁĘBIA, MEDALIONY, HOVER I STAN ONLINE
+       ========================================================== */
     .cp-forge-card {
       background-image:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.06) 0%, transparent 56%),
         linear-gradient(
           180deg,
-          rgba(8, 12, 20, 0.14) 0%,
-          rgba(7, 10, 18, 0.82) 62%,
+          rgba(8, 12, 20, 0.08) 0%,
+          rgba(8, 12, 20, 0.24) 34%,
+          rgba(7, 10, 18, 0.84) 64%,
           rgba(6, 9, 16, 0.98) 100%
         ),
         var(--cp-bg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
     }
 
-    /* YOUTUBE LIVE */
-    .yt-live-card {
-      margin-top: 1.75rem;
-      background: rgba(12, 17, 29, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 1.35rem;
+    .cp-forge-card:hover {
+      transform: translateY(-6px) scale(1.01);
     }
 
-    .yt-live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .yt-live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .yt-live-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-    }
-
-    .yt-live-stage.has-chat {
-      grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
-    }
-
-    @media (max-width: 900px) {
-      .yt-live-stage.has-chat {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .yt-live-frame-wrap {
+    /* Podwójny pierścień i głębia medalionu */
+    .cp-forge-crest {
       position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      border-radius: 12px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+
+    .cp-forge-crest::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .cp-forge-card:hover .cp-forge-crest {
+      transform: scale(1.07);
+    }
+
+    /* Subtelna linia zanikająca pod podtytułem gry */
+    .cp-forge-title-block p::after {
+      content: "";
+      display: block;
+      width: 64%;
+      height: 1px;
+      margin: 0.55rem auto 0;
+      background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28), transparent);
+    }
+
+    /* Płynniejszy połysk przycisku GRAJ TERAZ przy najechaniu */
+    .cp-forge-cta {
+      position: relative;
       overflow: hidden;
-      background: #070a11;
     }
 
-    .yt-live-chat-wrap iframe {
-      width: 100%;
-      min-height: 420px;
-      border: 0;
-      border-radius: 12px;
+    .cp-forge-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
     }
 
-    /* SPOŁECZNOŚĆ I STREFA GŁOSOWA */
-    .home-crew-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
-      gap: 2rem;
-      align-items: center;
+    .cp-forge-cta:hover::after {
+      left: 155%;
     }
 
-    @media (max-width: 900px) {
-      .home-crew-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    .cp-forge-cta:hover svg:first-of-type,
+    .cp-forge-cta:hover i:first-of-type {
+      transform: translateX(-2px) rotate(-6deg);
+      transition: transform 0.2s ease;
     }
 
-    .community-features-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      margin-top: 1.5rem;
+    .cp-forge-cta:hover svg:last-of-type,
+    .cp-forge-cta:hover i:last-of-type {
+      transform: translateX(2px) rotate(6deg);
+      transition: transform 0.2s ease;
     }
 
-    .comm-feature-card {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.9rem 1rem;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+    /* Akcent poświaty, gdy serwer ma status Online */
+    .cp-forge-card.card-valheim.is-online {
+      border-color: #4ade80;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(56, 176, 120, 0.28);
     }
 
-    .comm-feature-card svg {
-      color: var(--gold);
-      flex-shrink: 0;
+    .cp-forge-card.card-conan.is-online {
+      border-color: #f59e0b;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(217, 119, 36, 0.3);
     }
 
-    .comm-feature-card strong {
-      display: block;
-      font-size: 0.92rem;
+    .cp-forge-card.card-enshrouded.is-online {
+      border-color: #60a5fa;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(77, 163, 255, 0.28);
     }
 
-    .comm-feature-card small {
-      color: #94a3b8;
-      font-size: 0.8rem;
-    }
 
-    .voice-zone-box {
-      background: rgba(12, 17, 29, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 16px;
-      padding: 1.5rem;
-    }
-
-    .voice-zone-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-    }
-
-    .voice-zone-header h3 {
-      margin: 0;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .voice-online-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #22c55e;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-    }
-
-    .voice-online-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .voice-zone-content {
-      text-align: center;
-    }
-
-    .voice-icon-circle {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 0.9rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(229, 185, 78, 0.12);
-      border: 1px solid rgba(229, 185, 78, 0.35);
-    }
-
-    .voice-zone-content h3 {
-      margin: 0 0 0.4rem;
-      font-size: 1.1rem;
-    }
-
-    .voice-zone-content p {
-      margin: 0 0 1rem;
-      font-size: 0.86rem;
-      color: #94a3b8;
-    }
-
-    /* 3 KROKI */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 860px) {
-      .steps {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .step {
-      background: rgba(12, 17, 29, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
-      padding: 1.4rem;
-    }
-
-    .step-number {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      color: var(--gold);
-    }
-
-    .step h3 {
-      margin: 0.4rem 0 0.45rem;
-      font-size: 1.08rem;
-    }
-
-    .step p {
-      margin: 0 0 1rem;
-      font-size: 0.88rem;
-      color: #94a3b8;
-    }
-
-    .step a {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-decoration: none;
-    }
-
-    /* BANER DISCORD */
-    .discord-banner {
-      border-radius: 18px;
-      padding: 2.25rem;
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.16), rgba(15, 23, 42, 0.94));
-      border: 1px solid rgba(114, 137, 218, 0.32);
-    }
-
-    .discord-copy h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      margin: 0.35rem 0 0.65rem;
-    }
-
-    .discord-copy p {
-      max-width: 540px;
-      color: #cbd5e1;
-      margin: 0 0 1.25rem;
-    }
-
-    /* STOPKA */
-    .site-footer {
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      background: #05080f;
-      padding: 3rem 0 1.75rem;
-      margin-top: 2rem;
-    }
-
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.4fr repeat(3, 1fr);
-      gap: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    @media (max-width: 860px) {
-      .footer-top {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .footer-brand p {
-      color: #94a3b8;
-      font-size: 0.86rem;
-      margin: 0;
-    }
-
-    .site-footer h2 {
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #f8fafc;
-      margin: 0 0 0.85rem;
-    }
-
-    .site-footer a {
-      display: block;
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.86rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .site-footer a:hover {
-      color: var(--gold);
-    }
-
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-top: 1.35rem;
-      font-size: 0.8rem;
-      color: #64748b;
-    }
-
-    .cp-visitor-counter {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: #94a3b8;
-    }
-
-    .cp-visitor-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-    }
-
-    .footer-bottom a.discord-link {
-      display: inline;
-      margin: 0;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    /* POWITALNY BANER W SEKCJI HERO */
+    /* POWITALNY BANER W SEKCJI HERO (PIERWSZA WIZYTA VS POWRÓT) */
     .cp-hero-welcome {
       display: flex;
       align-items: flex-start;
@@ -1508,7 +1571,8 @@
       margin-top: 0;
     }
 
-    .cp-hero-welcome-icon svg {
+    .cp-hero-welcome-icon svg,
+    .cp-hero-welcome-icon i {
       width: 16px;
       height: 16px;
     }
@@ -1541,58 +1605,6 @@
       color: #cbd5e1;
     }
 
-    .cp-hero-welcome-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.42rem;
-      flex-wrap: wrap;
-    }
-
-    .cp-hero-welcome-oauth-btn,
-    .cp-hero-welcome-logout-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      padding: 0.24rem 0.58rem;
-      border-radius: 6px;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .cp-hero-welcome-oauth-btn {
-      background: rgba(88, 101, 242, 0.2);
-      border: 1px solid rgba(114, 137, 218, 0.55);
-      color: #e0e7ff;
-    }
-
-    .cp-hero-welcome-oauth-btn:hover {
-      background: rgba(88, 101, 242, 0.36);
-      border-color: #818cf8;
-      color: #ffffff;
-    }
-
-    .cp-hero-welcome-oauth-btn svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .cp-hero-welcome-logout-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      color: #94a3b8;
-    }
-
-    .cp-hero-welcome-logout-btn:hover {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-    }
-
     .cp-hero-welcome-controls {
       display: inline-flex;
       align-items: center;
@@ -1600,12 +1612,25 @@
       flex-shrink: 0;
     }
 
+    .cp-hero-welcome-nick-btn,
     .cp-hero-welcome-close {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(148, 163, 184, 0.24);
       color: #cbd5e1;
       border-radius: 6px;
       font-family: 'Manrope', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cp-hero-welcome-nick-btn {
+      padding: 0.24rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    .cp-hero-welcome-close {
       width: 24px;
       height: 24px;
       display: inline-flex;
@@ -1613,14 +1638,63 @@
       justify-content: center;
       font-size: 0.92rem;
       line-height: 1;
-      cursor: pointer;
     }
 
+    .cp-hero-welcome-nick-btn:hover,
     .cp-hero-welcome-close:hover {
       background: rgba(229, 185, 78, 0.16);
       border-color: rgba(229, 185, 78, 0.5);
       color: #ffffff;
     }
+
+    .cp-hero-welcome-editor {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .cp-hero-welcome-editor.is-open {
+      display: flex;
+    }
+
+    .cp-hero-welcome-input {
+      background: rgba(7, 10, 17, 0.9);
+      border: 1px solid rgba(229, 185, 78, 0.45);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      min-width: 150px;
+      outline: none;
+    }
+
+    .cp-hero-welcome-save {
+      background: #e5b94e;
+      color: #0b0c10;
+      border: none;
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .cp-hero-welcome {
+        padding: 0.7rem 0.8rem;
+      }
+      .cp-hero-welcome-title {
+        font-size: 0.86rem;
+      }
+      .cp-hero-welcome-lines {
+        font-size: 0.78rem;
+      }
+    }
+
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1693,15 +1767,6 @@
               <div class="cp-hero-welcome-body">
                 <div class="cp-hero-welcome-title" id="cp-hero-welcome-title"></div>
                 <div class="cp-hero-welcome-lines" id="cp-hero-welcome-lines"></div>
-                <div class="cp-hero-welcome-actions" id="cp-hero-welcome-actions">
-                  <button type="button" class="cp-hero-welcome-oauth-btn" id="cp-hero-dc-login-btn" title="Zaloguj przez Discord, aby pobrać swój nick">
-                    <i data-lucide="log-in"></i>
-                    <span>Zaloguj przez Discord</span>
-                  </button>
-                  <button type="button" class="cp-hero-welcome-logout-btn" id="cp-hero-dc-logout-btn" style="display: none;" title="Wyloguj zapisany nick Discord">
-                    <span>Wyloguj</span>
-                  </button>
-                </div>
               </div>
             </div>
             <div class="cp-hero-welcome-controls">
@@ -1781,13 +1846,19 @@
             </div>
           </div>
 
-          <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 1rem; box-sizing: border-box;">
             Otwórz zaproszenie Discord <span>↗</span>
           </a>
         </aside>
 
       </div>
     </section>
+
+    <div class="cp-hero-rift" aria-hidden="true">
+      <div class="cp-hero-rift-arc"></div>
+      <div class="cp-hero-rift-sparks"></div>
+      <div class="cp-hero-rift-emblem"><span></span></div>
+    </div>
 
     <!-- PASEK SZYBKIEGO WYBORU -->
     <section class="world-selector container">
@@ -1842,12 +1913,11 @@
               <div class="cp-forge-corner bl" aria-hidden="true"></div>
               <div class="cp-forge-corner br" aria-hidden="true"></div>
 
-              <div class="cp-forge-top-bar">
-                <span class="cp-forge-mode-badge cp-forge-mode-badge--valheim" data-server-badge="valheim">PVE SURVIVAL</span>
-                <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Valheim" aria-label="Szczegóły serwera Valheim">
-                  <i data-lucide="info"></i>
-                </a>
-              </div>
+              <span class="cp-forge-mode-badge cp-forge-mode-badge--valheim" id="valheim-badge">PVE SURVIVAL</span>
+
+              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Valheim" aria-label="Szczegóły serwera Valheim">
+                <i data-lucide="info"></i>
+              </a>
 
               <div class="cp-forge-hero">
                 <div class="cp-forge-crest" aria-hidden="true">
@@ -1866,8 +1936,8 @@
                     <i data-lucide="copy" class="cp-forge-copy-icon"></i>
                   </div>
                   <div class="cp-forge-status-right">
-                    <span class="cp-forge-players" data-server-players="valheim">brak odczytu</span>
-                    <span data-server-status="valheim" class="status offline"><span class="dot"></span> Offline</span>
+                    <span class="cp-forge-players" id="valheim-players">brak odczytu</span>
+                    <span id="valheim-status" class="status offline"><span class="dot"></span> Offline</span>
                   </div>
                   <span class="copy-tooltip">Skopiowano IP!</span>
                 </div>
@@ -1889,18 +1959,17 @@
             </article>
 
             <!-- KARTA 2: CONAN EXILES -->
-            <article class="cp-forge-card card-conan" style="--cp-bg: url('img/conan.jpg');">
+            <article class="cp-forge-card card-conan" style="--cp-bg: url('img/conan.jpg');background-position: -400px center;">
               <div class="cp-forge-corner tl" aria-hidden="true"></div>
               <div class="cp-forge-corner tr" aria-hidden="true"></div>
               <div class="cp-forge-corner bl" aria-hidden="true"></div>
               <div class="cp-forge-corner br" aria-hidden="true"></div>
 
-              <div class="cp-forge-top-bar">
-                <span class="cp-forge-mode-badge cp-forge-mode-badge--conan" data-server-badge="conan">PVP / PVE</span>
-                <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Conan Exiles" aria-label="Szczegóły serwera Conan Exiles">
-                  <i data-lucide="info"></i>
-                </a>
-              </div>
+              <span class="cp-forge-mode-badge cp-forge-mode-badge--conan" id="conan-badge">PVP / PVE</span>
+
+              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Conan Exiles" aria-label="Szczegóły serwera Conan Exiles">
+                <i data-lucide="info"></i>
+              </a>
 
               <div class="cp-forge-hero">
                 <div class="cp-forge-crest" aria-hidden="true">
@@ -1919,8 +1988,8 @@
                     <i data-lucide="copy" class="cp-forge-copy-icon"></i>
                   </div>
                   <div class="cp-forge-status-right">
-                    <span class="cp-forge-players" data-server-players="conan">brak odczytu</span>
-                    <span data-server-status="conan" class="status offline"><span class="dot"></span> Offline</span>
+                    <span class="cp-forge-players" id="conan-players">brak odczytu</span>
+                    <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
                   </div>
                   <span class="copy-tooltip">Skopiowano IP!</span>
                 </div>
@@ -1948,12 +2017,11 @@
               <div class="cp-forge-corner bl" aria-hidden="true"></div>
               <div class="cp-forge-corner br" aria-hidden="true"></div>
 
-              <div class="cp-forge-top-bar">
-                <span class="cp-forge-mode-badge cp-forge-mode-badge--enshrouded" data-server-badge="enshrouded">PVE SURVIVAL</span>
-                <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Enshrouded" aria-label="Szczegóły serwera Enshrouded">
-                  <i data-lucide="info"></i>
-                </a>
-              </div>
+              <span class="cp-forge-mode-badge cp-forge-mode-badge--enshrouded" id="enshrouded-badge">PVE SURVIVAL</span>
+
+              <a href="serwery.html" class="cp-forge-info-link" title="Szczegóły serwera Enshrouded" aria-label="Szczegóły serwera Enshrouded">
+                <i data-lucide="info"></i>
+              </a>
 
               <div class="cp-forge-hero">
                 <div class="cp-forge-crest" aria-hidden="true">
@@ -1972,8 +2040,8 @@
                     <i data-lucide="copy" class="cp-forge-copy-icon"></i>
                   </div>
                   <div class="cp-forge-status-right">
-                    <span class="cp-forge-players" data-server-players="enshrouded">brak odczytu</span>
-                    <span data-server-status="enshrouded" class="status offline"><span class="dot"></span> Offline</span>
+                    <span class="cp-forge-players" id="enshrouded-players">brak odczytu</span>
+                    <span id="enshrouded-status" class="status offline"><span class="dot"></span> Offline</span>
                   </div>
                   <span class="copy-tooltip">Skopiowano IP!</span>
                 </div>
@@ -2001,161 +2069,161 @@
         <div class="cp-servers-variant cp-servers-variant--classic" id="servers-variant-old">
           <div class="cp-servers-grid">
 
-            <!-- KARTA 1: VALHEIM -->
-            <article class="cp-server-card card-valheim" style="--cp-bg: url('img/valheim.jpg');">
-              <div class="cp-server-banner">
-                <span class="cp-server-badge badge-valheim" data-server-badge="valheim">PVE SURVIVAL</span>
-                <div class="cp-server-title-wrap">
-                  <h3>VALHEIM</h3>
-                  <p>Dziedzictwo Odyna w Twoich rękach.</p>
-                </div>
+          <!-- KARTA 1: VALHEIM -->
+          <article class="cp-server-card card-valheim" style="--cp-bg: url('img/valheim.jpg');">
+            <div class="cp-server-banner">
+              <span class="cp-server-badge badge-valheim" id="valheim-badge">PVE SURVIVAL</span>
+              <div class="cp-server-title-wrap">
+                <h3>VALHEIM</h3>
+                <p>Dziedzictwo Odyna w Twoich rękach.</p>
               </div>
-              <div class="cp-divider"></div>
-              <div class="cp-server-body">
-                <div class="cp-server-top-meta">
-                  <span class="cp-players-wrap">
-                    <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                    Gracze: <strong data-server-players="valheim">brak odczytu</strong>
-                  </span>
-                  <span data-server-status="valheim" class="status offline"><span class="dot"></span> Offline</span>
-                </div>
-                <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28700')" title="Kliknij, aby skopiować IP">
-                  <div>
-                    <small>Adres serwera</small>
-                    <strong>51.83.239.219:28700</strong>
-                  </div>
-                  <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28700')">
-                    <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
-                  </button>
-                  <span class="copy-tooltip">Skopiowano IP!</span>
-                </div>
-                <div class="cp-server-actions">
-                  <a class="cp-join-btn" href="steam://connect/51.83.239.219:28700">Wejdź do Valheim</a>
-                  <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-                </div>
+            </div>
+            <div class="cp-divider"></div>
+            <div class="cp-server-body">
+              <div class="cp-server-top-meta">
+                <span class="cp-players-wrap">
+                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
+                  Gracze: <strong id="valheim-players">brak odczytu</strong>
+                </span>
+                <span id="valheim-status" class="status offline"><span class="dot"></span> Offline</span>
+              </div>
+              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28700')" title="Kliknij, aby skopiować IP">
                 <div>
-                  <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                  <div class="cp-server-foot">
-                    <span>Wersja <strong>Deep North</strong></span>
-                    <span data-server-meta-note="valheim">Serwer PVE</span>
-                  </div>
-                  <details class="cp-server-details">
-                    <summary>O rozgrywce</summary>
-                    <div class="cp-gameplay-tags">
-                      <span class="cp-gameplay-tag">Drakkary</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Rytuały</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Bossowie</span>
-                    </div>
-                  </details>
+                  <small>Adres serwera</small>
+                  <strong>51.83.239.219:28700</strong>
                 </div>
+                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28700')">
+                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
+                </button>
+                <span class="copy-tooltip">Skopiowano IP!</span>
               </div>
-            </article>
+              <div class="cp-server-actions">
+                <a class="cp-join-btn" href="steam://connect/51.83.239.219:28700">Wejdź do Valheim</a>
+                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
+              </div>
+              <div>
+                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
+                <div class="cp-server-foot">
+                  <span>Wersja <strong id="valheim-version">Deep North</strong></span>
+                  <span id="valheim-meta-note">Serwer PVE</span>
+                </div>
+                <details class="cp-server-details">
+                  <summary>O rozgrywce</summary>
+                  <div class="cp-gameplay-tags">
+                    <span class="cp-gameplay-tag">Drakkary</span>
+                    <span class="cp-gameplay-sep">/</span>
+                    <span class="cp-gameplay-tag">Rytuały</span>
+                    <span class="cp-gameplay-sep">/</span>
+                    <span class="cp-gameplay-tag">Bossowie</span>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
 
-            <!-- KARTA 2: CONAN EXILES -->
-            <article class="cp-server-card card-conan" style="--cp-bg: url('img/conan.jpg');">
-              <div class="cp-server-banner">
-                <span class="cp-server-badge badge-conan" data-server-badge="conan">PVP / PVE</span>
-                <div class="cp-server-title-wrap">
-                  <h3>CONAN EXILES</h3>
-                  <p>Zostaw ślad na wygnaniu.</p>
-                </div>
+          <!-- KARTA 2: CONAN EXILES -->
+          <article class="cp-server-card card-conan" style="--cp-bg: url('img/conan.jpg');">
+            <div class="cp-server-banner">
+              <span class="cp-server-badge badge-conan" id="conan-badge">PVP / PVE</span>
+              <div class="cp-server-title-wrap">
+                <h3>CONAN EXILES</h3>
+                <p>Zostaw ślad na wygnaniu.</p>
               </div>
-              <div class="cp-divider"></div>
-              <div class="cp-server-body">
-                <div class="cp-server-top-meta">
-                  <span class="cp-players-wrap">
-                    <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                    Gracze: <strong data-server-players="conan">brak odczytu</strong>
-                  </span>
-                  <span data-server-status="conan" class="status offline"><span class="dot"></span> Offline</span>
-                </div>
-                <div class="cp-server-ip-panel" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij, aby skopiować IP">
-                  <div>
-                    <small>Adres serwera</small>
-                    <strong>146.59.1.3:20810</strong>
-                  </div>
-                  <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '146.59.1.3:20810')">
-                    <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
-                  </button>
-                  <span class="copy-tooltip">Skopiowano IP!</span>
-                </div>
-                <div class="cp-server-actions">
-                  <a class="cp-join-btn" href="steam://connect/146.59.1.3:20810">Dołącz do serwera</a>
-                  <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-                </div>
+            </div>
+            <div class="cp-divider"></div>
+            <div class="cp-server-body">
+              <div class="cp-server-top-meta">
+                <span class="cp-players-wrap">
+                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
+                  Gracze: <strong id="conan-players">brak odczytu</strong>
+                </span>
+                <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
+              </div>
+              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij, aby skopiować IP">
                 <div>
-                  <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                  <div class="cp-server-foot">
-                    <span>Wersja <strong>Enhanced</strong></span>
-                    <span data-server-meta-note="conan">Status live GitHub</span>
-                  </div>
-                  <details class="cp-server-details">
-                    <summary>O rozgrywce</summary>
-                    <div class="cp-gameplay-tags">
-                      <span class="cp-gameplay-tag">Twierdze</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Bóstwa</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Rzemiosło</span>
-                    </div>
-                  </details>
+                  <small>Adres serwera</small>
+                  <strong>146.59.1.3:20810</strong>
                 </div>
+                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '146.59.1.3:20810')">
+                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
+                </button>
+                <span class="copy-tooltip">Skopiowano IP!</span>
               </div>
-            </article>
+              <div class="cp-server-actions">
+                <a class="cp-join-btn" href="steam://connect/146.59.1.3:20810">Dołącz do serwera</a>
+                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
+              </div>
+              <div>
+                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
+                <div class="cp-server-foot">
+                  <span>Wersja <strong id="conan-version">Enhanced</strong></span>
+                  <span id="conan-meta-note">Status live GitHub</span>
+                </div>
+                <details class="cp-server-details">
+                  <summary>O rozgrywce</summary>
+                  <div class="cp-gameplay-tags">
+                    <span class="cp-gameplay-tag">Twierdze</span>
+                    <span class="cp-gameplay-sep">/</span>
+                    <span class="cp-gameplay-tag">Bóstwa</span>
+                    <span class="cp-gameplay-sep">/</span>
+                    <span class="cp-gameplay-tag">Rzemiosło</span>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
 
-            <!-- KARTA 3: ENSHROUDED -->
-            <article class="cp-server-card card-enshrouded" style="--cp-bg: url('img/enshrouded.jpg');">
-              <div class="cp-server-banner">
-                <span class="cp-server-badge badge-enshrouded" data-server-badge="enshrouded">PVE SURVIVAL</span>
-                <div class="cp-server-title-wrap">
-                  <h3>ENSHROUDED</h3>
-                  <p>Przetrwaj w mgle.</p>
-                </div>
+          <!-- KARTA 3: ENSHROUDED -->
+          <article class="cp-server-card card-enshrouded" style="--cp-bg: url('img/enshrouded.jpg');">
+            <div class="cp-server-banner">
+              <span class="cp-server-badge badge-enshrouded" id="enshrouded-badge">PVE SURVIVAL</span>
+              <div class="cp-server-title-wrap">
+                <h3>ENSHROUDED</h3>
+                <p>Przetrwaj w mgle.</p>
               </div>
-              <div class="cp-divider"></div>
-              <div class="cp-server-body">
-                <div class="cp-server-top-meta">
-                  <span class="cp-players-wrap">
-                    <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
-                    Gracze: <strong data-server-players="enshrouded">brak odczytu</strong>
-                  </span>
-                  <span data-server-status="enshrouded" class="status offline"><span class="dot"></span> Offline</span>
-                </div>
-                <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28710')" title="Kliknij, aby skopiować IP">
-                  <div>
-                    <small>Adres serwera</small>
-                    <strong>51.83.239.219:28710</strong>
-                  </div>
-                  <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28710')">
-                    <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
-                  </button>
-                  <span class="copy-tooltip">Skopiowano IP!</span>
-                </div>
-                <div class="cp-server-actions">
-                  <a class="cp-join-btn" href="steam://connect/51.83.239.219:28710">Wejdź do Enshrouded</a>
-                  <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
-                </div>
+            </div>
+            <div class="cp-divider"></div>
+            <div class="cp-server-body">
+              <div class="cp-server-top-meta">
+                <span class="cp-players-wrap">
+                  <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
+                  Gracze: <strong id="enshrouded-players">brak odczytu</strong>
+                </span>
+                <span id="enshrouded-status" class="status offline"><span class="dot"></span> Offline</span>
+              </div>
+              <div class="cp-server-ip-panel" onclick="copyServerIP(this, '51.83.239.219:28710')" title="Kliknij, aby skopiować IP">
                 <div>
-                  <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
-                  <div class="cp-server-foot">
-                    <span>Wersja <strong>v1.0+</strong></span>
-                    <span data-server-meta-note="enshrouded">Serwer PVE</span>
-                  </div>
-                  <details class="cp-server-details">
-                    <summary>O rozgrywce</summary>
-                    <div class="cp-gameplay-tags">
-                      <span class="cp-gameplay-tag">Mgła</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Budowanie</span>
-                      <span class="cp-gameplay-sep">/</span>
-                      <span class="cp-gameplay-tag">Eksploracja</span>
-                    </div>
-                  </details>
+                  <small>Adres serwera</small>
+                  <strong>51.83.239.219:28710</strong>
                 </div>
+                <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '51.83.239.219:28710')">
+                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
+                </button>
+                <span class="copy-tooltip">Skopiowano IP!</span>
               </div>
-            </article>
+              <div class="cp-server-actions">
+                <a class="cp-join-btn" href="steam://connect/51.83.239.219:28710">Wejdź do Enshrouded</a>
+                <a class="cp-details-link" href="serwery.html">Szczegóły →</a>
+              </div>
+              <div>
+                <div class="cp-divider" style="margin-bottom: 0.75rem;"></div>
+                <div class="cp-server-foot">
+                  <span>Wersja <strong id="enshrouded-version">v1.0+</strong></span>
+                  <span id="enshrouded-meta-note">Serwer PVE</span>
+                </div>
+                <details class="cp-server-details">
+                  <summary>O rozgrywce</summary>
+                  <div class="cp-gameplay-tags">
+                    <span class="cp-gameplay-tag">Mgła</span>
+                    <span class="cp-gameplay-sep">/</span>
+                    <span class="cp-gameplay-tag">Budowanie</span>
+                    <span class="cp-gameplay-sep">/</span>
+                    <span class="cp-gameplay-tag">Eksploracja</span>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
 
           </div>
         </div>
@@ -2175,6 +2243,7 @@
         </button>
       </div>
     </div>
+    <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
     <!-- SEKCJA YOUTUBE LIVE -->
     <section class="section" id="live">
@@ -2202,7 +2271,8 @@
     </section>
 
     <!-- SPOŁECZNOŚĆ -->
-    <section class="section home-people home-people-epic" id="spolecznosc">
+    <div class="cp-step-edge cp-step-edge--enter-light" aria-hidden="true"></div>
+    <section class="section home-people home-people-epic cp-light-band" id="spolecznosc">
       <div class="container home-crew-layout">
         <div class="home-people-copy">
           <div class="eyebrow">Cywilizacja to my</div>
@@ -2246,7 +2316,7 @@
             </div>
             <h3>Dołącz do kanału głosowego</h3>
             <p>Rozmawiaj podczas zbierania surowców, walki z bossami i planowania wielkich fortyfikacji.</p>
-            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-discord" style="width: 100%; justify-content: center; margin-top: 0.5rem; box-sizing: border-box;">
               <i data-lucide="gamepad-2"></i> Wejdź na kanał Discord <span>↗</span>
             </a>
           </div>
@@ -2254,6 +2324,7 @@
 
       </div>
     </section>
+    <div class="cp-step-edge cp-step-edge--exit-light" aria-hidden="true"></div>
 
     <!-- 3 KROKI -->
     <section class="section" id="kroki">
@@ -2282,11 +2353,12 @@
             <span class="step-number">03</span>
             <h3>Przywitaj się z ekipą</h3>
             <p>Wpadnij na Discorda. Zapytaj o pomoc, znajdź klan i ruszaj w nieznane.</p>
-            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Dołącz na Discord ↗</a>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" style="color: var(--gold, #d4a017); font-weight: 600; text-decoration: none;">Dołącz na Discord ↗</a>
           </article>
         </div>
       </div>
     </section>
+    <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
 
     <!-- BANER DISCORD -->
     <section class="section" id="wsparcie">
@@ -2561,7 +2633,7 @@
 
           if (frameContainer) {
             frameContainer.innerHTML = `
-              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(15, 20, 30, 0.95), rgba(8, 12, 18, 0.98)); text-align: center; padding: 2rem;">
+              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(15, 20, 30, 0.95), rgba(8, 12, 18, 0.98)); text-align: center; padding: 2rem; box-sizing: border-box;">
                 <div style="width: 60px; height: 60px; background: rgba(212, 160, 23, 0.1); border: 1px solid rgba(212, 160, 23, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--gold, #d4a017);">
                   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"></path>
@@ -2596,24 +2668,24 @@
           const info = data[game];
           if (!info) return;
 
-          document.querySelectorAll(`.cp-forge-card.card-${game}, .cp-server-card.card-${game}`).forEach(cardEl => {
+          document.querySelectorAll(`.cp-forge-card.card-${game}, .cp-classic-card.card-${game}`).forEach(cardEl => {
             cardEl.classList.toggle('is-online', Boolean(info.online));
           });
 
-          document.querySelectorAll(`[data-server-status="${game}"]`).forEach(statusEl => {
+          document.querySelectorAll(`[id="${game}-status"]`).forEach(statusEl => {
             statusEl.className = info.online ? "status online" : "status offline";
             statusEl.innerHTML = `<span class="dot"></span> ${info.online ? 'Online' : 'Offline'}`;
           });
 
-          document.querySelectorAll(`[data-server-players="${game}"]`).forEach(playersEl => {
+          document.querySelectorAll(`[id="${game}-players"]`).forEach(playersEl => {
             playersEl.textContent = info.online ? `${info.players ?? '0'} graczy` : 'brak odczytu';
           });
 
-          document.querySelectorAll(`[data-server-badge="${game}"]`).forEach(badgeEl => {
+          document.querySelectorAll(`[id="${game}-badge"]`).forEach(badgeEl => {
             if (info.badge) badgeEl.textContent = info.badge;
           });
 
-          document.querySelectorAll(`[data-server-meta-note="${game}"]`).forEach(noteEl => {
+          document.querySelectorAll(`[id="${game}-meta-note"]`).forEach(noteEl => {
             if (info.ping) noteEl.textContent = `Ping: ${info.ping}`;
           });
         });
@@ -2876,18 +2948,15 @@
     })();
   </script>
 
-  <!-- POWITANIE W SEKCJI HERO: LOGOWANIE DISCORD OAUTH2 + LANYARD + WYKRYWANIE -->
+
+  <!-- POWITANIE W SEKCJI HERO: AUTOMATYCZNE WYKRYWANIE (BEZ USTAWIANIA NICKU DC) -->
   <script>
     (function initHeroWelcomeBanner() {
       if (window.__cpHeroWelcomeInit) return;
       window.__cpHeroWelcomeInit = true;
 
-      const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
-      const DEFAULT_DISCORD_USER_ID = '879347951506440222';
-
       const VISITED_KEY = 'cp_has_visited_v1';
       const VISITOR_LABEL_KEY = 'cp_visitor_label_v1';
-      const OAUTH_NICK_KEY = 'cp_discord_oauth_nick_v1';
 
       const banner = document.getElementById('cp-hero-welcome');
       if (!banner) return;
@@ -2896,8 +2965,6 @@
       const linesEl = document.getElementById('cp-hero-welcome-lines');
       const iconEl = document.getElementById('cp-hero-welcome-icon');
       const closeBtn = document.getElementById('cp-hero-welcome-close');
-      const loginBtn = document.getElementById('cp-hero-dc-login-btn');
-      const logoutBtn = document.getElementById('cp-hero-dc-logout-btn');
 
       function hasVisitedBefore() {
         try {
@@ -2913,40 +2980,7 @@
         } catch (e) {}
       }
 
-      function getDiscordClientId() {
-        try {
-          const params = new URLSearchParams(window.location.search || '');
-          const cid = (params.get('dc_client_id') || params.get('client_id') || '').trim();
-          if (/^\d{15,22}$/.test(cid)) return cid;
-        } catch (e) {}
-
-        if (typeof window.CP_DISCORD_CLIENT_ID === 'string' && /^\d{15,22}$/.test(window.CP_DISCORD_CLIENT_ID.trim())) {
-          return window.CP_DISCORD_CLIENT_ID.trim();
-        }
-        return DEFAULT_DISCORD_CLIENT_ID;
-      }
-
-      function getSavedOAuthNick() {
-        try {
-          return (localStorage.getItem(OAUTH_NICK_KEY) || '').trim();
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function setSavedOAuthNick(nick) {
-        try {
-          if (nick) {
-            localStorage.setItem(OAUTH_NICK_KEY, nick);
-            localStorage.setItem(VISITOR_LABEL_KEY, nick);
-          } else {
-            localStorage.removeItem(OAUTH_NICK_KEY);
-            localStorage.removeItem(VISITOR_LABEL_KEY);
-          }
-        } catch (e) {}
-      }
-
-      function detectPlatformLabel() {
+      function detectPlatformGreeting() {
         const ua = navigator.userAgent || '';
         const platform = (navigator.platform || '').toLowerCase();
         const isMobile = /Android|iPhone|iPad|iPod|Mobile|Opera Mini/i.test(ua);
@@ -2966,30 +3000,20 @@
 
         const ref = (document.referrer || '').toLowerCase();
         const cameFromDiscord = ref.includes('discord.com') || ref.includes('discordapp.com');
-        return cameFromDiscord ? 'gościu z Discorda' : deviceLabel;
-      }
 
-      function getUrlDiscordNick() {
         try {
-          const params = new URLSearchParams(window.location.search || '');
-          const nick = (params.get('dc') || params.get('nick') || '').trim();
-          return nick ? nick.slice(0, 32) : '';
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function getTargetDiscordUserId() {
-        try {
-          const params = new URLSearchParams(window.location.search || '');
-          const uid = (params.get('dc_id') || params.get('uid') || '').trim();
-          if (/^\d{15,22}$/.test(uid)) return uid;
+          const saved = localStorage.getItem(VISITOR_LABEL_KEY);
+          if (saved && !cameFromDiscord) {
+            return { label: saved, cameFromDiscord: false };
+          }
         } catch (e) {}
 
-        if (typeof window.CP_DISCORD_USER_ID === 'string' && /^\d{15,22}$/.test(window.CP_DISCORD_USER_ID.trim())) {
-          return window.CP_DISCORD_USER_ID.trim();
-        }
-        return DEFAULT_DISCORD_USER_ID;
+        const finalLabel = cameFromDiscord ? 'gościu z Discorda' : deviceLabel;
+        try {
+          localStorage.setItem(VISITOR_LABEL_KEY, finalLabel);
+        } catch (e) {}
+
+        return { label: finalLabel, cameFromDiscord };
       }
 
       function escapeHtml(str) {
@@ -3001,65 +3025,11 @@
           .replace(/'/g, '&#39;');
       }
 
-      async function consumeOAuthTokenFromHash() {
-        const hash = window.location.hash || '';
-        if (!hash.includes('access_token=')) return '';
-
-        const params = new URLSearchParams(hash.replace(/^#/, ''));
-        const token = (params.get('access_token') || '').trim();
-        const tokenType = (params.get('token_type') || 'Bearer').trim();
-
-        try {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        } catch (e) {}
-
-        if (!token) return '';
-
-        try {
-          const resp = await fetch('https://discord.com/api/users/@me', {
-            headers: { Authorization: `${tokenType} ${token}` }
-          });
-          if (!resp.ok) return '';
-          const user = await resp.json();
-          const nick = (user && (user.global_name || user.username) || '').trim();
-          if (nick) {
-            setSavedOAuthNick(nick);
-            return nick;
-          }
-        } catch (e) {}
-        return '';
-      }
-
-      function startDiscordOAuthLogin() {
-        const clientId = getDiscordClientId();
-        if (!clientId) {
-          if (linesEl) {
-            linesEl.innerHTML = `
-              <span>Aby włączyć logowanie przez Discord, wklej swój <strong>Client ID</strong> (z Discord Developer Portal) do <code>DEFAULT_DISCORD_CLIENT_ID</code> w skrypcie powitania i dodaj w Discordzie Redirect URI: <code>${escapeHtml(window.location.origin + window.location.pathname)}</code>.</span>
-            `;
-          }
-          return;
-        }
-
-        const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
-        const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&response_type=token&redirect_uri=${redirectUri}&scope=identify`;
-        window.location.href = authUrl;
-      }
-
-      function renderBanner(label, isDiscordNick) {
+      function renderBanner() {
         const returning = hasVisitedBefore();
-        const ref = (document.referrer || '').toLowerCase();
-        const cameFromDiscord = ref.includes('discord.com') || ref.includes('discordapp.com');
-        const hasOAuth = Boolean(getSavedOAuthNick());
+        const { label, cameFromDiscord } = detectPlatformGreeting();
 
         banner.classList.toggle('cp-hero-welcome--returning', returning);
-
-        if (logoutBtn) {
-          logoutBtn.style.display = hasOAuth ? 'inline-flex' : 'none';
-        }
-        if (loginBtn) {
-          loginBtn.style.display = hasOAuth ? 'none' : 'inline-flex';
-        }
 
         if (returning) {
           if (iconEl) iconEl.innerHTML = '<i data-lucide="rotate-ccw"></i>';
@@ -3075,8 +3045,8 @@
             titleEl.innerHTML = `Witamy, <span class="cp-hero-welcome-user">${escapeHtml(label)}</span>`;
           }
           if (linesEl) {
-            const discordLine = isDiscordNick || cameFromDiscord
-              ? 'Miło Ciebie gościć w Cywilizacji — Twój nick z Discorda został automatycznie rozpoznany.'
+            const discordLine = cameFromDiscord
+              ? 'Miło Ciebie gościć w Cywilizacji — wpadłeś prosto z Discorda.'
               : 'Miło Ciebie gościć w Cywilizacji, zanim dołączysz na Discord.';
             linesEl.innerHTML = `
               <span>${escapeHtml(discordLine)}</span>
@@ -3090,79 +3060,14 @@
         }
       }
 
-      async function resolveAndRender() {
-        const oauthFromHash = await consumeOAuthTokenFromHash();
-        if (oauthFromHash) {
-          renderBanner(oauthFromHash, true);
-          markVisited();
-          return;
-        }
-
-        const savedOAuth = getSavedOAuthNick();
-        if (savedOAuth) {
-          renderBanner(savedOAuth, true);
-          markVisited();
-          return;
-        }
-
-        const urlNick = getUrlDiscordNick();
-        if (urlNick) {
-          try {
-            localStorage.setItem(VISITOR_LABEL_KEY, urlNick);
-          } catch (e) {}
-          renderBanner(urlNick, true);
-          markVisited();
-          return;
-        }
-
-        const fallbackLabel = detectPlatformLabel();
-        let initialLabel = fallbackLabel;
-        try {
-          const cached = localStorage.getItem(VISITOR_LABEL_KEY);
-          if (cached) initialLabel = cached;
-        } catch (e) {}
-
-        renderBanner(initialLabel, false);
-
-        const userId = getTargetDiscordUserId();
-        if (userId) {
-          try {
-            const resp = await fetch(`https://api.lanyard.rest/v1/users/${encodeURIComponent(userId)}`, { cache: 'no-store' });
-            if (resp.ok) {
-              const payload = await resp.json();
-              const dcUser = payload && payload.success && payload.data && payload.data.discord_user;
-              const dcNick = dcUser ? (dcUser.global_name || dcUser.username || '').trim() : '';
-              if (dcNick) {
-                try {
-                  localStorage.setItem(VISITOR_LABEL_KEY, dcNick);
-                } catch (e) {}
-                renderBanner(dcNick, true);
-              }
-            }
-          } catch (e) {}
-        }
-
-        markVisited();
-      }
-
-      if (loginBtn) {
-        loginBtn.addEventListener('click', startDiscordOAuthLogin);
-      }
-
-      if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-          setSavedOAuthNick('');
-          resolveAndRender();
-        });
-      }
-
       if (closeBtn) {
         closeBtn.addEventListener('click', () => {
           banner.style.display = 'none';
         });
       }
 
-      resolveAndRender();
+      renderBanner();
+      markVisited();
     })();
   </script>
 
