@@ -1818,12 +1818,31 @@
           `;
         }
         if (footerEl) {
+          const encodedUser = encodeURIComponent(user.id || '');
+          const encodedNick = encodeURIComponent(user.global_name || user.username || '');
+          const profileHref = `ekipa.html?user=${encodedUser}&nick=${encodedNick}#${encodedUser || 'profil'}`;
           footerEl.innerHTML = `
             <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
+            <a href="${escapeHtml(profileHref)}" id="cp-discord-community-profile-btn" class="cp-discord-btn-secondary" style="text-decoration:none;border-color:rgba(229,185,78,0.55);color:#f3c64f;">
+              <span>Mój profil w społeczności →</span>
+            </a>
             <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;">
               <span>Otwórz Discord ↗</span>
             </a>
           `;
+        }
+
+        const profileCommunityBtn = document.getElementById('cp-discord-community-profile-btn');
+        if (profileCommunityBtn) {
+          profileCommunityBtn.addEventListener('click', () => {
+            try {
+              localStorage.setItem('cp_selected_community_user_v1', JSON.stringify({
+                id: user.id || '',
+                username: user.username || '',
+                global_name: user.global_name || user.username || ''
+              }));
+            } catch (e) {}
+          });
         }
 
         const logoutBtn = document.getElementById('cp-discord-logout-modal-btn');
