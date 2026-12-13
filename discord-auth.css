@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Cywilizacja Polska — System logowań Discord (OAuth2 + Tryb lokalnego podglądu)
+   ========================================================================== */
+
+.cp-discord-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid rgba(114, 137, 218, 0.55);
+  background: linear-gradient(135deg, rgba(88, 101, 242, 0.28) 0%, rgba(71, 82, 196, 0.22) 100%);
+  color: #eef2ff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cp-discord-auth-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(138, 156, 255, 0.9);
+  background: linear-gradient(135deg, rgba(88, 101, 242, 0.42) 0%, rgba(71, 82, 196, 0.34) 100%);
+  box-shadow: 0 6px 18px rgba(88, 101, 242, 0.28);
+}
+
+.cp-discord-auth-btn--gold {
+  border-color: rgba(250, 204, 21, 0.65);
+  background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
+  color: #090d16;
+  font-weight: 800;
+}
+
+.cp-discord-auth-btn--gold:hover {
+  border-color: rgba(254, 240, 138, 0.95);
+  box-shadow: 0 8px 22px rgba(212, 160, 23, 0.35);
+}
+
+.cp-discord-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 185, 78, 0.42);
+  background: rgba(15, 22, 36, 0.92);
+  color: #f8fafc;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cp-discord-user-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(229, 185, 78, 0.7);
+}
+
+.cp-discord-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.34rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.cp-discord-logout-btn:hover {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* Panel / karta logowania w treści strony */
+.cp-discord-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.15rem 1.45rem;
+  border-radius: 14px;
+  border: 1px solid rgba(229, 185, 78, 0.28);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(88, 101, 242, 0.14), transparent 52%),
+    linear-gradient(155deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 22, 0.99));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.cp-discord-panel-user {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.cp-discord-panel-user img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5b94e;
+  flex-shrink: 0;
+}
+
+.cp-discord-panel-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin: 0 0 0.2rem;
+}
+
+.cp-discord-panel-sub {
+  color: #94a3b8;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cp-discord-panel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.cp-discord-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fde68a;
+  background: rgba(212, 160, 23, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.cp-event-rsvp-btn.is-joined {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(21, 128, 61, 0.22)) !important;
+  border-color: rgba(74, 222, 128, 0.75) !important;
+  color: #86efac !important;
+}
+
+.cp-event-rsvp-count {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  font-weight: 700;
+  margin-left: 0.25rem;
+}
+
+/* Modal logowania Discord (OAuth2 + szybki wybór konta z members.json / podglądu) */
+.cp-discord-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(5, 8, 15, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.cp-discord-modal-backdrop.is-open {
+  display: flex;
+}
+
+.cp-discord-modal {
+  width: 100%;
+  max-width: 540px;
+  border-radius: 16px;
+  border: 1px solid rgba(229, 185, 78, 0.38);
+  background: linear-gradient(170deg, rgba(18, 25, 42, 0.99), rgba(8, 12, 21, 0.99));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  padding: 1.5rem 1.65rem;
+  color: #f8fafc;
+}
+
+.cp-discord-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+.cp-discord-modal-head h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  margin: 0;
+  color: #ffffff;
+}
+
+.cp-discord-modal-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cp-discord-quick-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0 1.15rem;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+@media (max-width: 520px) {
+  .cp-discord-quick-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cp-discord-quick-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.cp-discord-quick-user:hover {
+  border-color: rgba(229, 185, 78, 0.65);
+  background: rgba(229, 185, 78, 0.08);
+}
+
+.cp-discord-quick-user img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cp-discord-custom-form {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.cp-discord-custom-form input {
+  flex: 1 1 180px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 10, 18, 0.9);
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+}
+
+.cp-discord-note {
+  margin-top: 0.85rem;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
