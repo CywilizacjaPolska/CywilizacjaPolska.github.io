@@ -1767,14 +1767,9 @@
               <div class="cp-hero-welcome-body">
                 <div class="cp-hero-welcome-title" id="cp-hero-welcome-title"></div>
                 <div class="cp-hero-welcome-lines" id="cp-hero-welcome-lines"></div>
-                <div class="cp-hero-welcome-editor" id="cp-hero-welcome-editor">
-                  <input type="text" class="cp-hero-welcome-input" id="cp-hero-welcome-input" maxlength="32" placeholder="Twój nick z Discorda..." aria-label="Twój nick z Discorda">
-                  <button type="button" class="cp-hero-welcome-save" id="cp-hero-welcome-save">Zapisz</button>
-                </div>
               </div>
             </div>
             <div class="cp-hero-welcome-controls">
-              <button type="button" class="cp-hero-welcome-nick-btn" id="cp-hero-welcome-nick-btn" title="Ustaw swój nick z Discorda">Nick DC</button>
               <button type="button" class="cp-hero-welcome-close" id="cp-hero-welcome-close" title="Ukryj powitanie" aria-label="Ukryj powitanie">×</button>
             </div>
           </div>
@@ -2954,14 +2949,14 @@
   </script>
 
 
-  <!-- POWITANIE W SEKCJI HERO: PIERWSZA WIZYTA VS POWRÓT -->
+  <!-- POWITANIE W SEKCJI HERO: AUTOMATYCZNE WYKRYWANIE (BEZ USTAWIANIA NICKU DC) -->
   <script>
     (function initHeroWelcomeBanner() {
       if (window.__cpHeroWelcomeInit) return;
       window.__cpHeroWelcomeInit = true;
 
       const VISITED_KEY = 'cp_has_visited_v1';
-      const DISCORD_NICK_KEY = 'cp_discord_username_v1';
+      const VISITOR_LABEL_KEY = 'cp_visitor_label_v1';
 
       const banner = document.getElementById('cp-hero-welcome');
       if (!banner) return;
@@ -2969,29 +2964,7 @@
       const titleEl = document.getElementById('cp-hero-welcome-title');
       const linesEl = document.getElementById('cp-hero-welcome-lines');
       const iconEl = document.getElementById('cp-hero-welcome-icon');
-      const nickBtn = document.getElementById('cp-hero-welcome-nick-btn');
       const closeBtn = document.getElementById('cp-hero-welcome-close');
-      const editorEl = document.getElementById('cp-hero-welcome-editor');
-      const inputEl = document.getElementById('cp-hero-welcome-input');
-      const saveBtn = document.getElementById('cp-hero-welcome-save');
-
-      function getDiscordUsername() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const fromUrl = (params.get('dc') || params.get('discord') || params.get('nick') || '').trim();
-          if (fromUrl) {
-            localStorage.setItem(DISCORD_NICK_KEY, fromUrl.slice(0, 32));
-            return fromUrl.slice(0, 32);
-          }
-        } catch (e) {}
-
-        try {
-          const saved = (localStorage.getItem(DISCORD_NICK_KEY) || '').trim();
-          if (saved) return saved;
-        } catch (e) {}
-
-        return 'Wędrowcze';
-      }
 
       function hasVisitedBefore() {
         try {
@@ -3007,36 +2980,40 @@
         } catch (e) {}
       }
 
-      function renderBanner() {
-        const returning = hasVisitedBefore();
-        const username = getDiscordUsername();
+      function detectPlatformGreeting() {
+        const ua = navigator.userAgent || '';
+        const platform = (navigator.platform || '').toLowerCase();
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile|Opera Mini/i.test(ua);
 
-        banner.classList.toggle('cp-hero-welcome--returning', returning);
-
-        if (returning) {
-          if (iconEl) iconEl.innerHTML = '<i data-lucide="rotate-ccw"></i>';
-          if (titleEl) {
-            titleEl.innerHTML = `Witamy ponownie, <span class="cp-hero-welcome-user">${escapeHtml(username)}</span>!`;
-          }
-          if (linesEl) {
-            linesEl.innerHTML = `<span>Cieszymy się, że wracasz do Cywilizacji — ekipa i serwery czekają.</span>`;
-          }
-        } else {
-          if (iconEl) iconEl.innerHTML = '<i data-lucide="sparkles"></i>';
-          if (titleEl) {
-            titleEl.innerHTML = `Witamy, <span class="cp-hero-welcome-user">${escapeHtml(username)}</span>`;
-          }
-          if (linesEl) {
-            linesEl.innerHTML = `
-              <span>Miło Ciebie gościć w Cywilizacji, zanim dołączysz na Discord.</span>
-              <span>Zapoznaj się ze stroną, zanim ruszysz na wyprawę lub pogadanki społecznościowe.</span>
-            `;
-          }
+        let deviceLabel = 'gościu';
+        if (/iPhone|iPad|iPod/i.test(ua)) {
+          deviceLabel = 'gościu na iOS';
+        } else if (/Android/i.test(ua)) {
+          deviceLabel = 'gościu na Androidzie';
+        } else if (/Mac|Macintosh/i.test(ua) || platform.includes('mac')) {
+          deviceLabel = 'gościu na macOS';
+        } else if (/Win/i.test(ua) || platform.includes('win')) {
+          deviceLabel = 'gościu na Windowsie';
+        } else if (/Linux/i.test(ua) && !isMobile) {
+          deviceLabel = 'gościu na Linuxie';
         }
 
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
+        const ref = (document.referrer || '').toLowerCase();
+        const cameFromDiscord = ref.includes('discord.com') || ref.includes('discordapp.com');
+
+        try {
+          const saved = localStorage.getItem(VISITOR_LABEL_KEY);
+          if (saved && !cameFromDiscord) {
+            return { label: saved, cameFromDiscord: false };
+          }
+        } catch (e) {}
+
+        const finalLabel = cameFromDiscord ? 'gościu z Discorda' : deviceLabel;
+        try {
+          localStorage.setItem(VISITOR_LABEL_KEY, finalLabel);
+        } catch (e) {}
+
+        return { label: finalLabel, cameFromDiscord };
       }
 
       function escapeHtml(str) {
@@ -3048,37 +3025,39 @@
           .replace(/'/g, '&#39;');
       }
 
-      if (nickBtn && editorEl && inputEl && saveBtn) {
-        nickBtn.addEventListener('click', () => {
-          const isOpen = editorEl.classList.toggle('is-open');
-          if (isOpen) {
-            try {
-              inputEl.value = localStorage.getItem(DISCORD_NICK_KEY) || '';
-            } catch (e) {}
-            inputEl.focus();
-          }
-        });
+      function renderBanner() {
+        const returning = hasVisitedBefore();
+        const { label, cameFromDiscord } = detectPlatformGreeting();
 
-        const saveNick = () => {
-          const val = (inputEl.value || '').trim().slice(0, 32);
-          try {
-            if (val) {
-              localStorage.setItem(DISCORD_NICK_KEY, val);
-            } else {
-              localStorage.removeItem(DISCORD_NICK_KEY);
-            }
-          } catch (e) {}
-          editorEl.classList.remove('is-open');
-          renderBanner();
-        };
+        banner.classList.toggle('cp-hero-welcome--returning', returning);
 
-        saveBtn.addEventListener('click', saveNick);
-        inputEl.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter') {
-            ev.preventDefault();
-            saveNick();
+        if (returning) {
+          if (iconEl) iconEl.innerHTML = '<i data-lucide="rotate-ccw"></i>';
+          if (titleEl) {
+            titleEl.innerHTML = `Witamy ponownie, <span class="cp-hero-welcome-user">${escapeHtml(label)}</span>!`;
           }
-        });
+          if (linesEl) {
+            linesEl.innerHTML = `<span>Cieszymy się, że wracasz do Cywilizacji — serwery i ekipa czekają.</span>`;
+          }
+        } else {
+          if (iconEl) iconEl.innerHTML = '<i data-lucide="sparkles"></i>';
+          if (titleEl) {
+            titleEl.innerHTML = `Witamy, <span class="cp-hero-welcome-user">${escapeHtml(label)}</span>`;
+          }
+          if (linesEl) {
+            const discordLine = cameFromDiscord
+              ? 'Miło Ciebie gościć w Cywilizacji — wpadłeś prosto z Discorda.'
+              : 'Miło Ciebie gościć w Cywilizacji, zanim dołączysz na Discord.';
+            linesEl.innerHTML = `
+              <span>${escapeHtml(discordLine)}</span>
+              <span>Zapoznaj się ze stroną, zanim ruszysz na wyprawę lub pogadanki społecznościowe.</span>
+            `;
+          }
+        }
+
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
       }
 
       if (closeBtn) {
@@ -3088,7 +3067,6 @@
       }
 
       renderBanner();
-      // Ustawiamy flagę po pierwszym wyrenderowaniu, aby przy odświeżeniu strona rozpoznała powrót
       markVisited();
     })();
   </script>
