@@ -433,6 +433,62 @@
       }
     }
 
+
+    /* STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH W STOPCE */
+    .cp-visitor-counter {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(229, 185, 78, 0.36);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .cp-visitor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+      flex-shrink: 0;
+      animation: cpVisitorPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes cpVisitorPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .cp-visitor-label {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .cp-visitor-count {
+      color: #e5b94e;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    .cp-visitor-sep {
+      color: rgba(148, 163, 184, 0.45);
+    }
+
+    .cp-visitor-today {
+      color: #e2e8f0;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Spójna stopka */
     .site-footer {
       background: #07090e;
@@ -2152,6 +2208,13 @@
           </svg>
         </div>
         <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
+        <div class="cp-visitor-counter" id="cp-visitor-counter" aria-label="Licznik osób odwiedzających stronę">
+          <span class="cp-visitor-dot" aria-hidden="true"></span>
+          <span class="cp-visitor-label">Odwiedzający:</span>
+          <strong class="cp-visitor-count" id="cp-visitor-total-val">...</strong>
+          <span class="cp-visitor-sep" aria-hidden="true">·</span>
+          <span class="cp-visitor-today" id="cp-visitor-today-val">Dziś: ...</span>
+        </div>
       </div>
       <div>
         <h2>Odkrywaj</h2>
@@ -2564,6 +2627,142 @@
       setInterval(updateAllLanyardUsers, 15000);
     });
   </script>
+
+  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH -->
+  <script>
+    (function initPermanentVisitorCounter() {
+      if (window.__cpVisitorCounterInit) return;
+      window.__cpVisitorCounterInit = true;
+
+      const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
+      const COUNTER_KEY_TOTAL = 'total-visits';
+      const SESSION_MARK_KEY = 'cp_visitor_session_counted_v1';
+      const CACHE_TOTAL_KEY = 'cp_visitor_cached_total_v1';
+      const TODAY_STORAGE_KEY = 'cp_visitor_today_stats_v1';
+
+      function formatNumberPL(num) {
+        const n = Number(num);
+        if (!Number.isFinite(n) || n < 0) return '—';
+        return Math.round(n).toLocaleString('pl-PL');
+      }
+
+      function getTodayDateStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getTodayKey() {
+        return `visits-${getTodayDateStr()}`;
+      }
+
+      function renderVisitorValues(totalVal, todayVal) {
+        const totalEl = document.getElementById('cp-visitor-total-val');
+        const todayEl = document.getElementById('cp-visitor-today-val');
+        if (totalEl) totalEl.textContent = formatNumberPL(totalVal);
+        if (todayEl) {
+          if (todayVal !== null && todayVal !== undefined && Number.isFinite(Number(todayVal))) {
+            todayEl.textContent = `Dziś: ${formatNumberPL(todayVal)}`;
+            todayEl.style.display = '';
+          } else {
+            todayEl.style.display = 'none';
+          }
+        }
+      }
+
+      async function fetchCounterApi(key, hit) {
+        const action = hit ? '/up' : '';
+        const url = `https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(key)}${action}`;
+        const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!resp.ok) throw new Error('Counter API HTTP ' + resp.status);
+        const data = await resp.json();
+        if (typeof data.count === 'number') return data.count;
+        if (data.data && typeof data.data.count === 'number') return data.data.count;
+        throw new Error('Invalid counter payload');
+      }
+
+      async function updateVisitorCounter() {
+        if (!document.getElementById('cp-visitor-counter')) return;
+
+        let alreadyCountedInSession = false;
+        try {
+          alreadyCountedInSession = sessionStorage.getItem(SESSION_MARK_KEY) === '1';
+        } catch (e) {}
+
+        try {
+          const cachedTotal = localStorage.getItem(CACHE_TOTAL_KEY);
+          const cachedTodayRaw = localStorage.getItem(TODAY_STORAGE_KEY);
+          let cachedToday = null;
+          if (cachedTodayRaw) {
+            const parsed = JSON.parse(cachedTodayRaw);
+            if (parsed && parsed.date === getTodayDateStr()) {
+              cachedToday = parsed.count;
+            }
+          }
+          if (cachedTotal) {
+            renderVisitorValues(Number(cachedTotal), cachedToday);
+          }
+        } catch (e) {}
+
+        const shouldHit = !alreadyCountedInSession;
+        const todayKey = getTodayKey();
+
+        try {
+          const [totalCount, todayCount] = await Promise.all([
+            fetchCounterApi(COUNTER_KEY_TOTAL, shouldHit),
+            fetchCounterApi(todayKey, shouldHit).catch(() => null)
+          ]);
+
+          if (shouldHit) {
+            try {
+              sessionStorage.setItem(SESSION_MARK_KEY, '1');
+            } catch (e) {}
+          }
+
+          try {
+            localStorage.setItem(CACHE_TOTAL_KEY, String(totalCount));
+            if (typeof todayCount === 'number') {
+              localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({
+                date: getTodayDateStr(),
+                count: todayCount
+              }));
+            }
+          } catch (e) {}
+
+          renderVisitorValues(totalCount, todayCount);
+        } catch (e) {
+          let fallbackTotal = 1;
+          let fallbackToday = 1;
+          try {
+            fallbackTotal = Math.max(1, Number(localStorage.getItem(CACHE_TOTAL_KEY) || 0) + (shouldHit ? 1 : 0));
+            localStorage.setItem(CACHE_TOTAL_KEY, String(fallbackTotal));
+
+            const rawToday = localStorage.getItem(TODAY_STORAGE_KEY);
+            const todayStr = getTodayDateStr();
+            if (rawToday) {
+              const parsed = JSON.parse(rawToday);
+              if (parsed && parsed.date === todayStr) {
+                fallbackToday = Math.max(1, Number(parsed.count || 0) + (shouldHit ? 1 : 0));
+              }
+            }
+            localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({ date: todayStr, count: fallbackToday }));
+            if (shouldHit) sessionStorage.setItem(SESSION_MARK_KEY, '1');
+          } catch (err) {}
+
+          renderVisitorValues(fallbackTotal, fallbackToday);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateVisitorCounter, { once: true });
+      } else {
+        updateVisitorCounter();
+      }
+    })();
+  </script>
+
   <!-- JEDYNY PLIK ŚWIĄTECZNY — usuń tę linijkę po świętach -->
   <script src="christmas-theme.js" defer></script>
 </body>
