@@ -707,23 +707,22 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
     }
 
-    /* Subtelna, wyciszona linia pod nav z rzadkimi akcentami serc zamiast gęstej girlandy */
+    /* Walentynkowa girlanda SVG z serduszkami na dole paska nawigacji */
     .cp-nav-garland {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -8px;
-      height: 8px;
+      bottom: -14px;
+      height: 15px;
       pointer-events: none;
       z-index: 1002;
-      overflow: hidden;
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%208%22%20width%3D%22360%22%20height%3D%228%22%20fill%3D%22none%22%3E%3Cline%20x1%3D%220%22%20y1%3D%221.5%22%20x2%3D%22360%22%20y2%3D%221.5%22%20stroke%3D%22%23fb7185%22%20stroke-opacity%3D%220.24%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%221.5%22%20r%3D%221.4%22%20fill%3D%22%23fde047%22%20fill-opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M%20180%2C3.4%20C%20178.8%2C2.2%20176.9%2C2.5%20176.9%204.1%20C%20176.9%205.5%20180%207.4%20180%207.4%20C%20180%207.4%20183.1%205.5%20183.1%204.1%20C%20183.1%202.5%20181.2%2C2.2%20180%2C3.4%20Z%22%20fill%3D%22%23fb7185%22%20fill-opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22270%20cy%3D%221.5%22%20r%3D%221.4%22%20fill%3D%22%23fde047%22%20fill-opacity%3D%220.45%22/%3E%3C/svg%3E");
+      overflow: visible;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%2015%22%20width%3D%22160%22%20height%3D%2215%22%20fill%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22navHeartGrad%22%20x1%3D%220%22%20y1%3D%222%22%20x2%3D%220%22%20y2%3D%2214%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fda4af%22/%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23f43f5e%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23be123c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M%200%2C2%20Q%2040%2C6%2080%2C2%20T%20160%2C2%22%20stroke%3D%22%23fb7185%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%221.1%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%227.5%22%20stroke%3D%22%23fde047%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%220.9%22/%3E%3Cpath%20d%3D%22M%2040%2C8.2%20C%2038.1%2C6.2%2035.2%2C6.6%2035.2%209.1%20C%2035.2%2011.2%2040%2014.4%2040%2014.4%20C%2040%2014.4%2044.8%2011.2%2044.8%209.1%20C%2044.8%206.6%2041.9%2C6.2%2040%2C8.2%20Z%22%20fill%3D%22url%28%23navHeartGrad%29%22%20stroke%3D%22%23fff1f2%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%220.6%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%223.8%22%20r%3D%221.4%22%20fill%3D%22%23fde047%22/%3E%3Cline%20x1%3D%22120%22%20y1%3D%224%22%20x2%3D%22120%22%20y2%3D%227.5%22%20stroke%3D%22%23fde047%22%20stroke-opacity%3D%220.65%22%20stroke-width%3D%220.9%22/%3E%3Cpath%20d%3D%22M%20120%2C8.2%20C%20118.1%2C6.2%20115.2%2C6.6%20115.2%209.1%20C%20115.2%2011.2%20120%2014.4%20120%2014.4%20C%20120%2014.4%20124.8%2011.2%20124.8%209.1%20C%20124.8%206.6%20121.9%2C6.2%20120%2C8.2%20Z%22%20fill%3D%22url%28%23navHeartGrad%29%22%20stroke%3D%22%23fff1f2%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%220.6%22/%3E%3C/svg%3E");
       background-repeat: repeat-x;
       background-position: top center;
-      background-size: 360px 8px;
-      opacity: 0.78;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      background-size: 160px 15px;
+      opacity: 0.96;
+      filter: drop-shadow(0 2px 6px rgba(244, 63, 94, 0.35));
     }
 
     .cp-nav-garland::before {
