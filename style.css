@@ -2551,6 +2551,17 @@ html.winter-mode-off .cp-frost-hover:hover {
       mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
       z-index: -2;
     }
+.subpage-hero-bg {
+  overflow: hidden;
+}
+
+.subpage-hero-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
 
 .subpage-hero-overlay {
       position: absolute;
