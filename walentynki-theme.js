@@ -1513,6 +1513,53 @@
         linear-gradient(90deg, rgba(16, 7, 12, 0.25) 0%, transparent 55%, rgba(68, 15, 34, 0.22) 100%);
     }
 
+    /* Przełączniki zakładek Kontakt / Regulamin w panelu Discord — wyraźny stan aktywny i nieaktywny */
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box [role="tab"],
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .tab-btn,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .discord-tab,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .cp-tab-btn,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box button[data-tab],
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box a[data-tab],
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .cp-val-tab-inactive {
+      background: linear-gradient(160deg, rgba(28, 12, 20, 0.78), rgba(14, 7, 12, 0.90)) !important;
+      color: #fda4af !important;
+      border: 1px solid rgba(251, 113, 133, 0.26) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+      opacity: 0.88 !important;
+      transform: none !important;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, opacity 0.2s ease !important;
+    }
+
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box [role="tab"]:hover,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .tab-btn:hover,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .discord-tab:hover,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .cp-tab-btn:hover,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box button[data-tab]:hover,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .cp-val-tab-inactive:hover {
+      background: linear-gradient(160deg, rgba(54, 18, 34, 0.88), rgba(24, 10, 17, 0.95)) !important;
+      color: #fff1f2 !important;
+      border-color: rgba(251, 113, 133, 0.48) !important;
+      opacity: 1 !important;
+    }
+
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box [role="tab"].active,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box [role="tab"][aria-selected="true"],
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .tab-btn.active,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .discord-tab.active,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .cp-tab-btn.active,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box button[data-tab].active,
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box button[data-tab][aria-pressed="true"],
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box .cp-val-tab-active {
+      background: linear-gradient(180deg, #ff859b 0%, #e6395c 54%, #b81d3f 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 214, 224, 0.85) !important;
+      box-shadow:
+        0 0 18px rgba(244, 63, 94, 0.52),
+        0 6px 16px rgba(159, 18, 57, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      opacity: 1 !important;
+    }
+
     .cp-valentine-active:not(.valentine-mode-off) .button-primary,
     .cp-valentine-active:not(.valentine-mode-off) .hero-discord-btn,
     .cp-valentine-active:not(.valentine-mode-off) .voice-zone-btn,
@@ -1520,7 +1567,7 @@
     .cp-valentine-active:not(.valentine-mode-off) .yt-live-cta,
     .cp-valentine-active:not(.valentine-mode-off) .cp-lightbox-open-btn,
     .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box a[class*="btn"],
-    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box button:not(.cp-style-btn),
+    .cp-valentine-active:not(.valentine-mode-off) .hero-discord-box button:not(.cp-style-btn):not([role="tab"]):not(.tab-btn):not(.discord-tab):not(.cp-tab-btn):not([data-tab]):not(.cp-val-tab-inactive):not(.cp-val-tab-active),
     .cp-valentine-active:not(.valentine-mode-off) .voice-zone-box a[class*="btn"],
     .cp-valentine-active:not(.valentine-mode-off) .voice-zone-box button,
     .cp-valentine-active:not(.valentine-mode-off) .discord-banner-illustrated a[class*="btn"],
@@ -1892,6 +1939,49 @@
         note.className = 'cp-val-discord-note';
         note.textContent = '💌 14 lutego — wspólne wyprawy i biesiada na kanałach głosowych!';
         discordBox.appendChild(note);
+      }
+
+      const syncDiscordTabs = () => {
+        const candidates = Array.from(discordBox.querySelectorAll('button, a')).filter((el) => {
+          if (el.classList.contains('cp-style-btn') || el.closest('.cp-style-switcher')) return false;
+          const label = (el.textContent || '').trim().toLowerCase();
+          return label === 'kontakt' || label === 'regulamin';
+        });
+        if (candidates.length < 2) return;
+
+        let activeEl = candidates.find((el) =>
+          el.classList.contains('active') ||
+          el.classList.contains('is-active') ||
+          el.getAttribute('aria-selected') === 'true' ||
+          el.getAttribute('aria-pressed') === 'true'
+        );
+        if (!activeEl) {
+          activeEl = candidates.find((el) => (el.textContent || '').trim().toLowerCase() === 'kontakt') || candidates[0];
+        }
+
+        candidates.forEach((el) => {
+          const isAct = el === activeEl;
+          el.classList.toggle('cp-val-tab-active', isAct);
+          el.classList.toggle('cp-val-tab-inactive', !isAct);
+          if (!el.__cpValTabBound) {
+            el.__cpValTabBound = true;
+            el.addEventListener('click', () => {
+              candidates.forEach((c) => {
+                const nowAct = c === el;
+                c.classList.toggle('cp-val-tab-active', nowAct);
+                c.classList.toggle('cp-val-tab-inactive', !nowAct);
+              });
+              window.setTimeout(syncDiscordTabs, 30);
+            });
+          }
+        });
+      };
+
+      syncDiscordTabs();
+      if (typeof MutationObserver !== 'undefined') {
+        const tabObs = new MutationObserver(() => syncDiscordTabs());
+        tabObs.observe(discordBox, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected', 'aria-pressed'] });
+        window.setTimeout(() => tabObs.disconnect(), 20000);
       }
     }
   }
