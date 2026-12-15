@@ -138,7 +138,7 @@
     "name": "Killer_ghost1900",
     "handle": "@killer_ghost1900.",
     "avatar": "https://cdn.discordapp.com/avatars/1489385320159121572/88aef4a535253de2fa27ea5aff90a529.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -177,7 +177,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "The Witcher 3: Wild Hunt",
     "game_counts": {
       "HELLDIVERS 2": 3,
@@ -744,7 +744,7 @@
     "main_game": "Hell Let Loose",
     "faction": "Hell Let Loose",
     "game_counts": {
-      "Hell Let Loose": 10
+      "Hell Let Loose": 11
     },
     "game_icons": {
       "Hell Let Loose": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
@@ -752,7 +752,7 @@
     "activity_log": [
       {
         "game": "Hell Let Loose",
-        "timestamp": "2026-12-15T15:31:45.636775+00:00",
+        "timestamp": "2026-12-15T15:39:42.486479+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
@@ -1335,10 +1335,10 @@
     "messages": 0,
     "voice_time": "0h 0m",
     "main_game": "Wartales",
-    "faction": "Warhammer 40,000: Darktide",
+    "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
-      "Wartales": 11,
+      "Wartales": 12,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 2
     },
@@ -1351,7 +1351,7 @@
     "activity_log": [
       {
         "game": "Wartales",
-        "timestamp": "2026-12-15T15:31:45.636775+00:00",
+        "timestamp": "2026-12-15T15:39:42.486479+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
@@ -1521,7 +1521,7 @@
       {
         "game": "VRChat",
         "timestamp": "2026-12-14T22:35:41.350829+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
@@ -1703,7 +1703,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-15T14:56:21.513933+00:00",
-        "time": "35 min. temu",
+        "time": "43 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
       },
@@ -2206,7 +2206,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2784,7 +2784,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -2968,7 +2968,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 23,
+      "Arthion": 24,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -2978,7 +2978,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-15T15:31:45.636775+00:00",
+        "timestamp": "2026-12-15T15:39:42.486479+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3564,7 +3564,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-14T22:35:41.350829+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3578,7 +3578,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3676,7 +3676,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -3727,7 +3727,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Dishonored 2",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -3744,7 +3744,8 @@
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
       "Borderlands 3": 5,
-      "Rainbow Six Siege": 4
+      "Rainbow Six Siege": 4,
+      "Dishonored 2": 1
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3761,9 +3762,17 @@
       "Minecraft Dungeons II  ": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/c66655dcc3357d73fdd3bfbbe6465e54a76c65bb/capsule_231x87_alt_assets_1_polish.jpg?t=1796114035",
       "HumanitZ  ": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1766060/0d5e3fcaf999e6ba77e02b1058b91095e13a23b9/capsule_231x87.jpg?t=1794448485",
       "Borderlands 3": "https://cdn.discordapp.com/app-assets/514228311661084682/621793907222642709.png",
-      "Rainbow Six Siege": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/4bbc5e1c8f1c1c691a652786ed21382ac41cc468/capsule_231x87_alt_assets_29.jpg?t=1796926598"
+      "Rainbow Six Siege": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/4bbc5e1c8f1c1c691a652786ed21382ac41cc468/capsule_231x87_alt_assets_29.jpg?t=1796926598",
+      "Dishonored 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/403640/capsule_231x87.jpg?t=1750785918"
     },
     "activity_log": [
+      {
+        "game": "Dishonored 2",
+        "timestamp": "2026-12-15T15:39:42.486479+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/403640/capsule_231x87.jpg?t=1750785918"
+      },
       {
         "game": "Rainbow Six Siege",
         "timestamp": "2026-12-13T21:12:40.899833+00:00",
@@ -3791,13 +3800,6 @@
         "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/c66655dcc3357d73fdd3bfbbe6465e54a76c65bb/capsule_231x87_alt_assets_1_polish.jpg?t=1796114035"
-      },
-      {
-        "game": "Dawn of Defiance",
-        "timestamp": "2026-12-08T15:36:57.930157+00:00",
-        "time": "6 d. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2059530/eee4348f3fe646e01fe06a0bdb2619c90f7db348/capsule_231x87.jpg?t=1791494982"
       }
     ],
     "custom_status": "",
