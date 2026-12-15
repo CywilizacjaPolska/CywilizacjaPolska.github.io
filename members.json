@@ -289,7 +289,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-14T19:59:23.768594+00:00",
-        "time": "10 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -380,7 +380,7 @@
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-14T19:59:23.768594+00:00",
-        "time": "10 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -443,7 +443,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.01.2024",
-    "joined_days": 1050,
+    "joined_days": 1051,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -753,14 +753,14 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2026-12-14T21:15:06.978761+00:00",
-        "time": "9 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
     ],
     "custom_status": "",
     "joined": "03.09.2023",
-    "joined_days": 1198,
+    "joined_days": 1199,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1033,7 +1033,7 @@
       {
         "game": "Call of Duty",
         "timestamp": "2026-12-09T07:10:32.321829+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/0ac3cc02398b9db61c8db4fef2e3e1b4b8b66e4b/capsule_231x87.jpg?t=1794591176"
       }
@@ -1097,7 +1097,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "14.06.2025",
-    "joined_days": 548,
+    "joined_days": 549,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1352,7 +1352,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-14T19:59:23.768594+00:00",
-        "time": "10 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1455,7 +1455,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1498,11 +1498,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
-    "faction": "VRChat",
+    "main_game": "Warhammer 40,000: Dawn of War IV",
+    "faction": "Warhammer 40,000: Dawn of War IV",
     "game_counts": {
       "VRChat": 2,
-      "Warhammer 40,000: Dawn of War IV": 2,
+      "Warhammer 40,000: Dawn of War IV": 3,
       "Crusader Kings III": 2
     },
     "game_icons": {
@@ -1512,9 +1512,16 @@
     },
     "activity_log": [
       {
+        "game": "Warhammer 40,000: Dawn of War IV",
+        "timestamp": "2026-12-15T08:47:49.768564+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
+      },
+      {
         "game": "VRChat",
         "timestamp": "2026-12-14T22:35:41.350829+00:00",
-        "time": "7 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
@@ -1538,13 +1545,6 @@
         "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
-      },
-      {
-        "game": "Warhammer 40,000: Dawn of War IV",
-        "timestamp": "2026-12-10T20:11:32.570982+00:00",
-        "time": "4 d. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
       }
     ],
     "custom_status": "",
@@ -1703,7 +1703,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-15T01:20:23.952474+00:00",
-        "time": "5 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2206,7 +2206,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "11 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2485,7 +2485,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "10.09.2025",
-    "joined_days": 460,
+    "joined_days": 461,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2770,28 +2770,28 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-14T21:15:06.978761+00:00",
-        "time": "9 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Rocket League",
         "timestamp": "2026-12-14T19:59:23.768594+00:00",
-        "time": "10 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "11 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-14T17:09:23.793128+00:00",
-        "time": "13 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -2979,7 +2979,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-14T23:53:07.192714+00:00",
-        "time": "6 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3557,28 +3557,28 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-14T23:53:07.192714+00:00",
-        "time": "6 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-14T22:35:41.350829+00:00",
-        "time": "7 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-14T19:59:23.768594+00:00",
-        "time": "10 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "11 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3843,7 +3843,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.05.2026",
-    "joined_days": 201,
+    "joined_days": 202,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
