@@ -14,5 +14,3 @@ jobs:
         run: |
           gh workflow run update-status.yml -R "$REPO" --ref main
           gh workflow run update-members.yml -R "$REPO" --ref main
-          gh workflow run sync-medal.yml -R "$REPO" --ref main
-          gh workflow run update-youtube.yml -R "$REPO" --ref main
