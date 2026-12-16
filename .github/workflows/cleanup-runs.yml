@@ -1,0 +1,21 @@
+name: Czyszczenie historii Actions
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Raz dziennie o 3:00 UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Usuń stare uruchomienia workflow
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          retain_days: 7 # Zostawia uruchomienia z ostatnich 7 dni
+          keep_minimum_runs: 10 # Zawsze zostawia min. 10 ostatnich przebiegów
