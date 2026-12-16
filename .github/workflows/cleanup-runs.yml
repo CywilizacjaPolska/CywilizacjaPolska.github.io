@@ -17,5 +17,5 @@ jobs:
         with:
           token: ${{ github.token }}
           repository: ${{ github.repository }}
-          retain_days: 7 # Zostawia uruchomienia z ostatnich 7 dni
+          retain_days: 2 # Zostawia uruchomienia z ostatnich 7 dni
           keep_minimum_runs: 10 # Zawsze zostawia min. 10 ostatnich przebiegów
