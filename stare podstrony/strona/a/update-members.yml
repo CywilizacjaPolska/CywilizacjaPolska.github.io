@@ -1,0 +1,474 @@
+name: Synchronizacja Discord i Statbot
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalacja bibliotek
+        run: pip install discord.py requests
+
+      - name: Pobieranie danych ze Statbota i Discorda (2 serwery)
+        env:
+          TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          SECOND_GUILD_ID: ${{ secrets.SECOND_GUILD_ID }}
+        run: |
+          python3 -c '
+          import asyncio, datetime, json, os, discord, requests
+
+          primary_guild_id = str(os.environ.get("GUILD_ID") or "").strip()
+          secondary_guild_id = str(os.environ.get("SECOND_GUILD_ID") or "1016310238141481010").strip()
+          primary_token = str(os.environ.get("TOKEN") or "").strip()
+
+          # Opcjonalne mapowanie rang-odpowiedników (np. "Admin": "║💼║Moderator")
+          ROLE_ALIASES = {}
+          # Opcjonalne rangi ignorowane przy łączeniu ról
+          IGNORED_ROLES = set()
+          IGNORED_GAMES = {"Visual Studio Code", "Spotify", "Custom Status"}
+          INACTIVE_GAMES = {"", "brak", "spoczynek w obozie", "aktywny na discordzie"}
+
+          DEFAULT_ROLE_COLOR = "#94a3b8"
+          DEFAULT_TOP_ROLE_COLOR = "#d4a017"
+
+          def is_valid_hex_color(val: str) -> bool:
+              if not isinstance(val, str):
+                  return False
+              s = val.strip()
+              if not s.startswith("#"):
+                  return False
+              hex_part = s[1:]
+              if len(hex_part) not in (3, 6):
+                  return False
+              return all(c in "0123456789abcdefABCDEF" for c in hex_part)
+
+          def format_role_color(role: discord.Role) -> str:
+              if not role or getattr(getattr(role, "color", None), "value", 0) == 0:
+                  return DEFAULT_ROLE_COLOR
+              col = str(role.color).strip().lower()
+              return col if is_valid_hex_color(col) else DEFAULT_ROLE_COLOR
+
+          def normalize_role_entry(raw_role, fallback_color: str = DEFAULT_ROLE_COLOR):
+              if isinstance(raw_role, dict):
+                  name = " ".join(str(raw_role.get("name") or "").strip().split())
+                  color = str(raw_role.get("color") or raw_role.get("hex") or "").strip().lower()
+              else:
+                  name = " ".join(str(raw_role or "").strip().split())
+                  color = ""
+              if not name:
+                  return None
+              mapped_name = ROLE_ALIASES.get(name, name)
+              resolved_fallback = fallback_color if is_valid_hex_color(fallback_color) else DEFAULT_ROLE_COLOR
+              resolved_color = color if is_valid_hex_color(color) else resolved_fallback
+              return {"name": mapped_name, "color": resolved_color}
+
+          def dedupe_roles(primary_roles: list, secondary_roles: list) -> list[dict]:
+              ignored_names = set()
+              for r in IGNORED_ROLES:
+                  entry = normalize_role_entry(r)
+                  if entry:
+                      ignored_names.add(entry["name"].lower())
+
+              merged: list[dict] = []
+              index_by_name: dict[str, int] = {}
+
+              for raw in [*(primary_roles or []), *(secondary_roles or [])]:
+                  entry = normalize_role_entry(raw)
+                  if not entry:
+                      continue
+                  key = entry["name"].lower()
+                  if key in ignored_names:
+                      continue
+                  if key in index_by_name:
+                      idx = index_by_name[key]
+                      # Aktualizuj kolor, jeśli nowy wpis posiada własny kolor inny niż domyślny szary
+                      if entry["color"] != DEFAULT_ROLE_COLOR:
+                          merged[idx]["color"] = entry["color"]
+                  else:
+                      index_by_name[key] = len(merged)
+                      merged.append(entry)
+              return merged
+
+          def fetch_statbot_for_guild(gid: str) -> dict:
+              result_map = {}
+              if not gid:
+                  return result_map
+              try:
+                  url = f"https://api.statbot.net/v3/guild/{gid}/members"
+                  response = requests.get(url, timeout=10)
+                  if response.status_code == 200:
+                      res_json = response.json()
+                      members_arr = res_json.get("result", {}).get("members", [])
+                      if not members_arr and isinstance(res_json.get("result"), list):
+                          members_arr = res_json.get("result")
+                      for user in members_arr or []:
+                          uid = str(user.get("id") or user.get("user_id") or "")
+                          if uid:
+                              result_map[uid] = {
+                                  "messages": user.get("messages", 0),
+                                  "voice_time_mins": user.get("voice", user.get("voice_time", 0)),
+                              }
+              except Exception as e:
+                  print(f"Błąd Statbota dla gildii {gid}: {e}")
+              return result_map
+
+          def format_relative_time(iso_str: str, now_dt: datetime.datetime) -> str:
+              try:
+                  past = datetime.datetime.fromisoformat(iso_str)
+                  if past.tzinfo is None:
+                      past = past.replace(tzinfo=datetime.timezone.utc)
+                  seconds = int((now_dt - past).total_seconds())
+                  if seconds < 900:
+                      return "Przed chwilą"
+                  elif seconds < 3600:
+                      return f"{seconds // 60} min. temu"
+                  elif seconds < 86400:
+                      return f"{seconds // 3600} godz. temu"
+                  elif seconds < 604800:
+                      return f"{seconds // 86400} d. temu"
+                  else:
+                      return f"{seconds // 604800} tyg. temu"
+              except Exception:
+                  return "Niedawno"
+
+          def compute_veteran_title(joined_days: int) -> str:
+              if joined_days >= 365:
+                  return "Legenda Osady"
+              elif joined_days >= 180:
+                  return "Weteran Survivalu"
+              elif joined_days >= 60:
+                  return "Obywatel w Sieci"
+              elif joined_days >= 14:
+                  return "Zwiadowca"
+              return "Świeżak"
+
+          def extract_member_snapshot(member: discord.Member, now_dt: datetime.datetime) -> dict:
+              top_role = member.top_role
+              role_name = top_role.name if top_role and top_role.name != "@everyone" else "Gracz"
+              role_color = format_role_color(top_role) if top_role and top_role.color.value != 0 else DEFAULT_TOP_ROLE_COLOR
+
+              # Sortujemy role od najwyższej pozycji na serwerze (oprócz @everyone)
+              sorted_roles = sorted(
+                  [r for r in member.roles if r.name != "@everyone"],
+                  key=lambda r: r.position,
+                  reverse=True,
+              )
+              raw_roles = [
+                  {"name": r.name, "color": format_role_color(r)}
+                  for r in sorted_roles
+              ]
+              all_roles = dedupe_roles(raw_roles, [])
+
+              status_str = "online" if str(member.status) in ["online", "idle", "dnd"] else "offline"
+              avatar_url = member.display_avatar.url if member.display_avatar else "https://cdn.discordapp.com/embed/avatars/0.png"
+
+              custom_status = ""
+              main_game = "Brak"
+              detected_game = None
+              detected_icon = None
+
+              if status_str == "online":
+                  main_game = "Aktywny na Discordzie"
+                  if member.activities:
+                      for act in member.activities:
+                          if act.type == discord.ActivityType.custom and act.state:
+                              custom_status = act.state
+                          elif isinstance(act, discord.Spotify):
+                              main_game = f"Słucha Spotify: {act.title} - {act.artist}"
+                          elif act.type == discord.ActivityType.listening:
+                              main_game = f"Słucha: {act.name}"
+                          elif isinstance(act, discord.Game) or act.type == discord.ActivityType.playing:
+                              main_game = act.name
+                              if act.name not in IGNORED_GAMES:
+                                  detected_game = act.name
+                                  if hasattr(act, "large_image_url") and act.large_image_url:
+                                      detected_icon = act.large_image_url
+                              break
+                          elif act.name and act.type != discord.ActivityType.custom:
+                              main_game = act.name
+                              break
+
+              joined_days = 0
+              joined_str = "Brak danych"
+              if member.joined_at:
+                  joined_at = member.joined_at
+                  if joined_at.tzinfo is None:
+                      joined_at = joined_at.replace(tzinfo=datetime.timezone.utc)
+                  joined_str = joined_at.strftime("%d.%m.%Y")
+                  joined_days = max(0, (now_dt - joined_at).days)
+
+              return {
+                  "id": str(member.id),
+                  "name": member.display_name,
+                  "handle": f"@{member.name}",
+                  "avatar": avatar_url,
+                  "status": status_str,
+                  "role": role_name,
+                  "role_color": role_color,
+                  "all_roles": all_roles if all_roles else [{"name": role_name, "color": role_color}],
+                  "top_role_pos": top_role.position if top_role else 1,
+                  "main_game": main_game,
+                  "detected_game": detected_game,
+                  "detected_icon": detected_icon,
+                  "custom_status": custom_status,
+                  "joined": joined_str,
+                  "joined_days": joined_days,
+              }
+
+          async def main():
+              now = datetime.datetime.now(datetime.timezone.utc)
+              statbot_primary = fetch_statbot_for_guild(primary_guild_id)
+              statbot_secondary = fetch_statbot_for_guild(secondary_guild_id)
+
+              existing_data = {}
+              if os.path.exists("members.json"):
+                  try:
+                      with open("members.json", "r", encoding="utf-8") as f:
+                          old_list = json.load(f)
+                          if isinstance(old_list, list):
+                              existing_data = {str(m["id"]): m for m in old_list if m.get("id")}
+                  except Exception:
+                      pass
+
+              primary_map = {}
+              secondary_map = {}
+
+              intents = discord.Intents.default()
+              intents.members = True
+              intents.presences = True
+              client = discord.Client(intents=intents)
+              p_int = int(primary_guild_id) if primary_guild_id else 0
+              s_int = int(secondary_guild_id) if secondary_guild_id else 0
+
+              @client.event
+              async def on_ready():
+                  try:
+                      if p_int:
+                          g1 = client.get_guild(p_int)
+                          if g1:
+                              for m in g1.members:
+                                  if not m.bot:
+                                      primary_map[str(m.id)] = extract_member_snapshot(m, now)
+                          else:
+                              print(f"Nie znaleziono głównego serwera o ID: {p_int}")
+                      if s_int and s_int != p_int:
+                          g2 = client.get_guild(s_int)
+                          if g2:
+                              for m in g2.members:
+                                  if not m.bot:
+                                      secondary_map[str(m.id)] = extract_member_snapshot(m, now)
+                          else:
+                              print(f"Nie znaleziono drugiego serwera o ID: {s_int}")
+                  finally:
+                      await client.close()
+
+              await client.start(primary_token)
+
+              all_ids = list(dict.fromkeys([*primary_map.keys(), *secondary_map.keys()]))
+              merged_entries = []
+
+              for uid in all_ids:
+                  p_snap = primary_map.get(uid)
+                  s_snap = secondary_map.get(uid)
+                  old_member = existing_data.get(uid, {})
+
+                  # Priorytet ma serwer główny (p_snap), potem serwer dodatkowy (s_snap)
+                  merged_roles = dedupe_roles(
+                      p_snap["all_roles"] if p_snap else [],
+                      s_snap["all_roles"] if s_snap else [],
+                  )
+                  if not merged_roles:
+                      fallback_r = (p_snap or s_snap or {}).get("role") or old_member.get("role", "Gracz")
+                      fallback_c = (p_snap or s_snap or {}).get("role_color") or old_member.get("role_color", DEFAULT_TOP_ROLE_COLOR)
+                      merged_roles = [{"name": fallback_r, "color": fallback_c}]
+
+                  role_name = p_snap["role"] if p_snap else (s_snap["role"] if s_snap else merged_roles[0]["name"])
+                  role_color = (
+                      p_snap["role_color"]
+                      if (p_snap and p_snap.get("role_color") and p_snap.get("role_color") != DEFAULT_TOP_ROLE_COLOR)
+                      else (s_snap["role_color"] if s_snap else (p_snap["role_color"] if p_snap else DEFAULT_TOP_ROLE_COLOR))
+                  )
+
+                  p_days = p_snap["joined_days"] if p_snap else 0
+                  s_days = s_snap["joined_days"] if s_snap else 0
+                  if s_snap and s_days > p_days:
+                      joined_days = s_days
+                      joined_str = s_snap["joined"]
+                  else:
+                      joined_days = p_days if p_snap else (s_days or old_member.get("joined_days", 0))
+                      joined_str = (p_snap["joined"] if p_snap else (s_snap["joined"] if s_snap else old_member.get("joined", "Brak danych")))
+
+                  veteran_title = compute_veteran_title(joined_days) if joined_days > 0 else old_member.get("veteran_title", "Podróżnik")
+
+                  p_online = (p_snap["status"] == "online") if p_snap else False
+                  s_online = (s_snap["status"] == "online") if s_snap else False
+                  status_str = "online" if (p_online or s_online) else "offline"
+
+                  p_game = (p_snap["main_game"] if p_snap else "").strip()
+                  s_game = (s_snap["main_game"] if s_snap else "").strip()
+
+                  if p_game.lower() not in INACTIVE_GAMES and p_game:
+                      main_game = p_game
+                  elif s_game.lower() not in INACTIVE_GAMES and s_game:
+                      main_game = s_game
+                  elif status_str == "online":
+                      main_game = "Aktywny na Discordzie"
+                  else:
+                      main_game = "Brak"
+
+                  detected_game = (p_snap.get("detected_game") if p_snap else None) or (s_snap.get("detected_game") if s_snap else None)
+                  detected_icon = (p_snap.get("detected_icon") if p_snap else None) or (s_snap.get("detected_icon") if s_snap else None)
+
+                  activity_log = list(old_member.get("activity_log") or [])
+                  game_counts = dict(old_member.get("game_counts") or {})
+                  game_icons = dict(old_member.get("game_icons") or {})
+
+                  def get_fallback_game_icon(game_name: str):
+                      if game_name in game_icons and game_icons[game_name]:
+                          return game_icons[game_name]
+                      try:
+                          r = requests.get(
+                              "https://store.steampowered.com/api/storesearch/",
+                              params={"term": game_name, "l": "polish", "cc": "PL"},
+                              timeout=6,
+                          )
+                          if r.status_code == 200:
+                              items = r.json().get("items") or []
+                              if items and items[0].get("tiny_image"):
+                                  game_icons[game_name] = items[0]["tiny_image"]
+                                  return game_icons[game_name]
+                      except Exception:
+                          pass
+                      game_icons.setdefault(game_name, None)
+                      return None
+
+                  for old_item in activity_log:
+                      g_name = old_item.get("game")
+                      g_icon = old_item.get("icon")
+                      if g_name and g_icon and not game_icons.get(g_name):
+                          game_icons[g_name] = g_icon
+
+                  if detected_game:
+                      game_counts[detected_game] = game_counts.get(detected_game, 0) + 1
+                      icon_to_use = detected_icon or game_icons.get(detected_game) or get_fallback_game_icon(detected_game)
+                      if icon_to_use:
+                          game_icons[detected_game] = icon_to_use
+
+                      if activity_log and activity_log[0].get("game") == detected_game:
+                          activity_log[0]["timestamp"] = now.isoformat()
+                          activity_log[0]["time"] = "Teraz"
+                          activity_log[0]["icon"] = icon_to_use or activity_log[0].get("icon")
+                      else:
+                          is_first_time = not any(item.get("game") == detected_game for item in activity_log)
+                          activity_log.insert(0, {
+                              "game": detected_game,
+                              "timestamp": now.isoformat(),
+                              "time": "Teraz",
+                              "tag": "Nowy gracz" if is_first_time else "Ostatnio grane",
+                              "icon": icon_to_use,
+                          })
+                          activity_log = activity_log[:5]
+
+                  for entry in activity_log:
+                      g_name = entry.get("game")
+                      if g_name and not entry.get("icon"):
+                          entry["icon"] = game_icons.get(g_name) or get_fallback_game_icon(g_name)
+
+                  for i, entry in enumerate(activity_log):
+                      if i == 0 and detected_game == entry.get("game"):
+                          entry["time"] = "Teraz"
+                      elif "timestamp" in entry:
+                          entry["time"] = format_relative_time(entry["timestamp"], now)
+
+                  if game_counts:
+                      faction = max(game_counts.items(), key=lambda x: x[1])[0]
+                  else:
+                      faction = old_member.get("faction", detected_game or "Wędrowiec")
+
+                  sb_p = statbot_primary.get(uid, {})
+                  sb_s = statbot_secondary.get(uid, {})
+                  messages = max(
+                      int(sb_p.get("messages") or 0),
+                      int(sb_s.get("messages") or 0),
+                      int(old_member.get("messages") or 0),
+                  )
+                  v_mins = max(
+                      int(sb_p.get("voice_time_mins") or 0),
+                      int(sb_s.get("voice_time_mins") or 0),
+                  )
+                  if v_mins > 0:
+                      voice_time = f"{v_mins // 60}h {v_mins % 60}m"
+                  else:
+                      voice_time = old_member.get("voice_time", "0h 0m")
+
+                  top_pos = (
+                      p_snap["top_role_pos"]
+                      if p_snap
+                      else (s_snap["top_role_pos"] if s_snap else old_member.get("level", 1))
+                  )
+
+                  merged_entries.append({
+                      "_sort_pos": top_pos,
+                      "member": {
+                          "id": uid,
+                          "name": (p_snap["name"] if p_snap else (s_snap["name"] if s_snap else old_member.get("name", "Gracz"))),
+                          "handle": (p_snap["handle"] if p_snap else (s_snap["handle"] if s_snap else old_member.get("handle", ""))),
+                          "avatar": (p_snap["avatar"] if p_snap else (s_snap["avatar"] if s_snap else old_member.get("avatar", "https://cdn.discordapp.com/embed/avatars/0.png"))),
+                          "status": status_str,
+                          "role": role_name,
+                          "role_color": role_color,
+                          "all_roles": merged_roles,
+                          "level": old_member.get("level", max(1, top_pos)),
+                          "xp": old_member.get("xp", messages * 2 + 750),
+                          "rank": 0,
+                          "tokens": old_member.get("tokens", 0),
+                          "messages": messages,
+                          "voice_time": voice_time,
+                          "main_game": main_game,
+                          "faction": faction,
+                          "game_counts": game_counts,
+                          "game_icons": game_icons,
+                          "activity_log": activity_log,
+                          "custom_status": (p_snap["custom_status"] if (p_snap and p_snap.get("custom_status")) else (s_snap["custom_status"] if s_snap else "")),
+                          "joined": joined_str,
+                          "joined_days": joined_days,
+                          "veteran_title": veteran_title,
+                          "equipment": old_member.get("equipment", {"weapon": "Brak", "armor": "Brak", "amulet": "Brak"}),
+                          "achievements": old_member.get("achievements", []),
+                          "recent_activity": old_member.get("recent_activity", []),
+                      },
+                  })
+
+              merged_entries.sort(key=lambda item: (-int(item["_sort_pos"]), item["member"]["name"].lower()))
+              members_list = []
+              for idx, item in enumerate(merged_entries, start=1):
+                  m_obj = item["member"]
+                  m_obj["rank"] = idx
+                  members_list.append(m_obj)
+
+              with open("members.json", "w", encoding="utf-8") as f:
+                  json.dump(members_list, f, indent=2, ensure_ascii=False)
+
+              print(f"Zsynchronizowano {len(members_list)} unikalnych użytkowników (Serwer 1: {len(primary_map)}, Serwer 2: {len(secondary_map)}).")
+
+          asyncio.run(main())
+          '
+
+      - name: Zapisanie zmian w repozytorium
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+          git add members.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Automatyczna synchronizacja statusu i rang (2 serwery)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
