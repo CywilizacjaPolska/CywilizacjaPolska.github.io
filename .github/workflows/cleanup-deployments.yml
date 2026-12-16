@@ -1,0 +1,22 @@
+name: Czyszczenie Deployments
+
+on:
+  workflow_dispatch:
+
+permissions:
+  deployments: write
+  contents: read
+
+jobs:
+  clean-deployments:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Usuń nieaktywne deployments
+        env:
+          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$REPO/deployments?per_page=100" --paginate --jq '.[].id' | while read id; do
+            gh api --method POST "repos/$REPO/deployments/$id/statuses" -f state=inactive >/dev/null 2>&1 || true
+            gh api --method DELETE "repos/$REPO/deployments/$id" >/dev/null 2>&1 || true
+          done
