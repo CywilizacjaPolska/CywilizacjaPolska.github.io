@@ -1666,18 +1666,8 @@
             <div class="threads-list" id="threads-list"></div>
           </div>
 
-          <!-- SIDEBAR PO PRAWEJ STRONIE (OSTATNIE ODPOWIEDZI + ZASADY FORUM) -->
+          <!-- SIDEBAR PO PRAWEJ STRONIE (ADMINISTRACJA FORUM + OSTATNIE ODPOWIEDZI + ZASADY FORUM) -->
           <aside class="forum-sidebar">
-            <div class="recent-replies-box" id="recent-replies-box">
-              <div class="recent-replies-header">
-                <h3 class="recent-replies-title">Ostatnie odpowiedzi</h3>
-                <button type="button" class="recent-replies-toggle" id="recent-replies-toggle" title="Zwiń lub rozwiń listę" aria-expanded="true">
-                  <i data-lucide="chevron-down" id="recent-replies-chevron" style="width:14px;height:14px;"></i>
-                </button>
-              </div>
-              <div class="recent-replies-list" id="recent-replies-list"></div>
-            </div>
-
             <div class="staff-panel-box" id="staff-panel-box">
               <div class="staff-panel-header">
                 <h3 class="staff-panel-title">Administracja forum</h3>
@@ -1694,6 +1684,16 @@
                 <div class="staff-slider-dots" id="staff-slider-dots"></div>
                 <div class="staff-member-list" id="staff-member-list"></div>
               </div>
+            </div>
+
+            <div class="recent-replies-box" id="recent-replies-box">
+              <div class="recent-replies-header">
+                <h3 class="recent-replies-title">Ostatnie odpowiedzi</h3>
+                <button type="button" class="recent-replies-toggle" id="recent-replies-toggle" title="Zwiń lub rozwiń listę" aria-expanded="true">
+                  <i data-lucide="chevron-down" id="recent-replies-chevron" style="width:14px;height:14px;"></i>
+                </button>
+              </div>
+              <div class="recent-replies-list" id="recent-replies-list"></div>
             </div>
 
                         <div class="forum-panel-box">
@@ -2334,6 +2334,13 @@
         for (const modId of MODERATOR_DISCORD_IDS) {
           const entry = EKIPA_ROLES_BY_ID[modId] || {};
           pushMember(modId, entry.name || 'Moderator', entry.role || 'Moderator', entry.color || DEFAULT_ROLE_COLORS.moderator, entry.avatar, entry.discordUrl);
+        }
+      }
+
+      if (result.length === 0) {
+        for (const adminId of ADMIN_DISCORD_IDS) {
+          const entry = EKIPA_ROLES_BY_ID[adminId] || {};
+          pushMember(adminId, entry.name || 'Administrator', entry.role || 'Administrator', entry.color || DEFAULT_ROLE_COLORS.admin, entry.avatar, entry.discordUrl);
         }
       }
 
