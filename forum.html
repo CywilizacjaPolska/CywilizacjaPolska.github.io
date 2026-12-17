@@ -1675,18 +1675,22 @@
     }
 
     function openThreadDetail(id, silent = false) {
-      const t = threads.find(x => x.id === id);
+      const t = threads.find(x => String(x.id) === String(id));
       if (!t) return;
-      activeThreadId = id;
+      activeThreadId = t.id;
       const cat = getCategoryMeta(t.category || 'dyskusja');
       const authorName = t.author_name || t.author || 'Gracz';
       const bodyText = t.body || t.content || '';
-      const replies = postsByThread[id] || [];
+      const replies = postsByThread[t.id] || postsByThread[String(t.id)] || [];
 
-      document.getElementById('td-badges').innerHTML =
-        (t.pinned ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
-        `<span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>`;
-      document.getElementById('td-title').textContent = t.title;
+      const badgesEl = document.getElementById('td-badges');
+      if (badgesEl) {
+        badgesEl.innerHTML =
+          ((t.pinned || t.is_pinned) ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
+          `<span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>`;
+      }
+      const titleEl = document.getElementById('td-title');
+      if (titleEl) titleEl.textContent = t.title || '';
       function getLikeStorageKey() {
         const u = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
         return 'cp_forum_liked_v1_' + (u && u.id ? String(u.id) : 'guest');
@@ -1736,7 +1740,7 @@
       const opTitleSub = opIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
       const opTotalActivity = opUserThreadsCount + opUserPostsCount;
       const opNameColor = resolveAuthorNameColor(t.author_id, opIsAdmin, t.author_color);
-      document.getElementById('td-sidebar').innerHTML = `
+      const tdSidebarEl = document.getElementById('td-sidebar'); if (tdSidebarEl) tdSidebarEl.innerHTML = `
         <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};">${escapeHtml(authorName)}</div>
         <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
         <div class="forum-post-sidebar-info">
@@ -1764,7 +1768,7 @@
           ` : ''}
         </div>
       `;
-      document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
+      if (document.getElementById('td-meta')) document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
       document.getElementById('td-body').textContent = bodyText;
       syncLikeButtonUI(t.id, t.likes || 0);
 
@@ -1774,7 +1778,7 @@
         delThreadBtn.style.display = canModerate ? 'inline-flex' : 'none';
       }
 
-      document.getElementById('td-replies-heading').textContent = `Odpowiedzi (${replies.length})`;
+      if (document.getElementById('td-replies-heading')) document.getElementById('td-replies-heading').textContent = `Odpowiedzi (${replies.length})`;
       const repliesPillEl = document.getElementById('td-replies-pill');
       if (repliesPillEl) repliesPillEl.textContent = `${replies.length} ${replies.length === 1 ? 'odpowiedź' : (replies.length >= 2 && replies.length <= 4 ? 'odpowiedzi' : 'odpowiedzi')}`;
       const repliesListEl = document.getElementById('td-replies-list');
@@ -2050,7 +2054,7 @@
       const replyFormEl = document.getElementById('reply-form');
       if (replyFormEl) {
         const submitBtn = replyFormEl.querySelector('button[type="submit"]');
-        const bodyInput = document.getElementById('reply-body');
+        const bodyInput = document.getElementById('reply-text');
         if (isLocked && !canModerate) {
           if (submitBtn) submitBtn.disabled = true;
           if (bodyInput) {
@@ -2114,7 +2118,7 @@
         btn.addEventListener('click', () => {
           const qAuthor = btn.getAttribute('data-quote-author') || 'Gracz';
           const qText = (btn.getAttribute('data-quote-text') || '').slice(0, 220).replace(/\s+/g, ' ').trim();
-          const replyTa = document.getElementById('reply-body');
+          const replyTa = document.getElementById('reply-text');
           if (!replyTa) return;
           const quoteSnippet = `> [${qAuthor}] ${qText}\n\n`;
           replyTa.value = (replyTa.value ? replyTa.value + '\n' : '') + quoteSnippet;
