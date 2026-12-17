@@ -2712,12 +2712,16 @@
                   </div>
                   <span id="fp-forum-likes" style="color:#4ade80;font-weight:700;font-size:0.88rem;">...</span>
                 </div>
-                <div class="achieve-item" style="border-bottom:none;">
-                  <div>
+                <div class="achieve-item" style="border-bottom:none;align-items:flex-start;gap:0.75rem;">
+                  <div style="flex:1;min-width:0;">
                     <strong style="color:#fff;display:block;font-size:0.9rem;">🕒 Ostatnia aktywność</strong>
-                    <small style="color:#94a3b8;font-size:0.78rem;">Ostatni wpis na forum</small>
+                    <div id="fp-forum-rotator-headline" style="color:var(--gold);font-weight:700;font-size:0.82rem;margin-top:0.2rem;">Przypomnij sobie</div>
+                    <div style="margin-top:0.35rem;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:0.45rem 0.6rem;">
+                      <span style="display:block;font-size:0.68rem;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:#94a3b8;">Post</span>
+                      <div id="fp-forum-rotator-comment" style="color:#e2e8f0;font-size:0.78rem;line-height:1.4;margin-top:0.15rem;word-break:break-word;">Ładowanie komentarza...</div>
+                    </div>
                   </div>
-                  <span id="fp-forum-last" style="color:#cbd5e1;font-weight:700;font-size:0.82rem;">...</span>
+                  <span id="fp-forum-last" style="color:#e5b94e;font-weight:700;font-size:0.78rem;text-align:right;flex-shrink:0;max-width:135px;">Spodziewaj się niespodziewanego</span>
                 </div>
               </div>
             </div>
@@ -2832,13 +2836,62 @@
         const elR = document.getElementById('fp-forum-replies');
         const elL = document.getElementById('fp-forum-likes');
         const elLast = document.getElementById('fp-forum-last');
+        const elHeadline = document.getElementById('fp-forum-rotator-headline');
+        const elComment = document.getElementById('fp-forum-rotator-comment');
+
         if (elT) elT.textContent = String(mThreads.length);
         if (elR) elR.textContent = String(mPosts.length);
         if (elL) elL.textContent = String(totalLikes);
         if (elLast) {
-          elLast.textContent = maxTs
-            ? new Date(maxTs).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' })
-            : 'Brak wpisów';
+          elLast.textContent = 'Spodziewaj się niespodziewanego';
+        }
+
+        const cleanCommentText = (raw) => {
+          if (!raw) return '';
+          const withoutTags = String(raw).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+          return withoutTags;
+        };
+
+        const combinedEntries = [
+          ...mPosts.map(p => ({
+            ts: Date.parse(p.created_at || p.updated_at || '') || 0,
+            text: cleanCommentText(p.body || p.content || p.text || p.comment || '')
+          })),
+          ...mThreads.map(t => ({
+            ts: Date.parse(t.created_at || t.updated_at || '') || 0,
+            text: cleanCommentText(t.body || t.content || t.title || '')
+          }))
+        ]
+          .filter(item => item.text.length > 0)
+          .sort((a, b) => b.ts - a.ts);
+
+        const commentsPool = combinedEntries.length
+          ? combinedEntries.map(e => e.text)
+          : ['Brak komentarza na forum'];
+
+        const headlinesPool = ['Przypomnij sobie', 'Coś odjebał!'];
+        let cycleStep = 0;
+
+        const apply45sCycle = () => {
+          const hEl = document.getElementById('fp-forum-rotator-headline');
+          const cEl = document.getElementById('fp-forum-rotator-comment');
+          if (!hEl && !cEl) return;
+          if (hEl) {
+            hEl.textContent = headlinesPool[cycleStep % headlinesPool.length];
+          }
+          if (cEl) {
+            cEl.textContent = commentsPool[cycleStep % commentsPool.length];
+          }
+          cycleStep += 1;
+        };
+
+        if (window.__cpForumRotatorInterval) {
+          clearInterval(window.__cpForumRotatorInterval);
+          window.__cpForumRotatorInterval = null;
+        }
+        apply45sCycle();
+        if (elHeadline || elComment) {
+          window.__cpForumRotatorInterval = setInterval(apply45sCycle, 45000);
         }
       })();
 
