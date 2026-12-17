@@ -74,7 +74,7 @@
     ],
     "custom_status": "",
     "joined": "07.02.2023",
-    "joined_days": 1408,
+    "joined_days": 1409,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -370,7 +370,7 @@
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 44,
-      "Mount & Blade II: Bannerlord": 14
+      "Mount & Blade II: Bannerlord": 15
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -379,7 +379,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-17T22:31:12.627931+00:00",
+        "timestamp": "2026-12-17T22:46:03.776339+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
@@ -502,7 +502,7 @@
     "main_game": "Path of Exile 2",
     "faction": "Path of Exile 2",
     "game_counts": {
-      "Path of Exile 2": 2
+      "Path of Exile 2": 3
     },
     "game_icons": {
       "Path of Exile 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -510,7 +510,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-17T22:31:12.627931+00:00",
+        "timestamp": "2026-12-17T22:46:03.776339+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -601,7 +601,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-11T22:36:53.728063+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1031,7 +1031,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-17T17:46:03.636736+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1399,7 +1399,7 @@
       {
         "game": "Detroit: Become Human",
         "timestamp": "2026-12-12T22:42:58.624214+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"
       },
@@ -1547,7 +1547,7 @@
       {
         "game": "VRChat",
         "timestamp": "2026-12-14T22:35:41.350829+00:00",
-        "time": "2 d. temu",
+        "time": "3 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
@@ -1745,7 +1745,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-17T21:45:56.034664+00:00",
-        "time": "45 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -3019,7 +3019,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 64,
+      "Arthion": 65,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3029,7 +3029,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-17T22:31:12.627931+00:00",
+        "timestamp": "2026-12-17T22:46:03.776339+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3615,7 +3615,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-16T23:46:03.681545+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4300,7 +4300,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-17T13:31:28.912567+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
