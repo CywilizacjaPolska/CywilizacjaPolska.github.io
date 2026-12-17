@@ -725,18 +725,37 @@
       margin-top: 0.1rem;
     }
     .forum-mini-pip {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
     }
+    .forum-mini-pip:hover { transform: translateY(-1px) scale(1.06); }
     .forum-mini-pip--blue { background: #1d4ed8; border: 1px solid #60a5fa; }
     .forum-mini-pip--green { background: #15803d; border: 1px solid #4ade80; }
     .forum-mini-pip--gold { background: #a16207; border: 1px solid #facc15; }
+    .forum-mini-pip.is-locked {
+      opacity: 0.34;
+      filter: grayscale(0.75);
+      background: #1e2433;
+      border-color: rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+    }
+    .forum-role-color-select {
+      padding: 0.22rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #090c12;
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .forum-profile-stats {
       width: 100%;
@@ -1716,24 +1735,33 @@
 
       const opTitleSub = opIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
       const opTotalActivity = opUserThreadsCount + opUserPostsCount;
+      const opNameColor = resolveAuthorNameColor(t.author_id, opIsAdmin, t.author_color);
       document.getElementById('td-sidebar').innerHTML = `
-        <div class="forum-post-author-name">${escapeHtml(authorName)}</div>
+        <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};">${escapeHtml(authorName)}</div>
         <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
         <div class="forum-post-sidebar-info">
           ${opIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(opRoleLabel)}</span>`}
           <div class="forum-profile-subtitle">${escapeHtml(opTitleSub)}</div>
           <div class="forum-profile-status"><span class="forum-profile-status-dot"></span>Aktywny</div>
-          <div class="forum-post-badges-row">
-            <span class="forum-mini-pip forum-mini-pip--blue" title="Tematy"><i data-lucide="file-text" style="width:10px;height:10px;"></i></span>
-            <span class="forum-mini-pip forum-mini-pip--gold" title="Reputacja"><i data-lucide="award" style="width:10px;height:10px;"></i></span>
-            <span class="forum-mini-pip forum-mini-pip--green" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
-          </div>
+          ${buildActivityBadgesHtml(opUserThreadsCount, opUserPostsCount, opUserLikesCount)}
           <div class="forum-profile-stats">
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Tematy</span><span class="forum-profile-stat-val">${opUserThreadsCount}</span></div>
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Odpowiedzi</span><span class="forum-profile-stat-val">${opUserPostsCount}</span></div>
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Polubienia</span><span class="forum-profile-stat-val">${opUserLikesCount}</span></div>
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Łącznie wpisów</span><span class="forum-profile-stat-val">${opTotalActivity}</span></div>
           </div>
+          ${(isForumAdmin() || (t.author_id && getCurrentForumUserId() === String(t.author_id))) && t.author_id ? `
+            <div style="margin-top:0.35rem;width:100%;">
+              <select class="forum-role-color-select" data-role-color-uid="${escapeHtml(t.author_id)}" title="Kolor rangi Discord nad awatarem" style="width:100%;">
+                <option value="#f87171" ${opNameColor.toLowerCase()==='#f87171'?'selected':''}>Ranga: Czerwony / Admin</option>
+                <option value="#fb923c" ${opNameColor.toLowerCase()==='#fb923c'?'selected':''}>Ranga: Pomarańczowy</option>
+                <option value="#facc15" ${opNameColor.toLowerCase()==='#facc15'?'selected':''}>Ranga: Złoty / VIP</option>
+                <option value="#4ade80" ${opNameColor.toLowerCase()==='#4ade80'?'selected':''}>Ranga: Zielony</option>
+                <option value="#93c5fd" ${opNameColor.toLowerCase()==='#93c5fd'?'selected':''}>Ranga: Niebieski</option>
+                <option value="#c4b5fd" ${opNameColor.toLowerCase()==='#c4b5fd'?'selected':''}>Ranga: Fioletowy</option>
+              </select>
+            </div>
+          ` : ''}
         </div>
       `;
       document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
@@ -1767,6 +1795,10 @@
             const rTitleSub = rIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
             const rCanEdit = canEditEntry(r.author_id);
             const rBaseLikes = Number(r.likes || 0);
+            const rNameColor = resolveAuthorNameColor(r.author_id, rIsAdmin, r.author_color);
+            const rUserLikesCount = r.author_id
+              ? threads.filter(x => x.author_id && String(x.author_id) === String(r.author_id)).reduce((acc, item) => acc + Number(item.likes || 0), 0) + rBaseLikes
+              : rBaseLikes;
             const uCur = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
             const rLikeStoreKey = 'cp_forum_liked_replies_v1_' + (uCur && uCur.id ? String(uCur.id) : 'guest');
             let rLikedIds = [];
@@ -1778,16 +1810,13 @@
             return `
               <div class="forum-post-box">
                 <aside class="forum-post-sidebar">
-                  <div class="forum-post-author-name">${escapeHtml(rAuthor)}</div>
+                  <div class="forum-post-author-name" style="color:${escapeHtml(rNameColor)};">${escapeHtml(rAuthor)}</div>
                   <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
                   <div class="forum-post-sidebar-info">
                     ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(rRoleLabel)}</span>`}
                     <div class="forum-profile-subtitle">${escapeHtml(rTitleSub)}</div>
                     <div class="forum-profile-status"><span class="forum-profile-status-dot"></span>Aktywny</div>
-                    <div class="forum-post-badges-row">
-                      <span class="forum-mini-pip forum-mini-pip--blue" title="Konto"><i data-lucide="user" style="width:10px;height:10px;"></i></span>
-                      <span class="forum-mini-pip forum-mini-pip--green" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
-                    </div>
+                    ${buildActivityBadgesHtml(rUserThreadsCount, rUserPostsCount, rUserLikesCount)}
                     <div class="forum-profile-stats">
                       <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Tematy</span><span class="forum-profile-stat-val">${rUserThreadsCount}</span></div>
                       <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Odpowiedzi</span><span class="forum-profile-stat-val">${rUserPostsCount}</span></div>
@@ -1884,6 +1913,69 @@
         }
         flushQuote();
         return out.join('<br>');
+      }
+
+      const DEFAULT_ROLE_COLORS = {
+        admin: '#f87171',
+        moderator: '#fb923c',
+        vip: '#facc15',
+        member: '#93c5fd'
+      };
+
+      function getCustomRoleColorsMap() {
+        try {
+          const raw = localStorage.getItem('cp_discord_role_colors_v1');
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) { return {}; }
+      }
+
+      function setCustomRoleColor(userId, hexColor) {
+        if (!userId) return;
+        const map = getCustomRoleColorsMap();
+        if (hexColor) map[String(userId)] = hexColor;
+        else delete map[String(userId)];
+        try { localStorage.setItem('cp_discord_role_colors_v1', JSON.stringify(map)); } catch (e) {}
+      }
+
+      function resolveAuthorNameColor(userId, isAdminFlag, explicitColor) {
+        if (explicitColor && /^#[0-9a-fA-F]{3,8}$/.test(String(explicitColor).trim())) {
+          return String(explicitColor).trim();
+        }
+        const customMap = getCustomRoleColorsMap();
+        if (userId && customMap[String(userId)]) {
+          return customMap[String(userId)];
+        }
+        const curUser = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+        if (curUser && userId && String(curUser.id) === String(userId) && curUser.role_color) {
+          return String(curUser.role_color);
+        }
+        if (isAdminFlag) return DEFAULT_ROLE_COLORS.admin;
+        return DEFAULT_ROLE_COLORS.member;
+      }
+
+      function buildActivityBadgesHtml(threadsCount, postsCount, likesCount) {
+        const hasThreads = Number(threadsCount || 0) >= 1;
+        const hasPosts = Number(postsCount || 0) >= 1;
+        const hasRecognition = Number(likesCount || 0) >= 5;
+
+        const tTitle = hasThreads
+          ? `Autor tematów (${threadsCount})`
+          : 'Brak założonych tematów (odblokowane od 1 tematu)';
+        const pTitle = hasPosts
+          ? `Aktywny rozmówca (${postsCount} ${postsCount === 1 ? 'odpowiedź' : 'odpowiedzi'})`
+          : 'Brak odpowiedzi (odblokowane od 1 odpowiedzi)';
+        const lTitle = hasRecognition
+          ? `Doceniany przez społeczność (${likesCount} polubień)`
+          : `Uznanie społeczności (${likesCount}/5 polubień)`;
+
+        return `
+          <div class="forum-post-badges-row">
+            <span class="forum-mini-pip forum-mini-pip--blue ${hasThreads ? '' : 'is-locked'}" title="${escapeHtml(tTitle)}"><i data-lucide="file-text" style="width:10px;height:10px;"></i></span>
+            <span class="forum-mini-pip forum-mini-pip--green ${hasPosts ? '' : 'is-locked'}" title="${escapeHtml(pTitle)}"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
+            <span class="forum-mini-pip forum-mini-pip--gold ${hasRecognition ? '' : 'is-locked'}" title="${escapeHtml(lTitle)}"><i data-lucide="award" style="width:10px;height:10px;"></i></span>
+          </div>
+        `;
       }
 
       function getCurrentForumUserId() {
@@ -2007,6 +2099,15 @@
           };
         };
       }
+
+      document.querySelectorAll('.forum-role-color-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const uid = sel.getAttribute('data-role-color-uid');
+          setCustomRoleColor(uid, sel.value);
+          if (activeThreadId) openThreadDetail(activeThreadId, true);
+          if (window.cpShowToast) window.cpShowToast('Zaktualizowano kolor rangi nad awatarem.');
+        });
+      });
 
       // Obsługa przycisków Cytuj, Edytuj i Polub przy odpowiedziach
       repliesListEl.querySelectorAll('.reply-quote-btn').forEach(btn => {
