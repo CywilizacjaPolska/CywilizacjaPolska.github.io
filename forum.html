@@ -798,7 +798,7 @@
       margin: 0;
       white-space: pre-line;
       overflow-wrap: anywhere;
-    }    /* Płynne wygaszenie tła na dole .forum-hero bez twardych krawędzi */
+    }    /* Płynne wygaszenie tła na dole .forum-hero */
     .forum-hero {
       position: relative;
       padding: 8.2rem 0 4.6rem;
@@ -810,13 +810,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 190px;
+      height: 170px;
       background: linear-gradient(
         180deg,
         rgba(7, 11, 19, 0) 0%,
-        rgba(7, 11, 19, 0.35) 38%,
-        rgba(8, 12, 20, 0.78) 74%,
-        #070b13 100%
+        rgba(8, 12, 20, 0.45) 45%,
+        rgba(9, 13, 22, 0.85) 82%,
+        #090d16 100%
       );
       pointer-events: none;
       z-index: 2;
@@ -826,78 +826,79 @@
       z-index: 3;
     }
 
-    /* Przezroczysty separator z łukiem, linią przerywaną, poświatą i rombem (bez prostokątnego pasa tła) */
-    .cp-section-divider {
+    /* Epicki przejściowy pas między hero a kafelkami światów */
+    .cp-hero-rift {
       position: relative;
       width: 100%;
-      height: 120px;
-      margin-top: -60px;
-      margin-bottom: -56px;
-      z-index: 8;
+      height: 92px;
+      margin-top: -46px;
+      margin-bottom: -24px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
-      overflow: visible;
-      background: transparent;
     }
-    /* Miękka, rozlana złota poświata wzdłuż łuku i pod centralnym rombem */
-    .cp-section-divider::before {
-      content: "";
+
+    .cp-hero-rift-arc {
       position: absolute;
-      left: 50%;
-      top: 58%;
-      width: min(1440px, 100vw);
-      height: 128px;
-      transform: translate(-50%, -44%);
+      inset: 0;
       background:
-        radial-gradient(
-          ellipse 22% 85% at 50% 42%,
-          rgba(245, 196, 66, 0.28) 0%,
-          rgba(229, 185, 78, 0.11) 50%,
-          rgba(229, 185, 78, 0) 84%
-        ),
-        radial-gradient(
-          ellipse 78% 42% at 50% 48%,
-          rgba(229, 185, 78, 0.09) 0%,
-          rgba(229, 185, 78, 0) 80%
-        );
-      filter: blur(12px);
-      pointer-events: none;
+        radial-gradient(ellipse 68% 48% at 50% 50%, rgba(234, 179, 8, 0.24) 0%, rgba(212, 160, 23, 0.08) 45%, transparent 75%),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2096%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22riftGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%220%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%2222%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%320.28%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23fde047%22%20stop-opacity%3D%220.85%22/%3E%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220.28%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M%200%2C54%20Q%20720%2C18%201440%2C54%22%20fill%3D%22none%22%20stroke%3D%22url%28%23riftGrad%29%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M%20180%2C56%20Q%20720%2C30%201260%2C56%22%20fill%3D%22none%22%20stroke%3D%22url%28%23riftGrad%29%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%226%208%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
     }
-    .cp-section-divider svg.cp-arc-lines {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 120px;
-      overflow: visible;
-    }
-    .cp-section-divider__diamond {
+
+    .cp-hero-rift-sparks {
       position: absolute;
-      left: 50%;
-      top: 58px;
-      z-index: 4;
+      width: min(920px, 90%);
+      height: 76px;
+      top: 4px;
+      background-image:
+        radial-gradient(2px 2px at 22% 68%, rgba(253, 224, 71, 0.85), transparent),
+        radial-gradient(2.5px 2.5px at 34% 38%, rgba(212, 160, 23, 0.9), transparent),
+        radial-gradient(2px 2px at 45% 74%, rgba(254, 240, 138, 0.8), transparent),
+        radial-gradient(3px 3px at 50% 42%, rgba(253, 224, 71, 0.95), transparent),
+        radial-gradient(2px 2px at 56% 66%, rgba(212, 160, 23, 0.85), transparent),
+        radial-gradient(2.5px 2.5px at 67% 36%, rgba(254, 240, 138, 0.8), transparent),
+        radial-gradient(2px 2px at 78% 64%, rgba(212, 160, 23, 0.75), transparent);
+      animation: cpRiftFloat 5.5s ease-in-out infinite;
+    }
+
+    .cp-hero-rift-emblem {
+      position: relative;
+      top: -8px;
       width: 24px;
       height: 24px;
-      transform: translate(-50%, -50%) rotate(45deg);
-      background: #080d16;
-      border: 1.5px solid rgba(245, 198, 79, 0.92);
-      box-shadow:
-        0 0 18px rgba(245, 198, 79, 0.52),
-        0 0 42px rgba(229, 185, 78, 0.24),
-        inset 0 0 6px rgba(245, 198, 79, 0.2);
+      transform: rotate(45deg);
+      background: rgba(12, 17, 29, 0.95);
+      border: 1.5px solid rgba(253, 224, 71, 0.75);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.55), inset 0 0 8px rgba(234, 179, 8, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .cp-section-divider__diamond::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background: #f7cf5c;
-      box-shadow: 0 0 10px #f7cf5c;
+
+    .cp-hero-rift-emblem span {
+      width: 7px;
+      height: 7px;
+      background: #fde047;
+      box-shadow: 0 0 10px #fde047;
     }
-  </style>
+
+    @keyframes cpRiftFloat {
+      0%, 100% {
+        transform: translateY(3px);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translateY(-5px);
+        opacity: 1;
+      }
+    }
+</style>
 </head>
 <body class="cywilizacja-world-site">
 
@@ -998,36 +999,11 @@
       </div>
     </section>
 
-    <div class="cp-section-divider" aria-hidden="true">
-      <svg class="cp-arc-lines" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="cpGoldArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
-            <stop offset="20%" stop-color="#e5b94e" stop-opacity="0.18" />
-            <stop offset="50%" stop-color="#f7cf5c" stop-opacity="0.88" />
-            <stop offset="80%" stop-color="#e5b94e" stop-opacity="0.18" />
-            <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
-          </linearGradient>
-          <linearGradient id="cpGoldDashGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
-            <stop offset="25%" stop-color="#e5b94e" stop-opacity="0.16" />
-            <stop offset="50%" stop-color="#f3c64f" stop-opacity="0.45" />
-            <stop offset="75%" stop-color="#e5b94e" stop-opacity="0.16" />
-            <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
-          </linearGradient>
-          <filter id="cpArcGlow" x="-10%" y="-80%" width="120%" height="260%">
-            <feGaussianBlur stdDeviation="2.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <path d="M 0 52 Q 720 66 1440 52" fill="none" stroke="url(#cpGoldArcGrad)" stroke-width="1.35" filter="url(#cpArcGlow)" />
-        <path d="M 160 56 Q 720 70 1280 56" fill="none" stroke="url(#cpGoldDashGrad)" stroke-width="1" stroke-dasharray="5 11" />
-      </svg>
-      <span class="cp-section-divider__diamond"></span>
-    </div></div>
+        <div class="cp-hero-rift" aria-hidden="true">
+      <div class="cp-hero-rift-arc"></div>
+      <div class="cp-hero-rift-sparks"></div>
+      <div class="cp-hero-rift-emblem"><span></span></div>
+    </div>
 
     <!-- GŁÓWNA ZAWARTOŚĆ FORUM -->
     <section class="section" style="padding-top: 2rem;">
