@@ -999,7 +999,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 10,
+      "Call of Duty®: Modern Warfare 4": 11,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1
     },
@@ -1011,7 +1011,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-17T12:45:59.159775+00:00",
+        "timestamp": "2026-12-17T13:01:36.517243+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1366,7 +1366,7 @@
       {
         "game": "Warhammer 40,000: Rogue Trader",
         "timestamp": "2026-12-13T12:48:02.766382+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
       },
@@ -2213,7 +2213,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-16T22:50:46.111452+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2945,7 +2945,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/27c3620a8944f5450125e682cf0106e8.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2972,7 +2972,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 36,
@@ -3564,14 +3564,14 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-17T01:46:05.739247+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-16T23:46:03.681545+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3585,14 +3585,14 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-16T22:55:46.165680+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-16T22:50:46.111452+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       }
@@ -3734,7 +3734,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Visual Studio Code",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -4237,7 +4237,7 @@
     "faction": "Counter-Strike 2",
     "game_counts": {
       "Conan Exiles": 1,
-      "Counter-Strike 2": 3
+      "Counter-Strike 2": 4
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1794495825",
@@ -4246,7 +4246,7 @@
     "activity_log": [
       {
         "game": "Counter-Strike 2",
-        "timestamp": "2026-12-17T12:45:59.159775+00:00",
+        "timestamp": "2026-12-17T13:01:36.517243+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
@@ -4261,7 +4261,7 @@
     ],
     "custom_status": "",
     "joined": "15.12.2026",
-    "joined_days": 1,
+    "joined_days": 2,
     "veteran_title": "Świeżak",
     "equipment": {
       "weapon": "Brak",
