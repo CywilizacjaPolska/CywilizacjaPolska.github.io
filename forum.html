@@ -2351,23 +2351,31 @@
       const sliderMount = document.getElementById('staff-slider-mount');
       const dotsMount = document.getElementById('staff-slider-dots');
       const listMount = document.getElementById('staff-member-list');
+      const bodyEl = document.getElementById('staff-panel-body');
+      if (bodyEl) bodyEl.classList.remove('is-collapsed');
       if (!sliderMount || !dotsMount || !listMount) return;
 
-      const members = buildStaffMembersList(activeStaffTab);
-      if (members.length === 0) {
-        sliderMount.innerHTML = `<div style="font-size:0.78rem;color:#94a3b8;padding:0.5rem 0;">Brak wpisów w tej zakładce.</div>`;
-        dotsMount.innerHTML = '';
-        listMount.innerHTML = '';
-        return;
+      let members = buildStaffMembersList(activeStaffTab);
+      if (!Array.isArray(members) || members.length === 0) {
+        members = [{
+          id: '634884694248259584',
+          name: 'Administrator',
+          role: activeStaffTab === 'mod' ? 'Moderacja' : 'Administracja',
+          color: activeStaffTab === 'mod' ? DEFAULT_ROLE_COLORS.moderator : DEFAULT_ROLE_COLORS.admin,
+          avatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
+          profileUrl: getEkipaProfileUrl('634884694248259584', 'Administrator'),
+          discordUrl: null
+        }];
       }
 
-      if (activeStaffSlideIdx >= members.length) {
+      if (activeStaffSlideIdx >= members.length || activeStaffSlideIdx < 0) {
         activeStaffSlideIdx = 0;
       }
       const current = members[activeStaffSlideIdx];
+      const contactHref = current.discordUrl || current.profileUrl;
 
       sliderMount.innerHTML = `
-        <div class="staff-slider-card" style="border-color:${escapeHtml(current.color)}44;">
+        <div class="staff-slider-card" style="border-color:${escapeHtml(current.color)}55;">
           <div class="staff-slider-avatar-wrap" style="border:2px solid ${escapeHtml(current.color)};box-shadow:0 0 16px ${escapeHtml(current.color)}33;">
             <img src="${escapeHtml(current.avatar)}" alt="${escapeHtml(current.name)}" class="staff-slider-avatar" />
           </div>
@@ -2381,9 +2389,9 @@
               <i data-lucide="user" style="width:13px;height:13px;"></i>
               <span>Profil</span>
             </a>
-            <a href="${escapeHtml(current.discordUrl || current.profileUrl)}" ${current.discordUrl ? 'target="_blank" rel="noopener"' : ''} class="staff-contact-btn" title="Kontakt z członkiem ekipy">
+            <a href="${escapeHtml(contactHref)}" ${current.discordUrl ? 'target="_blank" rel="noopener"' : ''} class="staff-contact-btn" title="Kontakt z osobą z ekipy">
               <i data-lucide="message-square" style="width:13px;height:13px;"></i>
-              <span>Kontakt</span>
+              <span>Kontakt: ${escapeHtml(current.name)}</span>
             </a>
           </div>
         </div>
@@ -2566,6 +2574,8 @@
     function renderThreads() {
       const listEl = document.getElementById('threads-list');
       if (!listEl) return;
+      listEl.style.display = 'flex';
+      listEl.style.visibility = 'visible';
       if (!hasConfig) {
         listEl.innerHTML = `<div class="forum-empty-state"><p style="margin:0;">Uzupełnij <strong>SUPABASE_KEY</strong> w pliku <code>forum.html</code> (linia z <code>WKLEJ_PELNY_PUBLISHABLE_KEY_Z_API_KEYS</code>), aby połączyć forum ze wspólną bazą Supabase.</p></div>`;
         return;
