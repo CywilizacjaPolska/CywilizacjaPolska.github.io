@@ -510,7 +510,7 @@
       color: #94a3b8;
     }
 
-    /* Modale forum — szersze okno, rozbudowany profil po lewej i oddzielone odpowiedzi */
+    /* Modale forum — rozbudowany wątek, profil, cytowanie, edycja i moderacja */
     .forum-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -616,6 +616,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       margin-bottom: 0.8rem;
+      flex-wrap: wrap;
     }
     .forum-replies-header h4 {
       margin: 0;
@@ -623,6 +624,12 @@
       font-size: 1.02rem;
       letter-spacing: 0.04em;
       color: #fde68a;
+    }
+    .forum-replies-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
     .forum-replies-count-pill {
       font-size: 0.74rem;
@@ -641,7 +648,7 @@
     }
     .forum-post-box {
       display: grid;
-      grid-template-columns: 210px minmax(0, 1fr);
+      grid-template-columns: 215px minmax(0, 1fr);
       background: #10131a;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 6px;
@@ -660,7 +667,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.42rem;
+      gap: 0.4rem;
     }
     .forum-post-author-name {
       font-weight: 800;
@@ -675,7 +682,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid rgba(212, 160, 23, 0.45);
-      margin: 0.12rem 0;
+      margin: 0.1rem 0;
     }
     .forum-post-role-pill {
       display: inline-block;
@@ -689,12 +696,33 @@
       border: 1px solid rgba(212, 160, 23, 0.38);
       color: #e5b94e;
     }
+    .forum-profile-subtitle {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .forum-profile-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.67rem;
+      color: #86efac;
+      font-weight: 700;
+    }
+    .forum-profile-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+    }
     .forum-post-badges-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      margin-top: 0.12rem;
+      margin-top: 0.1rem;
     }
     .forum-mini-pip {
       width: 21px;
@@ -710,7 +738,6 @@
     .forum-mini-pip--green { background: #15803d; border: 1px solid #4ade80; }
     .forum-mini-pip--gold { background: #a16207; border: 1px solid #facc15; }
 
-    /* Rozbudowana karta statystyk w lewej kolumnie profilu */
     .forum-profile-stats {
       width: 100%;
       margin-top: 0.25rem;
@@ -729,17 +756,9 @@
       padding: 0.12rem 0.2rem;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
     }
-    .forum-profile-stat-row:last-child {
-      border-bottom: none;
-    }
-    .forum-profile-stat-label {
-      color: #788699;
-    }
-    .forum-profile-stat-val {
-      color: #e2e8f0;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .forum-profile-stat-row:last-child { border-bottom: none; }
+    .forum-profile-stat-label { color: #788699; }
+    .forum-profile-stat-val { color: #e2e8f0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .forum-post-main {
       display: flex;
@@ -747,9 +766,7 @@
       min-width: 0;
       background: #10131a;
     }
-    .forum-post-box--op .forum-post-main {
-      background: #131722;
-    }
+    .forum-post-box--op .forum-post-main { background: #131722; }
     .forum-post-topbar {
       display: flex;
       align-items: center;
@@ -763,7 +780,7 @@
     .forum-post-topbar-right {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
     .forum-post-num {
@@ -774,25 +791,78 @@
     }
     .forum-post-body {
       flex: 1;
-      padding: 0.85rem 1rem 0.95rem;
+      padding: 0.9rem 1rem 0.95rem;
       color: #e2e8f0;
       font-size: 0.92rem;
-      line-height: 1.62;
+      line-height: 1.65;
       white-space: pre-line;
       word-break: break-word;
+    }
+    .forum-quote-block {
+      margin: 0.35rem 0 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-left: 3px solid rgba(212, 160, 23, 0.65);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 5px 5px 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      white-space: pre-line;
+    }
+    .forum-quote-author {
+      font-weight: 700;
+      color: #fde68a;
+      font-size: 0.78rem;
+      margin-bottom: 0.2rem;
+    }
+    .forum-post-link {
+      color: #fde68a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
     .forum-post-bottombar {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.38rem 1rem 0.6rem;
+      padding: 0.4rem 1rem 0.6rem;
+      flex-wrap: wrap;
+    }
+    .forum-post-actions-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .forum-action-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .forum-action-mini-btn:hover {
+      border-color: rgba(212, 160, 23, 0.55);
+      color: #fde68a;
+      background: rgba(212, 160, 23, 0.1);
+    }
+    .forum-edit-box {
+      margin: 0.6rem 1rem 0.85rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      background: #090c12;
+      border: 1px solid rgba(212, 160, 23, 0.35);
     }
 
     @media (max-width: 720px) {
-      .forum-post-box {
-        grid-template-columns: 1fr;
-      }
+      .forum-post-box { grid-template-columns: 1fr; }
       .forum-post-sidebar {
         flex-direction: row;
         flex-wrap: wrap;
@@ -803,11 +873,7 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         gap: 0.75rem;
       }
-      .forum-post-avatar {
-        width: 50px;
-        height: 50px;
-        margin: 0;
-      }
+      .forum-post-avatar { width: 50px; height: 50px; margin: 0; }
       .forum-post-sidebar-info {
         display: flex;
         flex-direction: column;
@@ -823,10 +889,7 @@
         flex-wrap: wrap;
         gap: 0.6rem 1rem;
       }
-      .forum-profile-stat-row {
-        border-bottom: none;
-        gap: 0.35rem;
-      }
+      .forum-profile-stat-row { border-bottom: none; gap: 0.35rem; }
     }
 
     .like-btn {
@@ -1176,6 +1239,18 @@
             <div class="forum-post-topbar">
               <span id="td-meta"></span>
               <span class="forum-post-topbar-right">
+                <button type="button" class="forum-action-mini-btn" id="td-pin-thread-btn" style="display:none;">
+                  <i data-lucide="pin" style="width:11px;height:11px;"></i>
+                  <span id="td-pin-thread-label">Przypnij</span>
+                </button>
+                <button type="button" class="forum-action-mini-btn" id="td-lock-thread-btn" style="display:none;">
+                  <i data-lucide="lock" style="width:11px;height:11px;"></i>
+                  <span id="td-lock-thread-label">Zamknij wątek</span>
+                </button>
+                <button type="button" class="forum-action-mini-btn" id="td-edit-thread-btn" style="display:none;">
+                  <i data-lucide="edit-3" style="width:11px;height:11px;"></i>
+                  <span>Edytuj</span>
+                </button>
                 <button type="button" class="mod-delete-btn" id="td-delete-thread-btn" style="display:none;">
                   <i data-lucide="trash-2" style="width:12px;height:12px;"></i>
                   <span>Usuń temat</span>
@@ -1198,7 +1273,13 @@
       <div class="forum-replies-wrapper">
         <div class="forum-replies-header">
           <h4 id="td-replies-heading">Odpowiedzi (0)</h4>
-          <span class="forum-replies-count-pill" id="td-replies-pill">0 wpisów</span>
+          <div class="forum-replies-header-right">
+            <span class="forum-replies-count-pill" id="td-replies-pill">0 odpowiedzi</span>
+            <button type="button" class="forum-action-mini-btn" id="td-jump-reply-btn">
+              <i data-lucide="corner-down-right" style="width:11px;height:11px;"></i>
+              <span>Napisz odpowiedź</span>
+            </button>
+          </div>
         </div>
         <div id="td-replies-list" class="forum-stream-list"></div>
       </div>
@@ -1633,11 +1714,15 @@
         ? threads.filter(x => x.author_id && String(x.author_id) === String(t.author_id)).reduce((acc, item) => acc + Number(item.likes || 0), 0)
         : Number(t.likes || 0);
 
+      const opTitleSub = opIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
+      const opTotalActivity = opUserThreadsCount + opUserPostsCount;
       document.getElementById('td-sidebar').innerHTML = `
         <div class="forum-post-author-name">${escapeHtml(authorName)}</div>
         <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
         <div class="forum-post-sidebar-info">
           ${opIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(opRoleLabel)}</span>`}
+          <div class="forum-profile-subtitle">${escapeHtml(opTitleSub)}</div>
+          <div class="forum-profile-status"><span class="forum-profile-status-dot"></span>Aktywny</div>
           <div class="forum-post-badges-row">
             <span class="forum-mini-pip forum-mini-pip--blue" title="Tematy"><i data-lucide="file-text" style="width:10px;height:10px;"></i></span>
             <span class="forum-mini-pip forum-mini-pip--gold" title="Reputacja"><i data-lucide="award" style="width:10px;height:10px;"></i></span>
@@ -1647,6 +1732,7 @@
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Tematy</span><span class="forum-profile-stat-val">${opUserThreadsCount}</span></div>
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Odpowiedzi</span><span class="forum-profile-stat-val">${opUserPostsCount}</span></div>
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Polubienia</span><span class="forum-profile-stat-val">${opUserLikesCount}</span></div>
+            <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Łącznie wpisów</span><span class="forum-profile-stat-val">${opTotalActivity}</span></div>
           </div>
         </div>
       `;
@@ -1678,6 +1764,17 @@
             const rUserThreadsCount = r.author_id
               ? threads.filter(x => x.author_id && String(x.author_id) === String(r.author_id)).length
               : 0;
+            const rTitleSub = rIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
+            const rCanEdit = canEditEntry(r.author_id);
+            const rBaseLikes = Number(r.likes || 0);
+            const uCur = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+            const rLikeStoreKey = 'cp_forum_liked_replies_v1_' + (uCur && uCur.id ? String(uCur.id) : 'guest');
+            let rLikedIds = [];
+            try {
+              const rawRL = localStorage.getItem(rLikeStoreKey);
+              rLikedIds = rawRL ? JSON.parse(rawRL).map(String) : [];
+            } catch (e) { rLikedIds = []; }
+            const rIsLiked = rLikedIds.includes(String(r.id));
             return `
               <div class="forum-post-box">
                 <aside class="forum-post-sidebar">
@@ -1685,6 +1782,8 @@
                   <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
                   <div class="forum-post-sidebar-info">
                     ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(rRoleLabel)}</span>`}
+                    <div class="forum-profile-subtitle">${escapeHtml(rTitleSub)}</div>
+                    <div class="forum-profile-status"><span class="forum-profile-status-dot"></span>Aktywny</div>
                     <div class="forum-post-badges-row">
                       <span class="forum-mini-pip forum-mini-pip--blue" title="Konto"><i data-lucide="user" style="width:10px;height:10px;"></i></span>
                       <span class="forum-mini-pip forum-mini-pip--green" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
@@ -1699,6 +1798,12 @@
                   <div class="forum-post-topbar">
                     <span>Dodano ${timeAgo(r.created_at)}</span>
                     <span class="forum-post-topbar-right">
+                      ${rCanEdit ? `
+                        <button type="button" class="forum-action-mini-btn reply-edit-btn" data-reply-id="${escapeHtml(r.id)}" title="Edytuj odpowiedź">
+                          <i data-lucide="edit-3" style="width:11px;height:11px;"></i>
+                          Edytuj
+                        </button>
+                      ` : ''}
                       ${canModerate ? `
                         <button type="button" class="mod-delete-btn reply-delete-btn" data-reply-id="${escapeHtml(r.id)}" title="Usuń odpowiedź z bazy danych">
                           <i data-lucide="trash-2" style="width:11px;height:11px;"></i>
@@ -1708,7 +1813,20 @@
                       <span class="forum-post-num">#${idx + 2}</span>
                     </span>
                   </div>
-                  <div class="forum-post-body">${escapeHtml(rBody)}</div>
+                  <div class="forum-post-body">${formatPostContent(rBody)}</div>
+                  <div class="forum-post-bottombar">
+                    <div class="forum-post-actions-left">
+                      <button type="button" class="forum-action-mini-btn reply-quote-btn" data-quote-author="${escapeHtml(rAuthor)}" data-quote-text="${escapeHtml(rBody)}">
+                        <i data-lucide="quote" style="width:11px;height:11px;"></i>
+                        Cytuj
+                      </button>
+                    </div>
+                    <button type="button" class="like-btn reply-like-btn ${rIsLiked ? 'is-liked' : ''}" data-reply-id="${escapeHtml(r.id)}" data-likes="${rBaseLikes}">
+                      <i data-lucide="thumbs-up" style="width:12px;height:12px;"></i>
+                      <span>Polub</span>
+                      <span>(<span class="reply-like-count">${rBaseLikes}</span>)</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             `;
@@ -1732,6 +1850,240 @@
           });
         });
       }
+
+      function formatPostContent(rawText) {
+        const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let quoteLines = [];
+        let quoteAuthor = '';
+
+        function flushQuote() {
+          if (!quoteLines.length) return;
+          const qBody = formatInlineText(quoteLines.join('\n'));
+          out.push(`<div class="forum-quote-block">${quoteAuthor ? `<div class="forum-quote-author">Cytat — ${escapeHtml(quoteAuthor)}</div>` : ''}<div>${qBody}</div></div>`);
+          quoteLines = [];
+          quoteAuthor = '';
+        }
+
+        function formatInlineText(s) {
+          let esc = escapeHtml(s);
+          esc = esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+          esc = esc.replace(/(https?:\/\/[^\s<]+)/g, '<a class="forum-post-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+          return esc;
+        }
+
+        for (const line of lines) {
+          const quoteMatch = line.match(/^>\s?(?:\[([^\]]+)\]\s*)?(.*)$/);
+          if (quoteMatch) {
+            if (quoteMatch[1] && !quoteAuthor) quoteAuthor = quoteMatch[1];
+            quoteLines.push(quoteMatch[2] || '');
+          } else {
+            flushQuote();
+            out.push(formatInlineText(line));
+          }
+        }
+        flushQuote();
+        return out.join('<br>');
+      }
+
+      function getCurrentForumUserId() {
+        const u = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+        return u && u.id ? String(u.id) : null;
+      }
+
+      function canEditEntry(entryAuthorId) {
+        if (isForumAdmin()) return true;
+        const myId = getCurrentForumUserId();
+        return Boolean(myId && entryAuthorId && String(entryAuthorId) === myId);
+      }
+
+      // Renderowanie sformatowanej treści głównego posta
+      const bodyEl = document.getElementById('td-body');
+      if (bodyEl) bodyEl.innerHTML = formatPostContent(bodyText);
+
+      // Przycisk skoku do formularza odpowiedzi
+      const jumpBtn = document.getElementById('td-jump-reply-btn');
+      if (jumpBtn) {
+        jumpBtn.onclick = () => {
+          const formEl = document.getElementById('reply-form');
+          if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+      }
+
+      // Akcje moderacji i edycji głównego posta
+      const pinBtn = document.getElementById('td-pin-thread-btn');
+      const pinLbl = document.getElementById('td-pin-thread-label');
+      const isPinned = Boolean(t.is_pinned || t.pinned);
+      if (pinBtn) {
+        pinBtn.style.display = canModerate ? 'inline-flex' : 'none';
+        if (pinLbl) pinLbl.textContent = isPinned ? 'Odepnij' : 'Przypnij';
+        pinBtn.onclick = async () => {
+          if (!supabase || !canModerate) return;
+          const nextPinned = !isPinned;
+          t.is_pinned = nextPinned;
+          t.pinned = nextPinned;
+          const { error } = await supabase.from('forum_threads').update({ is_pinned: nextPinned }).eq('id', t.id);
+          if (error) {
+            // Fallback jeśli kolumna is_pinned nie istnieje w tabeli
+            if (window.cpShowToast) window.cpShowToast(nextPinned ? 'Przypięto temat w sesji.' : 'Odpięto temat w sesji.');
+          } else {
+            if (window.cpShowToast) window.cpShowToast(nextPinned ? 'Przypięto temat w bazie danych.' : 'Odpięto temat w bazie danych.');
+          }
+          await loadAllFromSupabase();
+          if (activeThreadId) openThreadDetail(activeThreadId, true);
+        };
+      }
+
+      const lockBtn = document.getElementById('td-lock-thread-btn');
+      const lockLbl = document.getElementById('td-lock-thread-label');
+      const isLocked = Boolean(t.is_locked || t.locked);
+      if (lockBtn) {
+        lockBtn.style.display = canModerate ? 'inline-flex' : 'none';
+        if (lockLbl) lockLbl.textContent = isLocked ? 'Otwórz wątek' : 'Zamknij wątek';
+        lockBtn.onclick = async () => {
+          if (!supabase || !canModerate) return;
+          const nextLocked = !isLocked;
+          t.is_locked = nextLocked;
+          t.locked = nextLocked;
+          const { error } = await supabase.from('forum_threads').update({ is_locked: nextLocked }).eq('id', t.id);
+          if (error) {
+            if (window.cpShowToast) window.cpShowToast(nextLocked ? 'Zamknięto wątek w sesji.' : 'Otwarto wątek w sesji.');
+          } else {
+            if (window.cpShowToast) window.cpShowToast(nextLocked ? 'Zamknięto wątek w bazie danych.' : 'Otwarto wątek w bazie danych.');
+          }
+          if (activeThreadId) openThreadDetail(activeThreadId, true);
+        };
+      }
+
+      const replyFormEl = document.getElementById('reply-form');
+      if (replyFormEl) {
+        const submitBtn = replyFormEl.querySelector('button[type="submit"]');
+        const bodyInput = document.getElementById('reply-body');
+        if (isLocked && !canModerate) {
+          if (submitBtn) submitBtn.disabled = true;
+          if (bodyInput) {
+            bodyInput.disabled = true;
+            bodyInput.placeholder = 'Ten wątek został zamknięty przez administratora.';
+          }
+        } else {
+          if (submitBtn) submitBtn.disabled = false;
+          if (bodyInput) {
+            bodyInput.disabled = false;
+            bodyInput.placeholder = 'Napisz swoją odpowiedź... (obsługuje **pogrubienie**, > cytat i linki)';
+          }
+        }
+      }
+
+      const editThreadBtn = document.getElementById('td-edit-thread-btn');
+      if (editThreadBtn) {
+        editThreadBtn.style.display = canEditEntry(t.author_id) ? 'inline-flex' : 'none';
+        editThreadBtn.onclick = () => {
+          if (!bodyEl || document.getElementById('td-thread-edit-box')) return;
+          const editWrap = document.createElement('div');
+          editWrap.id = 'td-thread-edit-box';
+          editWrap.className = 'forum-edit-box';
+          editWrap.innerHTML = `
+            <textarea class="forum-form-control" id="td-thread-edit-textarea">${escapeHtml(bodyText)}</textarea>
+            <div style="display:flex;gap:0.5rem;margin-top:0.55rem;justify-content:flex-end;">
+              <button type="button" class="forum-action-mini-btn" id="td-thread-edit-cancel">Anuluj</button>
+              <button type="button" class="like-btn is-liked" id="td-thread-edit-save">Zapisz zmiany</button>
+            </div>
+          `;
+          bodyEl.insertAdjacentElement('afterend', editWrap);
+          document.getElementById('td-thread-edit-cancel').onclick = () => editWrap.remove();
+          document.getElementById('td-thread-edit-save').onclick = async () => {
+            const nextText = document.getElementById('td-thread-edit-textarea').value.trim();
+            if (!nextText) return;
+            const { error } = await supabase.from('forum_threads').update({ body: nextText }).eq('id', t.id);
+            if (error) {
+              if (window.cpShowToast) window.cpShowToast('Błąd zapisu: ' + error.message);
+              return;
+            }
+            t.body = nextText;
+            editWrap.remove();
+            await loadAllFromSupabase();
+            if (activeThreadId) openThreadDetail(activeThreadId, true);
+            if (window.cpShowToast) window.cpShowToast('Zaktualizowano treść tematu.');
+          };
+        };
+      }
+
+      // Obsługa przycisków Cytuj, Edytuj i Polub przy odpowiedziach
+      repliesListEl.querySelectorAll('.reply-quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qAuthor = btn.getAttribute('data-quote-author') || 'Gracz';
+          const qText = (btn.getAttribute('data-quote-text') || '').slice(0, 220).replace(/\s+/g, ' ').trim();
+          const replyTa = document.getElementById('reply-body');
+          if (!replyTa) return;
+          const quoteSnippet = `> [${qAuthor}] ${qText}\n\n`;
+          replyTa.value = (replyTa.value ? replyTa.value + '\n' : '') + quoteSnippet;
+          replyTa.focus();
+          replyTa.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      repliesListEl.querySelectorAll('.reply-edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const replyId = btn.getAttribute('data-reply-id');
+          const rObj = replies.find(item => String(item.id) === String(replyId));
+          if (!rObj) return;
+          const cardEl = btn.closest('.forum-post-box');
+          if (!cardEl || cardEl.querySelector('.forum-edit-box')) return;
+          const currentVal = rObj.body || rObj.text || '';
+          const editWrap = document.createElement('div');
+          editWrap.className = 'forum-edit-box';
+          editWrap.innerHTML = `
+            <textarea class="forum-form-control" id="reply-edit-ta-${escapeHtml(replyId)}">${escapeHtml(currentVal)}</textarea>
+            <div style="display:flex;gap:0.5rem;margin-top:0.55rem;justify-content:flex-end;">
+              <button type="button" class="forum-action-mini-btn reply-edit-cancel">Anuluj</button>
+              <button type="button" class="like-btn is-liked reply-edit-save">Zapisz</button>
+            </div>
+          `;
+          cardEl.querySelector('.forum-post-main').appendChild(editWrap);
+          editWrap.querySelector('.reply-edit-cancel').onclick = () => editWrap.remove();
+          editWrap.querySelector('.reply-edit-save').onclick = async () => {
+            const nextVal = editWrap.querySelector('textarea').value.trim();
+            if (!nextVal) return;
+            const { error } = await supabase.from('forum_posts').update({ body: nextVal }).eq('id', replyId);
+            if (error) {
+              if (window.cpShowToast) window.cpShowToast('Błąd edycji odpowiedzi: ' + error.message);
+              return;
+            }
+            editWrap.remove();
+            await loadAllFromSupabase();
+            if (activeThreadId) openThreadDetail(activeThreadId, true);
+            if (window.cpShowToast) window.cpShowToast('Zaktualizowano odpowiedź.');
+          };
+        });
+      });
+
+      repliesListEl.querySelectorAll('.reply-like-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const replyId = btn.getAttribute('data-reply-id');
+          if (!replyId) return;
+          const u = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+          const rLikeKey = 'cp_forum_liked_replies_v1_' + (u && u.id ? String(u.id) : 'guest');
+          let likedReplies = [];
+          try {
+            const raw = localStorage.getItem(rLikeKey);
+            likedReplies = raw ? JSON.parse(raw).map(String) : [];
+          } catch (e) { likedReplies = []; }
+          const rStr = String(replyId);
+          const wasLiked = likedReplies.includes(rStr);
+          const currentCount = Number(btn.getAttribute('data-likes') || 0);
+          const nextCount = wasLiked ? Math.max(0, currentCount - 1) : currentCount + 1;
+          if (wasLiked) likedReplies = likedReplies.filter(x => x !== rStr);
+          else likedReplies.push(rStr);
+          try { localStorage.setItem(rLikeKey, JSON.stringify(Array.from(new Set(likedReplies)))); } catch (e) {}
+          btn.setAttribute('data-likes', String(nextCount));
+          btn.classList.toggle('is-liked', !wasLiked);
+          const spanCnt = btn.querySelector('.reply-like-count');
+          if (spanCnt) spanCnt.textContent = String(nextCount);
+          if (supabase) {
+            await supabase.from('forum_posts').update({ likes: nextCount }).eq('id', replyId);
+          }
+        });
+      });
 
       if (!silent) {
         syncDiscordAuthorInputs();
