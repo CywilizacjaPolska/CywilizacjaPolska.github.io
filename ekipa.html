@@ -2714,12 +2714,8 @@
                 </div>
                 <div class="achieve-item" style="border-bottom:none;align-items:flex-start;gap:1rem;">
                   <div style="flex:1;min-width:0;">
-                    <strong style="color:#fff;display:block;font-size:0.9rem;">🕒 Ostatnia aktywność</strong>
-                    <small id="fp-forum-rotator-headline" style="color:#94a3b8;display:block;font-size:0.78rem;margin-top:0.15rem;">Przypomnij sobie</small>
-                    <div id="fp-forum-post-block" style="margin-top:0.4rem;">
-                      <small style="color:#94a3b8;display:block;font-size:0.76rem;font-weight:600;">Post</small>
-                      <blockquote id="fp-forum-rotator-comment" style="display:none;margin:0.35rem 0 0 0;padding:0.55rem 0.75rem;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:rgba(212,160,23,0.06);border-top:1px solid rgba(255,255,255,0.06);border-right:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);color:#e2e8f0;font-style:italic;font-size:0.82rem;line-height:1.45;word-break:break-word;"></blockquote>
-                    </div>
+                    <strong id="fp-forum-rotator-headline" style="color:#fff;display:block;font-size:0.9rem;">Przypomnij sobie</strong>
+                    <blockquote id="fp-forum-latest-post" style="display:block;margin:0.5rem 0 0 0;padding:0.55rem 0.75rem;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:rgba(212,160,23,0.06);border-top:1px solid rgba(255,255,255,0.06);border-right:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);color:#e2e8f0;font-style:italic;font-size:0.82rem;line-height:1.45;word-break:break-word;">Ładowanie ostatniego posta...</blockquote>
                   </div>
                   <span id="fp-forum-last" style="color:var(--gold);font-weight:700;font-size:0.8rem;white-space:nowrap;flex-shrink:0;">Spodziewaj się niespodziewanego</span>
                 </div>
@@ -2885,41 +2881,50 @@
           ? uniqueComments
           : ['Brak komentarza na forum'];
 
-        let cycleStep = 0;
-        let commentIdx = 0;
+        const sortedPosts = [...mPosts].sort((a, b) => {
+          const ta = Date.parse(a.created_at || a.updated_at || '') || 0;
+          const tb = Date.parse(b.created_at || b.updated_at || '') || 0;
+          return tb - ta;
+        });
 
-        const apply10sCycle = () => {
+        let latestPostText = '';
+        for (const p of sortedPosts) {
+          const txt = cleanCommentText(p.body || p.content || p.text || p.comment || p.message || '');
+          if (txt) {
+            latestPostText = txt;
+            break;
+          }
+        }
+        if (!latestPostText && commentsPool.length > 0) {
+          latestPostText = commentsPool[0];
+        }
+        if (!latestPostText) {
+          latestPostText = 'Brak postów na forum';
+        }
+
+        const latestPostEl = document.getElementById('fp-forum-latest-post');
+        if (latestPostEl) {
+          latestPostEl.textContent = latestPostText;
+        }
+
+        const headlines10s = ['Przypomnij sobie', 'Coś odjebał!'];
+        let headlineIdx = 0;
+
+        const toggleHeadline10s = () => {
           if (window.__cpLatestForumStatsToken !== profileRequestToken) return;
           const hEl = document.getElementById('fp-forum-rotator-headline');
-          const cEl = document.getElementById('fp-forum-rotator-comment');
-          if (!hEl && !cEl) return;
-
-          const isAfter10s = (cycleStep % 2) === 1;
-          if (!isAfter10s) {
-            if (hEl) hEl.textContent = 'Przypomnij sobie';
-            if (cEl) {
-              cEl.style.display = 'none';
-              cEl.textContent = '';
-            }
-          } else {
-            if (hEl) hEl.textContent = 'Coś odjebał!';
-            if (cEl) {
-              const currentComment = commentsPool[commentIdx % commentsPool.length];
-              cEl.textContent = currentComment;
-              cEl.style.display = 'block';
-              commentIdx += 1;
-            }
-          }
-          cycleStep += 1;
+          if (!hEl) return;
+          hEl.textContent = headlines10s[headlineIdx % headlines10s.length];
+          headlineIdx += 1;
         };
 
         if (window.__cpForumRotatorInterval) {
           clearInterval(window.__cpForumRotatorInterval);
           window.__cpForumRotatorInterval = null;
         }
-        apply10sCycle();
-        if (elHeadline || elComment) {
-          window.__cpForumRotatorInterval = setInterval(apply10sCycle, 10000);
+        toggleHeadline10s();
+        if (document.getElementById('fp-forum-rotator-headline')) {
+          window.__cpForumRotatorInterval = setInterval(toggleHeadline10s, 10000);
         }
       })();
 
