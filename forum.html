@@ -798,71 +798,47 @@
       margin: 0;
       white-space: pre-line;
       overflow-wrap: anywhere;
-    }    /* Złoty separator sekcji z rombem pośrodku (jak na stronie głównej) */
+    }    /* Separator sekcji z łukiem, linią przerywaną i rombem (identyczny kształt jak w index.html) */
     .cp-section-divider {
       position: relative;
       width: 100%;
-      height: 54px;
+      height: 46px;
+      margin-top: -23px;
+      margin-bottom: -23px;
+      z-index: 6;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0.25rem 0 0.75rem;
       pointer-events: none;
       overflow: visible;
     }
-    .cp-section-divider::before {
-      content: "";
+    .cp-section-divider svg.cp-arc-lines {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 1px;
-      transform: translateY(-50%);
-      background: linear-gradient(
-        90deg,
-        rgba(229, 185, 78, 0) 0%,
-        rgba(229, 185, 78, 0.22) 18%,
-        rgba(229, 185, 78, 0.65) 50%,
-        rgba(229, 185, 78, 0.22) 82%,
-        rgba(229, 185, 78, 0) 100%
-      );
-      box-shadow: 0 0 14px rgba(229, 185, 78, 0.28);
-    }
-    .cp-section-divider::after {
-      content: "";
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      top: calc(50% + 7px);
-      height: 1px;
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(229, 185, 78, 0.36) 0 8px,
-        transparent 8px 18px
-      );
-      opacity: 0.75;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
     .cp-section-divider__diamond {
       position: relative;
-      z-index: 2;
-      width: 28px;
-      height: 28px;
-      transform: rotate(45deg);
-      background: #0b101b;
-      border: 1.5px solid rgba(229, 185, 78, 0.85);
-      box-shadow: 0 0 18px rgba(229, 185, 78, 0.45), inset 0 0 8px rgba(229, 185, 78, 0.2);
+      z-index: 3;
+      width: 26px;
+      height: 26px;
+      transform: rotate(45deg) translateY(2px);
+      background: #090e18;
+      border: 1.5px solid rgba(229, 185, 78, 0.9);
+      box-shadow: 0 0 18px rgba(229, 185, 78, 0.48), inset 0 0 6px rgba(229, 185, 78, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .cp-section-divider__diamond::after {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: #f3c64f;
       box-shadow: 0 0 10px #f3c64f;
     }
-
   </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -964,7 +940,22 @@
       </div>
     </section>
 
-    <div class="cp-section-divider" aria-hidden="true"><span class="cp-section-divider__diamond"></span></div>
+    <div class="cp-section-divider" aria-hidden="true">
+      <svg class="cp-arc-lines" viewBox="0 0 1440 46" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cpGoldArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
+            <stop offset="22%" stop-color="#e5b94e" stop-opacity="0.28" />
+            <stop offset="50%" stop-color="#f3c64f" stop-opacity="0.82" />
+            <stop offset="78%" stop-color="#e5b94e" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M 0 18 Q 720 34 1440 18" fill="none" stroke="url(#cpGoldArcGrad)" stroke-width="1.35" />
+        <path d="M 140 25 Q 720 41 1300 25" fill="none" stroke="rgba(229, 185, 78, 0.42)" stroke-width="1.15" stroke-dasharray="7 9" />
+      </svg>
+      <span class="cp-section-divider__diamond"></span>
+    </div>
 
     <!-- GŁÓWNA ZAWARTOŚĆ FORUM -->
     <section class="section" style="padding-top: 2rem;">
