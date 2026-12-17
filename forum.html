@@ -826,56 +826,80 @@
       z-index: 3;
     }
 
-    /* Epicki przejściowy pas między hero a kafelkami światów */
+    /* Przejście dopasowane do drugiego screenu z łukiem, linią przerywaną, poświatą i rombem */
     .cp-hero-rift {
       position: relative;
       width: 100%;
-      height: 92px;
-      margin-top: -46px;
-      margin-bottom: -24px;
+      height: 110px;
+      margin-top: -55px;
+      margin-bottom: -48px;
       pointer-events: none;
       overflow: visible;
-      z-index: 3;
+      z-index: 8;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: transparent;
     }
 
-    .cp-hero-rift-arc {
+    .cp-hero-rift-glow {
       position: absolute;
-      inset: 0;
+      left: 50%;
+      top: 56%;
+      width: min(1400px, 100vw);
+      height: 120px;
+      transform: translate(-50%, -44%);
       background:
-        radial-gradient(ellipse 68% 48% at 50% 50%, rgba(234, 179, 8, 0.24) 0%, rgba(212, 160, 23, 0.08) 45%, transparent 75%),
-        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2096%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22riftGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%220%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%2222%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%320.28%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23fde047%22%20stop-opacity%3D%220.85%22/%3E%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220.28%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M%200%2C54%20Q%20720%2C18%201440%2C54%22%20fill%3D%22none%22%20stroke%3D%22url%28%23riftGrad%29%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M%20180%2C56%20Q%20720%2C30%201260%2C56%22%20fill%3D%22none%22%20stroke%3D%22url%28%23riftGrad%29%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%226%208%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+        radial-gradient(
+          ellipse 28% 82% at 50% 42%,
+          rgba(245, 196, 66, 0.34) 0%,
+          rgba(229, 185, 78, 0.14) 52%,
+          rgba(229, 185, 78, 0) 84%
+        ),
+        radial-gradient(
+          ellipse 76% 45% at 50% 48%,
+          rgba(229, 185, 78, 0.12) 0%,
+          rgba(229, 185, 78, 0) 80%
+        );
+      filter: blur(11px);
+      pointer-events: none;
+    }
+
+    .cp-hero-rift-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 110px;
+      overflow: visible;
     }
 
     .cp-hero-rift-sparks {
       position: absolute;
-      width: min(920px, 90%);
-      height: 76px;
-      top: 4px;
+      width: min(960px, 92%);
+      height: 84px;
+      top: 8px;
+      z-index: 3;
       background-image:
-        radial-gradient(2px 2px at 22% 68%, rgba(253, 224, 71, 0.85), transparent),
-        radial-gradient(2.5px 2.5px at 34% 38%, rgba(212, 160, 23, 0.9), transparent),
-        radial-gradient(2px 2px at 45% 74%, rgba(254, 240, 138, 0.8), transparent),
-        radial-gradient(3px 3px at 50% 42%, rgba(253, 224, 71, 0.95), transparent),
-        radial-gradient(2px 2px at 56% 66%, rgba(212, 160, 23, 0.85), transparent),
-        radial-gradient(2.5px 2.5px at 67% 36%, rgba(254, 240, 138, 0.8), transparent),
-        radial-gradient(2px 2px at 78% 64%, rgba(212, 160, 23, 0.75), transparent);
+        radial-gradient(2px 2px at 24% 66%, rgba(253, 224, 71, 0.8), transparent),
+        radial-gradient(2.5px 2.5px at 36% 42%, rgba(212, 160, 23, 0.85), transparent),
+        radial-gradient(2px 2px at 46% 72%, rgba(254, 240, 138, 0.75), transparent),
+        radial-gradient(2.5px 2.5px at 54% 45%, rgba(253, 224, 71, 0.85), transparent),
+        radial-gradient(2px 2px at 66% 68%, rgba(212, 160, 23, 0.78), transparent),
+        radial-gradient(2px 2px at 76% 44%, rgba(254, 240, 138, 0.72), transparent);
       animation: cpRiftFloat 5.5s ease-in-out infinite;
     }
 
     .cp-hero-rift-emblem {
-      position: relative;
-      top: -8px;
+      position: absolute;
+      left: 50%;
+      top: 55px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      z-index: 4;
       width: 24px;
       height: 24px;
-      transform: rotate(45deg);
-      background: rgba(12, 17, 29, 0.95);
-      border: 1.5px solid rgba(253, 224, 71, 0.75);
-      box-shadow: 0 0 18px rgba(234, 179, 8, 0.55), inset 0 0 8px rgba(234, 179, 8, 0.25);
+      background: #080d16;
+      border: 1.5px solid rgba(253, 224, 71, 0.9);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.58), inset 0 0 8px rgba(234, 179, 8, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -894,7 +918,7 @@
         opacity: 0.72;
       }
       50% {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
         opacity: 1;
       }
     }
@@ -999,8 +1023,35 @@
       </div>
     </section>
 
-        <div class="cp-hero-rift" aria-hidden="true">
-      <div class="cp-hero-rift-arc"></div>
+            <div class="cp-hero-rift" aria-hidden="true">
+      <div class="cp-hero-rift-glow"></div>
+      <svg class="cp-hero-rift-svg" viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cpForumRiftLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
+            <stop offset="18%" stop-color="#e5b94e" stop-opacity="0.28" />
+            <stop offset="50%" stop-color="#f7cf5c" stop-opacity="0.95" />
+            <stop offset="82%" stop-color="#e5b94e" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="cpForumRiftDash" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
+            <stop offset="22%" stop-color="#e5b94e" stop-opacity="0.25" />
+            <stop offset="50%" stop-color="#f3c64f" stop-opacity="0.65" />
+            <stop offset="78%" stop-color="#e5b94e" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
+          </linearGradient>
+          <filter id="cpForumRiftBlur" x="-10%" y="-80%" width="120%" height="260%">
+            <feGaussianBlur stdDeviation="2.6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path d="M 0 50 Q 720 65 1440 50" fill="none" stroke="url(#cpForumRiftLine)" stroke-width="1.5" filter="url(#cpForumRiftBlur)" />
+        <path d="M 140 55 Q 720 70 1300 55" fill="none" stroke="url(#cpForumRiftDash)" stroke-width="1.15" stroke-dasharray="6 9" />
+      </svg>
       <div class="cp-hero-rift-sparks"></div>
       <div class="cp-hero-rift-emblem"><span></span></div>
     </div>
