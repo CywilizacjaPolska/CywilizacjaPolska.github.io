@@ -2424,89 +2424,6 @@
         hasPlayedInitialCardEntrance = true;
       }
       renderPaginationBar(totalItems);
-      const rolesToggleBtn = document.getElementById('toggle-discord-roles-btn');
-      const rolesBodyEl = document.getElementById('discord-roles-collapsible-body');
-      const rolesLabelEl = document.getElementById('toggle-discord-roles-label');
-      if (rolesToggleBtn && rolesBodyEl) {
-        rolesToggleBtn.addEventListener('click', () => {
-          const isExpanded = rolesBodyEl.style.display === 'flex';
-          rolesBodyEl.style.display = isExpanded ? 'none' : 'flex';
-          rolesToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
-          if (rolesLabelEl) rolesLabelEl.textContent = isExpanded ? 'Rozwiń +' : 'Zwiń −';
-        });
-      }
-
-      (async function hydrateForumStats() {
-        const targetId = member && member.id ? String(member.id).trim() : '';
-        const targetName = member && member.name ? String(member.name).trim().toLowerCase() : '';
-        const sbUrl = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
-        const sbKey = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
-
-        let threadsRows = [];
-        let postsRows = [];
-        try {
-          if (!window.__cpCachedForumRows) {
-            const hdrs = { apikey: sbKey, Authorization: `Bearer ${sbKey}` };
-            const [rT, rP] = await Promise.all([
-              fetch(`${sbUrl}/rest/v1/forum_threads?select=*`, { headers: hdrs }),
-              fetch(`${sbUrl}/rest/v1/forum_posts?select=*`, { headers: hdrs })
-            ]);
-            const tJson = rT.ok ? await rT.json() : [];
-            const pJson = rP.ok ? await rP.json() : [];
-            window.__cpCachedForumRows = {
-              threads: Array.isArray(tJson) ? tJson : [],
-              posts: Array.isArray(pJson) ? pJson : []
-            };
-          }
-          threadsRows = window.__cpCachedForumRows.threads || [];
-          postsRows = window.__cpCachedForumRows.posts || [];
-        } catch (e) {}
-
-        const matchesAuthor = (row) => {
-          if (!row) return false;
-          const rId = row.author_id ? String(row.author_id).trim() : '';
-          const rName = String(row.author_name || row.author || '').trim().toLowerCase();
-          if (targetId && rId && rId === targetId) return true;
-          if (targetName && rName && rName === targetName) return true;
-          return false;
-        };
-
-        const mThreads = threadsRows.filter(matchesAuthor);
-        const mPosts = postsRows.filter(matchesAuthor);
-        const totalLikes =
-          mThreads.reduce((acc, item) => acc + (Number(item.likes) || 0), 0) +
-          mPosts.reduce((acc, item) => acc + (Number(item.likes) || 0), 0);
-
-        const tsList = [...mThreads, ...mPosts]
-          .map(x => Date.parse(x.created_at || x.updated_at || ''))
-          .filter(ts => !Number.isNaN(ts));
-        const maxTs = tsList.length ? Math.max(...tsList) : 0;
-
-        const elT = document.getElementById('fp-forum-threads');
-        const elR = document.getElementById('fp-forum-replies');
-        const elL = document.getElementById('fp-forum-likes');
-        const elLast = document.getElementById('fp-forum-last');
-        if (elT) elT.textContent = String(mThreads.length);
-        if (elR) elR.textContent = String(mPosts.length);
-        if (elL) elL.textContent = String(totalLikes);
-        if (elLast) {
-          elLast.textContent = maxTs
-            ? new Date(maxTs).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' })
-            : 'Brak wpisów';
-        }
-      })();
-
-      if (!window.__cpProfileAuthRefreshBound) {
-        window.__cpProfileAuthRefreshBound = true;
-        const refreshActiveProfileIfOpen = () => {
-          if (!activeProfileId || !Array.isArray(allMembers)) return;
-          const activeMember = allMembers.find(m => String(m.id) === String(activeProfileId));
-          if (activeMember) renderProfileContent(activeMember);
-        };
-        window.addEventListener('cp-discord-auth-change', refreshActiveProfileIfOpen);
-        window.addEventListener('storage', refreshActiveProfileIfOpen);
-      }
-
       lucide.createIcons();
     }
 
@@ -2852,6 +2769,89 @@
             ${discordRolesBoxHtml}
           </div>
         </div>`;
+
+      const rolesToggleBtn = document.getElementById('toggle-discord-roles-btn');
+      const rolesBodyEl = document.getElementById('discord-roles-collapsible-body');
+      const rolesLabelEl = document.getElementById('toggle-discord-roles-label');
+      if (rolesToggleBtn && rolesBodyEl) {
+        rolesToggleBtn.addEventListener('click', () => {
+          const isExpanded = rolesBodyEl.style.display === 'flex';
+          rolesBodyEl.style.display = isExpanded ? 'none' : 'flex';
+          rolesToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+          if (rolesLabelEl) rolesLabelEl.textContent = isExpanded ? 'Rozwiń +' : 'Zwiń −';
+        });
+      }
+
+      (async function hydrateForumStats() {
+        const targetId = member && member.id ? String(member.id).trim() : '';
+        const targetName = member && member.name ? String(member.name).trim().toLowerCase() : '';
+        const sbUrl = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
+        const sbKey = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
+
+        let threadsRows = [];
+        let postsRows = [];
+        try {
+          if (!window.__cpCachedForumRows) {
+            const hdrs = { apikey: sbKey, Authorization: `Bearer ${sbKey}` };
+            const [rT, rP] = await Promise.all([
+              fetch(`${sbUrl}/rest/v1/forum_threads?select=*`, { headers: hdrs }),
+              fetch(`${sbUrl}/rest/v1/forum_posts?select=*`, { headers: hdrs })
+            ]);
+            const tJson = rT.ok ? await rT.json() : [];
+            const pJson = rP.ok ? await rP.json() : [];
+            window.__cpCachedForumRows = {
+              threads: Array.isArray(tJson) ? tJson : [],
+              posts: Array.isArray(pJson) ? pJson : []
+            };
+          }
+          threadsRows = window.__cpCachedForumRows.threads || [];
+          postsRows = window.__cpCachedForumRows.posts || [];
+        } catch (e) {}
+
+        const matchesAuthor = (row) => {
+          if (!row) return false;
+          const rId = row.author_id ? String(row.author_id).trim() : '';
+          const rName = String(row.author_name || row.author || '').trim().toLowerCase();
+          if (targetId && rId && rId === targetId) return true;
+          if (targetName && rName && rName === targetName) return true;
+          return false;
+        };
+
+        const mThreads = threadsRows.filter(matchesAuthor);
+        const mPosts = postsRows.filter(matchesAuthor);
+        const totalLikes =
+          mThreads.reduce((acc, item) => acc + (Number(item.likes) || 0), 0) +
+          mPosts.reduce((acc, item) => acc + (Number(item.likes) || 0), 0);
+
+        const tsList = [...mThreads, ...mPosts]
+          .map(x => Date.parse(x.created_at || x.updated_at || ''))
+          .filter(ts => !Number.isNaN(ts));
+        const maxTs = tsList.length ? Math.max(...tsList) : 0;
+
+        const elT = document.getElementById('fp-forum-threads');
+        const elR = document.getElementById('fp-forum-replies');
+        const elL = document.getElementById('fp-forum-likes');
+        const elLast = document.getElementById('fp-forum-last');
+        if (elT) elT.textContent = String(mThreads.length);
+        if (elR) elR.textContent = String(mPosts.length);
+        if (elL) elL.textContent = String(totalLikes);
+        if (elLast) {
+          elLast.textContent = maxTs
+            ? new Date(maxTs).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' })
+            : 'Brak wpisów';
+        }
+      })();
+
+      if (!window.__cpProfileAuthRefreshBound) {
+        window.__cpProfileAuthRefreshBound = true;
+        const refreshActiveProfileIfOpen = () => {
+          if (!activeProfileId || !Array.isArray(allMembers)) return;
+          const activeMember = allMembers.find(m => String(m.id) === String(activeProfileId));
+          if (activeMember) renderProfileContent(activeMember);
+        };
+        window.addEventListener('cp-discord-auth-change', refreshActiveProfileIfOpen);
+        window.addEventListener('storage', refreshActiveProfileIfOpen);
+      }
 
       lucide.createIcons();
     }
