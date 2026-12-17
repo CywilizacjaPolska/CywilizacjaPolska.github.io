@@ -2810,15 +2810,40 @@
           editWrap.querySelector('.reply-edit-save').onclick = async () => {
             const nextVal = editWrap.querySelector('textarea').value.trim();
             if (!nextVal) return;
-            const { error } = await supabase.from('forum_posts').update({ body: nextVal }).eq('id', replyId);
-            if (error) {
-              if (window.cpShowToast) window.cpShowToast('Błąd edycji odpowiedzi: ' + error.message);
-              return;
+
+            rObj.body = nextVal;
+            rObj.text = nextVal;
+
+            const bodyEl = cardEl.querySelector('.forum-post-body');
+            if (bodyEl) {
+              bodyEl.innerHTML = formatPostContent(nextVal);
             }
             editWrap.remove();
-            await loadAllFromSupabase();
+
+            let dbError = null;
+            if (supabase) {
+              const res = await supabase.from('forum_posts').update({ body: nextVal }).eq('id', replyId);
+              dbError = res.error || null;
+              if (!dbError) {
+                await loadAllFromSupabase();
+              } else {
+                renderRecentReplies();
+                updateStats();
+              }
+            } else {
+              renderRecentReplies();
+              updateStats();
+            }
+
             if (activeThreadId) openThreadDetail(activeThreadId, true);
-            if (window.cpShowToast) window.cpShowToast('Zaktualizowano odpowiedź.');
+
+            if (window.cpShowToast) {
+              if (dbError) {
+                window.cpShowToast('Zaktualizowano odpowiedź w widoku (uwaga baza: ' + dbError.message + ')');
+              } else {
+                window.cpShowToast('Zaktualizowano odpowiedź.');
+              }
+            }
           };
         });
       });
