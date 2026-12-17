@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash && !window.location.hash.includes('access_token=') && !window.location.hash.includes('error=')) {
+      history.replaceState(null, null, window.location.pathname);
+    }
+    window.scrollTo(0, 0);
+    document.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo(0, 0);
+    });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Forum Społeczności — Cywilizacja Polska</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css?v=3.1.1" />
+  <style>
+    /* Dopasowanie nawigacji z index.html */
+    @media (min-width: 981px) {
+      .site-header .header-inner {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 1rem !important;
+      }
+      .site-header .brand {
+        flex: 0 0 auto !important;
+        position: relative !important;
+        z-index: 2 !important;
+      }
+      .site-header .main-nav {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 1rem !important;
+      }
+      .site-header .nav-links-group {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.2rem !important;
+        margin: 0 auto !important;
+        min-width: 0 !important;
+      }
+      .site-header .main-nav a {
+        white-space: nowrap !important;
+        font-size: 0.84rem !important;
+        padding: 0.42rem 0.58rem !important;
+      }
+      .site-header .nav-live-wrap,
+      .site-header .cp-discord-auth-slot {
+        position: static !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        z-index: 2 !important;
+      }
+      .site-header .nav-live-wrap {
+        margin-left: auto !important;
+        margin-right: 0.25rem !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+      }
+      .site-header .cp-discord-auth-slot {
+        margin-left: 0 !important;
+        padding-left: 0.35rem !important;
+      }
+    }
+
+    @media (max-width: 1220px) and (min-width: 981px) {
+      .site-header .main-nav { gap: 0.5rem !important; }
+      .site-header .main-nav a { font-size: 0.8rem !important; padding: 0.4rem 0.46rem !important; }
+      .site-header .nav-live-badge,
+      .site-header .cp-discord-login-btn,
+      .site-header .cp-discord-user-chip {
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+        font-size: 0.72rem !important;
+      }
+      .site-header .cp-discord-user-name { max-width: 92px; }
+    }
+
+    .nav-live-caption {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      opacity: 0;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      pointer-events: none;
+    }
+    .nav-live-wrap.is-live .nav-live-caption { opacity: 1; color: #fca5a5; }
+    .nav-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .nav-live-badge.is-offline {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      color: #94a3b8;
+    }
+    .nav-live-badge.is-live {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(153, 27, 27, 0.42));
+      border: 1px solid rgba(248, 113, 113, 0.75);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+    .nav-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .nav-live-badge.is-offline .nav-live-dot { background: #64748b; }
+    .nav-live-badge.is-live .nav-live-dot { background: #ef4444; }
+
+    /* Licznik odwiedzających w stopce */
+    .cp-visitor-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "Manrope", sans-serif;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .cp-visitor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+      flex-shrink: 0;
+    }
+    .cp-visitor-count { color: #e5b94e; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cp-visitor-sep { color: rgba(148, 163, 184, 0.4); }
+    .cp-visitor-today { color: #cbd5e1; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* ==========================================================
+       STYLE PODSTRONY FORUM
+       ========================================================== */
+    .forum-hero {
+      padding: 8.2rem 0 3.2rem;
+    }
+
+    .forum-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 900px) {
+      .forum-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .forum-stats-strip { grid-template-columns: 1fr; }
+    }
+    .forum-stat-card {
+      background: linear-gradient(155deg, rgba(18, 25, 40, 0.92), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--gold, #d4a017);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    }
+    .forum-stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(212, 160, 23, 0.12);
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      color: var(--gold, #d4a017);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .forum-stat-card strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 1.3rem;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .forum-stat-card small {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .forum-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 980px) {
+      .forum-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar kategorii */
+    .forum-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: sticky;
+      top: 90px;
+    }
+    @media (max-width: 980px) {
+      .forum-sidebar { position: static; }
+    }
+    .forum-panel-box {
+      background: linear-gradient(155deg, rgba(16, 23, 38, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+    .forum-panel-box h3 {
+      font-family: "Cinzel", serif;
+      font-size: 0.98rem;
+      color: #fff;
+      margin: 0 0 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .forum-panel-box h3 i { color: var(--gold, #d4a017); width: 17px; height: 17px; }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .cat-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border-color: rgba(212, 160, 23, 0.35);
+    }
+    .cat-btn.active {
+      background: rgba(212, 160, 23, 0.16);
+      border-color: rgba(212, 160, 23, 0.65);
+      color: #fde68a;
+    }
+    .cat-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .cat-btn-left i { width: 15px; height: 15px; flex-shrink: 0; }
+    .cat-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cat-btn.active .cat-count {
+      background: rgba(212, 160, 23, 0.22);
+      color: #fde68a;
+      border-color: rgba(212, 160, 23, 0.45);
+    }
+
+    /* Pasek narzędzi nad listą wątków */
+    .forum-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(155deg, rgba(16, 23, 38, 0.9), rgba(9, 13, 22, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+    .forum-search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 200px;
+    }
+    .forum-search-wrap i {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .forum-search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.58rem 0.9rem 0.58rem 2.35rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(7, 10, 17, 0.88);
+      color: #f8fafc;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .forum-search-input:focus { border-color: var(--gold, #d4a017); }
+
+    .forum-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .forum-sort-select {
+      padding: 0.56rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(7, 10, 17, 0.88);
+      color: #e2e8f0;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Lista wątków */
+    .threads-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .thread-card {
+      background: linear-gradient(155deg, rgba(16, 23, 38, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .thread-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 160, 23, 0.48);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+    .thread-card.is-pinned {
+      border-left: 3px solid var(--gold, #d4a017);
+      background: linear-gradient(155deg, rgba(24, 30, 46, 0.96), rgba(10, 14, 24, 0.99));
+    }
+
+    .thread-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .thread-badges {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .t-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+    }
+    .t-badge--pin {
+      background: rgba(212, 160, 23, 0.18);
+      border: 1px solid rgba(212, 160, 23, 0.5);
+      color: #fde68a;
+    }
+    .t-badge--valheim {
+      background: rgba(56, 176, 120, 0.15);
+      border: 1px solid rgba(56, 176, 120, 0.5);
+      color: #86efac;
+    }
+    .t-badge--conan {
+      background: rgba(217, 119, 36, 0.16);
+      border: 1px solid rgba(217, 119, 36, 0.55);
+      color: #fdba74;
+    }
+    .t-badge--enshrouded {
+      background: rgba(77, 163, 255, 0.15);
+      border: 1px solid rgba(77, 163, 255, 0.5);
+      color: #93c5fd;
+    }
+    .t-badge--ogloszenia {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      color: #fca5a5;
+    }
+    .t-badge--ekipa {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.48);
+      color: #d8b4fe;
+    }
+    .t-badge--poradniki {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.48);
+      color: #7dd3fc;
+    }
+    .t-badge--dyskusja {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+    }
+
+    .thread-time {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    .thread-title {
+      font-family: "Cinzel", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 0.4rem;
+      line-height: 1.3;
+    }
+    .thread-card:hover .thread-title { color: #fde68a; }
+    .thread-excerpt {
+      color: #94a3b8;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin: 0 0 0.9rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .thread-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .thread-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .thread-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(212, 160, 23, 0.5);
+    }
+    .thread-author-role {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(212, 160, 23, 0.14);
+      border: 1px solid rgba(212, 160, 23, 0.32);
+      color: #f3c64f;
+    }
+    .thread-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .thread-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+    .thread-metric i { width: 14px; height: 14px; color: #94a3b8; }
+
+    .forum-empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+    }
+
+    /* Modale forum (Nowy temat / Podgląd wątku) */
+    .forum-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(4, 7, 13, 0.84);
+      backdrop-filter: blur(6px);
+    }
+    .forum-modal-backdrop.is-open { display: flex; }
+    .forum-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      background: linear-gradient(165deg, rgba(19, 26, 42, 0.98), rgba(9, 13, 22, 0.99));
+      border: 1.5px solid rgba(212, 160, 23, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      padding: 1.5rem 1.65rem;
+      color: #f8fafc;
+    }
+    .forum-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .forum-modal-head h3 {
+      margin: 0;
+      font-family: "Cinzel", serif;
+      font-size: 1.28rem;
+      color: #fde68a;
+    }
+    .forum-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .forum-modal-close:hover { border-color: var(--gold, #d4a017); color: #fff; }
+
+    .forum-form-group { margin-bottom: 0.95rem; }
+    .forum-form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 0.35rem;
+    }
+    .forum-form-control {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.62rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(7, 10, 17, 0.92);
+      color: #fff;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .forum-form-control:focus { border-color: var(--gold, #d4a017); }
+    textarea.forum-form-control { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+    .thread-detail-body {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      white-space: pre-line;
+      margin: 1rem 0 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: rgba(7, 10, 17, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .thread-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 160, 23, 0.4);
+      background: rgba(212, 160, 23, 0.1);
+      color: #fde68a;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .like-btn:hover, .like-btn.is-liked {
+      background: rgba(212, 160, 23, 0.24);
+      border-color: #facc15;
+    }
+
+    .replies-section h4 {
+      font-family: "Cinzel", serif;
+      font-size: 1rem;
+      color: #fff;
+      margin: 0 0 0.85rem;
+    }
+    .reply-card {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 0.65rem;
+    }
+    .reply-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 0.4rem;
+    }
+    .reply-text {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin: 0;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body class="cywilizacja-world-site">
+
+  <!-- PŁYWAJĄCY PRZYCISK DISCORDA -->
+  <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="floating-discord-btn" aria-label="Dołącz na Discord">
+    <i data-lucide="gamepad-2"></i>
+    <span class="tooltip">Dołącz na Discord ↗</span>
+  </a>
+
+  <!-- GÓRNA NAWIGACJA -->
+  <header class="site-header site-header--hero" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CYWILIZACJA</span>
+          <span class="brand-subtitle">POLSKA</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
+        <div class="nav-links-group nav-links-group--custom">
+          <a href="index.html" class="nav-item--home"><i data-lucide="home" class="nav-symbol nav-symbol--home"></i> Strona główna</a>
+          <a href="serwery.html"><i data-lucide="server" class="nav-symbol"></i> Serwery</a>
+          <a href="wydarzenia.html"><i data-lucide="calendar" class="nav-symbol"></i> Wydarzenia</a>
+          <a href="galeria.html"><i data-lucide="image" class="nav-symbol"></i> Galeria</a>
+          <a href="ekipa.html"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
+          <a href="forum.html" class="active"><i data-lucide="messages-square" class="nav-symbol"></i> Forum</a>
+          <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
+        </div>
+        <div class="nav-live-wrap" id="nav-live-wrap">
+          <span class="nav-live-caption" id="nav-live-caption">TRANSMISJA</span>
+          <a href="index.html#live" class="nav-live-badge is-offline" id="nav-live-badge" aria-label="Status transmisji na żywo">
+            <span class="nav-live-dot" id="nav-live-dot"></span>
+            <span class="nav-live-text" id="nav-live-text">BRAK TRANSMISJI</span>
+          </a>
+        </div>
+        <div class="cp-discord-auth-slot" id="cp-discord-auth-slot">
+          <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn" onclick="cpDiscordLoginDirectOrModal()">
+            <i data-lucide="log-in"></i>
+            <span>Zaloguj przez Discord</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" style="position: relative; z-index: 1;">
+
+    <!-- HERO PODSTRONY FORUM -->
+    <section class="subpage-hero forum-hero">
+      <div class="subpage-hero-bg" style="background-image: url('img/header.jpg');"></div>
+      <div class="subpage-hero-overlay"></div>
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Strona główna</a>
+          <span>/</span>
+          <span style="color: var(--gold, #d4a017);">Forum</span>
+        </div>
+        <h1>Forum <span class="hero-gold-word">Społeczności</span></h1>
+        <p>Dyskusje o Valheim, Conan Exiles i Enshrouded. Szukaj ekipy, dziel się poradnikami, publikuj propozycje zmian i bierz udział w życiu Cywilizacji Polskiej.</p>
+
+        <div class="forum-stats-strip">
+          <div class="forum-stat-card">
+            <div class="forum-stat-icon"><i data-lucide="message-square-text"></i></div>
+            <div>
+              <strong id="stat-threads">0</strong>
+              <small>Aktywnych tematów</small>
+            </div>
+          </div>
+          <div class="forum-stat-card">
+            <div class="forum-stat-icon"><i data-lucide="messages-square"></i></div>
+            <div>
+              <strong id="stat-replies">0</strong>
+              <small>Wszystkich odpowiedzi</small>
+            </div>
+          </div>
+          <div class="forum-stat-card">
+            <div class="forum-stat-icon"><i data-lucide="thumbs-up"></i></div>
+            <div>
+              <strong id="stat-likes">0</strong>
+              <small>Polubień społeczności</small>
+            </div>
+          </div>
+          <div class="forum-stat-card">
+            <div class="forum-stat-icon"><i data-lucide="shield-check"></i></div>
+            <div>
+              <strong>24/7</strong>
+              <small>Zasady fair play</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cp-step-edge cp-step-edge--wall" aria-hidden="true"></div>
+
+    <!-- GŁÓWNA ZAWARTOŚĆ FORUM -->
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+        <div class="forum-layout">
+
+          <!-- SIDEBAR: KATEGORIE + ZASADY -->
+          <aside class="forum-sidebar">
+            <div class="forum-panel-box">
+              <h3><i data-lucide="folder-kanban"></i> Kategorie</h3>
+              <div class="cat-list" id="forum-categories"></div>
+            </div>
+
+            <div class="forum-panel-box">
+              <h3><i data-lucide="shield"></i> Zasady forum</h3>
+              <ul style="margin:0; padding-left:1.1rem; color:#94a3b8; font-size:0.82rem; line-height:1.58; display:flex; flex-direction:column; gap:0.45rem;">
+                <li>Szanuj innych graczy — zero toksyczności i spamu.</li>
+                <li>Publikuj tematy w odpowiedniej kategorii.</li>
+                <li>Zgłoszenia błędów i ticketów wysyłaj na Discordzie.</li>
+              </ul>
+              <a href="regulamin.html" style="display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.85rem; color:var(--gold,#d4a017); font-size:0.82rem; font-weight:700; text-decoration:none;">
+                Pełny regulamin →
+              </a>
+            </div>
+          </aside>
+
+          <!-- LISTA WĄTKÓW -->
+          <div>
+            <div class="forum-toolbar">
+              <div class="forum-search-wrap">
+                <i data-lucide="search"></i>
+                <input type="text" class="forum-search-input" id="forum-search" placeholder="Szukaj tematów, autorów lub treści..." />
+              </div>
+              <div class="forum-toolbar-actions">
+                <select class="forum-sort-select" id="forum-sort" aria-label="Sortuj tematy">
+                  <option value="newest">Najnowsze</option>
+                  <option value="popular">Najpopularniejsze</option>
+                  <option value="replies">Najwięcej odpowiedzi</option>
+                </select>
+                <button type="button" class="button button-primary" id="btn-new-thread" style="padding: 0.56rem 1.05rem; font-size: 0.84rem;">
+                  <i data-lucide="plus"></i> Nowy temat
+                </button>
+              </div>
+            </div>
+
+            <div class="threads-list" id="threads-list"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="brand-shield" style="margin-bottom: 12px;" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="38" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2L35 8.5V21.5C35 31.2 28.4 38.4 20 42C11.6 38.4 5 31.2 5 21.5V8.5L20 2Z" fill="#15130e" stroke="#c89d3c" stroke-width="2.1"/>
+            <path d="M20 6L31.5 11.2V21.2C31.5 28.9 26.4 34.7 20 37.8C13.6 34.7 8.5 28.9 8.5 21.2V11.2L20 6Z" stroke="rgba(229,185,78,0.35)" stroke-width="1"/>
+            <path d="M13 13.5H27V16.5H21.5V31H18.5V16.5H13V13.5Z" fill="#e5b94e"/>
+            <path d="M12.5 18.5L16.5 23.5L13 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5L23.5 23.5L27 28.5" stroke="#c89d3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>Różne światy. Jedna społeczność.<br>Twoje miejsce do wspólnego przetrwania.</p>
+      </div>
+      <div>
+        <h2>Odkrywaj</h2>
+        <a href="serwery.html">Nasze serwery</a>
+        <a href="wydarzenia.html">Wydarzenia</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="ekipa.html">Społeczność</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div>
+        <h2>Cywilizacja Polska</h2>
+        <a href="index.html#kroki">Jak zacząć</a>
+        <a href="valheim.html">Valheim</a>
+        <a href="conan.html">Conan Exiles</a>
+        <a href="enshrouded.html">Enshrouded</a>
+      </div>
+      <div>
+        <h2>Gramy fair</h2>
+        <a href="regulamin.html">Regulamin</a>
+        <a href="#">Polityka prywatności</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Cywilizacja Polska</span>
+      <span>Valheim · Conan Exiles · Enshrouded</span>
+      <div class="cp-visitor-counter" id="cp-visitor-counter" aria-label="Licznik osób odwiedzających stronę">
+        <span class="cp-visitor-dot" aria-hidden="true"></span>
+        <span class="cp-visitor-label">Odwiedzający:</span>
+        <strong class="cp-visitor-count" id="cp-visitor-total-val">...</strong>
+        <span class="cp-visitor-sep" aria-hidden="true">·</span>
+        <span class="cp-visitor-today" id="cp-visitor-today-val">Dziś: ...</span>
+      </div>
+      <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
+    </div>
+  </footer>
+
+  <!-- MODAL: NOWY TEMAT -->
+  <div class="forum-modal-backdrop" id="new-thread-backdrop" role="dialog" aria-modal="true" aria-labelledby="new-thread-title">
+    <div class="forum-modal">
+      <div class="forum-modal-head">
+        <h3 id="new-thread-title">Utwórz nowy temat</h3>
+        <button type="button" class="forum-modal-close" id="close-new-thread" aria-label="Zamknij">×</button>
+      </div>
+      <form id="new-thread-form">
+        <div class="forum-form-group">
+          <label for="nt-title">Tytuł tematu</label>
+          <input type="text" id="nt-title" class="forum-form-control" maxlength="100" required placeholder="np. Szukam 2 osób na wyprawę do Deep North" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+          <div class="forum-form-group">
+            <label for="nt-category">Kategoria</label>
+            <select id="nt-category" class="forum-form-control">
+              <option value="valheim">Valheim</option>
+              <option value="conan">Conan Exiles</option>
+              <option value="enshrouded">Enshrouded</option>
+              <option value="ekipa">Szukam ekipy</option>
+              <option value="poradniki">Poradniki</option>
+              <option value="dyskusja">Ogólna dyskusja</option>
+              <option value="ogloszenia">Ogłoszenia</option>
+            </select>
+          </div>
+          <div class="forum-form-group">
+            <label for="nt-author">Twój nick (lub z Discorda)</label>
+            <input type="text" id="nt-author" class="forum-form-control" maxlength="32" required placeholder="np. WojownikPL" />
+          </div>
+        </div>
+        <div class="forum-form-group">
+          <label for="nt-content">Treść posta</label>
+          <textarea id="nt-content" class="forum-form-control" required placeholder="Opisz dokładnie swój temat, pytanie lub ogłoszenie..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1rem;">
+          <button type="button" class="cp-discord-btn-secondary" id="cancel-new-thread">Anuluj</button>
+          <button type="submit" class="button button-primary" style="padding: 0.56rem 1.2rem; font-size:0.86rem;">Opublikuj temat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PODGLĄD WĄTKU I ODPOWIEDZI -->
+  <div class="forum-modal-backdrop" id="thread-detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="td-title">
+    <div class="forum-modal">
+      <div class="forum-modal-head">
+        <div>
+          <div id="td-badges" class="thread-badges" style="margin-bottom:0.4rem;"></div>
+          <h3 id="td-title"></h3>
+        </div>
+        <button type="button" class="forum-modal-close" id="close-thread-detail" aria-label="Zamknij">×</button>
+      </div>
+      <div id="td-meta" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; font-size:0.8rem; color:#94a3b8;"></div>
+      <div id="td-body" class="thread-detail-body"></div>
+      <div class="thread-detail-actions">
+        <button type="button" class="like-btn" id="td-like-btn">
+          <i data-lucide="thumbs-up" style="width:15px;height:15px;"></i>
+          <span>Polub (<span id="td-like-count">0</span>)</span>
+        </button>
+      </div>
+      <div class="replies-section">
+        <h4 id="td-replies-heading">Odpowiedzi (0)</h4>
+        <div id="td-replies-list"></div>
+        <form id="reply-form" style="margin-top:1rem;">
+          <div class="forum-form-group">
+            <label for="reply-author">Twój nick</label>
+            <input type="text" id="reply-author" class="forum-form-control" maxlength="32" required placeholder="Twój nick..." />
+          </div>
+          <div class="forum-form-group">
+            <label for="reply-text">Dodaj odpowiedź</label>
+            <textarea id="reply-text" class="forum-form-control" style="min-height:85px;" required placeholder="Napisz odpowiedź w tym temacie..."></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="button button-primary" style="padding:0.52rem 1.15rem; font-size:0.84rem;">Wyślij odpowiedź</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGOWANIA / PROFILU DISCORD -->
+  <div class="cp-discord-modal-backdrop" id="cp-discord-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-discord-modal-title">
+    <div class="cp-discord-modal" id="cp-discord-modal">
+      <div class="cp-discord-modal-head">
+        <h3 id="cp-discord-modal-title">Logowanie Discord</h3>
+        <button type="button" class="cp-discord-modal-close" id="cp-discord-modal-close" aria-label="Zamknij okno">×</button>
+      </div>
+      <div id="cp-discord-modal-body"></div>
+      <div class="cp-discord-modal-footer" id="cp-discord-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="cp-discord-toast" id="cp-discord-toast" role="status" aria-live="polite"></div>
+
+  <!-- SYSTEM LOGOWANIA DISCORD -->
+  <script>
+    (function initDiscordAuthSystem() {
+      if (window.__cpDiscordAuthInit) return;
+      window.__cpDiscordAuthInit = true;
+
+      const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
+      const STORAGE_CLIENT_ID_KEY = 'cp_discord_client_id_v1';
+      const STORAGE_USER_KEY = 'cp_discord_user_v1';
+      const STORAGE_OAUTH_STATE_KEY = 'cp_discord_oauth_state_v1';
+
+      function getRedirectUri() { return window.location.origin + window.location.pathname; }
+      function getClientId() {
+        try { return (localStorage.getItem(STORAGE_CLIENT_ID_KEY) || '').trim() || DEFAULT_DISCORD_CLIENT_ID.trim(); }
+        catch (e) { return DEFAULT_DISCORD_CLIENT_ID.trim(); }
+      }
+      function getStoredUser() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_USER_KEY) || 'null');
+          return parsed && parsed.id ? parsed : null;
+        } catch (e) { return null; }
+      }
+      function setStoredUser(u) {
+        try { u ? localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(u)) : localStorage.removeItem(STORAGE_USER_KEY); } catch (e) {}
+      }
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+      function showToast(msg) {
+        const t = document.getElementById('cp-discord-toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('is-visible');
+        clearTimeout(window.__cpDiscordToastTimer);
+        window.__cpDiscordToastTimer = setTimeout(() => t.classList.remove('is-visible'), 2800);
+      }
+      window.cpShowToast = showToast;
+      function getAvatarUrl(user) {
+        if (!user || !user.id) return 'https://cdn.discordapp.com/embed/avatars/0.png';
+        if (user.avatar) {
+          const ext = String(user.avatar).startsWith('a_') ? 'gif' : 'png';
+          return `https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.${ext}?size=128`;
+        }
+        return 'https://cdn.discordapp.com/embed/avatars/0.png';
+      }
+      function getDisplayName(user) { return user ? (user.global_name || user.username || 'Gracz Discord') : 'Gość'; }
+      window.cpGetCurrentUser = getStoredUser;
+      window.cpGetDisplayName = getDisplayName;
+      window.cpGetAvatarUrl = getAvatarUrl;
+
+      function renderDiscordUI() {
+        const user = getStoredUser();
+        const navSlot = document.getElementById('cp-discord-auth-slot');
+        if (!navSlot) return;
+        if (user) {
+          const avatar = escapeHtml(getAvatarUrl(user));
+          const name = escapeHtml(getDisplayName(user));
+          navSlot.innerHTML = `<button type="button" class="cp-discord-user-chip" id="cp-discord-profile-chip"><img src="${avatar}" alt="${name}" class="cp-discord-user-avatar" /><span class="cp-discord-user-name">${name}</span><span class="cp-discord-user-badge">DC</span></button>`;
+          document.getElementById('cp-discord-profile-chip').addEventListener('click', () => openProfileModal(user));
+        } else {
+          navSlot.innerHTML = `<button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn"><i data-lucide="log-in"></i><span>Zaloguj przez Discord</span></button>`;
+          document.getElementById('cp-discord-login-btn').addEventListener('click', () => {
+            const cid = getClientId();
+            cid ? startDiscordOAuth(cid) : openLoginModal();
+          });
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      function openModal() { document.getElementById('cp-discord-modal-backdrop').classList.add('is-open'); }
+      function closeModal() { document.getElementById('cp-discord-modal-backdrop').classList.remove('is-open'); }
+      function openLoginModal() {
+        document.getElementById('cp-discord-modal-title').textContent = 'Logowanie przez Discord';
+        document.getElementById('cp-discord-modal-body').innerHTML = `<p>Zaloguj się kontem Discord lub wpisz nick:</p><div class="cp-discord-field"><input type="text" id="cp-discord-manual-nick-input" placeholder="TwójNickDiscord" /></div>`;
+        document.getElementById('cp-discord-modal-footer').innerHTML = `<button type="button" class="cp-discord-btn-primary" id="cp-discord-manual-nick-btn">Zaloguj nickiem</button>`;
+        document.getElementById('cp-discord-manual-nick-btn').addEventListener('click', () => {
+          const val = document.getElementById('cp-discord-manual-nick-input').value.trim();
+          if (!val) return showToast('Wpisz nazwę użytkownika');
+          setStoredUser({ id: 'manual-' + Date.now(), username: val, global_name: val, avatar: null });
+          renderDiscordUI(); closeModal(); showToast('Zalogowano jako ' + val);
+        });
+        openModal();
+      }
+      function openProfileModal(user) {
+        document.getElementById('cp-discord-modal-title').textContent = 'Twój profil Discord';
+        document.getElementById('cp-discord-modal-body').innerHTML = `<p>Zalogowano jako <strong>${escapeHtml(getDisplayName(user))}</strong>.</p>`;
+        document.getElementById('cp-discord-modal-footer').innerHTML = `<button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>`;
+        document.getElementById('cp-discord-logout-modal-btn').addEventListener('click', () => {
+          setStoredUser(null); renderDiscordUI(); closeModal(); showToast('Wylogowano z Discorda');
+        });
+        openModal();
+      }
+      function startDiscordOAuth(clientId) {
+        const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+        try { sessionStorage.setItem(STORAGE_OAUTH_STATE_KEY, state); } catch (e) {}
+        const params = new URLSearchParams({ client_id: clientId, redirect_uri: getRedirectUri(), response_type: 'token', scope: 'identify', state });
+        window.location.href = `https://discord.com/oauth2/authorize?${params.toString()}`;
+      }
+      window.cpDiscordLoginDirectOrModal = function() {
+        const cid = getClientId();
+        cid ? startDiscordOAuth(cid) : openLoginModal();
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        const closeBtn = document.getElementById('cp-discord-modal-close');
+        const backdrop = document.getElementById('cp-discord-modal-backdrop');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (backdrop) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+        renderDiscordUI();
+      });
+    })();
+  </script>
+
+  <!-- LOGIKA FORUM (LOCALSTORAGE + DOMYŚLNE WĄTKI) -->
+  <script>
+    (function initForumApp() {
+      const STORAGE_THREADS_KEY = 'cp_forum_threads_v1';
+      const STORAGE_LIKES_KEY = 'cp_forum_liked_ids_v1';
+
+      const CATEGORIES = [
+        { id: 'all', name: 'Wszystkie tematy', icon: 'layers' },
+        { id: 'ogloszenia', name: 'Ogłoszenia', icon: 'megaphone' },
+        { id: 'valheim', name: 'Valheim', icon: 'axe' },
+        { id: 'conan', name: 'Conan Exiles', icon: 'sword' },
+        { id: 'enshrouded', name: 'Enshrouded', icon: 'compass' },
+        { id: 'ekipa', name: 'Szukam ekipy', icon: 'users' },
+        { id: 'poradniki', name: 'Poradniki', icon: 'book-open' },
+        { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' }
+      ];
+
+      const DEFAULT_THREADS = [
+        {
+          id: 't-101',
+          title: 'Witamy na nowym forum Cywilizacji Polskiej!',
+          category: 'ogloszenia',
+          author: 'Ej-dżej',
+          role: 'ADMIN',
+          avatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
+          createdAt: Date.now() - 1000 * 60 * 60 * 48,
+          pinned: true,
+          likes: 18,
+          content: 'Cześć wszystkim!\nUruchamiamy oficjalne forum Cywilizacji Polskiej, gdzie możecie wygodnie szukać ekipy, dzielić się poradnikami, planować wspólne budowle oraz dyskutować o naszych serwerach Valheim, Conan Exiles i Enshrouded.\n\nPamiętajcie o kulturze i zasadach fair play. W razie pilnych spraw technicznych zapraszamy na kanał ticketów na Discordzie!',
+          replies: [
+            { id: 'r-1', author: 'Psycho1425', role: 'GOAT', text: 'Świetna robota! Wreszcie wszystkie poradniki i rekrutacje do klanów w jednym miejscu.', createdAt: Date.now() - 1000 * 60 * 60 * 42 }
+          ]
+        },
+        {
+          id: 't-102',
+          title: 'Wyprawa na bossów w Valheim — zbieramy skład na sobotę!',
+          category: 'valheim',
+          author: 'Psycho1425',
+          role: 'GOAT',
+          avatar: 'https://cdn.discordapp.com/embed/avatars/1.png',
+          createdAt: Date.now() - 1000 * 60 * 60 * 20,
+          pinned: false,
+          likes: 11,
+          content: 'W sobotę o 20:00 ruszamy wspólnie z portu w głównej bazie na polowanie na bossów. Zabierzcie zapas mikstur, najlepsze jedzenie i strzały. Kto chętny — dopisujcie się tutaj albo wpadajcie na kanał głosowy Discord!',
+          replies: [
+            { id: 'r-2', author: 'SkaldPL', role: 'GRACZ', text: 'Będę na pewno, biorę łuk i mikstury odporności.', createdAt: Date.now() - 1000 * 60 * 60 * 16 }
+          ]
+        },
+        {
+          id: 't-103',
+          title: 'Conan Exiles: Najlepsze miejsce pod pierwszą twierdzę?',
+          category: 'conan',
+          author: 'Barbarzyńca99',
+          role: 'GRACZ',
+          avatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
+          createdAt: Date.now() - 1000 * 60 * 60 * 12,
+          pinned: false,
+          likes: 7,
+          content: 'Dopiero zaczynam na serwerze Conan Exiles w Cywilizacji. Gdzie polecacie postawić pierwszą bazę, żeby był dobry dostęp do żelaza i wody, a jednocześnie niedaleko do teleportów?',
+          replies: []
+        },
+        {
+          id: 't-104',
+          title: 'Enshrouded — wspólna rozbudowa bazy i wypady w mgłę',
+          category: 'enshrouded',
+          author: 'Krasnolud',
+          role: 'GRACZ',
+          avatar: 'https://cdn.discordapp.com/embed/avatars/3.png',
+          createdAt: Date.now() - 1000 * 60 * 60 * 5,
+          pinned: false,
+          likes: 5,
+          content: 'Szukam 2-3 osób do spokojnego budowania wioski i czyszczenia wyższych stref mgły. Gramy głównie wieczorami po 19:00.',
+          replies: []
+        }
+      ];
+
+      let activeCategory = 'all';
+      let activeThreadId = null;
+
+      function loadThreads() {
+        try {
+          const raw = localStorage.getItem(STORAGE_THREADS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_THREADS));
+      }
+
+      function saveThreads(threads) {
+        try { localStorage.setItem(STORAGE_THREADS_KEY, JSON.stringify(threads)); } catch (e) {}
+      }
+
+      function loadLikedIds() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY) || '[]'); } catch (e) { return []; }
+      }
+      function saveLikedIds(ids) {
+        try { localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(ids)); } catch (e) {}
+      }
+
+      let threads = loadThreads();
+      let likedIds = loadLikedIds();
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+
+      function getCategoryMeta(id) {
+        return CATEGORIES.find(c => c.id === id) || { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' };
+      }
+
+      function timeAgo(ts) {
+        const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diff < 60) return 'przed chwilą';
+        if (diff < 3600) return `${Math.floor(diff / 60)} min temu`;
+        if (diff < 86400) return `${Math.floor(diff / 3600)} godz. temu`;
+        return `${Math.floor(diff / 86400)} dni temu`;
+      }
+
+      function updateStats() {
+        const totalReplies = threads.reduce((sum, t) => sum + (t.replies ? t.replies.length : 0), 0);
+        const totalLikes = threads.reduce((sum, t) => sum + (t.likes || 0), 0);
+        document.getElementById('stat-threads').textContent = threads.length;
+        document.getElementById('stat-replies').textContent = totalReplies;
+        document.getElementById('stat-likes').textContent = totalLikes;
+      }
+
+      function renderCategories() {
+        const wrap = document.getElementById('forum-categories');
+        if (!wrap) return;
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const count = cat.id === 'all' ? threads.length : threads.filter(t => t.category === cat.id).length;
+          return `
+            <button type="button" class="cat-btn ${activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}">
+              <span class="cat-btn-left">
+                <i data-lucide="${cat.icon}"></i>
+                <span>${escapeHtml(cat.name)}</span>
+              </span>
+              <span class="cat-count">${count}</span>
+            </button>
+          `;
+        }).join('');
+        wrap.querySelectorAll('.cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderCategories();
+            renderThreads();
+          });
+        });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function renderThreads() {
+        const listEl = document.getElementById('threads-list');
+        if (!listEl) return;
+        const query = (document.getElementById('forum-search').value || '').trim().toLowerCase();
+        const sortBy = document.getElementById('forum-sort').value;
+
+        let filtered = threads.filter(t => {
+          const matchCat = activeCategory === 'all' || t.category === activeCategory;
+          const matchQ = !query || t.title.toLowerCase().includes(query) || t.content.toLowerCase().includes(query) || t.author.toLowerCase().includes(query);
+          return matchCat && matchQ;
+        });
+
+        filtered.sort((a, b) => {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          if (sortBy === 'popular') return (b.likes || 0) - (a.likes || 0);
+          if (sortBy === 'replies') return ((b.replies || []).length) - ((a.replies || []).length);
+          return b.createdAt - a.createdAt;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="forum-empty-state"><p style="margin:0;">Nie znaleziono tematów spełniających kryteria. Bądź pierwszy i utwórz nowy temat!</p></div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(t => {
+          const cat = getCategoryMeta(t.category);
+          return `
+            <article class="thread-card ${t.pinned ? 'is-pinned' : ''}" data-id="${escapeHtml(t.id)}">
+              <div class="thread-top">
+                <div class="thread-badges">
+                  ${t.pinned ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : ''}
+                  <span class="t-badge t-badge--${escapeHtml(t.category)}">${escapeHtml(cat.name)}</span>
+                </div>
+                <span class="thread-time">${timeAgo(t.createdAt)}</span>
+              </div>
+              <h3 class="thread-title">${escapeHtml(t.title)}</h3>
+              <p class="thread-excerpt">${escapeHtml(t.content)}</p>
+              <div class="thread-footer">
+                <div class="thread-author">
+                  <img src="${escapeHtml(t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="" class="thread-avatar" />
+                  <span>${escapeHtml(t.author)}</span>
+                  <span class="thread-author-role">${escapeHtml(t.role || 'GRACZ')}</span>
+                </div>
+                <div class="thread-metrics">
+                  <span class="thread-metric"><i data-lucide="message-square"></i> ${(t.replies || []).length}</span>
+                  <span class="thread-metric"><i data-lucide="thumbs-up"></i> ${t.likes || 0}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.thread-card').forEach(card => {
+          card.addEventListener('click', () => openThreadDetail(card.getAttribute('data-id')));
+        });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function openThreadDetail(id) {
+        const t = threads.find(x => x.id === id);
+        if (!t) return;
+        activeThreadId = id;
+        const cat = getCategoryMeta(t.category);
+        document.getElementById('td-badges').innerHTML =
+          (t.pinned ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
+          `<span class="t-badge t-badge--${escapeHtml(t.category)}">${escapeHtml(cat.name)}</span>`;
+        document.getElementById('td-title').textContent = t.title;
+        document.getElementById('td-meta').innerHTML = `<span>Autor: <strong style="color:#fff;">${escapeHtml(t.author)}</strong> (${escapeHtml(t.role || 'GRACZ')})</span><span>${timeAgo(t.createdAt)}</span>`;
+        document.getElementById('td-body').textContent = t.content;
+        document.getElementById('td-like-count').textContent = t.likes || 0;
+        const likeBtn = document.getElementById('td-like-btn');
+        likeBtn.classList.toggle('is-liked', likedIds.includes(id));
+
+        const replies = t.replies || [];
+        document.getElementById('td-replies-heading').textContent = `Odpowiedzi (${replies.length})`;
+        document.getElementById('td-replies-list').innerHTML = replies.length === 0
+          ? `<p style="color:#94a3b8; font-size:0.86rem;">Brak odpowiedzi. Dodaj pierwszą!</p>`
+          : replies.map(r => `
+            <div class="reply-card">
+              <div class="reply-meta">
+                <strong style="color:#f8fafc;">${escapeHtml(r.author)} <span class="thread-author-role" style="margin-left:0.3rem;">${escapeHtml(r.role || 'GRACZ')}</span></strong>
+                <span>${timeAgo(r.createdAt)}</span>
+              </div>
+              <p class="reply-text">${escapeHtml(r.text)}</p>
+            </div>
+          `).join('');
+
+        const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+        if (user) {
+          document.getElementById('reply-author').value = window.cpGetDisplayName(user);
+        }
+        document.getElementById('thread-detail-backdrop').classList.add('is-open');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      document.getElementById('td-like-btn').addEventListener('click', () => {
+        if (!activeThreadId) return;
+        const t = threads.find(x => x.id === activeThreadId);
+        if (!t) return;
+        if (likedIds.includes(activeThreadId)) {
+          likedIds = likedIds.filter(x => x !== activeThreadId);
+          t.likes = Math.max(0, (t.likes || 0) - 1);
+        } else {
+          likedIds.push(activeThreadId);
+          t.likes = (t.likes || 0) + 1;
+        }
+        saveLikedIds(likedIds);
+        saveThreads(threads);
+        document.getElementById('td-like-count').textContent = t.likes;
+        document.getElementById('td-like-btn').classList.toggle('is-liked', likedIds.includes(activeThreadId));
+        updateStats();
+        renderThreads();
+      });
+
+      document.getElementById('reply-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!activeThreadId) return;
+        const t = threads.find(x => x.id === activeThreadId);
+        if (!t) return;
+        const author = document.getElementById('reply-author').value.trim();
+        const text = document.getElementById('reply-text').value.trim();
+        if (!author || !text) return;
+        t.replies = t.replies || [];
+        t.replies.push({ id: 'r-' + Date.now(), author, role: 'GRACZ', text, createdAt: Date.now() });
+        saveThreads(threads);
+        document.getElementById('reply-text').value = '';
+        updateStats();
+        renderCategories();
+        renderThreads();
+        openThreadDetail(activeThreadId);
+        if (window.cpShowToast) window.cpShowToast('Dodano odpowiedź!');
+      });
+
+      const ntBackdrop = document.getElementById('new-thread-backdrop');
+      document.getElementById('btn-new-thread').addEventListener('click', () => {
+        const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+        if (user) {
+          document.getElementById('nt-author').value = window.cpGetDisplayName(user);
+        }
+        ntBackdrop.classList.add('is-open');
+      });
+      document.getElementById('close-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
+      document.getElementById('cancel-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
+      ntBackdrop.addEventListener('click', (e) => { if (e.target === ntBackdrop) ntBackdrop.classList.remove('is-open'); });
+
+      const tdBackdrop = document.getElementById('thread-detail-backdrop');
+      document.getElementById('close-thread-detail').addEventListener('click', () => tdBackdrop.classList.remove('is-open'));
+      tdBackdrop.addEventListener('click', (e) => { if (e.target === tdBackdrop) tdBackdrop.classList.remove('is-open'); });
+
+      document.getElementById('new-thread-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('nt-title').value.trim();
+        const category = document.getElementById('nt-category').value;
+        const author = document.getElementById('nt-author').value.trim();
+        const content = document.getElementById('nt-content').value.trim();
+        if (!title || !author || !content) return;
+
+        const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+        const avatar = user && window.cpGetAvatarUrl ? window.cpGetAvatarUrl(user) : 'https://cdn.discordapp.com/embed/avatars/4.png';
+
+        threads.unshift({
+          id: 't-' + Date.now(),
+          title, category, author, role: 'GRACZ', avatar,
+          createdAt: Date.now(),
+          pinned: false,
+          likes: 0,
+          content,
+          replies: []
+        });
+        saveThreads(threads);
+        e.target.reset();
+        ntBackdrop.classList.remove('is-open');
+        activeCategory = 'all';
+        updateStats();
+        renderCategories();
+        renderThreads();
+        if (window.cpShowToast) window.cpShowToast('Nowy temat został opublikowany!');
+      });
+
+      document.getElementById('forum-search').addEventListener('input', renderThreads);
+      document.getElementById('forum-sort').addEventListener('change', renderThreads);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        updateStats();
+        renderCategories();
+        renderThreads();
+      });
+    })();
+  </script>
+
+  <!-- HEADER, MENU MOBILNE, YOUTUBE LIVE STATUS -->
+  <script>
+    lucide.createIcons();
+    const siteHeader = document.getElementById('site-header');
+    function syncHeaderScroll() {
+      if (!siteHeader) return;
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+      const h = Math.round(siteHeader.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--cp-header-height', `${h}px`);
+    }
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isActive = mainNav.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', String(isActive));
+        syncHeaderScroll();
+      });
+    }
+
+    async function syncLiveBadge() {
+      try {
+        const res = await fetch('./youtube_live.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const navWrap = document.getElementById('nav-live-wrap');
+        const navBadge = document.getElementById('nav-live-badge');
+        const navText = document.getElementById('nav-live-text');
+        if (!navBadge || !navText) return;
+        if (data.is_live && data.video_id) {
+          if (navWrap) navWrap.classList.add('is-live');
+          navBadge.classList.remove('is-offline');
+          navBadge.classList.add('is-live');
+          navText.textContent = 'LIVE';
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', syncLiveBadge);
+  </script>
+
+  <!-- LICZNIK ODWIEDZAJĄCYCH -->
+  <script>
+    (function initPermanentVisitorCounter() {
+      const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
+      const COUNTER_KEY_TOTAL = 'total-visits';
+      const CACHE_TOTAL_KEY = 'cp_visitor_cached_total_v1';
+      const TODAY_STORAGE_KEY = 'cp_visitor_today_stats_v1';
+      function fmt(n) { return Number.isFinite(Number(n)) ? Math.round(Number(n)).toLocaleString('pl-PL') : '—'; }
+      function render(total, today) {
+        const t = document.getElementById('cp-visitor-total-val');
+        const d = document.getElementById('cp-visitor-today-val');
+        if (t) t.textContent = fmt(total);
+        if (d) d.textContent = today !== null ? `Dziś: ${fmt(today)}` : '';
+      }
+      document.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const cached = localStorage.getItem(CACHE_TOTAL_KEY);
+          if (cached) render(Number(cached), null);
+          const resp = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY_TOTAL}`, { cache: 'no-store' });
+          if (resp.ok) {
+            const data = await resp.json();
+            render(data.count ?? (data.data && data.data.count), null);
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
+
+  <script src="christmas-theme.js" defer></script>
+</body>
+</html>
