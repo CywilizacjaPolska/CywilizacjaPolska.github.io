@@ -539,6 +539,25 @@
       gap: 0.5rem;
       color: #e2e8f0;
       font-weight: 600;
+      text-decoration: none;
+    }
+    .forum-user-link {
+      text-decoration: none;
+      transition: opacity 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+    }
+    .forum-user-link:hover {
+      opacity: 0.9;
+      filter: brightness(1.12);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .forum-avatar-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
     }
     .thread-avatar {
       width: 24px;
@@ -1847,6 +1866,19 @@
       };
     }
 
+    function getEkipaProfileUrl(userId, authorName) {
+      const idStr = userId ? String(userId).trim() : '';
+      const nameStr = authorName ? String(authorName).trim() : '';
+      if (idStr) {
+        return `ekipa.html?user=${encodeURIComponent(idStr)}#member-${encodeURIComponent(idStr)}`;
+      }
+      if (nameStr) {
+        const slug = nameStr.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż_-]+/gi, '-').replace(/^-+|-+$/g, '');
+        return `ekipa.html?member=${encodeURIComponent(nameStr)}#member-${encodeURIComponent(slug || 'profil')}`;
+      }
+      return 'ekipa.html';
+    }
+
     const DEFAULT_ROLE_COLORS = {
       admin: '#f87171',
       moderator: '#fb923c',
@@ -1977,8 +2009,10 @@
             ` : ''}
             <div class="thread-footer">
               <div class="thread-author">
-                <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
-                <span style="color:${escapeHtml(cardMemberInfo.color)};">${escapeHtml(authorName)}</span>
+                <a class="forum-user-link thread-author" href="${escapeHtml(getEkipaProfileUrl(t.author_id, authorName))}" onclick="event.stopPropagation();" title="Zobacz profil w Społeczności (ekipa.html)">
+                  <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
+                  <span style="color:${escapeHtml(cardMemberInfo.color)};">${escapeHtml(authorName)}</span>
+                </a>
                 ${cardIsAdmin ? '<span class="admin-badge">Admin</span>' : `<span class="thread-author-role">${escapeHtml(cardMemberInfo.role || t.author_role || 'GRACZ')}</span>`}
               </div>
               <div class="thread-metrics">
@@ -2114,11 +2148,11 @@
       const opNameColor = opMemberInfo.color;
       const tdSidebarEl = document.getElementById('td-sidebar'); if (tdSidebarEl) tdSidebarEl.innerHTML = `
         ${(opIsAdmin || opMemberInfo.isModerator || opMemberInfo.fromEkipa) ? `<div class="forum-role-ribbon" style="background:${escapeHtml(opNameColor)};"><i data-lucide="award" style="width:11px;height:11px;"></i>${escapeHtml(opRoleLabel)}</div>` : ''}
-        <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(authorName)}</span></div>
-        <div class="forum-avatar-ring" style="border:2px solid ${escapeHtml(opNameColor)};">
+        <a class="forum-user-link forum-post-author-name" href="${escapeHtml(getEkipaProfileUrl(t.author_id, authorName))}" title="Zobacz profil w Społeczności (ekipa.html)" style="color:${escapeHtml(opNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(authorName)}</span></a>
+        <a class="forum-avatar-link forum-avatar-ring" href="${escapeHtml(getEkipaProfileUrl(t.author_id, authorName))}" title="Zobacz profil w Społeczności (ekipa.html)" style="border:2px solid ${escapeHtml(opNameColor)};">
           <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" style="width:76px;height:76px;margin:0;border:none;" />
           <span class="forum-avatar-status-dot" title="Aktywny na forum"></span>
-        </div>
+        </a>
         <div class="forum-post-sidebar-info">
           <span class="forum-post-role-pill" style="border-color:${escapeHtml(opNameColor)};color:${escapeHtml(opNameColor)};padding:0.22rem 0.68rem;font-size:0.66rem;"><i data-lucide="shield" style="width:11px;height:11px;margin-right:0.3rem;vertical-align:-1px;"></i>${escapeHtml(opRoleLabel)}</span>
           ${buildActivityBadgesHtml(opUserThreadsCount, opUserPostsCount, opUserLikesCount)}
@@ -2193,11 +2227,11 @@
               <div class="forum-post-box">
                 <aside class="forum-post-sidebar">
                   ${(rIsAdmin || rMemberInfo.isModerator || rMemberInfo.fromEkipa) ? `<div class="forum-role-ribbon" style="background:${escapeHtml(rNameColor)};"><i data-lucide="award" style="width:11px;height:11px;"></i>${escapeHtml(rRoleLabel)}</div>` : ''}
-                  <div class="forum-post-author-name" style="color:${escapeHtml(rNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(rAuthor)}</span></div>
-                  <div class="forum-avatar-ring" style="border:2px solid ${escapeHtml(rNameColor)};">
+                  <a class="forum-user-link forum-post-author-name" href="${escapeHtml(getEkipaProfileUrl(r.author_id, rAuthor))}" title="Zobacz profil w Społeczności (ekipa.html)" style="color:${escapeHtml(rNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(rAuthor)}</span></a>
+                  <a class="forum-avatar-link forum-avatar-ring" href="${escapeHtml(getEkipaProfileUrl(r.author_id, rAuthor))}" title="Zobacz profil w Społeczności (ekipa.html)" style="border:2px solid ${escapeHtml(rNameColor)};">
                     <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" style="width:76px;height:76px;margin:0;border:none;" />
                     <span class="forum-avatar-status-dot" title="Aktywny na forum"></span>
-                  </div>
+                  </a>
                   <div class="forum-post-sidebar-info">
                     <span class="forum-post-role-pill" style="border-color:${escapeHtml(rNameColor)};color:${escapeHtml(rNameColor)};padding:0.22rem 0.68rem;font-size:0.66rem;"><i data-lucide="shield" style="width:11px;height:11px;margin-right:0.3rem;vertical-align:-1px;"></i>${escapeHtml(rRoleLabel)}</span>
                     ${buildActivityBadgesHtml(rUserThreadsCount, rUserPostsCount, rUserLikesCount)}
