@@ -2032,8 +2032,22 @@
             cid ? startDiscordOAuth(cid) : openLoginModal();
           });
         }
+      if (typeof window.applyForumEmojis !== 'function') {
+        window.applyForumEmojis = function(targetEl) {
+          if (typeof window.twemoji === 'undefined') return;
+          const root = targetEl || document.body;
+          if (!root) return;
+          try {
+            window.twemoji.parse(root, {
+              folder: 'svg',
+              ext: '.svg',
+              base: 'https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/'
+            });
+          } catch (e) {}
+        };
+      }
         if (typeof lucide !== 'undefined') lucide.createIcons();
-      applyForumEmojis(document.getElementById('forum-app') || document.body);
+        if (typeof window.applyForumEmojis === 'function') window.if (typeof window.applyForumEmojis === 'function') window.applyForumEmojis(document.getElementById('forum-app') || document.body);
       }
       function openModal() { document.getElementById('cp-discord-modal-backdrop').classList.add('is-open'); }
       function closeModal() { document.getElementById('cp-discord-modal-backdrop').classList.remove('is-open'); }
@@ -2707,7 +2721,7 @@
         });
       });
       if (typeof lucide !== 'undefined') lucide.createIcons();
-      applyForumEmojis(document.getElementById('forum-app') || document.body);
+      if (typeof window.applyForumEmojis === 'function') window.applyForumEmojis(document.getElementById('forum-app') || document.body);
     }
 
     function renderThreads() {
@@ -2802,7 +2816,7 @@
         card.addEventListener('click', () => openThreadDetail(card.getAttribute('data-id')));
       });
       if (typeof lucide !== 'undefined') lucide.createIcons();
-      applyForumEmojis(document.getElementById('forum-app') || document.body);
+      if (typeof window.applyForumEmojis === 'function') window.applyForumEmojis(document.getElementById('forum-app') || document.body);
     }
 
     let _isLoadingSupabase = false;
@@ -3190,6 +3204,7 @@
         }
 
         function applyForumEmojis(targetEl) {
+          window.applyForumEmojis = applyForumEmojis;
           if (typeof window.twemoji === 'undefined') return;
           const root = targetEl || document.body;
           if (!root) return;
@@ -3570,7 +3585,7 @@
         document.getElementById('thread-detail-backdrop').classList.add('is-open');
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
-      applyForumEmojis(document.getElementById('forum-app') || document.body);
+      if (typeof window.applyForumEmojis === 'function') window.applyForumEmojis(document.getElementById('forum-app') || document.body);
     }
 
     document.getElementById('td-like-btn').addEventListener('click', async () => {
