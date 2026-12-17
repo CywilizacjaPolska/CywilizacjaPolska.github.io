@@ -510,7 +510,7 @@
       color: #94a3b8;
     }
 
-    /* Modale forum — styl inspirowany 1. screenem (ciągły strumień postów i odpowiedzi) */
+    /* Modale forum — czysty, czytelny układ wątku i odpowiedzi */
     .forum-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -518,27 +518,27 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 0.85rem;
-      background: rgba(3, 5, 9, 0.9);
-      backdrop-filter: blur(6px);
+      padding: 1rem;
+      background: rgba(3, 6, 12, 0.92);
+      backdrop-filter: blur(8px);
     }
     .forum-modal-backdrop.is-open { display: flex; }
     .forum-modal {
       width: 100%;
-      max-width: 1040px;
-      max-height: 92vh;
+      max-width: 880px;
+      max-height: 90vh;
       overflow-y: auto;
-      border-radius: 10px;
-      background: #0d1017;
-      border: 1px solid rgba(212, 160, 23, 0.36);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.92);
-      padding: 1.2rem 1.35rem;
+      border-radius: 12px;
+      background: #0b0f18;
+      border: 1px solid rgba(212, 160, 23, 0.42);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.95);
+      padding: 1.35rem 1.5rem;
       color: #e2e8f0;
       scrollbar-width: thin;
-      scrollbar-color: rgba(212, 160, 23, 0.45) rgba(10, 13, 20, 0.95);
+      scrollbar-color: rgba(212, 160, 23, 0.45) #080b12;
     }
     .forum-modal::-webkit-scrollbar { width: 7px; }
-    .forum-modal::-webkit-scrollbar-track { background: rgba(10, 13, 20, 0.95); }
+    .forum-modal::-webkit-scrollbar-track { background: #080b12; }
     .forum-modal::-webkit-scrollbar-thumb { background: rgba(212, 160, 23, 0.45); border-radius: 999px; }
 
     .forum-modal-head {
@@ -546,34 +546,34 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .forum-modal-head h3 {
-      margin: 0.25rem 0 0;
+      margin: 0.35rem 0 0;
       font-family: "Cinzel", serif;
-      font-size: 1.28rem;
+      font-size: 1.3rem;
       color: #f8fafc;
-      line-height: 1.3;
+      line-height: 1.28;
     }
     .forum-modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: #94a3b8;
-      font-size: 1.2rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101622;
+      color: #cbd5e1;
+      font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
       transition: all 0.18s ease;
     }
     .forum-modal-close:hover {
-      border-color: rgba(212, 160, 23, 0.6);
+      border-color: rgba(212, 160, 23, 0.7);
       color: #fde68a;
-      background: rgba(212, 160, 23, 0.1);
+      background: rgba(212, 160, 23, 0.12);
     }
 
     .forum-form-group { margin-bottom: 0.9rem; }
@@ -587,66 +587,66 @@
     .forum-form-control {
       width: 100%;
       box-sizing: border-box;
-      padding: 0.6rem 0.78rem;
-      border-radius: 6px;
+      padding: 0.62rem 0.8rem;
+      border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #090c12;
+      background: #080b12;
       color: #f8fafc;
       font-family: "Manrope", sans-serif;
       font-size: 0.88rem;
       outline: none;
     }
     .forum-form-control:focus { border-color: rgba(212, 160, 23, 0.75); }
-    textarea.forum-form-control { min-height: 105px; resize: vertical; line-height: 1.5; }
+    textarea.forum-form-control { min-height: 100px; resize: vertical; line-height: 1.5; }
 
-    /* Ciągły strumień wpisów w stylu klasycznego forum (jak na 1. screenie) */
+    /* Ciągły strumień wpisów w stylu klasycznego forum */
     .forum-stream-list {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      background: #11141c;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      background: #0f141f;
       overflow: hidden;
     }
     .forum-post-box {
       display: grid;
-      grid-template-columns: 172px minmax(0, 1fr);
-      background: #11141c;
+      grid-template-columns: 164px minmax(0, 1fr);
+      background: #0f141f;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .forum-post-box:last-child {
       border-bottom: none;
     }
     .forum-post-box--op {
-      background: #131721;
-      border-bottom: 2px solid rgba(212, 160, 23, 0.28);
+      background: #121826;
+      border-bottom: 1px solid rgba(212, 160, 23, 0.35);
     }
     .forum-post-sidebar {
       padding: 0.95rem 0.75rem;
-      background: #0e1118;
+      background: #0b0f18;
       border-right: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.42rem;
+      gap: 0.4rem;
     }
     .forum-post-author-name {
       font-weight: 700;
       font-size: 0.88rem;
-      color: #f1f5f9;
+      color: #f8fafc;
       line-height: 1.25;
       word-break: break-word;
     }
     .forum-post-avatar {
-      width: 66px;
-      height: 66px;
-      border-radius: 6px;
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin: 0.12rem 0;
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      margin: 0.1rem 0;
     }
     .forum-post-role-pill {
       display: inline-block;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -656,29 +656,10 @@
       border: 1px solid rgba(212, 160, 23, 0.35);
       color: #e5b94e;
     }
-    .forum-post-badges-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.3rem;
-      margin-top: 0.15rem;
-    }
-    .forum-mini-pip {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-      font-size: 0.65rem;
-    }
     .forum-post-meta-mini {
       font-size: 0.7rem;
-      color: #64748b;
-      line-height: 1.38;
+      color: #7c8b9e;
+      line-height: 1.35;
       margin-top: 0.1rem;
     }
     .forum-post-main {
@@ -691,10 +672,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.48rem 0.95rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.73rem;
-      color: #64748b;
+      padding: 0.52rem 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.74rem;
+      color: #8b9bb0;
     }
     .forum-post-topbar-right {
       display: inline-flex;
@@ -705,14 +687,14 @@
     .forum-post-num {
       color: #64748b;
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-variant-numeric: tabular-nums;
     }
     .forum-post-body {
       flex: 1;
-      padding: 0.85rem 0.95rem 0.9rem;
-      color: #cbd5e1;
-      font-size: 0.9rem;
+      padding: 0.95rem 1.05rem;
+      color: #e2e8f0;
+      font-size: 0.92rem;
       line-height: 1.62;
       white-space: pre-line;
       word-break: break-word;
@@ -720,9 +702,9 @@
     .forum-post-bottombar {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       gap: 0.6rem;
-      padding: 0.42rem 0.95rem 0.55rem;
+      padding: 0.5rem 1.05rem 0.65rem;
     }
 
     @media (max-width: 680px) {
@@ -749,32 +731,37 @@
         align-items: flex-start;
         gap: 0.2rem;
       }
-      .forum-post-badges-row { justify-content: flex-start; }
     }
 
     .like-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.36rem;
-      padding: 0.26rem 0.65rem;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: #cbd5e1;
+      gap: 0.4rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 7px;
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      background: rgba(212, 160, 23, 0.08);
+      color: #e2e8f0;
       font-family: "Manrope", sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
     }
-    .like-btn:hover, .like-btn.is-liked {
-      border-color: rgba(212, 160, 23, 0.6);
-      background: rgba(212, 160, 23, 0.12);
+    .like-btn:hover {
+      border-color: rgba(212, 160, 23, 0.7);
+      background: rgba(212, 160, 23, 0.16);
       color: #fde68a;
+    }
+    .like-btn.is-liked {
+      border-color: #facc15;
+      background: rgba(212, 160, 23, 0.24);
+      color: #fde047;
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.22);
     }
 
     .replies-section {
-      margin-top: 1.05rem;
+      margin-top: 1.1rem;
     }
     .replies-section h4 {
       font-family: "Cinzel", serif;
@@ -804,9 +791,9 @@
       align-items: center;
       gap: 0.28rem;
       padding: 0.22rem 0.55rem;
-      border-radius: 4px;
+      border-radius: 5px;
       border: 1px solid rgba(248, 113, 113, 0.35);
-      background: rgba(220, 38, 38, 0.1);
+      background: rgba(220, 38, 38, 0.12);
       color: #fca5a5;
       font-family: "Manrope", sans-serif;
       font-size: 0.7rem;
@@ -815,7 +802,7 @@
       transition: all 0.18s ease;
     }
     .mod-delete-btn:hover {
-      background: rgba(220, 38, 38, 0.26);
+      background: rgba(220, 38, 38, 0.28);
       border-color: rgba(248, 113, 113, 0.8);
       color: #fff;
     }
@@ -1103,7 +1090,8 @@
             <div class="forum-post-bottombar">
               <button type="button" class="like-btn" id="td-like-btn">
                 <i data-lucide="thumbs-up" style="width:13px;height:13px;"></i>
-                <span>Polub (<span id="td-like-count">0</span>)</span>
+                <span id="td-like-label">Polub</span>
+                <span>(<span id="td-like-count">0</span>)</span>
               </button>
             </div>
           </div>
@@ -1497,27 +1485,59 @@
         (t.pinned ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
         `<span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>`;
       document.getElementById('td-title').textContent = t.title;
+      function getLikeStorageKey() {
+        const u = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+        return 'cp_forum_liked_v1_' + (u && u.id ? String(u.id) : 'guest');
+      }
+      function getLikedThreadIds() {
+        try {
+          const raw = localStorage.getItem(getLikeStorageKey());
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr.map(String) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function setLikedThreadIds(ids) {
+        try {
+          localStorage.setItem(getLikeStorageKey(), JSON.stringify(Array.from(new Set(ids.map(String)))));
+        } catch (e) {}
+      }
+      function syncLikeButtonUI(threadId, likesCount) {
+        const isLiked = getLikedThreadIds().includes(String(threadId));
+        const btn = document.getElementById('td-like-btn');
+        const lbl = document.getElementById('td-like-label');
+        const cnt = document.getElementById('td-like-count');
+        if (cnt) cnt.textContent = likesCount || 0;
+        if (lbl) lbl.textContent = isLiked ? 'Polubiono' : 'Polub';
+        if (btn) {
+          btn.classList.toggle('is-liked', isLiked);
+          btn.setAttribute('aria-pressed', String(isLiked));
+        }
+      }
+
       const authorAvatar = t.author_avatar || t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
       const opIsAdmin = t.author_id && ADMIN_DISCORD_IDS.includes(String(t.author_id));
       const opRoleLabel = opIsAdmin ? 'Administrator' : (t.author_role || 'Gracz');
-      const opUserPostsCount = Object.values(postsByThread).flat().filter(p => p.author_id && t.author_id && String(p.author_id) === String(t.author_id)).length;
-      const opUserThreadsCount = threads.filter(x => x.author_id && t.author_id && String(x.author_id) === String(t.author_id)).length;
+      const allPostsFlat = Object.values(postsByThread).flat();
+      const opUserPostsCount = t.author_id
+        ? allPostsFlat.filter(p => p.author_id && String(p.author_id) === String(t.author_id)).length
+        : replies.length;
+      const opUserThreadsCount = t.author_id
+        ? threads.filter(x => x.author_id && String(x.author_id) === String(t.author_id)).length
+        : 1;
 
       document.getElementById('td-sidebar').innerHTML = `
         <div class="forum-post-author-name">${escapeHtml(authorName)}</div>
         <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
         <div class="forum-post-sidebar-info">
           ${opIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(opRoleLabel)}</span>`}
-          <div class="forum-post-badges-row">
-            <span class="forum-mini-pip" title="Tematy"><i data-lucide="file-text" style="width:10px;height:10px;"></i></span>
-            <span class="forum-mini-pip" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
-          </div>
           <div class="forum-post-meta-mini">Tematy: ${opUserThreadsCount}<br>Odpowiedzi: ${opUserPostsCount}</div>
         </div>
       `;
       document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
       document.getElementById('td-body').textContent = bodyText;
-      document.getElementById('td-like-count').textContent = t.likes || 0;
+      syncLikeButtonUI(t.id, t.likes || 0);
 
       const canModerate = isForumAdmin();
       const delThreadBtn = document.getElementById('td-delete-thread-btn');
@@ -1535,7 +1555,9 @@
             const rBody = r.body || r.text || '';
             const rIsAdmin = r.author_id && ADMIN_DISCORD_IDS.includes(String(r.author_id));
             const rRoleLabel = rIsAdmin ? 'Administrator' : (r.author_role || 'Gracz');
-            const rUserPostsCount = Object.values(postsByThread).flat().filter(p => p.author_id && r.author_id && String(p.author_id) === String(r.author_id)).length;
+            const rUserPostsCount = r.author_id
+              ? allPostsFlat.filter(p => p.author_id && String(p.author_id) === String(r.author_id)).length
+              : 1;
             return `
               <div class="forum-post-box">
                 <aside class="forum-post-sidebar">
@@ -1543,9 +1565,6 @@
                   <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
                   <div class="forum-post-sidebar-info">
                     ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(rRoleLabel)}</span>`}
-                    <div class="forum-post-badges-row">
-                      <span class="forum-mini-pip" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
-                    </div>
                     <div class="forum-post-meta-mini">Odpowiedzi: ${rUserPostsCount}</div>
                   </div>
                 </aside>
@@ -1554,7 +1573,7 @@
                     <span>Dodano ${timeAgo(r.created_at)}</span>
                     <span class="forum-post-topbar-right">
                       ${canModerate ? `
-                        <button type="button" class="mod-delete-btn" data-reply-id="${escapeHtml(r.id)}" title="Usuń odpowiedź z bazy danych">
+                        <button type="button" class="mod-delete-btn reply-delete-btn" data-reply-id="${escapeHtml(r.id)}" title="Usuń odpowiedź z bazy danych">
                           <i data-lucide="trash-2" style="width:11px;height:11px;"></i>
                           Usuń
                         </button>
@@ -1598,12 +1617,44 @@
       if (!supabase || !activeThreadId) return;
       const t = threads.find(x => x.id === activeThreadId);
       if (!t) return;
-      const nextLikes = (t.likes || 0) + 1;
+
+      const u = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      const key = 'cp_forum_liked_v1_' + (u && u.id ? String(u.id) : 'guest');
+      let likedList = [];
+      try {
+        const raw = localStorage.getItem(key);
+        likedList = raw ? JSON.parse(raw).map(String) : [];
+      } catch (e) { likedList = []; }
+
+      const strId = String(activeThreadId);
+      const alreadyLiked = likedList.includes(strId);
+      const currentLikes = Number(t.likes || 0);
+      const nextLikes = alreadyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+      if (alreadyLiked) {
+        likedList = likedList.filter(item => item !== strId);
+      } else {
+        likedList.push(strId);
+      }
+      try { localStorage.setItem(key, JSON.stringify(Array.from(new Set(likedList)))); } catch (e) {}
+
       t.likes = nextLikes;
-      document.getElementById('td-like-count').textContent = nextLikes;
+      const lbl = document.getElementById('td-like-label');
+      const cnt = document.getElementById('td-like-count');
+      const btn = document.getElementById('td-like-btn');
+      if (cnt) cnt.textContent = nextLikes;
+      if (lbl) lbl.textContent = alreadyLiked ? 'Polub' : 'Polubiono';
+      if (btn) {
+        btn.classList.toggle('is-liked', !alreadyLiked);
+        btn.setAttribute('aria-pressed', String(!alreadyLiked));
+      }
+
       updateStats();
       renderThreads();
       await supabase.from('forum_threads').update({ likes: nextLikes }).eq('id', activeThreadId);
+      if (window.cpShowToast) {
+        window.cpShowToast(alreadyLiked ? 'Cofnięto polubienie.' : 'Polubiono temat!');
+      }
     });
 
     document.getElementById('td-delete-thread-btn').addEventListener('click', async () => {
