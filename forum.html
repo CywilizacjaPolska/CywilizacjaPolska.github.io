@@ -510,7 +510,7 @@
       color: #94a3b8;
     }
 
-    /* Modale forum — styl wzorowany na 2. screenie (klasyczny wątek forum) */
+    /* Modale forum — układ wątku wzorowany na screenie (zwarta taśma postów i odpowiedzi) */
     .forum-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -518,8 +518,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem;
-      background: rgba(5, 7, 11, 0.92);
+      padding: 0.85rem;
+      background: rgba(4, 6, 10, 0.92);
       backdrop-filter: blur(6px);
     }
     .forum-modal-backdrop.is-open { display: flex; }
@@ -527,20 +527,20 @@
       position: relative;
       z-index: 10051;
       width: 100%;
-      max-width: 980px;
+      max-width: 960px;
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 8px;
-      background: #0d1015;
-      border: 1px solid rgba(212, 160, 23, 0.36);
+      border-radius: 6px;
+      background: #0b0d12;
+      border: 1px solid rgba(212, 160, 23, 0.35);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.96);
-      padding: 1.25rem 1.4rem;
+      padding: 1.2rem 1.35rem;
       color: #e2e8f0;
       scrollbar-width: thin;
-      scrollbar-color: rgba(212, 160, 23, 0.45) #0a0c10;
+      scrollbar-color: rgba(212, 160, 23, 0.45) #090b0f;
     }
     .forum-modal::-webkit-scrollbar { width: 7px; }
-    .forum-modal::-webkit-scrollbar-track { background: #0a0c10; }
+    .forum-modal::-webkit-scrollbar-track { background: #090b0f; }
     .forum-modal::-webkit-scrollbar-thumb { background: rgba(212, 160, 23, 0.45); border-radius: 999px; }
 
     .forum-modal-head {
@@ -548,23 +548,23 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.8rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .forum-modal-head h3 {
-      margin: 0.3rem 0 0;
+      margin: 0.25rem 0 0;
       font-family: "Cinzel", serif;
-      font-size: 1.26rem;
+      font-size: 1.24rem;
       color: #f8fafc;
       line-height: 1.28;
     }
     .forum-modal-close {
       width: 32px;
       height: 32px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #141820;
+      background: #131720;
       color: #cbd5e1;
       font-size: 1.2rem;
       line-height: 1;
@@ -589,10 +589,10 @@
     .forum-form-control {
       width: 100%;
       box-sizing: border-box;
-      padding: 0.62rem 0.8rem;
-      border-radius: 6px;
+      padding: 0.6rem 0.78rem;
+      border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #090b0f;
+      background: #080a0e;
       color: #f8fafc;
       font-family: "Manrope", sans-serif;
       font-size: 0.88rem;
@@ -601,56 +601,59 @@
     .forum-form-control:focus { border-color: rgba(212, 160, 23, 0.75); }
     textarea.forum-form-control { min-height: 100px; resize: vertical; line-height: 1.5; }
 
-    /* Karty postów i odpowiedzi w układzie klasycznego forum (jak na 2. screenie) */
+    /* Zwarta taśma postów i odpowiedzi w stylu załączonego screenu */
     .forum-stream-list {
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-    }
-    .forum-post-box {
-      display: grid;
-      grid-template-columns: 176px minmax(0, 1fr);
-      background: #12151d;
+      background: #10131a;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 4px;
       overflow: hidden;
     }
+    .forum-post-box {
+      display: grid;
+      grid-template-columns: 162px minmax(0, 1fr);
+      background: #10131a;
+      border-bottom: 6px solid #090b0f;
+    }
+    .forum-post-box:last-child {
+      border-bottom: none;
+    }
     .forum-post-box--op {
-      border-color: rgba(212, 160, 23, 0.34);
-      background: #141821;
+      background: #121620;
     }
     .forum-post-sidebar {
-      padding: 0.9rem 0.7rem;
-      background: #0f1219;
-      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 0.85rem 0.65rem;
+      background: #0d1016;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.38rem;
+      gap: 0.35rem;
     }
     .forum-post-author-name {
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #f1f5f9;
       line-height: 1.25;
       word-break: break-word;
     }
     .forum-post-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 4px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
       margin: 0.12rem 0;
     }
     .forum-post-role-pill {
       display: inline-block;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.14rem 0.5rem;
+      padding: 0.12rem 0.48rem;
       border-radius: 3px;
       background: rgba(212, 160, 23, 0.14);
       border: 1px solid rgba(212, 160, 23, 0.38);
@@ -660,63 +663,64 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.28rem;
-      margin-top: 0.1rem;
+      gap: 0.32rem;
+      margin-top: 0.12rem;
     }
     .forum-mini-pip {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
+    .forum-mini-pip--blue { background: #1d4ed8; border: 1px solid #60a5fa; }
+    .forum-mini-pip--green { background: #15803d; border: 1px solid #4ade80; }
+    .forum-mini-pip--gold { background: #a16207; border: 1px solid #facc15; }
     .forum-post-meta-mini {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: #788699;
       line-height: 1.38;
-      margin-top: 0.1rem;
+      margin-top: 0.12rem;
     }
     .forum-post-main {
       display: flex;
       flex-direction: column;
       min-width: 0;
-      background: #12151d;
+      background: #10131a;
     }
     .forum-post-box--op .forum-post-main {
-      background: #141821;
+      background: #121620;
     }
     .forum-post-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.45rem 0.95rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.72rem;
-      color: #7c8b9e;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.71rem;
+      color: #748296;
     }
     .forum-post-topbar-right {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
     .forum-post-num {
       color: #64748b;
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-variant-numeric: tabular-nums;
     }
     .forum-post-body {
       flex: 1;
-      padding: 0.9rem 0.95rem 1rem;
+      padding: 0.55rem 0.9rem 0.75rem;
       color: #dce3ec;
-      font-size: 0.9rem;
-      line-height: 1.62;
+      font-size: 0.89rem;
+      line-height: 1.58;
       white-space: pre-line;
       word-break: break-word;
     }
@@ -724,9 +728,8 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.6rem;
-      padding: 0.4rem 0.95rem 0.55rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      gap: 0.5rem;
+      padding: 0.3rem 0.9rem 0.5rem;
     }
 
     @media (max-width: 680px) {
@@ -737,14 +740,14 @@
         flex-direction: row;
         justify-content: flex-start;
         text-align: left;
-        padding: 0.7rem 0.85rem;
+        padding: 0.65rem 0.8rem;
         border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-        gap: 0.7rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        gap: 0.65rem;
       }
       .forum-post-avatar {
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
         margin: 0;
       }
       .forum-post-sidebar-info {
@@ -759,39 +762,37 @@
     .like-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.24rem 0.62rem;
+      gap: 0.32rem;
+      padding: 0.2rem 0.52rem;
       border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+      color: #94a3b8;
       font-family: "Manrope", sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
     }
     .like-btn:hover {
-      border-color: rgba(212, 160, 23, 0.6);
-      background: rgba(212, 160, 23, 0.12);
+      border-color: rgba(212, 160, 23, 0.55);
+      background: rgba(212, 160, 23, 0.1);
       color: #fde68a;
     }
     .like-btn.is-liked {
-      border-color: rgba(250, 204, 21, 0.75);
-      background: rgba(212, 160, 23, 0.2);
+      border-color: rgba(250, 204, 21, 0.7);
+      background: rgba(212, 160, 23, 0.18);
       color: #fde047;
     }
 
     .replies-section {
-      margin-top: 1.05rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 0.9rem;
     }
     .replies-section h4 {
       font-family: "Cinzel", serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #e2e8f0;
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.5rem;
       letter-spacing: 0.03em;
     }
 
@@ -800,11 +801,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.22rem;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.12rem 0.45rem;
+      padding: 0.11rem 0.44rem;
       border-radius: 3px;
       background: rgba(220, 38, 38, 0.18);
       border: 1px solid rgba(248, 113, 113, 0.45);
@@ -813,20 +814,20 @@
     .mod-delete-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.28rem;
-      padding: 0.2rem 0.52rem;
-      border-radius: 4px;
+      gap: 0.26rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 3px;
       border: 1px solid rgba(248, 113, 113, 0.35);
-      background: rgba(220, 38, 38, 0.12);
+      background: rgba(220, 38, 38, 0.1);
       color: #fca5a5;
       font-family: "Manrope", sans-serif;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
     }
     .mod-delete-btn:hover {
-      background: rgba(220, 38, 38, 0.28);
+      background: rgba(220, 38, 38, 0.26);
       border-color: rgba(248, 113, 113, 0.8);
       color: #fff;
     }
@@ -1557,8 +1558,9 @@
         <div class="forum-post-sidebar-info">
           ${opIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(opRoleLabel)}</span>`}
           <div class="forum-post-badges-row">
-            <span class="forum-mini-pip" title="Tematy"><i data-lucide="file-text" style="width:10px;height:10px;"></i></span>
-            <span class="forum-mini-pip" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
+            <span class="forum-mini-pip forum-mini-pip--blue" title="Tematy"><i data-lucide="file-text" style="width:10px;height:10px;"></i></span>
+            <span class="forum-mini-pip forum-mini-pip--gold" title="Aktywność"><i data-lucide="award" style="width:10px;height:10px;"></i></span>
+            <span class="forum-mini-pip forum-mini-pip--green" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
           </div>
           <div class="forum-post-meta-mini">Tematy: ${opUserThreadsCount}<br>Odpowiedzi: ${opUserPostsCount}</div>
         </div>
@@ -1594,7 +1596,8 @@
                   <div class="forum-post-sidebar-info">
                     ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(rRoleLabel)}</span>`}
                     <div class="forum-post-badges-row">
-                      <span class="forum-mini-pip" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
+                      <span class="forum-mini-pip forum-mini-pip--blue" title="Konto"><i data-lucide="user" style="width:10px;height:10px;"></i></span>
+                      <span class="forum-mini-pip forum-mini-pip--green" title="Odpowiedzi"><i data-lucide="message-square" style="width:10px;height:10px;"></i></span>
                     </div>
                     <div class="forum-post-meta-mini">Odpowiedzi: ${rUserPostsCount}</div>
                   </div>
