@@ -1982,11 +1982,53 @@
         try { return (localStorage.getItem(STORAGE_CLIENT_ID_KEY) || '').trim() || DEFAULT_DISCORD_CLIENT_ID.trim(); }
         catch (e) { return DEFAULT_DISCORD_CLIENT_ID.trim(); }
       }
+      function normalizeDiscordUserObj(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const candidate = raw.user && typeof raw.user === 'object' ? raw.user : raw;
+        const idVal = candidate.id || candidate.user_id || candidate.discord_id;
+        if (!idVal) return null;
+        return {
+          ...candidate,
+          id: String(idVal),
+          username: candidate.username || candidate.global_name || candidate.name || 'Gracz Discord',
+          global_name: candidate.global_name || candidate.username || candidate.name || 'Gracz Discord',
+          avatar: candidate.avatar || null
+        };
+      }
+
       function getStoredUser() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_USER_KEY) || 'null');
-          return parsed && parsed.id ? parsed : null;
-        } catch (e) { return null; }
+        const candidateKeys = [
+          STORAGE_USER_KEY,
+          'cp_discord_user',
+          'discord_user',
+          'cp_user',
+          'cp_auth_user',
+          'user'
+        ];
+        for (const store of [localStorage, sessionStorage]) {
+          if (!store) continue;
+          for (const k of candidateKeys) {
+            try {
+              const rawStr = store.getItem(k);
+              if (!rawStr) continue;
+              const parsed = JSON.parse(rawStr);
+              const norm = normalizeDiscordUserObj(parsed);
+              if (norm) return norm;
+            } catch (e) {}
+          }
+          try {
+            for (let i = 0; i < store.length; i++) {
+              const key = store.key(i);
+              if (!key || !/discord|auth|user/i.test(key)) continue;
+              const rawStr = store.getItem(key);
+              if (!rawStr || !rawStr.trim().startsWith('{')) continue;
+              const parsed = JSON.parse(rawStr);
+              const norm = normalizeDiscordUserObj(parsed);
+              if (norm) return norm;
+            }
+          } catch (e) {}
+        }
+        return null;
       }
       function setStoredUser(u) {
         try { u ? localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(u)) : localStorage.removeItem(STORAGE_USER_KEY); } catch (e) {}
@@ -2131,6 +2173,15 @@
         renderDiscordUI();
         await handleDiscordOAuthCallback();
         notifyAuthChange();
+      window.addEventListener('storage', () => {
+        notifyAuthChange();
+      });
+      window.addEventListener('focus', () => {
+        renderDiscordUI();
+      });
+      window.addEventListener('pageshow', () => {
+        renderDiscordUI();
+      });
       });
     })();
   </script>
