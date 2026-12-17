@@ -935,8 +935,12 @@
             </select>
           </div>
           <div class="forum-form-group">
-            <label for="nt-author">Twój nick (lub z Discorda)</label>
-            <input type="text" id="nt-author" class="forum-form-control" maxlength="32" required placeholder="np. WojownikPL" />
+            <label for="nt-author">Nick z Discorda (automatyczny)</label>
+            <div id="nt-discord-nick-box" style="display:flex;align-items:center;gap:0.55rem;padding:0.55rem 0.75rem;border-radius:8px;border:1px solid rgba(212,160,23,0.35);background:rgba(7,10,17,0.92);min-height:40px;">
+              <img id="nt-discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;display:none;" />
+              <input type="text" id="nt-author" readonly required placeholder="Zaloguj się przez Discord..." style="flex:1;background:transparent;border:none;color:#fde68a;font-family:'Manrope',sans-serif;font-size:0.88rem;font-weight:700;outline:none;padding:0;" />
+              <button type="button" id="nt-discord-login-inline" style="display:none;padding:0.28rem 0.65rem;border-radius:6px;border:1px solid rgba(212,160,23,0.55);background:rgba(212,160,23,0.16);color:#fde68a;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;">Zaloguj Discord</button>
+            </div>
           </div>
         </div>
         <div class="forum-form-group">
@@ -974,8 +978,12 @@
         <div id="td-replies-list"></div>
         <form id="reply-form" style="margin-top:1rem;">
           <div class="forum-form-group">
-            <label for="reply-author">Twój nick</label>
-            <input type="text" id="reply-author" class="forum-form-control" maxlength="32" required placeholder="Twój nick..." />
+            <label for="reply-author">Nick z Discorda (automatyczny)</label>
+            <div style="display:flex;align-items:center;gap:0.55rem;padding:0.55rem 0.75rem;border-radius:8px;border:1px solid rgba(212,160,23,0.35);background:rgba(7,10,17,0.92);min-height:40px;">
+              <img id="reply-discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;display:none;" />
+              <input type="text" id="reply-author" readonly required placeholder="Zaloguj się przez Discord..." style="flex:1;background:transparent;border:none;color:#fde68a;font-family:'Manrope',sans-serif;font-size:0.88rem;font-weight:700;outline:none;padding:0;" />
+              <button type="button" id="reply-discord-login-inline" style="display:none;padding:0.28rem 0.65rem;border-radius:6px;border:1px solid rgba(212,160,23,0.55);background:rgba(212,160,23,0.16);color:#fde68a;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;">Zaloguj Discord</button>
+            </div>
           </div>
           <div class="forum-form-group">
             <label for="reply-text">Dodaj odpowiedź</label>
@@ -1082,7 +1090,7 @@
           const val = document.getElementById('cp-discord-manual-nick-input').value.trim();
           if (!val) return showToast('Wpisz nazwę użytkownika');
           setStoredUser({ id: 'manual-' + Date.now(), username: val, global_name: val, avatar: null });
-          renderDiscordUI(); closeModal(); showToast('Zalogowano jako ' + val);
+          notifyAuthChange(); closeModal(); showToast('Zalogowano jako ' + val);
         });
         openModal();
       }
@@ -1091,7 +1099,7 @@
         document.getElementById('cp-discord-modal-body').innerHTML = `<p>Zalogowano jako <strong>${escapeHtml(getDisplayName(user))}</strong>.</p>`;
         document.getElementById('cp-discord-modal-footer').innerHTML = `<button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>`;
         document.getElementById('cp-discord-logout-modal-btn').addEventListener('click', () => {
-          setStoredUser(null); renderDiscordUI(); closeModal(); showToast('Wylogowano z Discorda');
+          setStoredUser(null); notifyAuthChange(); closeModal(); showToast('Wylogowano z Discorda');
         });
         openModal();
       }
@@ -1105,12 +1113,55 @@
         const cid = getClientId();
         cid ? startDiscordOAuth(cid) : openLoginModal();
       };
-      document.addEventListener('DOMContentLoaded', () => {
+      function notifyAuthChange() {
+        renderDiscordUI();
+        window.dispatchEvent(new CustomEvent('cp-discord-auth-change', { detail: { user: getStoredUser() } }));
+      }
+
+      async function handleDiscordOAuthCallback() {
+        const hash = window.location.hash || '';
+        if (!hash.includes('access_token=')) return;
+        const params = new URLSearchParams(hash.replace(/^#/, ''));
+        const token = params.get('access_token');
+        const state = params.get('state');
+        let expectedState = null;
+        try {
+          expectedState = sessionStorage.getItem(STORAGE_OAUTH_STATE_KEY);
+          sessionStorage.removeItem(STORAGE_OAUTH_STATE_KEY);
+        } catch (e) {}
+
+        history.replaceState(null, null, window.location.pathname + window.location.search);
+
+        if (!token || (expectedState && state && expectedState !== state)) return;
+
+        try {
+          const res = await fetch('https://discord.com/api/users/@me', {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (!res.ok) return;
+          const profile = await res.json();
+          if (profile && profile.id) {
+            setStoredUser({
+              id: String(profile.id),
+              username: profile.username || '',
+              global_name: profile.global_name || profile.username || 'Gracz Discord',
+              avatar: profile.avatar || null
+            });
+            notifyAuthChange();
+            showToast('Zalogowano przez Discord jako ' + getDisplayName(getStoredUser()));
+          }
+        } catch (err) {}
+      }
+
+      const _origSetStoredUser = setStoredUser;
+      document.addEventListener('DOMContentLoaded', async () => {
         const closeBtn = document.getElementById('cp-discord-modal-close');
         const backdrop = document.getElementById('cp-discord-modal-backdrop');
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
         if (backdrop) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
         renderDiscordUI();
+        await handleDiscordOAuthCallback();
+        notifyAuthChange();
       });
     })();
   </script>
@@ -1324,10 +1375,7 @@
           }).join('');
 
       if (!silent) {
-        const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
-        if (user) {
-          document.getElementById('reply-author').value = window.cpGetDisplayName(user);
-        }
+        syncDiscordAuthorInputs();
         document.getElementById('thread-detail-backdrop').classList.add('is-open');
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -1348,10 +1396,15 @@
     document.getElementById('reply-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!supabase || !activeThreadId) return;
-      const authorName = document.getElementById('reply-author').value.trim();
+      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      if (!user || !user.id) {
+        if (window.cpShowToast) window.cpShowToast('Zaloguj się przez Discord, aby pobrać nick automatycznie.');
+        if (window.cpDiscordLoginDirectOrModal) window.cpDiscordLoginDirectOrModal();
+        return;
+      }
+      const authorName = window.cpGetDisplayName ? window.cpGetDisplayName(user) : document.getElementById('reply-author').value.trim();
       const bodyText = document.getElementById('reply-text').value.trim();
       if (!authorName || !bodyText) return;
-      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
       const { error } = await supabase.from('forum_posts').insert({
         thread_id: activeThreadId,
         author_id: user && user.id ? String(user.id) : 'guest',
@@ -1369,12 +1422,59 @@
       if (window.cpShowToast) window.cpShowToast('Odpowiedź opublikowana dla wszystkich!');
     });
 
+    function syncDiscordAuthorInputs() {
+      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      const isLoggedIn = Boolean(user && user.id);
+      const nick = isLoggedIn ? window.cpGetDisplayName(user) : '';
+      const avatarUrl = isLoggedIn && window.cpGetAvatarUrl ? window.cpGetAvatarUrl(user) : '';
+
+      const ntInput = document.getElementById('nt-author');
+      const ntAvatar = document.getElementById('nt-discord-avatar');
+      const ntLoginBtn = document.getElementById('nt-discord-login-inline');
+      if (ntInput) {
+        ntInput.value = nick;
+        ntInput.placeholder = isLoggedIn ? '' : 'Wymagane logowanie przez Discord...';
+      }
+      if (ntAvatar) {
+        if (isLoggedIn && avatarUrl) {
+          ntAvatar.src = avatarUrl;
+          ntAvatar.style.display = 'block';
+        } else {
+          ntAvatar.style.display = 'none';
+        }
+      }
+      if (ntLoginBtn) ntLoginBtn.style.display = isLoggedIn ? 'none' : 'inline-block';
+
+      const repInput = document.getElementById('reply-author');
+      const repAvatar = document.getElementById('reply-discord-avatar');
+      const repLoginBtn = document.getElementById('reply-discord-login-inline');
+      if (repInput) {
+        repInput.value = nick;
+        repInput.placeholder = isLoggedIn ? '' : 'Wymagane logowanie przez Discord...';
+      }
+      if (repAvatar) {
+        if (isLoggedIn && avatarUrl) {
+          repAvatar.src = avatarUrl;
+          repAvatar.style.display = 'block';
+        } else {
+          repAvatar.style.display = 'none';
+        }
+      }
+      if (repLoginBtn) repLoginBtn.style.display = isLoggedIn ? 'none' : 'inline-block';
+    }
+
+    document.getElementById('nt-discord-login-inline').addEventListener('click', () => {
+      if (window.cpDiscordLoginDirectOrModal) window.cpDiscordLoginDirectOrModal();
+    });
+    document.getElementById('reply-discord-login-inline').addEventListener('click', () => {
+      if (window.cpDiscordLoginDirectOrModal) window.cpDiscordLoginDirectOrModal();
+    });
+    window.addEventListener('cp-discord-auth-change', syncDiscordAuthorInputs);
+    syncDiscordAuthorInputs();
+
     const ntBackdrop = document.getElementById('new-thread-backdrop');
     document.getElementById('btn-new-thread').addEventListener('click', () => {
-      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
-      if (user) {
-        document.getElementById('nt-author').value = window.cpGetDisplayName(user);
-      }
+      syncDiscordAuthorInputs();
       ntBackdrop.classList.add('is-open');
     });
     document.getElementById('close-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
@@ -1391,13 +1491,17 @@
         if (window.cpShowToast) window.cpShowToast('Najpierw wpisz SUPABASE_KEY w forum.html');
         return;
       }
+      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      if (!user || !user.id) {
+        if (window.cpShowToast) window.cpShowToast('Zaloguj się przez Discord, aby dodać temat ze swoim nickiem.');
+        if (window.cpDiscordLoginDirectOrModal) window.cpDiscordLoginDirectOrModal();
+        return;
+      }
       const title = document.getElementById('nt-title').value.trim();
       const category = document.getElementById('nt-category').value;
-      const authorName = document.getElementById('nt-author').value.trim();
+      const authorName = window.cpGetDisplayName ? window.cpGetDisplayName(user) : document.getElementById('nt-author').value.trim();
       const bodyText = document.getElementById('nt-content').value.trim();
       if (!title || !authorName || !bodyText) return;
-
-      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
       const { error } = await supabase.from('forum_threads').insert({
         title,
         category,
