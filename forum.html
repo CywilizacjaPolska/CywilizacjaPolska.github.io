@@ -159,7 +159,7 @@
 
     .forum-layout {
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 290px;
       gap: 2rem;
       align-items: start;
       margin-top: 1.5rem;
@@ -168,7 +168,7 @@
       .forum-layout { grid-template-columns: 1fr; }
     }
 
-    /* Sidebar kategorii */
+    /* Sidebar po prawej stronie (zasady forum) */
     .forum-sidebar {
       display: flex;
       flex-direction: column;
@@ -178,6 +178,15 @@
     }
     @media (max-width: 980px) {
       .forum-sidebar { position: static; }
+    }
+
+    /* Poziomy pasek kategorii nad listą wątków */
+    .forum-categories-bar {
+      background: linear-gradient(155deg, rgba(16, 23, 38, 0.92), rgba(9, 13, 22, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 1.1rem;
     }
     .forum-panel-box {
       background: linear-gradient(155deg, rgba(16, 23, 38, 0.94), rgba(9, 13, 22, 0.98));
@@ -199,25 +208,27 @@
 
     .cat-list {
       display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
     .cat-btn {
-      width: 100%;
-      display: flex;
+      width: auto;
+      display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.6rem 0.85rem;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 0.5rem;
+      padding: 0.48rem 0.78rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       color: #cbd5e1;
       font-family: "Manrope", sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.81rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
     .cat-btn:hover {
@@ -1272,27 +1283,7 @@
       <div class="container">
         <div class="forum-layout">
 
-          <!-- SIDEBAR: KATEGORIE + ZASADY -->
-          <aside class="forum-sidebar">
-            <div class="forum-panel-box">
-              <h3><i data-lucide="folder-kanban"></i> Kategorie</h3>
-              <div class="cat-list" id="forum-categories"></div>
-            </div>
-
-            <div class="forum-panel-box">
-              <h3><i data-lucide="shield"></i> Zasady forum</h3>
-              <ul style="margin:0; padding-left:1.15rem; color:#cbd5e1; font-size:0.84rem; line-height:1.72; display:flex; flex-direction:column; gap:0.75rem;">
-                <li>Szanuj innych graczy — zero toksyczności i spamu.</li>
-                <li>Publikuj tematy w odpowiedniej kategorii.</li>
-                <li>Zgłoszenia błędów i ticketów wysyłaj na Discordzie.</li>
-              </ul>
-              <a href="regulamin.html" style="display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.85rem; color:var(--gold,#d4a017); font-size:0.82rem; font-weight:700; text-decoration:none;">
-                Pełny regulamin →
-              </a>
-            </div>
-          </aside>
-
-          <!-- LISTA WĄTKÓW -->
+          <!-- GŁÓWNA KOLUMNA FORUM (PO LEWEJ) -->
           <div>
             <div class="forum-toolbar">
               <div class="forum-search-wrap">
@@ -1311,8 +1302,27 @@
               </div>
             </div>
 
+            <div class="forum-categories-bar" aria-label="Kategorie forum">
+              <div class="cat-list" id="forum-categories"></div>
+            </div>
+
             <div class="threads-list" id="threads-list"></div>
           </div>
+
+          <!-- SIDEBAR PO PRAWEJ STRONIE (ZASADY FORUM) -->
+          <aside class="forum-sidebar">
+            <div class="forum-panel-box">
+              <h3><i data-lucide="shield"></i> Zasady forum</h3>
+              <ul style="margin:0; padding-left:1.15rem; color:#cbd5e1; font-size:0.84rem; line-height:1.72; display:flex; flex-direction:column; gap:0.75rem;">
+                <li>Szanuj innych graczy — zero toksyczności i spamu.</li>
+                <li>Publikuj tematy w odpowiedniej kategorii.</li>
+                <li>Zgłoszenia błędów i ticketów wysyłaj na Discordzie.</li>
+              </ul>
+              <a href="regulamin.html" style="display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.85rem; color:var(--gold,#d4a017); font-size:0.82rem; font-weight:700; text-decoration:none;">
+                Pełny regulamin →
+              </a>
+            </div>
+          </aside>
 
         </div>
       </div>
