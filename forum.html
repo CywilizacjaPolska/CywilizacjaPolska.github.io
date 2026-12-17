@@ -2288,16 +2288,14 @@
       const seenNames = new Set();
       const result = [];
 
+      const currentUserObj = (typeof window !== 'undefined' && window.cpGetCurrentUser) ? window.cpGetCurrentUser() : null;
+
       const pushMember = (rawId, rawName, rawRole, rawColor, rawAvatar, rawDiscord) => {
         const idStr = rawId ? String(rawId).trim() : '';
-        const nameStr = rawName ? String(rawName).trim() : '';
+        let nameStr = rawName ? String(rawName).trim() : '';
+        const roleStr = (rawRole || '').trim();
         const keyName = nameStr.toLowerCase();
-        if (idStr && seenIds.has(idStr)) return;
-        if (!idStr && keyName && seenNames.has(keyName)) return;
-        if (idStr) seenIds.add(idStr);
-        if (keyName) seenNames.add(keyName);
 
-        const info = getMemberRoleInfo(idStr, nameStr, ADMIN_DISCORD_IDS.includes(idStr), rawColor);
         const postMatch = (postsByThread && Object.values(postsByThread).flat().find(p =>
           (idStr && p.author_id && String(p.author_id) === idStr) ||
           (keyName && (p.author_name || p.author || '').toLowerCase() === keyName)
@@ -2306,19 +2304,45 @@
           (idStr && t.author_id && String(t.author_id) === idStr) ||
           (keyName && (t.author_name || t.author || '').toLowerCase() === keyName)
         ) || null;
+        const userMatch = (currentUserObj && idStr && String(currentUserObj.id || '') === idStr) ? currentUserObj : null;
+
+        const candidateNick =
+          (postMatch && (postMatch.author_name || postMatch.author)) ||
+          (threadMatch && (threadMatch.author_name || threadMatch.author)) ||
+          (userMatch && (userMatch.global_name || userMatch.username || userMatch.name)) ||
+          '';
+
+        const roleLower = (roleStr || '').toLowerCase();
+        if (!nameStr || (candidateNick && roleLower && nameStr.toLowerCase() === roleLower)) {
+          if (candidateNick) {
+            nameStr = String(candidateNick).trim();
+          }
+        }
+
+        const dedupKey = nameStr.toLowerCase();
+        if (idStr && seenIds.has(idStr)) return;
+        if (!idStr && dedupKey && seenNames.has(dedupKey)) return;
+        if (idStr) seenIds.add(idStr);
+        if (dedupKey) seenNames.add(dedupKey);
+
+        const info = getMemberRoleInfo(idStr, nameStr, ADMIN_DISCORD_IDS.includes(idStr), rawColor);
+        const resolvedRole = roleStr || info.role;
+        const resolvedName = nameStr || (idStr ? `Użytkownik #${idStr.slice(-4)}` : 'Członek ekipy');
+        const showDuplicateRole = resolvedRole && resolvedRole.toLowerCase() !== resolvedName.toLowerCase();
 
         const avatarUrl = rawAvatar ||
           (postMatch && (postMatch.author_avatar || postMatch.avatar)) ||
           (threadMatch && (threadMatch.author_avatar || threadMatch.avatar)) ||
+          (userMatch && (window.cpGetAvatarUrl ? window.cpGetAvatarUrl(userMatch) : userMatch.avatar)) ||
           'https://cdn.discordapp.com/embed/avatars/0.png';
 
         result.push({
           id: idStr || null,
-          name: nameStr || (idStr ? `Członek #${idStr.slice(-4)}` : 'Członek ekipy'),
-          role: rawRole || info.role,
+          name: resolvedName,
+          role: showDuplicateRole ? resolvedRole : '',
           color: info.color,
           avatar: avatarUrl,
-          profileUrl: getEkipaProfileUrl(idStr, nameStr),
+          profileUrl: getEkipaProfileUrl(idStr, resolvedName),
           discordUrl: rawDiscord || null
         });
       };
@@ -2396,7 +2420,7 @@
             <i data-lucide="star" style="width:13px;height:13px;fill:currentColor;"></i>
             <span>${escapeHtml(current.name)}</span>
           </a>
-          <div class="staff-slider-role" style="color:${escapeHtml(current.color)};">${escapeHtml(current.role)}</div>
+          ${current.role ? `<div class="staff-slider-role" style="color:${escapeHtml(current.color)};">${escapeHtml(current.role)}</div>` : ''}
           <div class="staff-contact-actions">
             <a href="${escapeHtml(current.profileUrl)}" class="staff-contact-icon-btn" title="Przejdź do profilu: ${escapeHtml(current.name)}" aria-label="Przejdź do profilu: ${escapeHtml(current.name)}">
               <i data-lucide="user" style="width:17px;height:17px;stroke-width:2.3;"></i>
@@ -2460,10 +2484,10 @@
                 <i data-lucide="star" style="width:11px;height:11px;fill:currentColor;flex-shrink:0;"></i>
                 <span>${escapeHtml(m.name)}</span>
               </span>
-              <span class="staff-member-role" style="color:${escapeHtml(m.color)};">
+              ${m.role ? `<span class="staff-member-role" style="color:${escapeHtml(m.color)};">
                 <i data-lucide="shield" style="width:11px;height:11px;flex-shrink:0;"></i>
                 <span>${escapeHtml(m.role)}</span>
-              </span>
+              </span>` : ''}
             </div>
           </div>
           <span class="staff-member-signal" title="Aktywny">
