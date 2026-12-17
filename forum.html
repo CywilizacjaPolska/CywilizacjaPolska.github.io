@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="style.css?v=3.1.1" />
   <style>
     /* Dopasowanie nawigacji z index.html */
@@ -564,30 +565,43 @@
     }
     .forum-panel-box h3 i { color: var(--gold, #d4a017); width: 17px; height: 17px; }
 
+    .forum-categories-bar {
+      background: linear-gradient(160deg, rgba(16, 23, 39, 0.9), rgba(9, 13, 23, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 0.75rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
     .cat-list {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    @media (max-width: 1100px) {
+      .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .cat-list { grid-template-columns: 1fr; }
     }
     .cat-btn {
-      width: auto;
-      display: inline-flex;
+      width: 100%;
+      min-height: 44px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.48rem 0.78rem;
-      border-radius: 8px;
+      gap: 0.6rem;
+      padding: 0.55rem 0.82rem;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
       font-family: "Manrope", sans-serif;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
     .cat-btn:hover {
       background: rgba(255, 255, 255, 0.06);
@@ -1352,6 +1366,43 @@
       font-size: 0.73rem;
       font-variant-numeric: tabular-nums;
     }
+    /* Ładne renderowanie emotek w postach, odpowiedziach i podglądzie */
+    .forum-post-body img.emoji,
+    .recent-reply-snippet img.emoji,
+    .thread-excerpt img.emoji {
+      display: inline-block;
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -0.22em;
+      margin: 0 0.06em;
+      pointer-events: none;
+    }
+    .forum-emoji-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.45rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 8px;
+      background: rgba(10, 15, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .forum-emoji-btn {
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      padding: 0.2rem 0.38rem;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.14s ease;
+    }
+    .forum-emoji-btn:hover {
+      background: rgba(212, 160, 23, 0.18);
+      transform: translateY(-1px);
+    }
+
     .forum-post-body {
       flex: 1;
       padding: 0.9rem 1rem 0.95rem;
@@ -1878,6 +1929,18 @@
           </div>
           <div class="forum-form-group">
             <label for="reply-text">Dodaj odpowiedź</label>
+            <div class="forum-emoji-bar" data-emoji-target="reply-text" aria-label="Szybkie emotki">
+              <button type="button" class="forum-emoji-btn" data-emoji="😄" title="Uśmiech">😄</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="😂" title="Śmiech">😂</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="😉" title="Mrugnięcie">😉</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="🔥" title="Ogień">🔥</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="👍" title="Kciuk w górę">👍</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="❤️" title="Serce">❤️</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="⚔️" title="Miecze">⚔️</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="🛡️" title="Tarcza">🛡️</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="🤔" title="Zamyślenie">🤔</button>
+              <button type="button" class="forum-emoji-btn" data-emoji="😎" title="Spoko">😎</button>
+            </div>
             <textarea id="reply-text" class="forum-form-control" style="min-height:85px;" required placeholder="Napisz odpowiedź w tym temacie..."></textarea>
           </div>
           <div style="display:flex; justify-content:flex-end;">
@@ -1970,6 +2033,7 @@
           });
         }
         if (typeof lucide !== 'undefined') lucide.createIcons();
+      applyForumEmojis(document.getElementById('forum-app') || document.body);
       }
       function openModal() { document.getElementById('cp-discord-modal-backdrop').classList.add('is-open'); }
       function closeModal() { document.getElementById('cp-discord-modal-backdrop').classList.remove('is-open'); }
@@ -2643,6 +2707,7 @@
         });
       });
       if (typeof lucide !== 'undefined') lucide.createIcons();
+      applyForumEmojis(document.getElementById('forum-app') || document.body);
     }
 
     function renderThreads() {
@@ -2737,6 +2802,7 @@
         card.addEventListener('click', () => openThreadDetail(card.getAttribute('data-id')));
       });
       if (typeof lucide !== 'undefined') lucide.createIcons();
+      applyForumEmojis(document.getElementById('forum-app') || document.body);
     }
 
     let _isLoadingSupabase = false;
@@ -3080,11 +3146,60 @@
           quoteAuthor = '';
         }
 
+        const TEXT_EMOTICONS = [
+          { re: /(^|\s)(?::&#39;\(|:&#x27;\(|:'\()(?=$|\s|[.,!?])/g, emoji: '😢' },
+          { re: /(^|\s)(?::&#x27;\)|:&#39;\)|:'\))(?=$|\s|[.,!?])/g, emoji: '😅' },
+          { re: /(^|\s):-D(?=$|\s|[.,!?])/g, emoji: '😄' },
+          { re: /(^|\s):D(?=$|\s|[.,!?])/g, emoji: '😄' },
+          { re: /(^|\s)xD(?=$|\s|[.,!?])/gi, emoji: '😂' },
+          { re: /(^|\s);-\)(?=$|\s|[.,!?])/g, emoji: '😉' },
+          { re: /(^|\s);\)(?=$|\s|[.,!?])/g, emoji: '😉' },
+          { re: /(^|\s):-\)(?=$|\s|[.,!?])/g, emoji: '😊' },
+          { re: /(^|\s):\)(?=$|\s|[.,!?])/g, emoji: '😊' },
+          { re: /(^|\s):-P(?=$|\s|[.,!?])/gi, emoji: '😋' },
+          { re: /(^|\s):P(?=$|\s|[.,!?])/gi, emoji: '😋' },
+          { re: /(^|\s):-\((?=$|\s|[.,!?])/g, emoji: '😔' },
+          { re: /(^|\s):\((?=$|\s|[.,!?])/g, emoji: '😔' },
+          { re: /(^|\s):3(?=$|\s|[.,!?])/g, emoji: '😺' },
+          { re: /(^|\s)B\)(?=$|\s|[.,!?])/g, emoji: '😎' },
+          { re: /(^|\s)&lt;3(?=$|\s|[.,!?])/g, emoji: '❤️' }
+        ];
+
+        function replaceTextEmoticons(escapedText) {
+          let result = escapedText;
+          for (const item of TEXT_EMOTICONS) {
+            result = result.replace(item.re, (_, prefix) => `${prefix}${item.emoji}`);
+          }
+          return result;
+        }
+
         function formatInlineText(s) {
+          const links = [];
           let esc = escapeHtml(s);
+          esc = esc.replace(/(https?:\/\/[^\s<]+)/g, (match) => {
+            const idx = links.push(match) - 1;
+            return `@@LINK_${idx}@@`;
+          });
+          esc = replaceTextEmoticons(esc);
           esc = esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-          esc = esc.replace(/(https?:\/\/[^\s<]+)/g, '<a class="forum-post-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+          esc = esc.replace(/@@LINK_(\d+)@@/g, (_, idx) => {
+            const url = links[Number(idx)] || '';
+            return `<a class="forum-post-link" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+          });
           return esc;
+        }
+
+        function applyForumEmojis(targetEl) {
+          if (typeof window.twemoji === 'undefined') return;
+          const root = targetEl || document.body;
+          if (!root) return;
+          try {
+            window.twemoji.parse(root, {
+              folder: 'svg',
+              ext: '.svg',
+              base: 'https://cdn.jsdelivr.net/npm/twemoji@14.0.2/assets/'
+            });
+          } catch (e) {}
         }
 
         for (const line of lines) {
@@ -3455,6 +3570,7 @@
         document.getElementById('thread-detail-backdrop').classList.add('is-open');
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
+      applyForumEmojis(document.getElementById('forum-app') || document.body);
     }
 
     document.getElementById('td-like-btn').addEventListener('click', async () => {
@@ -3523,6 +3639,26 @@
       await loadAllFromSupabase();
       if (window.cpShowToast) window.cpShowToast('Temat i jego odpowiedzi zostały usunięte z bazy danych.');
     });
+
+      document.querySelectorAll('.forum-emoji-bar .forum-emoji-btn').forEach(btn => {
+        if (btn.dataset.emojiBound) return;
+        btn.dataset.emojiBound = '1';
+        btn.addEventListener('click', () => {
+          const bar = btn.closest('.forum-emoji-bar');
+          const targetId = bar ? bar.getAttribute('data-emoji-target') : 'reply-text';
+          const ta = document.getElementById(targetId);
+          const em = btn.getAttribute('data-emoji') || '';
+          if (!ta || !em) return;
+          const start = typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length;
+          const end = typeof ta.selectionEnd === 'number' ? ta.selectionEnd : ta.value.length;
+          ta.value = ta.value.slice(0, start) + em + ta.value.slice(end);
+          ta.focus();
+          const nextPos = start + em.length;
+          if (typeof ta.setSelectionRange === 'function') {
+            ta.setSelectionRange(nextPos, nextPos);
+          }
+        });
+      });
 
     document.getElementById('reply-form').addEventListener('submit', async (e) => {
       e.preventDefault();
