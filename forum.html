@@ -288,19 +288,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.65rem;
-      margin-top: 0.25rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
     }
     .staff-contact-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      height: 30px;
+      padding: 0 0.7rem;
+      border-radius: 999px;
       border: 1px solid rgba(250, 204, 21, 0.35);
-      background: linear-gradient(145deg, rgba(234, 179, 8, 0.25), rgba(161, 98, 7, 0.16));
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.22), rgba(161, 98, 7, 0.14));
       color: #fde68a;
+      font-size: 0.7rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 0.32rem;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
@@ -2367,12 +2370,14 @@
           </a>
           <div class="staff-slider-role" style="color:${escapeHtml(current.color)};">${escapeHtml(current.role)}</div>
           <div class="staff-contact-actions">
-            <a href="${escapeHtml(current.profileUrl)}" class="staff-contact-btn" title="Profil w ekipa.html">
-              <i data-lucide="user" style="width:15px;height:15px;"></i>
+            <a href="${escapeHtml(current.profileUrl)}" class="staff-contact-btn" title="Zobacz profil w ekipa.html">
+              <i data-lucide="user" style="width:13px;height:13px;"></i>
+              <span>Profil</span>
             </a>
-            ${current.discordUrl ? `<a href="${escapeHtml(current.discordUrl)}" target="_blank" rel="noopener" class="staff-contact-btn" title="Kontakt Discord">
-              <i data-lucide="message-circle" style="width:15px;height:15px;"></i>
-            </a>` : ''}
+            <a href="${escapeHtml(current.discordUrl || current.profileUrl)}" ${current.discordUrl ? 'target="_blank" rel="noopener"' : ''} class="staff-contact-btn" title="Kontakt z członkiem ekipy">
+              <i data-lucide="message-square" style="width:13px;height:13px;"></i>
+              <span>Kontakt</span>
+            </a>
           </div>
         </div>
       `;
@@ -2643,12 +2648,21 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
+    let _isLoadingSupabase = false;
+    let _pendingSupabaseReload = false;
+
     async function loadAllFromSupabase() {
       if (!supabase) return;
-      const [tRes, pRes] = await Promise.all([
-        supabase.from('forum_threads').select('*').order('created_at', { ascending: false }),
-        supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
-      ]);
+      if (_isLoadingSupabase) {
+        _pendingSupabaseReload = true;
+        return;
+      }
+      _isLoadingSupabase = true;
+      try {
+        const [tRes, pRes] = await Promise.all([
+          supabase.from('forum_threads').select('*').order('created_at', { ascending: false }),
+          supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
+        ]);
       let localPinnedMap = {};
       let localLockedMap = {};
       try {
@@ -2679,8 +2693,8 @@
         localEditedMap = rawEdits ? JSON.parse(rawEdits) : {};
       } catch (e) { localEditedMap = {}; }
 
-      postsByThread = {};
       if (!pRes.error && Array.isArray(pRes.data)) {
+        const nextPostsByThread = {};
         let editedMapChanged = false;
         for (const rawP of pRes.data) {
           const p = { ...rawP };
@@ -2695,9 +2709,11 @@
               p.text = editOverride.body;
             }
           }
-          if (!postsByThread[p.thread_id]) postsByThread[p.thread_id] = [];
-          postsByThread[p.thread_id].push(p);
+          const tKey = String(p.thread_id);
+          if (!nextPostsByThread[tKey]) nextPostsByThread[tKey] = [];
+          nextPostsByThread[tKey].push(p);
         }
+        postsByThread = nextPostsByThread;
         if (editedMapChanged) {
           try {
             localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(localEditedMap));
@@ -2710,9 +2726,17 @@
       renderStaffPanel();
       renderThreads();
       if (activeThreadId) {
-        const stillExists = threads.some(x => x.id === activeThreadId);
-        if (stillExists && document.getElementById('thread-detail-backdrop').classList.contains('is-open')) {
+        const stillExists = threads.some(x => String(x.id) === String(activeThreadId));
+        const backdrop = document.getElementById('thread-detail-backdrop');
+        if (stillExists && backdrop && backdrop.classList.contains('is-open')) {
           openThreadDetail(activeThreadId, true);
+        }
+      }
+      } finally {
+        _isLoadingSupabase = false;
+        if (_pendingSupabaseReload) {
+          _pendingSupabaseReload = false;
+          loadAllFromSupabase();
         }
       }
     }
