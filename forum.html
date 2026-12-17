@@ -1476,11 +1476,16 @@
     }
 
     async function loadAllFromSupabase() {
-      if (!supabase) return;
-      const [tRes, pRes] = await Promise.all([
-        supabase.from('forum_threads').select('*').order('created_at', { ascending: false }),
-        supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
-      ]);
+      if (!supabase) {
+        renderCategories();
+        renderThreads();
+        return;
+      }
+      try {
+        const [tRes, pRes] = await Promise.all([
+          supabase.from('forum_threads').select('*').order('created_at', { ascending: false }),
+          supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
+        ]);
       if (!tRes.error && Array.isArray(tRes.data)) {
         threads = tRes.data;
       }
@@ -1499,6 +1504,11 @@
         if (stillExists && document.getElementById('thread-detail-backdrop').classList.contains('is-open')) {
           openThreadDetail(activeThreadId, true);
         }
+      }
+      } catch (err) {
+        console.error('Supabase fetch error:', err);
+        renderCategories();
+        renderThreads();
       }
     }
 
@@ -1703,15 +1713,24 @@
     document.getElementById('forum-search').addEventListener('input', renderThreads);
     document.getElementById('forum-sort').addEventListener('change', renderThreads);
 
-    await loadAllFromSupabase();
-
-    if (supabase) {
-      supabase
-        .channel('cp-forum-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'forum_threads' }, () => loadAllFromSupabase())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'forum_posts' }, () => loadAllFromSupabase())
-        .subscribe();
-    }
+    (async () => {
+      try {
+        await loadAllFromSupabase();
+      } catch (err) {
+        console.error('Forum load error:', err);
+      }
+      if (supabase) {
+        try {
+          supabase
+            .channel('cp-forum-live')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'forum_threads' }, () => loadAllFromSupabase().catch(() => {}))
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'forum_posts' }, () => loadAllFromSupabase().catch(() => {}))
+            .subscribe();
+        } catch (err) {
+          console.error('Forum realtime error:', err);
+        }
+      }
+    })();
   </script>
 
   <!-- HEADER, MENU MOBILNE, YOUTUBE LIVE STATUS -->
