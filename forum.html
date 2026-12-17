@@ -3632,74 +3632,107 @@
           `;
           cardEl.querySelector('.forum-post-main').appendChild(editWrap);
           editWrap.querySelector('.reply-edit-cancel').onclick = () => editWrap.remove();
-          editWrap.querySelector('.reply-edit-save').onclick = async () => {
-            const nextVal = editWrap.querySelector('textarea').value.trim();
-            if (!nextVal) return;
+          editWrap.querySelector('.reply-edit-save').onclick = async (ev) => {
+            if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+            const saveBtn = editWrap.querySelector('.reply-edit-save');
+            const taEl = editWrap.querySelector('textarea');
+            const nextVal = taEl ? taEl.value.trim() : '';
 
-            if (supabase) {
-              let res = await supabase
-                .from('forum_posts')
-                .update({ body: nextVal })
-                .eq('id', replyId)
-                .select()
-                .maybeSingle();
+            let errBox = editWrap.querySelector('.forum-edit-err');
+            if (!errBox) {
+              errBox = document.createElement('div');
+              errBox.className = 'forum-edit-err';
+              errBox.style.cssText = 'margin-top:0.5rem;font-size:0.78rem;color:#fca5a5;font-weight:700;';
+              editWrap.appendChild(errBox);
+            }
+            errBox.textContent = '';
 
-              if (res.error && /column.*body|schema cache/i.test(res.error.message || '')) {
-                res = await supabase
+            if (!nextVal) {
+              errBox.textContent = 'Treść odpowiedzi nie może być pusta.';
+              return;
+            }
+
+            if (saveBtn) {
+              saveBtn.disabled = true;
+              saveBtn.textContent = 'Zapisywanie...';
+            }
+
+            try {
+              if (supabase) {
+                let res = await supabase
                   .from('forum_posts')
-                  .update({ text: nextVal })
+                  .update({ body: nextVal })
                   .eq('id', replyId)
-                  .select()
-                  .maybeSingle();
-              }
+                  .select();
 
-              if (res.error) {
-                if (window.cpShowToast) window.cpShowToast('Błąd zapisu odpowiedzi w bazie: ' + res.error.message);
-                return;
-              }
-
-              if (!res.data) {
-                if (window.cpShowToast) {
-                  window.cpShowToast('Uwaga: baza nie zapisała zmiany odpowiedzi (sprawdź politykę RLS UPDATE dla forum_posts w Supabase).');
+                if (res.error && /column.*body|schema cache/i.test(res.error.message || '')) {
+                  res = await supabase
+                    .from('forum_posts')
+                    .update({ text: nextVal })
+                    .eq('id', replyId)
+                    .select();
                 }
-                return;
+
+                if (res.error) {
+                  const msg = 'Błąd zapisu odpowiedzi w bazie: ' + res.error.message;
+                  errBox.textContent = msg;
+                  if (window.cpShowToast) window.cpShowToast(msg);
+                  return;
+                }
+
+                const updatedRow = Array.isArray(res.data) ? res.data[0] : res.data;
+                if (!updatedRow) {
+                  const msg = 'Baza nie zapisała zmiany (0 zaktualizowanych wierszy — sprawdź politykę RLS UPDATE dla forum_posts w Supabase).';
+                  errBox.textContent = msg;
+                  if (window.cpShowToast) window.cpShowToast(msg);
+                  return;
+                }
+
+                const updatedBody = typeof updatedRow.body === 'string'
+                  ? updatedRow.body
+                  : (typeof updatedRow.text === 'string' ? updatedRow.text : nextVal);
+
+                rObj.body = updatedBody;
+                rObj.text = updatedBody;
+
+                try {
+                  const rawEdits = localStorage.getItem('cp_forum_edited_posts_v1');
+                  const editedMap = rawEdits ? JSON.parse(rawEdits) : {};
+                  delete editedMap[String(replyId)];
+                  localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(editedMap));
+                } catch (e) {}
+
+                const bodyEl = cardEl.querySelector('.forum-post-body');
+                if (bodyEl) {
+                  bodyEl.innerHTML = formatPostContent(updatedBody);
+                }
+                editWrap.remove();
+
+                await loadAllFromSupabase();
+                if (activeThreadId) openThreadDetail(activeThreadId, true);
+                if (window.cpShowToast) window.cpShowToast('Zapisano zmiany odpowiedzi w bazie danych!');
+              } else {
+                rObj.body = nextVal;
+                rObj.text = nextVal;
+                const bodyEl = cardEl.querySelector('.forum-post-body');
+                if (bodyEl) {
+                  bodyEl.innerHTML = formatPostContent(nextVal);
+                }
+                editWrap.remove();
+                renderRecentReplies();
+                updateStats();
+                if (activeThreadId) openThreadDetail(activeThreadId, true);
+                if (window.cpShowToast) window.cpShowToast('Zaktualizowano odpowiedź lokalnie.');
               }
-
-              const updatedBody = typeof res.data.body === 'string'
-                ? res.data.body
-                : (typeof res.data.text === 'string' ? res.data.text : nextVal);
-
-              rObj.body = updatedBody;
-              rObj.text = updatedBody;
-
-              try {
-                const rawEdits = localStorage.getItem('cp_forum_edited_posts_v1');
-                const editedMap = rawEdits ? JSON.parse(rawEdits) : {};
-                delete editedMap[String(replyId)];
-                localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(editedMap));
-              } catch (e) {}
-
-              const bodyEl = cardEl.querySelector('.forum-post-body');
-              if (bodyEl) {
-                bodyEl.innerHTML = formatPostContent(updatedBody);
+            } catch (e) {
+              const msg = 'Wyjątek podczas zapisu: ' + (e && e.message ? e.message : String(e));
+              errBox.textContent = msg;
+              if (window.cpShowToast) window.cpShowToast(msg);
+            } finally {
+              if (saveBtn && document.body.contains(saveBtn)) {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Zapisz';
               }
-              editWrap.remove();
-
-              await loadAllFromSupabase();
-              if (activeThreadId) openThreadDetail(activeThreadId, true);
-              if (window.cpShowToast) window.cpShowToast('Zapisano zmiany odpowiedzi w bazie danych!');
-            } else {
-              rObj.body = nextVal;
-              rObj.text = nextVal;
-              const bodyEl = cardEl.querySelector('.forum-post-body');
-              if (bodyEl) {
-                bodyEl.innerHTML = formatPostContent(nextVal);
-              }
-              editWrap.remove();
-              renderRecentReplies();
-              updateStats();
-              if (activeThreadId) openThreadDetail(activeThreadId, true);
-              if (window.cpShowToast) window.cpShowToast('Zaktualizowano odpowiedź lokalnie.');
             }
           };
         });
