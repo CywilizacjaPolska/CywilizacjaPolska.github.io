@@ -2787,6 +2787,9 @@
       }
 
       (async function hydrateForumStats() {
+        const profileRequestToken = Symbol('forumStatsProfile');
+        window.__cpLatestForumStatsToken = profileRequestToken;
+
         const targetId = member && member.id ? String(member.id).trim() : '';
         const targetName = member && member.name ? String(member.name).trim().toLowerCase() : '';
         const sbUrl = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
@@ -2795,7 +2798,9 @@
         let threadsRows = [];
         let postsRows = [];
         try {
-          if (!window.__cpCachedForumRows) {
+          const cached = window.__cpCachedForumRows;
+          const hasCachedData = cached && ((Array.isArray(cached.threads) && cached.threads.length > 0) || (Array.isArray(cached.posts) && cached.posts.length > 0));
+          if (!hasCachedData) {
             const hdrs = { apikey: sbKey, Authorization: `Bearer ${sbKey}` };
             const [rT, rP] = await Promise.all([
               fetch(`${sbUrl}/rest/v1/forum_threads?select=*`, { headers: hdrs }),
@@ -2812,6 +2817,8 @@
           postsRows = window.__cpCachedForumRows.posts || [];
         } catch (e) {}
 
+        if (window.__cpLatestForumStatsToken !== profileRequestToken) return;
+
         const matchesAuthor = (row) => {
           if (!row) return false;
           const rId = row.author_id ? String(row.author_id).trim() : '';
@@ -2827,11 +2834,6 @@
           mThreads.reduce((acc, item) => acc + (Number(item.likes) || 0), 0) +
           mPosts.reduce((acc, item) => acc + (Number(item.likes) || 0), 0);
 
-        const tsList = [...mThreads, ...mPosts]
-          .map(x => Date.parse(x.created_at || x.updated_at || ''))
-          .filter(ts => !Number.isNaN(ts));
-        const maxTs = tsList.length ? Math.max(...tsList) : 0;
-
         const elT = document.getElementById('fp-forum-threads');
         const elR = document.getElementById('fp-forum-replies');
         const elL = document.getElementById('fp-forum-likes');
@@ -2846,9 +2848,6 @@
           elLast.textContent = 'Spodziewaj się niespodziewanego';
         }
 
-        const profileRequestToken = Symbol('forumStatsProfile');
-        window.__cpLatestForumStatsToken = profileRequestToken;
-
         const decodeHtmlEntities = (str) => {
           if (!str) return '';
           const textarea = document.createElement('textarea');
@@ -2859,8 +2858,7 @@
         const cleanCommentText = (raw) => {
           if (!raw) return '';
           const decoded = decodeHtmlEntities(String(raw));
-          const withoutTags = decoded.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-          return withoutTags;
+          return decoded.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         };
 
         const combinedEntries = [
@@ -2912,8 +2910,7 @@
           } else {
             if (hEl) hEl.textContent = 'Coś odjebał!';
             if (cEl) {
-              const currentComment = commentsPool[commentIdx % commentsPool.length];
-              cEl.textContent = currentComment;
+              cEl.textContent = commentsPool[commentIdx % commentsPool.length];
               cEl.style.display = 'block';
               commentIdx += 1;
             }
