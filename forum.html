@@ -2270,6 +2270,18 @@
     let activeStaffTab = 'admin';
     let activeStaffSlideIdx = 0;
 
+    function getEkipaProfileUrl(userId, authorName) {
+      const idStr = userId ? String(userId).trim() : '';
+      if (idStr && idStr !== 'guest') {
+        return `ekipa.html?user=${encodeURIComponent(idStr)}#${encodeURIComponent(idStr)}`;
+      }
+      const nameStr = authorName ? String(authorName).trim() : '';
+      if (nameStr) {
+        return `ekipa.html?user=${encodeURIComponent(nameStr)}#${encodeURIComponent(nameStr)}`;
+      }
+      return 'ekipa.html';
+    }
+
     function buildStaffMembersList(tabKey) {
       const seenIds = new Set();
       const seenNames = new Set();
