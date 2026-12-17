@@ -1697,6 +1697,69 @@
   }
 }
 
+
+/* Sekcja Administracja Discord pod główną listą członków */
+.cp-discord-staff-section {
+  margin-top: 2.6rem;
+  padding: 1.45rem 1.5rem 1.65rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(229, 185, 78, 0.14), transparent 65%),
+    linear-gradient(180deg, rgba(15, 22, 36, 0.96) 0%, rgba(7, 10, 18, 0.99) 100%);
+  border: 1px solid rgba(229, 185, 78, 0.28);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 230, 150, 0.1);
+}
+
+.cp-discord-staff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cp-discord-staff-title {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5d373;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cp-discord-staff-roles {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.cp-discord-staff-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(212, 160, 23, 0.12);
+  border: 1px solid rgba(229, 185, 78, 0.32);
+  color: #fde68a;
+  line-height: 1.25;
+}
+
+.cp-discord-staff-grid {
+  margin-top: 0;
+}
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -1810,6 +1873,17 @@
 
                 <div id="members-container" class="members-grid"></div>
         <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
+
+        <section id="discord-staff-section" class="cp-discord-staff-section" aria-label="Administracja Discord">
+          <div class="cp-discord-staff-header">
+            <h2 class="cp-discord-staff-title">Administracja Discord</h2>
+            <div class="cp-discord-staff-roles">
+              <span class="cp-discord-staff-role-pill">║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮</span>
+              <span class="cp-discord-staff-role-pill">║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮</span>
+            </div>
+          </div>
+          <div id="discord-staff-container" class="members-grid cp-discord-staff-grid"></div>
+        </section>
       </section>
     </div>
 
@@ -3077,6 +3151,120 @@
       return role.includes("wódz") || role.includes("admin") || role.includes("moderator") || role.includes("właściciel") || role.includes("👑");
     }
 
+    const DISCORD_STAFF_ROLE_NAMES = [
+      "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
+      "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮"
+    ];
+
+    function normalizeRoleText(val) {
+      return String(val || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, "")
+        .trim();
+    }
+
+    const DISCORD_STAFF_TARGETS = DISCORD_STAFF_ROLE_NAMES.map(normalizeRoleText);
+
+    function hasDiscordAdminOrModRole(member) {
+      if (!member) return false;
+      const candidates = [];
+
+      if (member.role) {
+        candidates.push(typeof member.role === "object" ? member.role.name : member.role);
+      }
+      if (Array.isArray(member.roles)) {
+        member.roles.forEach(r => candidates.push(typeof r === "object" ? r.name : r));
+      }
+      if (Array.isArray(member.all_roles)) {
+        member.all_roles.forEach(r => candidates.push(typeof r === "object" ? r.name : r));
+      }
+
+      return candidates.some(rawRole => {
+        const norm = normalizeRoleText(rawRole);
+        if (!norm) return false;
+        return DISCORD_STAFF_TARGETS.some(target => norm.includes(target));
+      });
+    }
+
+    function buildMemberCardElement(member, idx, shouldAnimate) {
+      const card = document.createElement("article");
+      const isStaff = isAdminOrMod(member) || hasDiscordAdminOrModRole(member);
+      const liveState = getMemberLiveState(member);
+      const rankNum = member.computed_rank || member.rank || '-';
+      const numericRank = Number(rankNum);
+      const podiumClass = numericRank === 1 ? " member-card--podium-1" : (numericRank === 2 ? " member-card--podium-2" : (numericRank === 3 ? " member-card--podium-3" : ""));
+      const liveClass = liveState.hasGame ? " member-card--live member-card--in-game" : (liveState.isOnline ? " member-card--live" : "");
+      card.className = (isStaff ? "member-card member-card--staff" : "member-card") + podiumClass + liveClass + (shouldAnimate ? "" : " member-card--no-anim");
+      if (shouldAnimate) {
+        card.style.setProperty("--card-index", String(idx));
+      }
+
+      const isOnline = member.status === "online";
+      const statusClass = isOnline ? "online" : "offline";
+      const statusText = isOnline ? "Online" : "Offline";
+      const memberId = member.id || member.name.toLowerCase().replace(/\s+/g, '-');
+      const roleColor = member.role_color || '#d4a017';
+      const faction = member.faction || member.main_game || 'Brak';
+
+      card.style.setProperty("--member-accent", roleColor);
+
+      const isTop3 = numericRank >= 1 && numericRank <= 3;
+      const podiumIcon = numericRank === 1 ? '<span class="member-podium-crown" title="1. miejsce w rankingu">👑</span>' : (numericRank === 2 ? '<span class="member-podium-crown" title="2. miejsce w rankingu">🥈</span>' : (numericRank === 3 ? '<span class="member-podium-crown" title="3. miejsce w rankingu">🥉</span>' : ''));
+      const joinedDaysVal = Math.max(0, Number(member.joined_days) || 0);
+
+      card.innerHTML = `
+        <div class="member-card-top">
+          <span class="member-card-badge" style="border: 1px solid ${roleColor}88; color: ${roleColor}; background: ${roleColor}18;">${member.veteran_title || 'Podróżnik'}</span>
+          <span class="member-points-badge" title="Punkty Osady (staż + aktywność w grach + obecność i próg rangi)">
+            <span class="member-points-star">✦</span> ${member.points ?? 0} pkt
+          </span>
+        </div>
+        <div class="member-avatar-wrap">
+          <img src="${member.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="${member.name}" class="member-avatar" style="border: 2px solid ${roleColor};" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" />
+        </div>
+        <div class="member-identity">
+          <h3 class="member-name">${member.name}</h3>
+          <div class="member-handle" style="color: ${roleColor};">${member.role || 'Obywatel'}</div>
+        </div>
+        <div class="member-role-level-line">${renderLevelPillHtml(member.points ?? 0, false)}</div>
+        <div class="member-status ${statusClass}">
+          <span class="dot"></span> ${statusText}
+          ${liveState.hasGame ? `<span class="member-live-tag member-live-tag--game" title="W grze: ${faction}">⚔️ W grze</span>` : ''}
+        </div>
+        <div class="member-stats">
+          <div class="member-stat-cell"><small>W osadzie</small><strong>${joinedDaysVal} dni</strong></div>
+          <div class="member-stat-cell member-stat-cell--wide"><small>Aktywność</small><strong title="${faction}">${cleanDisplayGameTitle(faction)}</strong></div>
+          <div class="member-stat-cell"><small>Ranking</small><strong class="member-rank-val ${isTop3 ? 'is-top3' : ''}">#${rankNum}${podiumIcon}</strong></div>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        window.location.hash = memberId;
+        showProfile(member);
+      });
+
+      return card;
+    }
+
+    function renderDiscordStaffSection(membersList) {
+      const sectionEl = document.getElementById("discord-staff-section");
+      const staffGrid = document.getElementById("discord-staff-container");
+      if (!sectionEl || !staffGrid) return;
+
+      const staffMembers = (Array.isArray(membersList) ? membersList : []).filter(hasDiscordAdminOrModRole);
+      staffGrid.innerHTML = "";
+
+      if (staffMembers.length === 0) {
+        staffGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #94a3b8; margin: 0.25rem 0;">Brak użytkowników z rangą ║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮 lub ║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮.</p>`;
+        return;
+      }
+
+      staffMembers.forEach((member, idx) => {
+        staffGrid.appendChild(buildMemberCardElement(member, idx, false));
+      });
+    }
+
     function updateFilterCounts() {
       const totalEl = document.getElementById("count-all");
       const onlineEl = document.getElementById("count-online");
@@ -3134,6 +3322,7 @@
     function applyFilters() {
       updateFilterCounts();
       renderTop3Podium(allMembers);
+      renderDiscordStaffSection(allMembers);
 
       let filtered = [...allMembers];
 
