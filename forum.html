@@ -1867,14 +1867,17 @@
     }
 
     function getEkipaProfileUrl(userId, authorName) {
-      const idStr = userId ? String(userId).trim() : '';
+      let idStr = userId ? String(userId).trim() : '';
       const nameStr = authorName ? String(authorName).trim() : '';
+      if (!idStr && nameStr) {
+        const byName = EKIPA_ROLES_BY_NAME[nameStr.toLowerCase()];
+        if (byName && byName.id) idStr = String(byName.id).trim();
+      }
       if (idStr) {
-        return `ekipa.html?user=${encodeURIComponent(idStr)}#member-${encodeURIComponent(idStr)}`;
+        return `ekipa.html?user=${encodeURIComponent(idStr)}#${encodeURIComponent(idStr)}`;
       }
       if (nameStr) {
-        const slug = nameStr.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż_-]+/gi, '-').replace(/^-+|-+$/g, '');
-        return `ekipa.html?member=${encodeURIComponent(nameStr)}#member-${encodeURIComponent(slug || 'profil')}`;
+        return `ekipa.html?member=${encodeURIComponent(nameStr)}`;
       }
       return 'ekipa.html';
     }
