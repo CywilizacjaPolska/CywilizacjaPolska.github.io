@@ -53,7 +53,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-13T22:26:13.619314+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -370,7 +370,7 @@
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 44,
-      "Mount & Blade II: Bannerlord": 13
+      "Mount & Blade II: Bannerlord": 14
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -379,7 +379,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-17T22:16:20.199198+00:00",
+        "timestamp": "2026-12-17T22:31:12.627931+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
@@ -502,7 +502,7 @@
     "main_game": "Path of Exile 2",
     "faction": "Path of Exile 2",
     "game_counts": {
-      "Path of Exile 2": 1
+      "Path of Exile 2": 2
     },
     "game_icons": {
       "Path of Exile 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -510,7 +510,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-17T22:16:20.199198+00:00",
+        "timestamp": "2026-12-17T22:31:12.627931+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -1554,7 +1554,7 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-13T22:26:13.619314+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1677,7 +1677,7 @@
     ],
     "custom_status": "",
     "joined": "27.02.2026",
-    "joined_days": 292,
+    "joined_days": 293,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1745,7 +1745,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-17T21:45:56.034664+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2626,7 +2626,7 @@
       {
         "game": "Sons of the Forest",
         "timestamp": "2026-12-17T19:31:12.417162+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
       },
@@ -2849,7 +2849,7 @@
       {
         "game": "Rocket League",
         "timestamp": "2026-12-13T22:26:13.619314+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -3019,7 +3019,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 63,
+      "Arthion": 64,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3029,7 +3029,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-17T22:16:20.199198+00:00",
+        "timestamp": "2026-12-17T22:31:12.627931+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3487,7 +3487,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "05.11.2026",
-    "joined_days": 41,
+    "joined_days": 42,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
