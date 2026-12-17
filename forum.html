@@ -481,6 +481,45 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .thread-last-reply {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.52rem 0.72rem;
+      margin-bottom: 0.8rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.77rem;
+      color: #94a3b8;
+    }
+    .thread-last-reply-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      min-width: 0;
+    }
+    .thread-last-reply-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      flex-shrink: 0;
+    }
+    .thread-last-reply-author {
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .thread-last-reply-time {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      margin-left: auto;
+    }
     .thread-footer {
       display: flex;
       align-items: center;
@@ -1789,7 +1828,14 @@
 
       listEl.innerHTML = filtered.map(t => {
         const cat = getCategoryMeta(t.category || 'dyskusja');
-        const repliesCount = (postsByThread[t.id] || []).length;
+        const threadReplies = postsByThread[t.id] || postsByThread[String(t.id)] || [];
+        const repliesCount = threadReplies.length;
+        const lastReply = repliesCount > 0 ? threadReplies[repliesCount - 1] : null;
+        const lastReplyAuthor = lastReply ? (lastReply.author_name || lastReply.author || 'Gracz') : '';
+        const lastReplyAvatar = lastReply ? (lastReply.author_avatar || lastReply.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png') : '';
+        const lastReplyIsAdmin = lastReply && lastReply.author_id && ADMIN_DISCORD_IDS.includes(String(lastReply.author_id));
+        const lastReplyMember = lastReply ? getMemberRoleInfo(lastReply.author_id, lastReplyAuthor, lastReplyIsAdmin, lastReply.author_color) : null;
+        const lastReplyTime = lastReply ? timeAgo(lastReply.created_at) : '';
         const bodyText = t.body || t.content || '';
         const authorName = t.author_name || t.author || 'Gracz';
         const avatar = t.author_avatar || t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
@@ -1807,6 +1853,17 @@
             </div>
             <h3 class="thread-title">${escapeHtml(t.title)}</h3>
             <p class="thread-excerpt">${escapeHtml(bodyText)}</p>
+            ${lastReply ? `
+              <div class="thread-last-reply">
+                <span class="thread-last-reply-left">
+                  <i data-lucide="corner-down-right" style="width:13px;height:13px;color:#d4a017;flex-shrink:0;"></i>
+                  <span>Ostatnia odpowiedź:</span>
+                  <img src="${escapeHtml(lastReplyAvatar)}" alt="" class="thread-last-reply-avatar" />
+                  <span class="thread-last-reply-author" style="color:${escapeHtml(lastReplyMember ? lastReplyMember.color : '#e2e8f0')};">${escapeHtml(lastReplyAuthor)}</span>
+                </span>
+                <span class="thread-last-reply-time">${escapeHtml(lastReplyTime)}</span>
+              </div>
+            ` : ''}
             <div class="thread-footer">
               <div class="thread-author">
                 <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
