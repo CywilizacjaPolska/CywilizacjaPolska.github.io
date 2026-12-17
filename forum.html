@@ -1527,6 +1527,135 @@
     let activeCategory = 'all';
     let activeThreadId = null;
 
+    const EKIPA_ROLES_BY_ID = {};
+    const EKIPA_ROLES_BY_NAME = {};
+    let ekipaRolesLoaded = false;
+
+    function normalizeRgbOrHexColor(rawColor) {
+      if (!rawColor) return null;
+      const val = String(rawColor).trim();
+      if (/^#[0-9a-fA-F]{3,8}$/.test(val)) return val;
+      const rgbMatch = val.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/i);
+      if (rgbMatch) {
+        const r = Math.min(255, Number(rgbMatch[1]));
+        const g = Math.min(255, Number(rgbMatch[2]));
+        const b = Math.min(255, Number(rgbMatch[3]));
+        if (r === 226 && g === 232 && b === 240) return null; // domyślny jasny szary
+        return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+      }
+      return null;
+    }
+
+    function registerEkipaEntry({ discordId, name, role, color }) {
+      const cleanRole = (role || '').trim();
+      const cleanColor = normalizeRgbOrHexColor(color);
+      const entry = {
+        role: cleanRole || null,
+        color: cleanColor || null
+      };
+      if (!entry.role && !entry.color) return;
+
+      if (discordId) {
+        const idKey = String(discordId).trim();
+        if (idKey) {
+          EKIPA_ROLES_BY_ID[idKey] = {
+            role: entry.role || (EKIPA_ROLES_BY_ID[idKey] && EKIPA_ROLES_BY_ID[idKey].role) || null,
+            color: entry.color || (EKIPA_ROLES_BY_ID[idKey] && EKIPA_ROLES_BY_ID[idKey].color) || null
+          };
+        }
+      }
+      if (name) {
+        const nameKey = String(name).trim().toLowerCase();
+        if (nameKey) {
+          EKIPA_ROLES_BY_NAME[nameKey] = {
+            role: entry.role || (EKIPA_ROLES_BY_NAME[nameKey] && EKIPA_ROLES_BY_NAME[nameKey].role) || null,
+            color: entry.color || (EKIPA_ROLES_BY_NAME[nameKey] && EKIPA_ROLES_BY_NAME[nameKey].color) || null
+          };
+        }
+      }
+    }
+
+    async function loadEkipaRolesFromFile() {
+      try {
+        const resp = await fetch('ekipa.html', { cache: 'no-store' });
+        if (!resp.ok) {
+          ekipaRolesLoaded = true;
+          return;
+        }
+        const htmlText = await resp.text();
+        const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+
+        // 1. Elementy z jawnymi atrybutami data-discord-id / data-user-id / data-role / data-ranga / data-color
+        const attrCandidates = doc.querySelectorAll('[data-discord-id], [data-user-id], [data-role], [data-ranga], [data-role-color]');
+        attrCandidates.forEach(el => {
+          const discordId = el.getAttribute('data-discord-id') || el.getAttribute('data-user-id') || '';
+          const roleAttr = el.getAttribute('data-role') || el.getAttribute('data-ranga') || '';
+          const colorAttr = el.getAttribute('data-role-color') || el.getAttribute('data-color') || el.style.color || '';
+          const nameEl = el.querySelector('[class*="nick"], [class*="name"], [class*="username"], h2, h3, h4, strong');
+          const roleEl = el.querySelector('[class*="role"], [class*="ranga"], [class*="badge"]');
+          const nickText = el.getAttribute('data-name') || el.getAttribute('data-nick') || (nameEl ? nameEl.textContent : '');
+          const roleText = roleAttr || (roleEl ? roleEl.textContent : '');
+          const colorFromChild = (roleEl && roleEl.style && roleEl.style.color) || (nameEl && nameEl.style && nameEl.style.color) || '';
+          registerEkipaEntry({
+            discordId,
+            name: nickText,
+            role: roleText,
+            color: colorAttr || colorFromChild
+          });
+        });
+
+        // 2. Karty członków ekipy z klasami zawierającymi member / staff / ekipa / card
+        const cardCandidates = doc.querySelectorAll('[class*="member"], [class*="staff"], [class*="ekipa"], [class*="team-card"], [class*="profile-card"]');
+        cardCandidates.forEach(card => {
+          const discordId = card.getAttribute('data-discord-id') || card.getAttribute('data-user-id') || card.getAttribute('data-id') || '';
+          const nameEl = card.querySelector('[class*="nick"], [class*="name"], [class*="username"], h2, h3, h4, strong');
+          const roleEl = card.querySelector('[class*="role"], [class*="ranga"], [class*="rank"], [class*="badge"], span, p');
+          const nickText = nameEl ? nameEl.textContent.trim() : '';
+          const roleText = roleEl && roleEl !== nameEl ? roleEl.textContent.trim() : '';
+          const colorCandidate =
+            card.getAttribute('data-role-color') ||
+            card.getAttribute('data-color') ||
+            (roleEl && roleEl.style && roleEl.style.color) ||
+            (nameEl && nameEl.style && nameEl.style.color) ||
+            card.style.color ||
+            '';
+          if (nickText || discordId) {
+            registerEkipaEntry({
+              discordId,
+              name: nickText,
+              role: roleText,
+              color: colorCandidate
+            });
+          }
+        });
+
+        ekipaRolesLoaded = true;
+      } catch (e) {
+        ekipaRolesLoaded = true;
+      }
+    }
+
+    function getMemberRoleInfo(userId, authorName, isAdminFlag, explicitColor) {
+      const idStr = userId ? String(userId).trim() : '';
+      const nameStr = authorName ? String(authorName).trim().toLowerCase() : '';
+      const ekipaEntry = (idStr && EKIPA_ROLES_BY_ID[idStr]) || (nameStr && EKIPA_ROLES_BY_NAME[nameStr]) || null;
+
+      const resolvedRole = (ekipaEntry && ekipaEntry.role)
+        ? ekipaEntry.role
+        : (isAdminFlag ? 'Administrator' : 'Gracz');
+
+      const resolvedColor =
+        (ekipaEntry && ekipaEntry.color) ||
+        normalizeRgbOrHexColor(explicitColor) ||
+        (isAdminFlag ? DEFAULT_ROLE_COLORS.admin : DEFAULT_ROLE_COLORS.member);
+
+      return {
+        role: resolvedRole,
+        color: resolvedColor,
+        fromEkipa: Boolean(ekipaEntry && (ekipaEntry.role || ekipaEntry.color))
+      };
+    }
+
     const DEFAULT_ROLE_COLORS = {
       admin: '#f87171',
       moderator: '#fb923c',
@@ -1731,7 +1860,8 @@
 
       const authorAvatar = t.author_avatar || t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
       const opIsAdmin = t.author_id && ADMIN_DISCORD_IDS.includes(String(t.author_id));
-      const opRoleLabel = opIsAdmin ? 'Administrator' : (t.author_role || 'Gracz');
+      const opMemberInfo = getMemberRoleInfo(t.author_id, authorName, opIsAdmin, t.author_color);
+      const opRoleLabel = opMemberInfo.role;
       const allPostsFlat = Object.values(postsByThread).flat();
       const opUserPostsCount = t.author_id
         ? allPostsFlat.filter(p => p.author_id && String(p.author_id) === String(t.author_id)).length
@@ -1746,7 +1876,7 @@
 
       const opTitleSub = opIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
       const opTotalActivity = opUserThreadsCount + opUserPostsCount;
-      const opNameColor = resolveAuthorNameColor(t.author_id, opIsAdmin, t.author_color);
+      const opNameColor = opMemberInfo.color;
       const tdSidebarEl = document.getElementById('td-sidebar'); if (tdSidebarEl) tdSidebarEl.innerHTML = `
         <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};">${escapeHtml(authorName)}</div>
         <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
@@ -1761,18 +1891,7 @@
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Polubienia</span><span class="forum-profile-stat-val">${opUserLikesCount}</span></div>
             <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Łącznie wpisów</span><span class="forum-profile-stat-val">${opTotalActivity}</span></div>
           </div>
-          ${(isForumAdmin() || (t.author_id && getCurrentForumUserId() === String(t.author_id))) && t.author_id ? `
-            <div style="margin-top:0.35rem;width:100%;">
-              <select class="forum-role-color-select" data-role-color-uid="${escapeHtml(t.author_id)}" title="Kolor rangi Discord nad awatarem" style="width:100%;">
-                <option value="#f87171" ${opNameColor.toLowerCase()==='#f87171'?'selected':''}>Ranga: Czerwony / Admin</option>
-                <option value="#fb923c" ${opNameColor.toLowerCase()==='#fb923c'?'selected':''}>Ranga: Pomarańczowy</option>
-                <option value="#facc15" ${opNameColor.toLowerCase()==='#facc15'?'selected':''}>Ranga: Złoty / VIP</option>
-                <option value="#4ade80" ${opNameColor.toLowerCase()==='#4ade80'?'selected':''}>Ranga: Zielony</option>
-                <option value="#93c5fd" ${opNameColor.toLowerCase()==='#93c5fd'?'selected':''}>Ranga: Niebieski</option>
-                <option value="#c4b5fd" ${opNameColor.toLowerCase()==='#c4b5fd'?'selected':''}>Ranga: Fioletowy</option>
-              </select>
-            </div>
-          ` : ''}
+
         </div>
       `;
       if (document.getElementById('td-meta')) document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
@@ -1796,7 +1915,8 @@
             const rAvatar = r.author_avatar || r.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
             const rBody = r.body || r.text || '';
             const rIsAdmin = r.author_id && ADMIN_DISCORD_IDS.includes(String(r.author_id));
-            const rRoleLabel = rIsAdmin ? 'Administrator' : (r.author_role || 'Gracz');
+            const rMemberInfo = getMemberRoleInfo(r.author_id, rAuthor, rIsAdmin, r.author_color);
+            const rRoleLabel = rMemberInfo.role;
             const rUserPostsCount = r.author_id
               ? allPostsFlat.filter(p => p.author_id && String(p.author_id) === String(r.author_id)).length
               : 1;
@@ -1806,7 +1926,7 @@
             const rTitleSub = rIsAdmin ? 'Założyciel / Moderacja' : 'Członek społeczności';
             const rCanEdit = canEditEntry(r.author_id);
             const rBaseLikes = Number(r.likes || 0);
-            const rNameColor = resolveAuthorNameColor(r.author_id, rIsAdmin, r.author_color);
+            const rNameColor = rMemberInfo.color;
             const rUserLikesCount = r.author_id
               ? threads.filter(x => x.author_id && String(x.author_id) === String(r.author_id)).reduce((acc, item) => acc + Number(item.likes || 0), 0) + rBaseLikes
               : rBaseLikes;
@@ -1884,7 +2004,8 @@
               if (window.cpShowToast) window.cpShowToast('Błąd usuwania odpowiedzi: ' + error.message);
               return;
             }
-            await loadAllFromSupabase();
+            await loadEkipaRolesFromFile();
+    await loadAllFromSupabase();
             if (activeThreadId) openThreadDetail(activeThreadId, true);
             if (window.cpShowToast) window.cpShowToast('Odpowiedź została usunięta z bazy danych.');
           });
