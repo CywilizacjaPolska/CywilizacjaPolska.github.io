@@ -1618,6 +1618,85 @@
       font-weight: 400;
       letter-spacing: 0;
     }
+
+@keyframes cpHeadlineSwapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.97);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.cp-rotator-headline-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+}
+
+.cp-rotator-headline-anim {
+  animation: cpHeadlineSwapIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-last-post-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cp-last-post-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.cp-last-post-quote {
+  display: block;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: rgba(212, 160, 23, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-style: italic;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  word-break: break-word;
+  max-width: 68%;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .cp-last-post-row {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .cp-last-post-quote {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -2712,12 +2791,21 @@
                   </div>
                   <span id="fp-forum-likes" style="color:#4ade80;font-weight:700;font-size:0.88rem;">...</span>
                 </div>
-                <div class="achieve-item" style="border-bottom:none;align-items:flex-start;gap:1rem;">
-                  <div style="flex:1;min-width:0;">
-                    <strong id="fp-forum-rotator-headline" style="color:#fff;display:block;font-size:0.9rem;">Przypomnij sobie</strong>
-                    <blockquote id="fp-forum-latest-post" style="display:block;margin:0.5rem 0 0 0;padding:0.55rem 0.75rem;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:rgba(212,160,23,0.06);border-top:1px solid rgba(255,255,255,0.06);border-right:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);color:#e2e8f0;font-style:italic;font-size:0.82rem;line-height:1.45;word-break:break-word;">Ładowanie ostatniego posta...</blockquote>
+                <div class="achieve-item" style="border-bottom:none;display:block;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                    <div class="cp-rotator-headline-wrap" id="fp-forum-rotator-wrap">
+                      <i data-lucide="history" id="fp-forum-rotator-icon" style="width:15px;height:15px;color:var(--gold);flex-shrink:0;"></i>
+                      <span id="fp-forum-rotator-headline">Przypomnij sobie</span>
+                    </div>
+                    <span id="fp-forum-last" style="color:var(--gold);font-weight:700;font-size:0.8rem;white-space:nowrap;flex-shrink:0;">Spodziewaj się niespodziewanego</span>
                   </div>
-                  <span id="fp-forum-last" style="color:var(--gold);font-weight:700;font-size:0.8rem;white-space:nowrap;flex-shrink:0;">Spodziewaj się niespodziewanego</span>
+                  <div class="cp-last-post-row">
+                    <span class="cp-last-post-label">
+                      <i data-lucide="message-square-quote" style="width:14px;height:14px;color:var(--gold);"></i>
+                      <span>Ostatni Post:</span>
+                    </span>
+                    <blockquote id="fp-forum-latest-post" class="cp-last-post-quote">Ładowanie ostatniego posta...</blockquote>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2907,14 +2995,34 @@
           latestPostEl.textContent = latestPostText;
         }
 
-        const headlines10s = ['Przypomnij sobie', 'Coś odjebał!'];
+        const headlines10s = [
+          { text: 'Przypomnij sobie', icon: 'history', color: 'var(--gold)' },
+          { text: 'Coś odjebał!', icon: 'flame', color: '#f97316' }
+        ];
         let headlineIdx = 0;
 
         const toggleHeadline10s = () => {
           if (window.__cpLatestForumStatsToken !== profileRequestToken) return;
+          const wrapEl = document.getElementById('fp-forum-rotator-wrap');
           const hEl = document.getElementById('fp-forum-rotator-headline');
           if (!hEl) return;
-          hEl.textContent = headlines10s[headlineIdx % headlines10s.length];
+
+          const current = headlines10s[headlineIdx % headlines10s.length];
+          hEl.textContent = current.text;
+
+          if (wrapEl) {
+            const iconEl = wrapEl.querySelector('#fp-forum-rotator-icon');
+            if (iconEl) {
+              iconEl.setAttribute('data-lucide', current.icon);
+              iconEl.style.color = current.color;
+            }
+            wrapEl.classList.remove('cp-rotator-headline-anim');
+            void wrapEl.offsetWidth;
+            wrapEl.classList.add('cp-rotator-headline-anim');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+              window.lucide.createIcons({ root: wrapEl });
+            }
+          }
           headlineIdx += 1;
         };
 
