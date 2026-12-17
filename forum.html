@@ -1115,347 +1115,320 @@
     })();
   </script>
 
-  <!-- LOGIKA FORUM (LOCALSTORAGE + DOMYŚLNE WĄTKI) -->
-  <script>
-    (function initForumApp() {
-      const STORAGE_THREADS_KEY = 'cp_forum_threads_v1';
-      const STORAGE_LIKES_KEY = 'cp_forum_liked_ids_v1';
 
-      const CATEGORIES = [
-        { id: 'all', name: 'Wszystkie tematy', icon: 'layers' },
-        { id: 'ogloszenia', name: 'Ogłoszenia', icon: 'megaphone' },
-        { id: 'valheim', name: 'Valheim', icon: 'axe' },
-        { id: 'conan', name: 'Conan Exiles', icon: 'sword' },
-        { id: 'enshrouded', name: 'Enshrouded', icon: 'compass' },
-        { id: 'ekipa', name: 'Szukam ekipy', icon: 'users' },
-        { id: 'poradniki', name: 'Poradniki', icon: 'book-open' },
-        { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' }
-      ];
+  <!-- SUPABASE REALTIME FORUM INTEGRATION -->
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-      const DEFAULT_THREADS = [
-        {
-          id: 't-101',
-          title: 'Witamy na nowym forum Cywilizacji Polskiej!',
-          category: 'ogloszenia',
-          author: 'Ej-dżej',
-          role: 'ADMIN',
-          avatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
-          createdAt: Date.now() - 1000 * 60 * 60 * 48,
-          pinned: true,
-          likes: 18,
-          content: 'Cześć wszystkim!\nUruchamiamy oficjalne forum Cywilizacji Polskiej, gdzie możecie wygodnie szukać ekipy, dzielić się poradnikami, planować wspólne budowle oraz dyskutować o naszych serwerach Valheim, Conan Exiles i Enshrouded.\n\nPamiętajcie o kulturze i zasadach fair play. W razie pilnych spraw technicznych zapraszamy na kanał ticketów na Discordzie!',
-          replies: [
-            { id: 'r-1', author: 'Psycho1425', role: 'GOAT', text: 'Świetna robota! Wreszcie wszystkie poradniki i rekrutacje do klanów w jednym miejscu.', createdAt: Date.now() - 1000 * 60 * 60 * 42 }
-          ]
-        },
-        {
-          id: 't-102',
-          title: 'Wyprawa na bossów w Valheim — zbieramy skład na sobotę!',
-          category: 'valheim',
-          author: 'Psycho1425',
-          role: 'GOAT',
-          avatar: 'https://cdn.discordapp.com/embed/avatars/1.png',
-          createdAt: Date.now() - 1000 * 60 * 60 * 20,
-          pinned: false,
-          likes: 11,
-          content: 'W sobotę o 20:00 ruszamy wspólnie z portu w głównej bazie na polowanie na bossów. Zabierzcie zapas mikstur, najlepsze jedzenie i strzały. Kto chętny — dopisujcie się tutaj albo wpadajcie na kanał głosowy Discord!',
-          replies: [
-            { id: 'r-2', author: 'SkaldPL', role: 'GRACZ', text: 'Będę na pewno, biorę łuk i mikstury odporności.', createdAt: Date.now() - 1000 * 60 * 60 * 16 }
-          ]
-        },
-        {
-          id: 't-103',
-          title: 'Conan Exiles: Najlepsze miejsce pod pierwszą twierdzę?',
-          category: 'conan',
-          author: 'Barbarzyńca99',
-          role: 'GRACZ',
-          avatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
-          createdAt: Date.now() - 1000 * 60 * 60 * 12,
-          pinned: false,
-          likes: 7,
-          content: 'Dopiero zaczynam na serwerze Conan Exiles w Cywilizacji. Gdzie polecacie postawić pierwszą bazę, żeby był dobry dostęp do żelaza i wody, a jednocześnie niedaleko do teleportów?',
-          replies: []
-        },
-        {
-          id: 't-104',
-          title: 'Enshrouded — wspólna rozbudowa bazy i wypady w mgłę',
-          category: 'enshrouded',
-          author: 'Krasnolud',
-          role: 'GRACZ',
-          avatar: 'https://cdn.discordapp.com/embed/avatars/3.png',
-          createdAt: Date.now() - 1000 * 60 * 60 * 5,
-          pinned: false,
-          likes: 5,
-          content: 'Szukam 2-3 osób do spokojnego budowania wioski i czyszczenia wyższych stref mgły. Gramy głównie wieczorami po 19:00.',
-          replies: []
-        }
-      ];
+    const SUPABASE_URL = 'https://zvqavtfyqvxmpwcgggqg.supabase.co';
+    const SUPABASE_KEY = 'WKLEJ_PELNY_PUBLISHABLE_KEY_Z_API_KEYS';
 
-      let activeCategory = 'all';
-      let activeThreadId = null;
+    const CATEGORIES = [
+      { id: 'all', name: 'Wszystkie tematy', icon: 'layers' },
+      { id: 'ogloszenia', name: 'Ogłoszenia', icon: 'megaphone' },
+      { id: 'valheim', name: 'Valheim', icon: 'axe' },
+      { id: 'conan', name: 'Conan Exiles', icon: 'sword' },
+      { id: 'enshrouded', name: 'Enshrouded', icon: 'compass' },
+      { id: 'ekipa', name: 'Szukam ekipy', icon: 'users' },
+      { id: 'poradniki', name: 'Poradniki', icon: 'book-open' },
+      { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' }
+    ];
 
-      function loadThreads() {
-        try {
-          const raw = localStorage.getItem(STORAGE_THREADS_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-          }
-        } catch (e) {}
-        return JSON.parse(JSON.stringify(DEFAULT_THREADS));
-      }
+    const hasConfig = SUPABASE_URL.startsWith('https://') && !SUPABASE_KEY.startsWith('WKLEJ_');
+    const supabase = hasConfig ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-      function saveThreads(threads) {
-        try { localStorage.setItem(STORAGE_THREADS_KEY, JSON.stringify(threads)); } catch (e) {}
-      }
+    let threads = [];
+    let postsByThread = {};
+    let activeCategory = 'all';
+    let activeThreadId = null;
 
-      function loadLikedIds() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY) || '[]'); } catch (e) { return []; }
-      }
-      function saveLikedIds(ids) {
-        try { localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(ids)); } catch (e) {}
-      }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
 
-      let threads = loadThreads();
-      let likedIds = loadLikedIds();
+    function getCategoryMeta(id) {
+      return CATEGORIES.find(c => c.id === id) || { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' };
+    }
 
-      function escapeHtml(str) {
-        return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-      }
+    function timeAgo(ts) {
+      const time = typeof ts === 'number' ? ts : new Date(ts).getTime();
+      const diff = Math.max(0, Math.floor((Date.now() - time) / 1000));
+      if (diff < 60) return 'przed chwilą';
+      if (diff < 3600) return `${Math.floor(diff / 60)} min temu`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} godz. temu`;
+      return `${Math.floor(diff / 86400)} dni temu`;
+    }
 
-      function getCategoryMeta(id) {
-        return CATEGORIES.find(c => c.id === id) || { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' };
-      }
+    function updateStats() {
+      const totalReplies = Object.values(postsByThread).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
+      const totalLikes = threads.reduce((sum, t) => sum + (t.likes || 0), 0);
+      document.getElementById('stat-threads').textContent = threads.length;
+      document.getElementById('stat-replies').textContent = totalReplies;
+      document.getElementById('stat-likes').textContent = totalLikes;
+    }
 
-      function timeAgo(ts) {
-        const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-        if (diff < 60) return 'przed chwilą';
-        if (diff < 3600) return `${Math.floor(diff / 60)} min temu`;
-        if (diff < 86400) return `${Math.floor(diff / 3600)} godz. temu`;
-        return `${Math.floor(diff / 86400)} dni temu`;
-      }
-
-      function updateStats() {
-        const totalReplies = threads.reduce((sum, t) => sum + (t.replies ? t.replies.length : 0), 0);
-        const totalLikes = threads.reduce((sum, t) => sum + (t.likes || 0), 0);
-        document.getElementById('stat-threads').textContent = threads.length;
-        document.getElementById('stat-replies').textContent = totalReplies;
-        document.getElementById('stat-likes').textContent = totalLikes;
-      }
-
-      function renderCategories() {
-        const wrap = document.getElementById('forum-categories');
-        if (!wrap) return;
-        wrap.innerHTML = CATEGORIES.map(cat => {
-          const count = cat.id === 'all' ? threads.length : threads.filter(t => t.category === cat.id).length;
-          return `
-            <button type="button" class="cat-btn ${activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}">
-              <span class="cat-btn-left">
-                <i data-lucide="${cat.icon}"></i>
-                <span>${escapeHtml(cat.name)}</span>
-              </span>
-              <span class="cat-count">${count}</span>
-            </button>
-          `;
-        }).join('');
-        wrap.querySelectorAll('.cat-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activeCategory = btn.getAttribute('data-cat');
-            renderCategories();
-            renderThreads();
-          });
+    function renderCategories() {
+      const wrap = document.getElementById('forum-categories');
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all' ? threads.length : threads.filter(t => (t.category || 'dyskusja') === cat.id).length;
+        return `
+          <button type="button" class="cat-btn ${activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}">
+            <span class="cat-btn-left">
+              <i data-lucide="${cat.icon}"></i>
+              <span>${escapeHtml(cat.name)}</span>
+            </span>
+            <span class="cat-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategories();
+          renderThreads();
         });
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderThreads() {
+      const listEl = document.getElementById('threads-list');
+      if (!listEl) return;
+      if (!hasConfig) {
+        listEl.innerHTML = `<div class="forum-empty-state"><p style="margin:0;">Uzupełnij <strong>SUPABASE_KEY</strong> w pliku <code>forum.html</code> (linia z <code>WKLEJ_PELNY_PUBLISHABLE_KEY_Z_API_KEYS</code>), aby połączyć forum ze wspólną bazą Supabase.</p></div>`;
+        return;
       }
 
-      function renderThreads() {
-        const listEl = document.getElementById('threads-list');
-        if (!listEl) return;
-        const query = (document.getElementById('forum-search').value || '').trim().toLowerCase();
-        const sortBy = document.getElementById('forum-sort').value;
+      const query = (document.getElementById('forum-search').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('forum-sort').value;
 
-        let filtered = threads.filter(t => {
-          const matchCat = activeCategory === 'all' || t.category === activeCategory;
-          const matchQ = !query || t.title.toLowerCase().includes(query) || t.content.toLowerCase().includes(query) || t.author.toLowerCase().includes(query);
-          return matchCat && matchQ;
-        });
+      let filtered = threads.filter(t => {
+        const catId = t.category || 'dyskusja';
+        const matchCat = activeCategory === 'all' || catId === activeCategory;
+        const bodyText = t.body || t.content || '';
+        const authorName = t.author_name || t.author || 'Gracz';
+        const matchQ = !query || (t.title || '').toLowerCase().includes(query) || bodyText.toLowerCase().includes(query) || authorName.toLowerCase().includes(query);
+        return matchCat && matchQ;
+      });
 
-        filtered.sort((a, b) => {
-          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-          if (sortBy === 'popular') return (b.likes || 0) - (a.likes || 0);
-          if (sortBy === 'replies') return ((b.replies || []).length) - ((a.replies || []).length);
-          return b.createdAt - a.createdAt;
-        });
+      filtered.sort((a, b) => {
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+        if (sortBy === 'popular') return (b.likes || 0) - (a.likes || 0);
+        if (sortBy === 'replies') return ((postsByThread[b.id] || []).length) - ((postsByThread[a.id] || []).length);
+        return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+      });
 
-        if (filtered.length === 0) {
-          listEl.innerHTML = `<div class="forum-empty-state"><p style="margin:0;">Nie znaleziono tematów spełniających kryteria. Bądź pierwszy i utwórz nowy temat!</p></div>`;
-          return;
-        }
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="forum-empty-state"><p style="margin:0;">Brak tematów w bazie dla tego filtra. Dodaj pierwszy temat!</p></div>`;
+        return;
+      }
 
-        listEl.innerHTML = filtered.map(t => {
-          const cat = getCategoryMeta(t.category);
-          return `
-            <article class="thread-card ${t.pinned ? 'is-pinned' : ''}" data-id="${escapeHtml(t.id)}">
-              <div class="thread-top">
-                <div class="thread-badges">
-                  ${t.pinned ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : ''}
-                  <span class="t-badge t-badge--${escapeHtml(t.category)}">${escapeHtml(cat.name)}</span>
-                </div>
-                <span class="thread-time">${timeAgo(t.createdAt)}</span>
+      listEl.innerHTML = filtered.map(t => {
+        const cat = getCategoryMeta(t.category || 'dyskusja');
+        const repliesCount = (postsByThread[t.id] || []).length;
+        const bodyText = t.body || t.content || '';
+        const authorName = t.author_name || t.author || 'Gracz';
+        const avatar = t.author_avatar || t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
+        return `
+          <article class="thread-card ${t.pinned ? 'is-pinned' : ''}" data-id="${escapeHtml(t.id)}">
+            <div class="thread-top">
+              <div class="thread-badges">
+                ${t.pinned ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : ''}
+                <span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>
               </div>
-              <h3 class="thread-title">${escapeHtml(t.title)}</h3>
-              <p class="thread-excerpt">${escapeHtml(t.content)}</p>
-              <div class="thread-footer">
-                <div class="thread-author">
-                  <img src="${escapeHtml(t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="" class="thread-avatar" />
-                  <span>${escapeHtml(t.author)}</span>
-                  <span class="thread-author-role">${escapeHtml(t.role || 'GRACZ')}</span>
-                </div>
-                <div class="thread-metrics">
-                  <span class="thread-metric"><i data-lucide="message-square"></i> ${(t.replies || []).length}</span>
-                  <span class="thread-metric"><i data-lucide="thumbs-up"></i> ${t.likes || 0}</span>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        listEl.querySelectorAll('.thread-card').forEach(card => {
-          card.addEventListener('click', () => openThreadDetail(card.getAttribute('data-id')));
-        });
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-      }
-
-      function openThreadDetail(id) {
-        const t = threads.find(x => x.id === id);
-        if (!t) return;
-        activeThreadId = id;
-        const cat = getCategoryMeta(t.category);
-        document.getElementById('td-badges').innerHTML =
-          (t.pinned ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
-          `<span class="t-badge t-badge--${escapeHtml(t.category)}">${escapeHtml(cat.name)}</span>`;
-        document.getElementById('td-title').textContent = t.title;
-        document.getElementById('td-meta').innerHTML = `<span>Autor: <strong style="color:#fff;">${escapeHtml(t.author)}</strong> (${escapeHtml(t.role || 'GRACZ')})</span><span>${timeAgo(t.createdAt)}</span>`;
-        document.getElementById('td-body').textContent = t.content;
-        document.getElementById('td-like-count').textContent = t.likes || 0;
-        const likeBtn = document.getElementById('td-like-btn');
-        likeBtn.classList.toggle('is-liked', likedIds.includes(id));
-
-        const replies = t.replies || [];
-        document.getElementById('td-replies-heading').textContent = `Odpowiedzi (${replies.length})`;
-        document.getElementById('td-replies-list').innerHTML = replies.length === 0
-          ? `<p style="color:#94a3b8; font-size:0.86rem;">Brak odpowiedzi. Dodaj pierwszą!</p>`
-          : replies.map(r => `
-            <div class="reply-card">
-              <div class="reply-meta">
-                <strong style="color:#f8fafc;">${escapeHtml(r.author)} <span class="thread-author-role" style="margin-left:0.3rem;">${escapeHtml(r.role || 'GRACZ')}</span></strong>
-                <span>${timeAgo(r.createdAt)}</span>
-              </div>
-              <p class="reply-text">${escapeHtml(r.text)}</p>
+              <span class="thread-time">${timeAgo(t.created_at)}</span>
             </div>
-          `).join('');
+            <h3 class="thread-title">${escapeHtml(t.title)}</h3>
+            <p class="thread-excerpt">${escapeHtml(bodyText)}</p>
+            <div class="thread-footer">
+              <div class="thread-author">
+                <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
+                <span>${escapeHtml(authorName)}</span>
+                <span class="thread-author-role">${escapeHtml(t.author_role || 'GRACZ')}</span>
+              </div>
+              <div class="thread-metrics">
+                <span class="thread-metric"><i data-lucide="message-square"></i> ${repliesCount}</span>
+                <span class="thread-metric"><i data-lucide="thumbs-up"></i> ${t.likes || 0}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
 
+      listEl.querySelectorAll('.thread-card').forEach(card => {
+        card.addEventListener('click', () => openThreadDetail(card.getAttribute('data-id')));
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    async function loadAllFromSupabase() {
+      if (!supabase) return;
+      const [tRes, pRes] = await Promise.all([
+        supabase.from('forum_threads').select('*').order('created_at', { ascending: false }),
+        supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
+      ]);
+      if (!tRes.error && Array.isArray(tRes.data)) {
+        threads = tRes.data;
+      }
+      postsByThread = {};
+      if (!pRes.error && Array.isArray(pRes.data)) {
+        for (const p of pRes.data) {
+          if (!postsByThread[p.thread_id]) postsByThread[p.thread_id] = [];
+          postsByThread[p.thread_id].push(p);
+        }
+      }
+      updateStats();
+      renderCategories();
+      renderThreads();
+      if (activeThreadId) {
+        const stillExists = threads.some(x => x.id === activeThreadId);
+        if (stillExists && document.getElementById('thread-detail-backdrop').classList.contains('is-open')) {
+          openThreadDetail(activeThreadId, true);
+        }
+      }
+    }
+
+    function openThreadDetail(id, silent = false) {
+      const t = threads.find(x => x.id === id);
+      if (!t) return;
+      activeThreadId = id;
+      const cat = getCategoryMeta(t.category || 'dyskusja');
+      const authorName = t.author_name || t.author || 'Gracz';
+      const bodyText = t.body || t.content || '';
+      const replies = postsByThread[id] || [];
+
+      document.getElementById('td-badges').innerHTML =
+        (t.pinned ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
+        `<span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>`;
+      document.getElementById('td-title').textContent = t.title;
+      document.getElementById('td-meta').innerHTML = `<span>Autor: <strong style="color:#fff;">${escapeHtml(authorName)}</strong></span><span>${timeAgo(t.created_at)}</span>`;
+      document.getElementById('td-body').textContent = bodyText;
+      document.getElementById('td-like-count').textContent = t.likes || 0;
+
+      document.getElementById('td-replies-heading').textContent = `Odpowiedzi (${replies.length})`;
+      document.getElementById('td-replies-list').innerHTML = replies.length === 0
+        ? `<p style="color:#94a3b8; font-size:0.86rem;">Brak odpowiedzi. Dodaj pierwszą!</p>`
+        : replies.map(r => {
+            const rAuthor = r.author_name || r.author || 'Gracz';
+            const rBody = r.body || r.text || '';
+            return `
+              <div class="reply-card">
+                <div class="reply-meta">
+                  <strong style="color:#f8fafc;">${escapeHtml(rAuthor)}</strong>
+                  <span>${timeAgo(r.created_at)}</span>
+                </div>
+                <p class="reply-text">${escapeHtml(rBody)}</p>
+              </div>
+            `;
+          }).join('');
+
+      if (!silent) {
         const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
         if (user) {
           document.getElementById('reply-author').value = window.cpGetDisplayName(user);
         }
         document.getElementById('thread-detail-backdrop').classList.add('is-open');
-        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
 
-      document.getElementById('td-like-btn').addEventListener('click', () => {
-        if (!activeThreadId) return;
-        const t = threads.find(x => x.id === activeThreadId);
-        if (!t) return;
-        if (likedIds.includes(activeThreadId)) {
-          likedIds = likedIds.filter(x => x !== activeThreadId);
-          t.likes = Math.max(0, (t.likes || 0) - 1);
-        } else {
-          likedIds.push(activeThreadId);
-          t.likes = (t.likes || 0) + 1;
-        }
-        saveLikedIds(likedIds);
-        saveThreads(threads);
-        document.getElementById('td-like-count').textContent = t.likes;
-        document.getElementById('td-like-btn').classList.toggle('is-liked', likedIds.includes(activeThreadId));
-        updateStats();
-        renderThreads();
+    document.getElementById('td-like-btn').addEventListener('click', async () => {
+      if (!supabase || !activeThreadId) return;
+      const t = threads.find(x => x.id === activeThreadId);
+      if (!t) return;
+      const nextLikes = (t.likes || 0) + 1;
+      t.likes = nextLikes;
+      document.getElementById('td-like-count').textContent = nextLikes;
+      updateStats();
+      renderThreads();
+      await supabase.from('forum_threads').update({ likes: nextLikes }).eq('id', activeThreadId);
+    });
+
+    document.getElementById('reply-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabase || !activeThreadId) return;
+      const authorName = document.getElementById('reply-author').value.trim();
+      const bodyText = document.getElementById('reply-text').value.trim();
+      if (!authorName || !bodyText) return;
+      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      const { error } = await supabase.from('forum_posts').insert({
+        thread_id: activeThreadId,
+        author_id: user && user.id ? String(user.id) : 'guest',
+        author_name: authorName,
+        author_avatar: user && window.cpGetAvatarUrl ? window.cpGetAvatarUrl(user) : 'https://cdn.discordapp.com/embed/avatars/0.png',
+        body: bodyText
       });
+      if (error) {
+        if (window.cpShowToast) window.cpShowToast('Błąd zapisu odpowiedzi: ' + error.message);
+        return;
+      }
+      document.getElementById('reply-text').value = '';
+      await loadAllFromSupabase();
+      openThreadDetail(activeThreadId, true);
+      if (window.cpShowToast) window.cpShowToast('Odpowiedź opublikowana dla wszystkich!');
+    });
 
-      document.getElementById('reply-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!activeThreadId) return;
-        const t = threads.find(x => x.id === activeThreadId);
-        if (!t) return;
-        const author = document.getElementById('reply-author').value.trim();
-        const text = document.getElementById('reply-text').value.trim();
-        if (!author || !text) return;
-        t.replies = t.replies || [];
-        t.replies.push({ id: 'r-' + Date.now(), author, role: 'GRACZ', text, createdAt: Date.now() });
-        saveThreads(threads);
-        document.getElementById('reply-text').value = '';
-        updateStats();
-        renderCategories();
-        renderThreads();
-        openThreadDetail(activeThreadId);
-        if (window.cpShowToast) window.cpShowToast('Dodano odpowiedź!');
+    const ntBackdrop = document.getElementById('new-thread-backdrop');
+    document.getElementById('btn-new-thread').addEventListener('click', () => {
+      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      if (user) {
+        document.getElementById('nt-author').value = window.cpGetDisplayName(user);
+      }
+      ntBackdrop.classList.add('is-open');
+    });
+    document.getElementById('close-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
+    document.getElementById('cancel-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
+    ntBackdrop.addEventListener('click', (e) => { if (e.target === ntBackdrop) ntBackdrop.classList.remove('is-open'); });
+
+    const tdBackdrop = document.getElementById('thread-detail-backdrop');
+    document.getElementById('close-thread-detail').addEventListener('click', () => tdBackdrop.classList.remove('is-open'));
+    tdBackdrop.addEventListener('click', (e) => { if (e.target === tdBackdrop) tdBackdrop.classList.remove('is-open'); });
+
+    document.getElementById('new-thread-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabase) {
+        if (window.cpShowToast) window.cpShowToast('Najpierw wpisz SUPABASE_KEY w forum.html');
+        return;
+      }
+      const title = document.getElementById('nt-title').value.trim();
+      const category = document.getElementById('nt-category').value;
+      const authorName = document.getElementById('nt-author').value.trim();
+      const bodyText = document.getElementById('nt-content').value.trim();
+      if (!title || !authorName || !bodyText) return;
+
+      const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
+      const { error } = await supabase.from('forum_threads').insert({
+        title,
+        category,
+        body: bodyText,
+        author_id: user && user.id ? String(user.id) : 'guest',
+        author_name: authorName,
+        author_avatar: user && window.cpGetAvatarUrl ? window.cpGetAvatarUrl(user) : 'https://cdn.discordapp.com/embed/avatars/4.png'
       });
+      if (error) {
+        if (window.cpShowToast) window.cpShowToast('Błąd dodawania tematu: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      ntBackdrop.classList.remove('is-open');
+      activeCategory = 'all';
+      await loadAllFromSupabase();
+      if (window.cpShowToast) window.cpShowToast('Temat opublikowany na żywo!');
+    });
 
-      const ntBackdrop = document.getElementById('new-thread-backdrop');
-      document.getElementById('btn-new-thread').addEventListener('click', () => {
-        const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
-        if (user) {
-          document.getElementById('nt-author').value = window.cpGetDisplayName(user);
-        }
-        ntBackdrop.classList.add('is-open');
-      });
-      document.getElementById('close-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
-      document.getElementById('cancel-new-thread').addEventListener('click', () => ntBackdrop.classList.remove('is-open'));
-      ntBackdrop.addEventListener('click', (e) => { if (e.target === ntBackdrop) ntBackdrop.classList.remove('is-open'); });
+    document.getElementById('forum-search').addEventListener('input', renderThreads);
+    document.getElementById('forum-sort').addEventListener('change', renderThreads);
 
-      const tdBackdrop = document.getElementById('thread-detail-backdrop');
-      document.getElementById('close-thread-detail').addEventListener('click', () => tdBackdrop.classList.remove('is-open'));
-      tdBackdrop.addEventListener('click', (e) => { if (e.target === tdBackdrop) tdBackdrop.classList.remove('is-open'); });
+    await loadAllFromSupabase();
 
-      document.getElementById('new-thread-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('nt-title').value.trim();
-        const category = document.getElementById('nt-category').value;
-        const author = document.getElementById('nt-author').value.trim();
-        const content = document.getElementById('nt-content').value.trim();
-        if (!title || !author || !content) return;
-
-        const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
-        const avatar = user && window.cpGetAvatarUrl ? window.cpGetAvatarUrl(user) : 'https://cdn.discordapp.com/embed/avatars/4.png';
-
-        threads.unshift({
-          id: 't-' + Date.now(),
-          title, category, author, role: 'GRACZ', avatar,
-          createdAt: Date.now(),
-          pinned: false,
-          likes: 0,
-          content,
-          replies: []
-        });
-        saveThreads(threads);
-        e.target.reset();
-        ntBackdrop.classList.remove('is-open');
-        activeCategory = 'all';
-        updateStats();
-        renderCategories();
-        renderThreads();
-        if (window.cpShowToast) window.cpShowToast('Nowy temat został opublikowany!');
-      });
-
-      document.getElementById('forum-search').addEventListener('input', renderThreads);
-      document.getElementById('forum-sort').addEventListener('change', renderThreads);
-
-      document.addEventListener('DOMContentLoaded', () => {
-        updateStats();
-        renderCategories();
-        renderThreads();
-      });
-    })();
+    if (supabase) {
+      supabase
+        .channel('cp-forum-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'forum_threads' }, () => loadAllFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'forum_posts' }, () => loadAllFromSupabase())
+        .subscribe();
+    }
   </script>
 
   <!-- HEADER, MENU MOBILNE, YOUTUBE LIVE STATUS -->
