@@ -2424,6 +2424,89 @@
         hasPlayedInitialCardEntrance = true;
       }
       renderPaginationBar(totalItems);
+      const rolesToggleBtn = document.getElementById('toggle-discord-roles-btn');
+      const rolesBodyEl = document.getElementById('discord-roles-collapsible-body');
+      const rolesLabelEl = document.getElementById('toggle-discord-roles-label');
+      if (rolesToggleBtn && rolesBodyEl) {
+        rolesToggleBtn.addEventListener('click', () => {
+          const isExpanded = rolesBodyEl.style.display === 'flex';
+          rolesBodyEl.style.display = isExpanded ? 'none' : 'flex';
+          rolesToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+          if (rolesLabelEl) rolesLabelEl.textContent = isExpanded ? 'Rozwiń +' : 'Zwiń −';
+        });
+      }
+
+      (async function hydrateForumStats() {
+        const targetId = member && member.id ? String(member.id).trim() : '';
+        const targetName = member && member.name ? String(member.name).trim().toLowerCase() : '';
+        const sbUrl = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
+        const sbKey = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
+
+        let threadsRows = [];
+        let postsRows = [];
+        try {
+          if (!window.__cpCachedForumRows) {
+            const hdrs = { apikey: sbKey, Authorization: `Bearer ${sbKey}` };
+            const [rT, rP] = await Promise.all([
+              fetch(`${sbUrl}/rest/v1/forum_threads?select=*`, { headers: hdrs }),
+              fetch(`${sbUrl}/rest/v1/forum_posts?select=*`, { headers: hdrs })
+            ]);
+            const tJson = rT.ok ? await rT.json() : [];
+            const pJson = rP.ok ? await rP.json() : [];
+            window.__cpCachedForumRows = {
+              threads: Array.isArray(tJson) ? tJson : [],
+              posts: Array.isArray(pJson) ? pJson : []
+            };
+          }
+          threadsRows = window.__cpCachedForumRows.threads || [];
+          postsRows = window.__cpCachedForumRows.posts || [];
+        } catch (e) {}
+
+        const matchesAuthor = (row) => {
+          if (!row) return false;
+          const rId = row.author_id ? String(row.author_id).trim() : '';
+          const rName = String(row.author_name || row.author || '').trim().toLowerCase();
+          if (targetId && rId && rId === targetId) return true;
+          if (targetName && rName && rName === targetName) return true;
+          return false;
+        };
+
+        const mThreads = threadsRows.filter(matchesAuthor);
+        const mPosts = postsRows.filter(matchesAuthor);
+        const totalLikes =
+          mThreads.reduce((acc, item) => acc + (Number(item.likes) || 0), 0) +
+          mPosts.reduce((acc, item) => acc + (Number(item.likes) || 0), 0);
+
+        const tsList = [...mThreads, ...mPosts]
+          .map(x => Date.parse(x.created_at || x.updated_at || ''))
+          .filter(ts => !Number.isNaN(ts));
+        const maxTs = tsList.length ? Math.max(...tsList) : 0;
+
+        const elT = document.getElementById('fp-forum-threads');
+        const elR = document.getElementById('fp-forum-replies');
+        const elL = document.getElementById('fp-forum-likes');
+        const elLast = document.getElementById('fp-forum-last');
+        if (elT) elT.textContent = String(mThreads.length);
+        if (elR) elR.textContent = String(mPosts.length);
+        if (elL) elL.textContent = String(totalLikes);
+        if (elLast) {
+          elLast.textContent = maxTs
+            ? new Date(maxTs).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' })
+            : 'Brak wpisów';
+        }
+      })();
+
+      if (!window.__cpProfileAuthRefreshBound) {
+        window.__cpProfileAuthRefreshBound = true;
+        const refreshActiveProfileIfOpen = () => {
+          if (!activeProfileId || !Array.isArray(allMembers)) return;
+          const activeMember = allMembers.find(m => String(m.id) === String(activeProfileId));
+          if (activeMember) renderProfileContent(activeMember);
+        };
+        window.addEventListener('cp-discord-auth-change', refreshActiveProfileIfOpen);
+        window.addEventListener('storage', refreshActiveProfileIfOpen);
+      }
+
       lucide.createIcons();
     }
 
@@ -2554,6 +2637,33 @@
 
       const activeBannerBg = resolveBannerBackground(member, "auto", roleColor);
 
+      const isLoggedInForRoles = (() => {
+        try {
+          if (typeof window.cpGetCurrentUser === 'function') {
+            const u = window.cpGetCurrentUser();
+            if (u && u.id) return true;
+          }
+          const raw = localStorage.getItem('cp_discord_user_v1');
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          return Boolean(parsed && parsed.id);
+        } catch (e) {
+          return false;
+        }
+      })();
+
+      const discordRolesBoxHtml = isLoggedInForRoles ? `
+            <div class="p-box" id="discord-roles-box">
+              <button type="button" id="toggle-discord-roles-btn" aria-expanded="false"
+                style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;background:transparent;border:none;color:inherit;padding:0;cursor:pointer;text-align:left;">
+                <h3 style="margin:0;font-family:'Cinzel',serif;">Przypisane Rangi Discord</h3>
+                <span id="toggle-discord-roles-label" style="color:var(--gold);font-size:0.78rem;font-weight:700;white-space:nowrap;">Rozwiń +</span>
+              </button>
+              <div id="discord-roles-collapsible-body" style="display:none;flex-direction:column;margin-top:1rem;">
+                ${allRolesHtml}
+              </div>
+            </div>` : '';
+
       content.innerHTML = `
         <div class="rpg-profile-banner-card">
           <div id="rpg-banner-cover" class="rpg-banner-cover" style="background: ${activeBannerBg}; background-size: cover; background-position: center 42%;">
@@ -2645,6 +2755,46 @@
           </div>
 
           <div class="profile-col">
+            <div class="p-box" id="forum-stats-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
+                <h3 style="margin:0;font-family:'Cinzel',serif;color:var(--gold);">Statystyki na Forum</h3>
+                <span style="font-size:0.72rem;font-weight:700;color:#94a3b8;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:0.18rem 0.55rem;border-radius:999px;">Społeczność</span>
+              </div>
+              <p style="color:#cbd5e1;font-size:0.88rem;line-height:1.45;margin-bottom:0.85rem;">
+                Aktywność członka ekipy na forum: napisane tematy, odpowiedzi oraz polubienia.
+              </p>
+              <div class="achieve-list">
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color:#fff;display:block;font-size:0.9rem;">📝 Napisane tematy</strong>
+                    <small style="color:#94a3b8;font-size:0.78rem;">Wątki utworzone na forum</small>
+                  </div>
+                  <span id="fp-forum-threads" style="color:var(--gold);font-weight:700;font-size:0.88rem;">...</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color:#fff;display:block;font-size:0.9rem;">💬 Odpowiedzi</strong>
+                    <small style="color:#94a3b8;font-size:0.78rem;">Posty dodane w wątkach</small>
+                  </div>
+                  <span id="fp-forum-replies" style="color:var(--gold);font-weight:700;font-size:0.88rem;">...</span>
+                </div>
+                <div class="achieve-item">
+                  <div>
+                    <strong style="color:#fff;display:block;font-size:0.9rem;">👍 Otrzymane polubienia</strong>
+                    <small style="color:#94a3b8;font-size:0.78rem;">Suma polubień wątków i odpowiedzi</small>
+                  </div>
+                  <span id="fp-forum-likes" style="color:#4ade80;font-weight:700;font-size:0.88rem;">...</span>
+                </div>
+                <div class="achieve-item" style="border-bottom:none;">
+                  <div>
+                    <strong style="color:#fff;display:block;font-size:0.9rem;">🕒 Ostatnia aktywność</strong>
+                    <small style="color:#94a3b8;font-size:0.78rem;">Ostatni wpis na forum</small>
+                  </div>
+                  <span id="fp-forum-last" style="color:#cbd5e1;font-weight:700;font-size:0.82rem;">...</span>
+                </div>
+              </div>
+            </div>
+
             <div class="p-box">
               <h3 style="margin-bottom: 0.8rem; font-family: 'Cinzel', serif; color: var(--gold);">Drzewko Rang i Postępy</h3>
               <p style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem;">
@@ -2652,13 +2802,6 @@
               </p>
               <div style="display: flex; flex-direction: column;">
                 ${ranksListHtml}
-              </div>
-            </div>
-
-            <div class="p-box grow">
-              <h3 style="margin-bottom: 1rem; font-family: 'Cinzel', serif;">Przypisane Rangi Discord</h3>
-              <div style="display: flex; flex-direction: column;">
-                ${allRolesHtml}
               </div>
             </div>
 
@@ -2703,9 +2846,10 @@
                   </div>
                   <span style="color: #4ade80; font-weight: 700; font-size: 0.85rem;">Razem: ${memberScore.totalPoints} pkt</span>
                 </div>
-            </div>
               </div>
             </div>
+
+            ${discordRolesBoxHtml}
           </div>
         </div>`;
 
