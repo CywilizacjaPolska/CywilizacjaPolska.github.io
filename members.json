@@ -275,7 +275,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 5
+      "Farming Simulator 25": 6
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -288,7 +288,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-17T19:31:12.417162+00:00",
+        "timestamp": "2026-12-17T19:45:58.455279+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -370,7 +370,7 @@
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 44,
-      "Mount & Blade II: Bannerlord": 2
+      "Mount & Blade II: Bannerlord": 3
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -379,7 +379,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-17T19:31:12.417162+00:00",
+        "timestamp": "2026-12-17T19:45:58.455279+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
@@ -387,7 +387,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-17T19:01:38.161156+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -1621,17 +1621,26 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Bajduzy 4 - CheatzFan",
+    "main_game": "GTA V with Medal",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 1,
-      "Minecraft with Medal": 1
+      "Minecraft with Medal": 1,
+      "GTA V with Medal": 1
     },
     "game_icons": {
       "Counter-Strike 2 with Medal": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg",
-      "Minecraft with Medal": "https://media.discordapp.net/external/ZcNs_oy_EuthQYQl36NuAfkwqNrypmhmPckkqDJwBno/https/cdn.medal.tv/asset/games/minecraft/icon-1689192302783.jpg"
+      "Minecraft with Medal": "https://media.discordapp.net/external/ZcNs_oy_EuthQYQl36NuAfkwqNrypmhmPckkqDJwBno/https/cdn.medal.tv/asset/games/minecraft/icon-1689192302783.jpg",
+      "GTA V with Medal": "https://media.discordapp.net/external/pvypTJUwzWWzwBC_atZqnQiBK59G0cgYUSCYF_0GXPw/https/cdn.medal.tv/asset/games/gta-v/icon-1686224751240.jpg"
     },
     "activity_log": [
+      {
+        "game": "GTA V with Medal",
+        "timestamp": "2026-12-17T19:45:58.455279+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://media.discordapp.net/external/pvypTJUwzWWzwBC_atZqnQiBK59G0cgYUSCYF_0GXPw/https/cdn.medal.tv/asset/games/gta-v/icon-1686224751240.jpg"
+      },
       {
         "game": "Minecraft with Medal",
         "timestamp": "2026-12-12T20:30:06.569857+00:00",
@@ -1664,7 +1673,7 @@
     "name": "𝕊𝕒𝕝𝕚 𓃦",
     "handle": "@sali_white_wolf",
     "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/a_a72f15fbb0d1b2d9d0cac5e0b49b6676.gif?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1699,7 +1708,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Enshrouded",
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
@@ -2559,7 +2568,7 @@
     "name": "Davis",
     "handle": "@davisx7i",
     "avatar": "https://cdn.discordapp.com/embed/avatars/2.png",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2582,7 +2591,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Sons of the Forest",
+    "main_game": "Brak",
     "faction": "Sons of the Forest",
     "game_counts": {
       "It Takes Two": 1,
@@ -2598,7 +2607,7 @@
       {
         "game": "Sons of the Forest",
         "timestamp": "2026-12-17T19:31:12.417162+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
       },
@@ -2991,7 +3000,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 52,
+      "Arthion": 53,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3001,7 +3010,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-17T19:31:12.417162+00:00",
+        "timestamp": "2026-12-17T19:45:58.455279+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -4272,7 +4281,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-17T13:31:28.912567+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
