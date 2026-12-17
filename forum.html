@@ -798,9 +798,11 @@
       margin: 0;
       white-space: pre-line;
       overflow-wrap: anywhere;
-    }    /* Dopasowanie dołu .forum-hero do ciemnego przejścia jak w index.html */
+    }    /* Płynne przejście tła na dole .forum-hero jak w index.html */
     .forum-hero {
-      padding-bottom: 3.1rem;
+      position: relative;
+      padding: 8.2rem 0 4.4rem;
+      overflow: hidden;
     }
     .forum-hero::after {
       content: "";
@@ -808,12 +810,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 110px;
+      height: 155px;
       background: linear-gradient(
         180deg,
-        rgba(7, 11, 18, 0) 0%,
-        rgba(7, 11, 18, 0.72) 58%,
-        #070b12 100%
+        rgba(7, 11, 19, 0) 0%,
+        rgba(7, 11, 19, 0.52) 45%,
+        rgba(8, 12, 20, 0.92) 82%,
+        #080c14 100%
       );
       pointer-events: none;
       z-index: 2;
@@ -823,55 +826,61 @@
       z-index: 3;
     }
 
-    /* Separator sekcji z poświatą, łukiem, linią przerywaną i rombem (jak w index.html) */
+    /* Płynny separator z łukiem, przerywaną linią, miękką poświatą i rombem jak w index.html */
     .cp-section-divider {
       position: relative;
       width: 100%;
-      height: 84px;
-      margin-top: -42px;
-      margin-bottom: -18px;
+      height: 108px;
+      margin-top: -54px;
+      margin-bottom: -48px;
       z-index: 8;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
       overflow: visible;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 19, 0) 0%,
+        rgba(8, 12, 20, 0.65) 52%,
+        rgba(10, 14, 23, 0.95) 100%
+      );
     }
-    /* Miękka złota poświata rozchodząca się wokół rombu i w dół pod łukiem */
+    /* Miękka, rozlana złota poświata wzdłuż łuku i w dół pod centralnym rombem */
     .cp-section-divider::before {
       content: "";
       position: absolute;
       left: 50%;
-      top: 54%;
-      width: min(1160px, 96vw);
-      height: 88px;
-      transform: translate(-50%, -40%);
+      top: 52%;
+      width: min(1320px, 100vw);
+      height: 112px;
+      transform: translate(-50%, -44%);
       background:
         radial-gradient(
-          ellipse 30% 72% at 50% 42%,
-          rgba(245, 194, 66, 0.36) 0%,
-          rgba(229, 185, 78, 0.16) 50%,
-          rgba(229, 185, 78, 0) 80%
+          ellipse 26% 78% at 50% 42%,
+          rgba(247, 204, 78, 0.34) 0%,
+          rgba(229, 185, 78, 0.14) 52%,
+          rgba(229, 185, 78, 0) 82%
         ),
         radial-gradient(
-          ellipse 76% 52% at 50% 48%,
-          rgba(229, 185, 78, 0.14) 0%,
-          rgba(229, 185, 78, 0) 76%
+          ellipse 72% 48% at 50% 46%,
+          rgba(229, 185, 78, 0.12) 0%,
+          rgba(229, 185, 78, 0) 78%
         );
-      filter: blur(8px);
+      filter: blur(10px);
       pointer-events: none;
     }
     .cp-section-divider svg.cp-arc-lines {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 84px;
+      height: 108px;
       overflow: visible;
     }
     .cp-section-divider__diamond {
       position: absolute;
       left: 50%;
-      top: 44px;
+      top: 53px;
       z-index: 4;
       width: 26px;
       height: 26px;
@@ -879,8 +888,8 @@
       background: #080d16;
       border: 1.5px solid rgba(245, 198, 79, 0.95);
       box-shadow:
-        0 0 22px rgba(245, 198, 79, 0.65),
-        0 0 42px rgba(229, 185, 78, 0.32),
+        0 0 20px rgba(245, 198, 79, 0.62),
+        0 0 44px rgba(229, 185, 78, 0.3),
         inset 0 0 6px rgba(245, 198, 79, 0.25);
       display: flex;
       align-items: center;
@@ -995,32 +1004,32 @@
     </section>
 
     <div class="cp-section-divider" aria-hidden="true">
-      <svg class="cp-arc-lines" viewBox="0 0 1440 84" preserveAspectRatio="none">
+      <svg class="cp-arc-lines" viewBox="0 0 1440 108" preserveAspectRatio="none">
         <defs>
           <linearGradient id="cpGoldArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
-            <stop offset="18%" stop-color="#e5b94e" stop-opacity="0.28" />
-            <stop offset="50%" stop-color="#f7cf5c" stop-opacity="0.95" />
-            <stop offset="82%" stop-color="#e5b94e" stop-opacity="0.28" />
+            <stop offset="16%" stop-color="#e5b94e" stop-opacity="0.24" />
+            <stop offset="50%" stop-color="#f7cf5c" stop-opacity="0.92" />
+            <stop offset="84%" stop-color="#e5b94e" stop-opacity="0.24" />
             <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
           </linearGradient>
           <linearGradient id="cpGoldDashGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#e5b94e" stop-opacity="0" />
-            <stop offset="20%" stop-color="#e5b94e" stop-opacity="0.34" />
-            <stop offset="50%" stop-color="#f3c64f" stop-opacity="0.72" />
-            <stop offset="80%" stop-color="#e5b94e" stop-opacity="0.34" />
+            <stop offset="18%" stop-color="#e5b94e" stop-opacity="0.28" />
+            <stop offset="50%" stop-color="#f3c64f" stop-opacity="0.66" />
+            <stop offset="82%" stop-color="#e5b94e" stop-opacity="0.28" />
             <stop offset="100%" stop-color="#e5b94e" stop-opacity="0" />
           </linearGradient>
           <filter id="cpArcGlow" x="-10%" y="-80%" width="120%" height="260%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>
-        <path d="M 0 37 Q 720 51 1440 37" fill="none" stroke="url(#cpGoldArcGrad)" stroke-width="1.5" filter="url(#cpArcGlow)" />
-        <path d="M 105 42 Q 720 56 1335 42" fill="none" stroke="url(#cpGoldDashGrad)" stroke-width="1.2" stroke-dasharray="7 9" />
+        <path d="M 0 47 Q 720 61 1440 47" fill="none" stroke="url(#cpGoldArcGrad)" stroke-width="1.45" filter="url(#cpArcGlow)" />
+        <path d="M 90 52 Q 720 66 1350 52" fill="none" stroke="url(#cpGoldDashGrad)" stroke-width="1.15" stroke-dasharray="7 9" />
       </svg>
       <span class="cp-section-divider__diamond"></span>
     </div></div>
