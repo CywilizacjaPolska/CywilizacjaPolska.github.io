@@ -3552,16 +3552,40 @@
           document.getElementById('td-thread-edit-save').onclick = async () => {
             const nextText = document.getElementById('td-thread-edit-textarea').value.trim();
             if (!nextText) return;
-            const { error } = await supabase.from('forum_threads').update({ body: nextText }).eq('id', t.id);
-            if (error) {
-              if (window.cpShowToast) window.cpShowToast('Błąd zapisu: ' + error.message);
-              return;
+            let savedRow = null;
+            if (supabase) {
+              let res = await supabase
+                .from('forum_threads')
+                .update({ body: nextText })
+                .eq('id', t.id)
+                .select()
+                .maybeSingle();
+              if (res.error && /column.*body|schema cache/i.test(res.error.message || '')) {
+                res = await supabase
+                  .from('forum_threads')
+                  .update({ content: nextText })
+                  .eq('id', t.id)
+                  .select()
+                  .maybeSingle();
+              }
+              if (res.error) {
+                if (window.cpShowToast) window.cpShowToast('Błąd zapisu w bazie: ' + res.error.message);
+                return;
+              }
+              if (!res.data) {
+                if (window.cpShowToast) {
+                  window.cpShowToast('Uwaga: baza nie zapisała zmiany (sprawdź politykę RLS UPDATE dla forum_threads w Supabase).');
+                }
+                return;
+              }
+              savedRow = res.data;
             }
-            t.body = nextText;
+            t.body = savedRow && typeof savedRow.body === 'string' ? savedRow.body : nextText;
+            if ('content' in t) t.content = t.body;
             editWrap.remove();
             await loadAllFromSupabase();
             if (activeThreadId) openThreadDetail(activeThreadId, true);
-            if (window.cpShowToast) window.cpShowToast('Zaktualizowano treść tematu.');
+            if (window.cpShowToast) window.cpShowToast('Zapisano zmiany tematu w bazie danych!');
           };
         };
       }
@@ -3612,43 +3636,70 @@
             const nextVal = editWrap.querySelector('textarea').value.trim();
             if (!nextVal) return;
 
-            let editedMap = {};
-            try {
-              const rawEdits = localStorage.getItem('cp_forum_edited_posts_v1');
-              editedMap = rawEdits ? JSON.parse(rawEdits) : {};
-            } catch (e) { editedMap = {}; }
-            editedMap[String(replyId)] = { body: nextVal, ts: Date.now() };
-            try {
-              localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(editedMap));
-            } catch (e) {}
-
-            rObj.body = nextVal;
-            rObj.text = nextVal;
-
-            const bodyEl = cardEl.querySelector('.forum-post-body');
-            if (bodyEl) {
-              bodyEl.innerHTML = formatPostContent(nextVal);
-            }
-            editWrap.remove();
-
-            let dbError = null;
             if (supabase) {
-              const res = await supabase.from('forum_posts').update({ body: nextVal }).eq('id', replyId).select();
-              dbError = res.error || null;
+              let res = await supabase
+                .from('forum_posts')
+                .update({ body: nextVal })
+                .eq('id', replyId)
+                .select()
+                .maybeSingle();
+
+              if (res.error && /column.*body|schema cache/i.test(res.error.message || '')) {
+                res = await supabase
+                  .from('forum_posts')
+                  .update({ text: nextVal })
+                  .eq('id', replyId)
+                  .select()
+                  .maybeSingle();
+              }
+
+              if (res.error) {
+                if (window.cpShowToast) window.cpShowToast('Błąd zapisu odpowiedzi w bazie: ' + res.error.message);
+                return;
+              }
+
+              if (!res.data) {
+                if (window.cpShowToast) {
+                  window.cpShowToast('Uwaga: baza nie zapisała zmiany odpowiedzi (sprawdź politykę RLS UPDATE dla forum_posts w Supabase).');
+                }
+                return;
+              }
+
+              const updatedBody = typeof res.data.body === 'string'
+                ? res.data.body
+                : (typeof res.data.text === 'string' ? res.data.text : nextVal);
+
+              rObj.body = updatedBody;
+              rObj.text = updatedBody;
+
+              try {
+                const rawEdits = localStorage.getItem('cp_forum_edited_posts_v1');
+                const editedMap = rawEdits ? JSON.parse(rawEdits) : {};
+                delete editedMap[String(replyId)];
+                localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(editedMap));
+              } catch (e) {}
+
+              const bodyEl = cardEl.querySelector('.forum-post-body');
+              if (bodyEl) {
+                bodyEl.innerHTML = formatPostContent(updatedBody);
+              }
+              editWrap.remove();
+
               await loadAllFromSupabase();
+              if (activeThreadId) openThreadDetail(activeThreadId, true);
+              if (window.cpShowToast) window.cpShowToast('Zapisano zmiany odpowiedzi w bazie danych!');
             } else {
+              rObj.body = nextVal;
+              rObj.text = nextVal;
+              const bodyEl = cardEl.querySelector('.forum-post-body');
+              if (bodyEl) {
+                bodyEl.innerHTML = formatPostContent(nextVal);
+              }
+              editWrap.remove();
               renderRecentReplies();
               updateStats();
-            }
-
-            if (activeThreadId) openThreadDetail(activeThreadId, true);
-
-            if (window.cpShowToast) {
-              if (dbError) {
-                window.cpShowToast('Zaktualizowano odpowiedź (baza: ' + dbError.message + ')');
-              } else {
-                window.cpShowToast('Zaktualizowano odpowiedź.');
-              }
+              if (activeThreadId) openThreadDetail(activeThreadId, true);
+              if (window.cpShowToast) window.cpShowToast('Zaktualizowano odpowiedź lokalnie.');
             }
           };
         });
