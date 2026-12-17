@@ -180,6 +180,229 @@
       .forum-sidebar { position: static; }
     }
 
+    /* Panel Administracja Forum (slider + kontakt + lista) w prawym sidebarze */
+    .staff-panel-box {
+      background: linear-gradient(165deg, rgba(16, 24, 42, 0.96), rgba(8, 12, 22, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.15rem 1.05rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+    }
+    .staff-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .staff-panel-title {
+      font-family: "Cinzel", serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .staff-panel-body.is-collapsed {
+      display: none;
+    }
+    .staff-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 0.9rem;
+    }
+    .staff-tab-btn {
+      padding: 0.42rem 0.55rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .staff-tab-btn.active {
+      background: rgba(212, 160, 23, 0.16);
+      color: #fde68a;
+      box-shadow: inset 0 -2px 0 #d4a017;
+    }
+    .staff-slider-card {
+      position: relative;
+      padding: 0.9rem 0.75rem 0.75rem;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(20, 30, 52, 0.92), rgba(10, 15, 28, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .staff-slider-avatar-wrap {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      padding: 2.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.1rem;
+    }
+    .staff-slider-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0b0f19;
+    }
+    .staff-slider-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+    .staff-slider-name:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .staff-slider-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .staff-contact-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+    .staff-contact-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.25), rgba(161, 98, 7, 0.16));
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .staff-contact-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(250, 204, 21, 0.75);
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.38), rgba(161, 98, 7, 0.25));
+    }
+    .staff-slider-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0.65rem 0 0.8rem;
+    }
+    .staff-dot-btn {
+      width: 14px;
+      height: 5px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.18s ease;
+    }
+    .staff-dot-btn.active {
+      width: 22px;
+      background: #ef4444;
+    }
+    .staff-member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .staff-member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.62rem 0.7rem;
+      border-radius: 10px;
+      background: linear-gradient(150deg, rgba(19, 29, 51, 0.85), rgba(10, 15, 28, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      text-decoration: none;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .staff-member-item:hover {
+      border-color: rgba(212, 160, 23, 0.45);
+      transform: translateY(-1px);
+    }
+    .staff-member-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .staff-member-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .staff-member-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+    }
+    .staff-member-nick {
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .staff-member-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .staff-member-signal {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #22c55e;
+      background: rgba(34, 197, 94, 0.1);
+      flex-shrink: 0;
+    }
+
     /* Box Ostatnie odpowiedzi w prawym sidebarze */
     .recent-replies-box {
       background: linear-gradient(165deg, rgba(16, 24, 42, 0.96), rgba(8, 12, 22, 0.99));
@@ -1452,7 +1675,25 @@
               <div class="recent-replies-list" id="recent-replies-list"></div>
             </div>
 
-            <div class="forum-panel-box">
+            <div class="staff-panel-box" id="staff-panel-box">
+              <div class="staff-panel-header">
+                <h3 class="staff-panel-title">Administracja forum</h3>
+                <button type="button" class="recent-replies-toggle" id="staff-panel-toggle" title="Zwiń lub rozwiń panel" aria-expanded="true">
+                  <i data-lucide="chevron-down" id="staff-panel-chevron" style="width:14px;height:14px;"></i>
+                </button>
+              </div>
+              <div class="staff-panel-body" id="staff-panel-body">
+                <div class="staff-tabs" role="tablist">
+                  <button type="button" class="staff-tab-btn active" data-staff-tab="admin">Administracja</button>
+                  <button type="button" class="staff-tab-btn" data-staff-tab="mod">Moderacja</button>
+                </div>
+                <div id="staff-slider-mount"></div>
+                <div class="staff-slider-dots" id="staff-slider-dots"></div>
+                <div class="staff-member-list" id="staff-member-list"></div>
+              </div>
+            </div>
+
+                        <div class="forum-panel-box">
               <h3><i data-lucide="shield"></i> Zasady forum</h3>
               <ul style="margin:0; padding-left:1.15rem; color:#cbd5e1; font-size:0.84rem; line-height:1.72; display:flex; flex-direction:column; gap:0.75rem;">
                 <li>Szanuj innych graczy — zero toksyczności i spamu.</li>
@@ -1876,32 +2117,39 @@
       return null;
     }
 
-    function registerEkipaEntry({ discordId, name, role, color }) {
+    function registerEkipaEntry({ discordId, name, role, color, avatar, discordUrl }) {
+      const cleanName = (name || '').trim();
       const cleanRole = (role || '').trim();
       const cleanColor = normalizeRgbOrHexColor(color);
-      const entry = {
-        role: cleanRole || null,
-        color: cleanColor || null
-      };
-      if (!entry.role && !entry.color) return;
+      const cleanAvatar = (avatar || '').trim() || null;
+      const cleanDiscord = (discordUrl || '').trim() || null;
+      if (!cleanRole && !cleanColor && !cleanAvatar && !cleanDiscord) return;
 
       if (discordId) {
         const idKey = String(discordId).trim();
         if (idKey) {
+          const prevId = EKIPA_ROLES_BY_ID[idKey] || {};
           EKIPA_ROLES_BY_ID[idKey] = {
-            role: entry.role || (EKIPA_ROLES_BY_ID[idKey] && EKIPA_ROLES_BY_ID[idKey].role) || null,
-            color: entry.color || (EKIPA_ROLES_BY_ID[idKey] && EKIPA_ROLES_BY_ID[idKey].color) || null
+            id: idKey,
+            name: cleanName || prevId.name || null,
+            role: cleanRole || prevId.role || null,
+            color: cleanColor || prevId.color || null,
+            avatar: cleanAvatar || prevId.avatar || null,
+            discordUrl: cleanDiscord || prevId.discordUrl || null
           };
         }
       }
-      if (name) {
-        const nameKey = String(name).trim().toLowerCase();
-        if (nameKey) {
-          EKIPA_ROLES_BY_NAME[nameKey] = {
-            role: entry.role || (EKIPA_ROLES_BY_NAME[nameKey] && EKIPA_ROLES_BY_NAME[nameKey].role) || null,
-            color: entry.color || (EKIPA_ROLES_BY_NAME[nameKey] && EKIPA_ROLES_BY_NAME[nameKey].color) || null
-          };
-        }
+      if (cleanName) {
+        const nameKey = cleanName.toLowerCase();
+        const prevName = EKIPA_ROLES_BY_NAME[nameKey] || {};
+        EKIPA_ROLES_BY_NAME[nameKey] = {
+          id: (discordId ? String(discordId).trim() : null) || prevName.id || null,
+          name: cleanName,
+          role: cleanRole || prevName.role || null,
+          color: cleanColor || prevName.color || null,
+          avatar: cleanAvatar || prevName.avatar || null,
+          discordUrl: cleanDiscord || prevName.discordUrl || null
+        };
       }
     }
 
@@ -1926,11 +2174,15 @@
           const nickText = el.getAttribute('data-name') || el.getAttribute('data-nick') || (nameEl ? nameEl.textContent : '');
           const roleText = roleAttr || (roleEl ? roleEl.textContent : '');
           const colorFromChild = (roleEl && roleEl.style && roleEl.style.color) || (nameEl && nameEl.style && nameEl.style.color) || '';
+          const imgEl = el.querySelector('img');
+          const dcLinkEl = el.querySelector('a[href*="discord"]');
           registerEkipaEntry({
             discordId,
             name: nickText,
             role: roleText,
-            color: colorAttr || colorFromChild
+            color: colorAttr || colorFromChild,
+            avatar: imgEl ? imgEl.getAttribute('src') : null,
+            discordUrl: dcLinkEl ? dcLinkEl.getAttribute('href') : null
           });
         });
 
@@ -2010,6 +2262,183 @@
       if (diff < 3600) return `${Math.floor(diff / 60)} min temu`;
       if (diff < 86400) return `${Math.floor(diff / 3600)} godz. temu`;
       return `${Math.floor(diff / 86400)} dni temu`;
+    }
+
+    let activeStaffTab = 'admin';
+    let activeStaffSlideIdx = 0;
+
+    function buildStaffMembersList(tabKey) {
+      const seenIds = new Set();
+      const seenNames = new Set();
+      const result = [];
+
+      const pushMember = (rawId, rawName, rawRole, rawColor, rawAvatar, rawDiscord) => {
+        const idStr = rawId ? String(rawId).trim() : '';
+        const nameStr = rawName ? String(rawName).trim() : '';
+        const keyName = nameStr.toLowerCase();
+        if (idStr && seenIds.has(idStr)) return;
+        if (!idStr && keyName && seenNames.has(keyName)) return;
+        if (idStr) seenIds.add(idStr);
+        if (keyName) seenNames.add(keyName);
+
+        const info = getMemberRoleInfo(idStr, nameStr, ADMIN_DISCORD_IDS.includes(idStr), rawColor);
+        const postMatch = (postsByThread && Object.values(postsByThread).flat().find(p =>
+          (idStr && p.author_id && String(p.author_id) === idStr) ||
+          (keyName && (p.author_name || p.author || '').toLowerCase() === keyName)
+        )) || null;
+        const threadMatch = (threads || []).find(t =>
+          (idStr && t.author_id && String(t.author_id) === idStr) ||
+          (keyName && (t.author_name || t.author || '').toLowerCase() === keyName)
+        ) || null;
+
+        const avatarUrl = rawAvatar ||
+          (postMatch && (postMatch.author_avatar || postMatch.avatar)) ||
+          (threadMatch && (threadMatch.author_avatar || threadMatch.avatar)) ||
+          'https://cdn.discordapp.com/embed/avatars/0.png';
+
+        result.push({
+          id: idStr || null,
+          name: nameStr || (idStr ? `Członek #${idStr.slice(-4)}` : 'Członek ekipy'),
+          role: rawRole || info.role,
+          color: info.color,
+          avatar: avatarUrl,
+          profileUrl: getEkipaProfileUrl(idStr, nameStr),
+          discordUrl: rawDiscord || null
+        });
+      };
+
+      const allEkipaEntries = Object.values(EKIPA_ROLES_BY_ID || {});
+      for (const entry of allEkipaEntries) {
+        const rLower = String(entry.role || '').toLowerCase();
+        const isAdminEntry = Boolean(entry.id && ADMIN_DISCORD_IDS.includes(String(entry.id))) ||
+          rLower.includes('admin') || rLower.includes('właściciel') || rLower.includes('założyciel') || rLower.includes('opiekun');
+        const isModEntry = Boolean(entry.id && MODERATOR_DISCORD_IDS.includes(String(entry.id))) ||
+          rLower.includes('mod') || rLower.includes('support') || rLower.includes('pomoc');
+
+        if (tabKey === 'admin' && isAdminEntry) {
+          pushMember(entry.id, entry.name, entry.role, entry.color, entry.avatar, entry.discordUrl);
+        } else if (tabKey === 'mod' && (isModEntry || (!isAdminEntry && entry.role))) {
+          pushMember(entry.id, entry.name, entry.role, entry.color, entry.avatar, entry.discordUrl);
+        }
+      }
+
+      if (tabKey === 'admin') {
+        for (const adminId of ADMIN_DISCORD_IDS) {
+          const entry = EKIPA_ROLES_BY_ID[adminId] || {};
+          pushMember(adminId, entry.name || 'Administrator', entry.role || 'Administrator', entry.color || DEFAULT_ROLE_COLORS.admin, entry.avatar, entry.discordUrl);
+        }
+      } else {
+        for (const modId of MODERATOR_DISCORD_IDS) {
+          const entry = EKIPA_ROLES_BY_ID[modId] || {};
+          pushMember(modId, entry.name || 'Moderator', entry.role || 'Moderator', entry.color || DEFAULT_ROLE_COLORS.moderator, entry.avatar, entry.discordUrl);
+        }
+      }
+
+      return result;
+    }
+
+    function renderStaffPanel() {
+      const sliderMount = document.getElementById('staff-slider-mount');
+      const dotsMount = document.getElementById('staff-slider-dots');
+      const listMount = document.getElementById('staff-member-list');
+      if (!sliderMount || !dotsMount || !listMount) return;
+
+      const members = buildStaffMembersList(activeStaffTab);
+      if (members.length === 0) {
+        sliderMount.innerHTML = `<div style="font-size:0.78rem;color:#94a3b8;padding:0.5rem 0;">Brak wpisów w tej zakładce.</div>`;
+        dotsMount.innerHTML = '';
+        listMount.innerHTML = '';
+        return;
+      }
+
+      if (activeStaffSlideIdx >= members.length) {
+        activeStaffSlideIdx = 0;
+      }
+      const current = members[activeStaffSlideIdx];
+
+      sliderMount.innerHTML = `
+        <div class="staff-slider-card" style="border-color:${escapeHtml(current.color)}44;">
+          <div class="staff-slider-avatar-wrap" style="border:2px solid ${escapeHtml(current.color)};box-shadow:0 0 16px ${escapeHtml(current.color)}33;">
+            <img src="${escapeHtml(current.avatar)}" alt="${escapeHtml(current.name)}" class="staff-slider-avatar" />
+          </div>
+          <a href="${escapeHtml(current.profileUrl)}" class="staff-slider-name" style="color:${escapeHtml(current.color)};" title="Otwórz profil w Społeczności">
+            <i data-lucide="star" style="width:13px;height:13px;fill:currentColor;"></i>
+            <span>${escapeHtml(current.name)}</span>
+          </a>
+          <div class="staff-slider-role" style="color:${escapeHtml(current.color)};">${escapeHtml(current.role)}</div>
+          <div class="staff-contact-actions">
+            <a href="${escapeHtml(current.profileUrl)}" class="staff-contact-btn" title="Profil w ekipa.html">
+              <i data-lucide="user" style="width:15px;height:15px;"></i>
+            </a>
+            ${current.discordUrl ? `<a href="${escapeHtml(current.discordUrl)}" target="_blank" rel="noopener" class="staff-contact-btn" title="Kontakt Discord">
+              <i data-lucide="message-circle" style="width:15px;height:15px;"></i>
+            </a>` : ''}
+          </div>
+        </div>
+      `;
+
+      dotsMount.innerHTML = members.map((m, i) => `
+        <button type="button" class="staff-dot-btn ${i === activeStaffSlideIdx ? 'active' : ''}" data-slide-idx="${i}" aria-label="Profil ${escapeHtml(m.name)}"></button>
+      `).join('');
+
+      listMount.innerHTML = members.map((m, i) => `
+        <a href="${escapeHtml(m.profileUrl)}" class="staff-member-item" data-member-idx="${i}" title="Zobacz profil: ${escapeHtml(m.name)}">
+          <div class="staff-member-left">
+            <img src="${escapeHtml(m.avatar)}" alt="" class="staff-member-avatar" style="border:1.5px solid ${escapeHtml(m.color)};" />
+            <div class="staff-member-meta">
+              <span class="staff-member-nick" style="color:${escapeHtml(m.color)};">
+                <i data-lucide="star" style="width:11px;height:11px;fill:currentColor;flex-shrink:0;"></i>
+                <span>${escapeHtml(m.name)}</span>
+              </span>
+              <span class="staff-member-role" style="color:${escapeHtml(m.color)};">
+                <i data-lucide="shield" style="width:11px;height:11px;flex-shrink:0;"></i>
+                <span>${escapeHtml(m.role)}</span>
+              </span>
+            </div>
+          </div>
+          <span class="staff-member-signal" title="Aktywny">
+            <i data-lucide="wifi" style="width:13px;height:13px;"></i>
+          </span>
+        </a>
+      `).join('');
+
+      dotsMount.querySelectorAll('.staff-dot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeStaffSlideIdx = Number(btn.getAttribute('data-slide-idx') || 0);
+          renderStaffPanel();
+        });
+      });
+
+      document.querySelectorAll('.staff-tab-btn').forEach(btn => {
+        if (!btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            activeStaffTab = btn.getAttribute('data-staff-tab') || 'admin';
+            activeStaffSlideIdx = 0;
+            document.querySelectorAll('.staff-tab-btn').forEach(b => {
+              b.classList.toggle('active', b.getAttribute('data-staff-tab') === activeStaffTab);
+            });
+            renderStaffPanel();
+          });
+        }
+      });
+
+      const toggleBtn = document.getElementById('staff-panel-toggle');
+      const bodyEl = document.getElementById('staff-panel-body');
+      const chevronEl = document.getElementById('staff-panel-chevron');
+      if (toggleBtn && bodyEl && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = bodyEl.classList.toggle('is-collapsed');
+          toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+          if (chevronEl) {
+            chevronEl.setAttribute('data-lucide', collapsed ? 'chevron-right' : 'chevron-down');
+            if (window.lucide) window.lucide.createIcons();
+          }
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function renderRecentReplies() {
@@ -2244,16 +2673,41 @@
           return { ...row, pinned: pinVal, is_pinned: pinVal, locked: lockVal, is_locked: lockVal };
         });
       }
+      let localEditedMap = {};
+      try {
+        const rawEdits = localStorage.getItem('cp_forum_edited_posts_v1');
+        localEditedMap = rawEdits ? JSON.parse(rawEdits) : {};
+      } catch (e) { localEditedMap = {}; }
+
       postsByThread = {};
       if (!pRes.error && Array.isArray(pRes.data)) {
-        for (const p of pRes.data) {
+        let editedMapChanged = false;
+        for (const rawP of pRes.data) {
+          const p = { ...rawP };
+          const editOverride = localEditedMap[String(p.id)];
+          if (editOverride && typeof editOverride.body === 'string') {
+            const dbBody = String(p.body ?? p.text ?? '').trim();
+            if (dbBody === editOverride.body.trim()) {
+              delete localEditedMap[String(p.id)];
+              editedMapChanged = true;
+            } else {
+              p.body = editOverride.body;
+              p.text = editOverride.body;
+            }
+          }
           if (!postsByThread[p.thread_id]) postsByThread[p.thread_id] = [];
           postsByThread[p.thread_id].push(p);
+        }
+        if (editedMapChanged) {
+          try {
+            localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(localEditedMap));
+          } catch (e) {}
         }
       }
       updateStats();
       renderCategories();
       renderRecentReplies();
+      renderStaffPanel();
       renderThreads();
       if (activeThreadId) {
         const stillExists = threads.some(x => x.id === activeThreadId);
@@ -2811,6 +3265,16 @@
             const nextVal = editWrap.querySelector('textarea').value.trim();
             if (!nextVal) return;
 
+            let editedMap = {};
+            try {
+              const rawEdits = localStorage.getItem('cp_forum_edited_posts_v1');
+              editedMap = rawEdits ? JSON.parse(rawEdits) : {};
+            } catch (e) { editedMap = {}; }
+            editedMap[String(replyId)] = { body: nextVal, ts: Date.now() };
+            try {
+              localStorage.setItem('cp_forum_edited_posts_v1', JSON.stringify(editedMap));
+            } catch (e) {}
+
             rObj.body = nextVal;
             rObj.text = nextVal;
 
@@ -2822,14 +3286,9 @@
 
             let dbError = null;
             if (supabase) {
-              const res = await supabase.from('forum_posts').update({ body: nextVal }).eq('id', replyId);
+              const res = await supabase.from('forum_posts').update({ body: nextVal }).eq('id', replyId).select();
               dbError = res.error || null;
-              if (!dbError) {
-                await loadAllFromSupabase();
-              } else {
-                renderRecentReplies();
-                updateStats();
-              }
+              await loadAllFromSupabase();
             } else {
               renderRecentReplies();
               updateStats();
@@ -2839,7 +3298,7 @@
 
             if (window.cpShowToast) {
               if (dbError) {
-                window.cpShowToast('Zaktualizowano odpowiedź w widoku (uwaga baza: ' + dbError.message + ')');
+                window.cpShowToast('Zaktualizowano odpowiedź (baza: ' + dbError.message + ')');
               } else {
                 window.cpShowToast('Zaktualizowano odpowiedź.');
               }
