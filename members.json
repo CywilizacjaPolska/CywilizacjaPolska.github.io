@@ -67,7 +67,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-12T21:42:17.684620+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       }
@@ -289,7 +289,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-17T20:46:14.017870+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -370,7 +370,7 @@
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 44,
-      "Mount & Blade II: Bannerlord": 10
+      "Mount & Blade II: Bannerlord": 11
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -379,7 +379,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-17T21:31:17.951003+00:00",
+        "timestamp": "2026-12-17T21:45:56.034664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
@@ -1033,7 +1033,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-10T21:34:48.751341+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1637,7 +1637,7 @@
       {
         "game": "Counter-Strike 2 with Medal",
         "timestamp": "2026-12-17T21:01:36.009579+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       },
@@ -1720,7 +1720,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 25,
+      "Warframe": 26,
       "Wand": 1
     },
     "game_icons": {
@@ -1732,7 +1732,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-17T21:31:17.951003+00:00",
+        "timestamp": "2026-12-17T21:45:56.034664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -1878,7 +1878,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "23.12.2024",
-    "joined_days": 723,
+    "joined_days": 724,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1976,7 +1976,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1141,
+    "joined_days": 1142,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2025,7 +2025,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1141,
+    "joined_days": 1142,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3007,7 +3007,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 60,
+      "Arthion": 61,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3017,7 +3017,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-17T21:31:17.951003+00:00",
+        "timestamp": "2026-12-17T21:45:56.034664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3032,7 +3032,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-12T21:42:17.684620+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Nowy gracz",
         "icon": null
       }
@@ -3596,7 +3596,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-17T21:01:36.009579+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -4288,7 +4288,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-17T13:31:28.912567+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
