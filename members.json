@@ -380,7 +380,7 @@
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-17T22:46:03.776339+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -511,7 +511,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-17T22:46:03.776339+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       }
@@ -1766,7 +1766,7 @@
       {
         "game": "Enshrouded",
         "timestamp": "2026-12-13T23:28:39.448017+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
       },
@@ -2626,7 +2626,7 @@
       {
         "game": "Sons of the Forest",
         "timestamp": "2026-12-17T19:31:12.417162+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
       },
@@ -3019,7 +3019,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 67,
+      "Arthion": 68,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3029,7 +3029,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-17T23:16:16.869074+00:00",
+        "timestamp": "2026-12-17T23:31:38.979198+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3586,10 +3586,10 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "👑 Niezależny bohater zakłada korone  -   Mount & Blade II Bannerlord AI Influencer #5 🔥 z d....",
+    "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 87,
+      "Mount & Blade II with Medal": 88,
       "Microsoft Visual Studio": 97,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3607,8 +3607,8 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-17T21:01:36.009579+00:00",
-        "time": "2 godz. temu",
+        "timestamp": "2026-12-17T23:31:38.979198+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3778,7 +3778,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Visual Studio Code",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -3980,7 +3980,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 149,
+    "joined_days": 150,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -4139,7 +4139,7 @@
     ],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 149,
+    "joined_days": 150,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -4258,7 +4258,7 @@
     "name": "Neruga",
     "handle": "@neruga.",
     "avatar": "https://cdn.discordapp.com/avatars/388723849551806465/8e295ebfcd095b0bfb63ee768ab4e205.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4277,7 +4277,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Counter-Strike 2",
     "game_counts": {
       "Conan Exiles": 1,
@@ -4300,7 +4300,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-17T13:31:28.912567+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
