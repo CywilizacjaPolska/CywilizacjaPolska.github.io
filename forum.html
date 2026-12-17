@@ -510,7 +510,7 @@
       color: #94a3b8;
     }
 
-    /* Modale forum (Nowy temat / Podgląd wątku) */
+    /* Modale forum (Nowy temat / Podgląd wątku) — klasyczny układ dwukolumnowy */
     .forum-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -519,55 +519,48 @@
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      background: rgba(4, 7, 13, 0.86);
+      background: rgba(4, 7, 13, 0.88);
       backdrop-filter: blur(7px);
     }
     .forum-modal-backdrop.is-open { display: flex; }
     .forum-modal {
       width: 100%;
-      max-width: 820px;
-      max-height: 88vh;
+      max-width: 960px;
+      max-height: 90vh;
       overflow-y: auto;
-      border-radius: 16px;
-      background: linear-gradient(165deg, rgba(19, 26, 42, 0.98), rgba(9, 13, 22, 0.99));
-      border: 1.5px solid rgba(212, 160, 23, 0.45);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-      padding: 1.75rem 1.9rem;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(16, 22, 36, 0.99), rgba(8, 12, 20, 0.995));
+      border: 1.5px solid rgba(212, 160, 23, 0.48);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.88);
+      padding: 1.45rem 1.6rem;
       color: #f8fafc;
       scrollbar-width: thin;
-      scrollbar-color: rgba(212, 160, 23, 0.55) rgba(10, 14, 24, 0.9);
+      scrollbar-color: rgba(212, 160, 23, 0.55) rgba(10, 14, 24, 0.92);
     }
-    .forum-modal::-webkit-scrollbar {
-      width: 8px;
-    }
-    .forum-modal::-webkit-scrollbar-track {
-      background: rgba(10, 14, 24, 0.9);
-      border-radius: 999px;
-    }
-    .forum-modal::-webkit-scrollbar-thumb {
-      background: rgba(212, 160, 23, 0.52);
-      border-radius: 999px;
-    }
+    .forum-modal::-webkit-scrollbar { width: 8px; }
+    .forum-modal::-webkit-scrollbar-track { background: rgba(10, 14, 24, 0.92); border-radius: 999px; }
+    .forum-modal::-webkit-scrollbar-thumb { background: rgba(212, 160, 23, 0.55); border-radius: 999px; }
+
     .forum-modal-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1.1rem;
       padding-bottom: 0.9rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(212, 160, 23, 0.22);
     }
     .forum-modal-head h3 {
-      margin: 0;
+      margin: 0.2rem 0 0;
       font-family: "Cinzel", serif;
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       color: #fde68a;
-      line-height: 1.25;
+      line-height: 1.28;
     }
     .forum-modal-close {
       width: 34px;
       height: 34px;
-      border-radius: 9px;
+      border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.25);
       background: rgba(255, 255, 255, 0.04);
       color: #cbd5e1;
@@ -577,7 +570,11 @@
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
-    .forum-modal-close:hover { border-color: var(--gold, #d4a017); color: #fff; background: rgba(212, 160, 23, 0.14); }
+    .forum-modal-close:hover {
+      border-color: var(--gold, #d4a017);
+      color: #fff;
+      background: rgba(212, 160, 23, 0.15);
+    }
 
     .forum-form-group { margin-bottom: 0.95rem; }
     .forum-form-group label {
@@ -600,64 +597,150 @@
       outline: none;
     }
     .forum-form-control:focus { border-color: var(--gold, #d4a017); }
-    textarea.forum-form-control { min-height: 120px; resize: vertical; line-height: 1.5; }
+    textarea.forum-form-control { min-height: 110px; resize: vertical; line-height: 1.5; }
 
-    .thread-detail-meta {
+    /* Wspólny post (zarówno post otwierający wątek, jak i każda odpowiedź w układzie forum) */
+    .forum-post-box {
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(16, 22, 35, 0.96), rgba(10, 14, 23, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .forum-post-box--op {
+      border-color: rgba(212, 160, 23, 0.45);
+      background: linear-gradient(180deg, rgba(22, 28, 44, 0.98), rgba(11, 15, 25, 0.995));
+    }
+    .forum-post-sidebar {
+      padding: 1.05rem 0.85rem;
+      background: rgba(8, 11, 19, 0.72);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.45rem;
+    }
+    .forum-post-author-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .forum-post-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid rgba(212, 160, 23, 0.55);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      margin: 0.1rem 0;
+    }
+    .forum-post-role-pill {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.52rem;
+      border-radius: 5px;
+      background: rgba(212, 160, 23, 0.14);
+      border: 1px solid rgba(212, 160, 23, 0.35);
+      color: #fde68a;
+    }
+    .forum-post-meta-mini {
+      font-size: 0.71rem;
+      color: #94a3b8;
+      line-height: 1.35;
+      margin-top: 0.15rem;
+    }
+    .forum-post-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .forum-post-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 0.75rem;
-      padding: 0.65rem 0 0.2rem;
-      font-size: 0.84rem;
+      padding: 0.62rem 1.05rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.76rem;
       color: #94a3b8;
     }
-    .thread-detail-author {
+    .forum-post-topbar-right {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      color: #f8fafc;
+      flex-wrap: wrap;
+    }
+    .forum-post-num {
+      color: #64748b;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
-    .thread-detail-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid rgba(253, 224, 71, 0.65);
-      box-shadow: 0 0 12px rgba(212, 160, 23, 0.25);
-      flex-shrink: 0;
-    }
-    .thread-detail-body {
-      color: #f1f5f9;
-      font-size: 0.98rem;
-      line-height: 1.72;
+    .forum-post-body {
+      flex: 1;
+      padding: 1rem 1.15rem;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      line-height: 1.68;
       white-space: pre-line;
-      margin: 0.85rem 0 1.2rem;
-      padding: 1.15rem 1.3rem;
-      border-radius: 12px;
-      background: linear-gradient(155deg, rgba(16, 23, 38, 0.92), rgba(8, 12, 20, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-left: 3px solid rgba(253, 224, 71, 0.75);
       word-break: break-word;
     }
-    .thread-detail-actions {
+    .forum-post-bottombar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      padding: 0.58rem 1.05rem;
+      background: rgba(7, 10, 17, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
+
+    @media (max-width: 680px) {
+      .forum-post-box {
+        grid-template-columns: 1fr;
+      }
+      .forum-post-sidebar {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 0.8rem 0.95rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        gap: 0.75rem;
+      }
+      .forum-post-avatar {
+        width: 48px;
+        height: 48px;
+        margin: 0;
+      }
+      .forum-post-sidebar-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.22rem;
+      }
+    }
+
     .like-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 0.95rem;
-      border-radius: 9px;
+      gap: 0.42rem;
+      padding: 0.4rem 0.82rem;
+      border-radius: 7px;
       border: 1px solid rgba(212, 160, 23, 0.42);
       background: rgba(212, 160, 23, 0.12);
       color: #fde68a;
       font-family: "Manrope", sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -668,195 +751,50 @@
     }
 
     .replies-section {
-      margin-top: 0.4rem;
-      padding-top: 1.15rem;
+      margin-top: 1.15rem;
+      padding-top: 1rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .replies-section h4 {
       font-family: "Cinzel", serif;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: #fde68a;
-      margin: 0 0 1rem;
+      margin: 0 0 0.95rem;
       letter-spacing: 0.03em;
     }
-    .reply-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-      padding: 1rem 1.15rem;
-      border-radius: 12px;
-      background: linear-gradient(155deg, rgba(17, 24, 39, 0.9), rgba(9, 13, 22, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 0.8rem;
-      transition: border-color 0.2s ease;
-    }
-    .reply-card:hover {
-      border-color: rgba(212, 160, 23, 0.35);
-    }
-    .reply-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(212, 160, 23, 0.45);
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-    .reply-content {
-      flex: 1;
-      min-width: 0;
-    }
-    .reply-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 0.4rem;
-    }
-    .reply-author {
-      color: #f8fafc;
-      font-weight: 700;
-    }
-    .reply-text {
-      color: #e2e8f0;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      margin: 0;
-      white-space: pre-line;
-      word-break: break-word;
-    }
 
-/* Epicki przejściowy pas między hero a kafelkami światów */
-.cp-hero-rift {
-  position: relative;
-  width: 100%;
-  height: 92px;
-  margin-top: -46px;
-  margin-bottom: -24px;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cp-hero-rift-arc {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 68% 48% at 50% 50%, rgba(234, 179, 8, 0.24) 0%, rgba(212, 160, 23, 0.08) 45%, transparent 75%),
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2096%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22riftGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%220%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%2222%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220.28%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23fde047%22%20stop-opacity%3D%220.85%22/%3E%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220.28%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d4a017%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M%200%2C54%20Q%20720%2C18%201440%2C54%22%20fill%3D%22none%22%20stroke%3D%22url%28%23riftGrad%29%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M%20180%2C56%20Q%20720%2C30%201260%2C56%22%20fill%3D%22none%22%20stroke%3D%22url%28%23riftGrad%29%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%226%208%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-}
-
-.cp-hero-rift-sparks {
-  position: absolute;
-  width: min(920px, 90%);
-  height: 76px;
-  top: 4px;
-  background-image:
-    radial-gradient(2px 2px at 22% 68%, rgba(253, 224, 71, 0.85), transparent),
-    radial-gradient(2.5px 2.5px at 34% 38%, rgba(212, 160, 23, 0.9), transparent),
-    radial-gradient(2px 2px at 45% 74%, rgba(254, 240, 138, 0.8), transparent),
-    radial-gradient(3px 3px at 50% 42%, rgba(253, 224, 71, 0.95), transparent),
-    radial-gradient(2px 2px at 56% 66%, rgba(212, 160, 23, 0.85), transparent),
-    radial-gradient(2.5px 2.5px at 67% 36%, rgba(254, 240, 138, 0.8), transparent),
-    radial-gradient(2px 2px at 78% 64%, rgba(212, 160, 23, 0.75), transparent);
-  animation: cpRiftFloat 5.5s ease-in-out infinite;
-}
-
-.cp-hero-rift-emblem {
-  position: relative;
-  top: -8px;
-  width: 24px;
-  height: 24px;
-  transform: rotate(45deg);
-  background: rgba(12, 17, 29, 0.95);
-  border: 1.5px solid rgba(253, 224, 71, 0.75);
-  box-shadow: 0 0 18px rgba(234, 179, 8, 0.55), inset 0 0 8px rgba(234, 179, 8, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cp-hero-rift-emblem span {
-  width: 7px;
-  height: 7px;
-  background: #fde047;
-  box-shadow: 0 0 10px #fde047;
-}
-
-@keyframes cpRiftFloat {
-  0%, 100% {
-    transform: translateY(3px);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translateY(-5px);
-    opacity: 1;
-  }
-  
     /* Panel Administratora / Moderacja forum */
     .admin-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.28rem;
-      font-size: 0.65rem;
+      gap: 0.25rem;
+      font-size: 0.64rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.14rem 0.48rem;
-      border-radius: 6px;
+      border-radius: 5px;
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.52);
       color: #fca5a5;
     }
-    .reply-actions-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
     .mod-delete-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.34rem 0.72rem;
-      border-radius: 7px;
+      gap: 0.32rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
       border: 1px solid rgba(239, 68, 68, 0.45);
       background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
       font-family: "Manrope", sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .mod-delete-btn:hover {
-      background: rgba(239, 68, 68, 0.26);
-      border-color: rgba(248, 113, 113, 0.85);
-      color: #fff;
-    }
-    .reply-delete-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.1);
-      color: #fca5a5;
-      font-family: "Manrope", sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .reply-delete-btn:hover {
-      background: rgba(239, 68, 68, 0.25);
+      background: rgba(239, 68, 68, 0.28);
       border-color: rgba(248, 113, 113, 0.85);
       color: #fff;
     }
@@ -1126,17 +1064,28 @@
         </div>
         <button type="button" class="forum-modal-close" id="close-thread-detail" aria-label="Zamknij">×</button>
       </div>
-      <div id="td-meta" class="thread-detail-meta"></div>
-      <div id="td-body" class="thread-detail-body"></div>
-      <div class="thread-detail-actions" style="justify-content:space-between; flex-wrap:wrap;">
-        <button type="button" class="like-btn" id="td-like-btn">
-          <i data-lucide="thumbs-up" style="width:15px;height:15px;"></i>
-          <span>Polub (<span id="td-like-count">0</span>)</span>
-        </button>
-        <button type="button" class="mod-delete-btn" id="td-delete-thread-btn" style="display:none;">
-          <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
-          <span>Usuń cały temat</span>
-        </button>
+      <div class="forum-post-box forum-post-box--op">
+        <aside class="forum-post-sidebar" id="td-sidebar"></aside>
+        <div class="forum-post-main">
+          <div class="forum-post-topbar">
+            <span id="td-meta"></span>
+            <span class="forum-post-topbar-right">
+              <button type="button" class="mod-delete-btn" id="td-delete-thread-btn" style="display:none;">
+                <i data-lucide="trash-2" style="width:13px;height:13px;"></i>
+                <span>Usuń temat</span>
+              </button>
+              <span class="forum-post-num">#1</span>
+            </span>
+          </div>
+          <div id="td-body" class="forum-post-body"></div>
+          <div class="forum-post-bottombar">
+            <button type="button" class="like-btn" id="td-like-btn">
+              <i data-lucide="thumbs-up" style="width:14px;height:14px;"></i>
+              <span>Polub (<span id="td-like-count">0</span>)</span>
+            </button>
+            <span style="font-size:0.75rem; color:#94a3b8;">Post otwierający</span>
+          </div>
+        </div>
       </div>
       <div class="replies-section">
         <h4 id="td-replies-heading">Odpowiedzi (0)</h4>
@@ -1527,13 +1476,20 @@
         `<span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>`;
       document.getElementById('td-title').textContent = t.title;
       const authorAvatar = t.author_avatar || t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
-      document.getElementById('td-meta').innerHTML = `
-        <div class="thread-detail-author">
-          <img class="thread-detail-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
-          <span>${escapeHtml(authorName)}</span>
+      const opIsAdmin = t.author_id && ADMIN_DISCORD_IDS.includes(String(t.author_id));
+      const opRoleLabel = opIsAdmin ? 'Administrator' : (t.author_role || 'Gracz');
+      const opUserPostsCount = Object.values(postsByThread).flat().filter(p => p.author_id && t.author_id && String(p.author_id) === String(t.author_id)).length;
+      const opUserThreadsCount = threads.filter(x => x.author_id && t.author_id && String(x.author_id) === String(t.author_id)).length;
+
+      document.getElementById('td-sidebar').innerHTML = `
+        <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
+        <div class="forum-post-sidebar-info">
+          <div class="forum-post-author-name">${escapeHtml(authorName)}</div>
+          ${opIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(opRoleLabel)}</span>`}
+          <div class="forum-post-meta-mini">Tematy: ${opUserThreadsCount}<br>Odpowiedzi: ${opUserPostsCount}</div>
         </div>
-        <span>${timeAgo(t.created_at)}</span>
       `;
+      document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
       document.getElementById('td-body').textContent = bodyText;
       document.getElementById('td-like-count').textContent = t.likes || 0;
 
@@ -1547,31 +1503,37 @@
       const repliesListEl = document.getElementById('td-replies-list');
       repliesListEl.innerHTML = replies.length === 0
         ? `<p style="color:#94a3b8; font-size:0.88rem;">Brak odpowiedzi. Dodaj pierwszą!</p>`
-        : replies.map(r => {
+        : replies.map((r, idx) => {
             const rAuthor = r.author_name || r.author || 'Gracz';
             const rAvatar = r.author_avatar || r.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
             const rBody = r.body || r.text || '';
             const rIsAdmin = r.author_id && ADMIN_DISCORD_IDS.includes(String(r.author_id));
+            const rRoleLabel = rIsAdmin ? 'Administrator' : (r.author_role || 'Gracz');
+            const rUserPostsCount = Object.values(postsByThread).flat().filter(p => p.author_id && r.author_id && String(p.author_id) === String(r.author_id)).length;
             return `
-              <div class="reply-card">
-                <img class="reply-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
-                <div class="reply-content">
-                  <div class="reply-meta">
-                    <span style="display:inline-flex;align-items:center;gap:0.45rem;">
-                      <span class="reply-author">${escapeHtml(rAuthor)}</span>
-                      ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : ''}
-                    </span>
-                    <span class="reply-actions-right">
-                      <span>${timeAgo(r.created_at)}</span>
+              <div class="forum-post-box">
+                <aside class="forum-post-sidebar">
+                  <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
+                  <div class="forum-post-sidebar-info">
+                    <div class="forum-post-author-name">${escapeHtml(rAuthor)}</div>
+                    ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(rRoleLabel)}</span>`}
+                    <div class="forum-post-meta-mini">Odpowiedzi: ${rUserPostsCount}</div>
+                  </div>
+                </aside>
+                <div class="forum-post-main">
+                  <div class="forum-post-topbar">
+                    <span>Dodano ${timeAgo(r.created_at)}</span>
+                    <span class="forum-post-topbar-right">
                       ${canModerate ? `
-                        <button type="button" class="reply-delete-btn" data-reply-id="${escapeHtml(r.id)}" title="Usuń odpowiedź z bazy danych">
-                          <i data-lucide="trash-2" style="width:11px;height:11px;"></i>
-                          Usuń
+                        <button type="button" class="mod-delete-btn" data-reply-id="${escapeHtml(r.id)}" title="Usuń odpowiedź z bazy danych">
+                          <i data-lucide="trash-2" style="width:12px;height:12px;"></i>
+                          Usuń odpowiedź
                         </button>
                       ` : ''}
+                      <span class="forum-post-num">#${idx + 2}</span>
                     </span>
                   </div>
-                  <p class="reply-text">${escapeHtml(rBody)}</p>
+                  <div class="forum-post-body">${escapeHtml(rBody)}</div>
                 </div>
               </div>
             `;
