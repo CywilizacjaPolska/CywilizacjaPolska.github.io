@@ -465,13 +465,17 @@
       color: #f8fafc;
       margin: 0 0 0.5rem;
       line-height: 1.32;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .thread-card:hover .thread-title { color: #fde68a; }
     .thread-excerpt {
-      color: #a8b6c8;
-      font-size: 0.89rem;
+      color: #9fb0c5;
+      font-size: 0.88rem;
       line-height: 1.62;
       margin: 0 0 1.05rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -514,14 +518,18 @@
     .thread-metrics {
       display: inline-flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 1rem;
+      margin-left: auto;
     }
     .thread-metric {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
+      gap: 0.36rem;
+      color: #cbd5e1;
+      font-weight: 600;
     }
-    .thread-metric i { width: 14px; height: 14px; color: #94a3b8; }
+    .thread-metric i,
+    .thread-metric svg { width: 14px; height: 14px; color: #94a3b8; flex-shrink: 0; }
 
     .forum-empty-state {
       text-align: center;
@@ -1773,11 +1781,14 @@
         const bodyText = t.body || t.content || '';
         const authorName = t.author_name || t.author || 'Gracz';
         const avatar = t.author_avatar || t.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
+        const isPinnedCard = Boolean(t.pinned || t.is_pinned);
+        const cardIsAdmin = t.author_id && ADMIN_DISCORD_IDS.includes(String(t.author_id));
+        const cardMemberInfo = getMemberRoleInfo(t.author_id, authorName, cardIsAdmin, t.author_color);
         return `
-          <article class="thread-card ${t.pinned ? 'is-pinned' : ''}" data-id="${escapeHtml(t.id)}">
+          <article class="thread-card ${isPinnedCard ? 'is-pinned' : ''}" data-id="${escapeHtml(t.id)}">
             <div class="thread-top">
               <div class="thread-badges">
-                ${t.pinned ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : ''}
+                ${isPinnedCard ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : ''}
                 <span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>
               </div>
               <span class="thread-time">${timeAgo(t.created_at)}</span>
@@ -1787,12 +1798,12 @@
             <div class="thread-footer">
               <div class="thread-author">
                 <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
-                <span>${escapeHtml(authorName)}</span>
-                ${t.author_id && ADMIN_DISCORD_IDS.includes(String(t.author_id)) ? '<span class="admin-badge">Admin</span>' : `<span class="thread-author-role">${escapeHtml(t.author_role || 'GRACZ')}</span>`}
+                <span style="color:${escapeHtml(cardMemberInfo.color)};">${escapeHtml(authorName)}</span>
+                ${cardIsAdmin ? '<span class="admin-badge">Admin</span>' : `<span class="thread-author-role">${escapeHtml(cardMemberInfo.role || t.author_role || 'GRACZ')}</span>`}
               </div>
               <div class="thread-metrics">
-                <span class="thread-metric"><i data-lucide="message-square"></i> ${repliesCount}</span>
-                <span class="thread-metric"><i data-lucide="thumbs-up"></i> ${t.likes || 0}</span>
+                <span class="thread-metric" title="Odpowiedzi"><i data-lucide="message-square"></i> ${repliesCount}</span>
+                <span class="thread-metric" title="Polubienia"><i data-lucide="thumbs-up"></i> ${t.likes || 0}</span>
               </div>
             </div>
           </article>
