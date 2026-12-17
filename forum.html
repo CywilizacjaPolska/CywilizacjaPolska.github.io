@@ -1527,6 +1527,13 @@
     let activeCategory = 'all';
     let activeThreadId = null;
 
+    const DEFAULT_ROLE_COLORS = {
+      admin: '#f87171',
+      moderator: '#fb923c',
+      vip: '#facc15',
+      member: '#93c5fd'
+    };
+
     function escapeHtml(str) {
       return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
@@ -1918,13 +1925,6 @@
         flushQuote();
         return out.join('<br>');
       }
-
-      const DEFAULT_ROLE_COLORS = {
-        admin: '#f87171',
-        moderator: '#fb923c',
-        vip: '#facc15',
-        member: '#93c5fd'
-      };
 
       function getCustomRoleColorsMap() {
         try {
