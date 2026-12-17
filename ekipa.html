@@ -2716,9 +2716,9 @@
                   <div style="flex:1;min-width:0;">
                     <strong style="color:#fff;display:block;font-size:0.9rem;">🕒 Ostatnia aktywność</strong>
                     <small id="fp-forum-rotator-headline" style="color:#94a3b8;display:block;font-size:0.78rem;margin-top:0.15rem;">Przypomnij sobie</small>
-                    <div style="margin-top:0.45rem;">
+                    <div id="fp-forum-post-block" style="margin-top:0.4rem;">
                       <small style="color:#94a3b8;display:block;font-size:0.76rem;font-weight:600;">Post</small>
-                      <span id="fp-forum-rotator-comment" style="color:#cbd5e1;display:block;font-size:0.82rem;line-height:1.4;margin-top:0.1rem;word-break:break-word;">Ładowanie komentarza...</span>
+                      <span id="fp-forum-rotator-comment" style="display:none;color:#cbd5e1;font-size:0.82rem;line-height:1.4;margin-top:0.1rem;word-break:break-word;"></span>
                     </div>
                   </div>
                   <span id="fp-forum-last" style="color:var(--gold);font-weight:700;font-size:0.8rem;white-space:nowrap;flex-shrink:0;">Spodziewaj się niespodziewanego</span>
@@ -2887,20 +2887,36 @@
           ? uniqueComments
           : ['Brak komentarza na forum'];
 
-        const headlinesPool = ['Przypomnij sobie', 'Coś odjebał!'];
         let cycleStep = 0;
+        let commentIdx = 0;
 
-        const apply45sCycle = () => {
+        const apply10sCycle = () => {
           if (window.__cpLatestForumStatsToken !== profileRequestToken) return;
           const hEl = document.getElementById('fp-forum-rotator-headline');
           const cEl = document.getElementById('fp-forum-rotator-comment');
           if (!hEl && !cEl) return;
 
-          if (hEl) {
-            hEl.textContent = headlinesPool[cycleStep % headlinesPool.length];
-          }
-          if (cEl) {
-            cEl.textContent = commentsPool[cycleStep % commentsPool.length];
+          const phase = cycleStep % 3;
+          if (phase === 0) {
+            if (hEl) hEl.textContent = 'Przypomnij sobie';
+            if (cEl) {
+              cEl.style.display = 'none';
+              cEl.textContent = '';
+            }
+          } else if (phase === 1) {
+            if (hEl) hEl.textContent = 'Coś odjebał!';
+            if (cEl) {
+              cEl.style.display = 'none';
+              cEl.textContent = '';
+            }
+          } else {
+            if (hEl) hEl.textContent = 'Coś odjebał!';
+            if (cEl) {
+              const currentComment = commentsPool[commentIdx % commentsPool.length];
+              cEl.textContent = currentComment;
+              cEl.style.display = 'block';
+              commentIdx += 1;
+            }
           }
           cycleStep += 1;
         };
@@ -2909,9 +2925,9 @@
           clearInterval(window.__cpForumRotatorInterval);
           window.__cpForumRotatorInterval = null;
         }
-        apply45sCycle();
+        apply10sCycle();
         if (elHeadline || elComment) {
-          window.__cpForumRotatorInterval = setInterval(apply45sCycle, 45000);
+          window.__cpForumRotatorInterval = setInterval(apply10sCycle, 10000);
         }
       })();
 
