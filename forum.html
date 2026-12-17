@@ -32,12 +32,15 @@
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 1rem !important;
+        gap: 1.1rem !important;
+        flex-wrap: nowrap !important;
       }
       .site-header .brand {
         flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
         position: relative !important;
-        z-index: 2 !important;
+        z-index: 3 !important;
+        margin-right: 0.35rem !important;
       }
       .site-header .main-nav {
         position: static !important;
@@ -46,7 +49,8 @@
         justify-content: space-between !important;
         flex: 1 1 auto !important;
         min-width: 0 !important;
-        gap: 1rem !important;
+        gap: 0.65rem !important;
+        overflow: hidden !important;
       }
       .site-header .nav-links-group {
         position: static !important;
@@ -54,98 +58,50 @@
         transform: none !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: center !important;
+        justify-content: flex-start !important;
         flex-wrap: nowrap !important;
-        gap: 0.2rem !important;
-        margin: 0 auto !important;
+        gap: 0.12rem !important;
+        margin: 0 !important;
         min-width: 0 !important;
+        overflow: hidden !important;
       }
       .site-header .main-nav a {
         white-space: nowrap !important;
-        font-size: 0.84rem !important;
-        padding: 0.42rem 0.58rem !important;
+        flex-shrink: 0 !important;
+        font-size: 0.79rem !important;
+        padding: 0.38rem 0.48rem !important;
+        gap: 0.32rem !important;
       }
-      .site-header .nav-live-wrap,
+      .site-header .main-nav a svg,
+      .site-header .main-nav a i {
+        width: 14px !important;
+        height: 14px !important;
+        flex-shrink: 0 !important;
+      }
       .site-header .cp-discord-auth-slot {
         position: static !important;
         flex: 0 0 auto !important;
         flex-shrink: 0 !important;
         z-index: 2 !important;
       }
-      .site-header .nav-live-wrap {
-        margin-left: auto !important;
-        margin-right: 0.25rem !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 0.45rem !important;
-      }
       .site-header .cp-discord-auth-slot {
         margin-left: 0 !important;
-        padding-left: 0.35rem !important;
+        padding-left: 0.2rem !important;
       }
     }
 
-    @media (max-width: 1220px) and (min-width: 981px) {
-      .site-header .main-nav { gap: 0.5rem !important; }
-      .site-header .main-nav a { font-size: 0.8rem !important; padding: 0.4rem 0.46rem !important; }
-      .site-header .nav-live-badge,
+    @media (max-width: 1320px) and (min-width: 981px) {
+      .site-header .header-inner { gap: 0.7rem !important; }
+      .site-header .main-nav { gap: 0.4rem !important; }
+      .site-header .main-nav a { font-size: 0.74rem !important; padding: 0.35rem 0.38rem !important; }
       .site-header .cp-discord-login-btn,
       .site-header .cp-discord-user-chip {
-        padding-left: 0.65rem !important;
-        padding-right: 0.65rem !important;
-        font-size: 0.72rem !important;
+        padding-left: 0.55rem !important;
+        padding-right: 0.55rem !important;
+        font-size: 0.69rem !important;
       }
-      .site-header .cp-discord-user-name { max-width: 92px; }
+      .site-header .cp-discord-user-name { max-width: 78px; }
     }
-
-    .nav-live-caption {
-      font-family: "Manrope", sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      opacity: 0;
-      transition: opacity 0.25s ease, color 0.25s ease;
-      pointer-events: none;
-    }
-    .nav-live-wrap.is-live .nav-live-caption { opacity: 1; color: #fca5a5; }
-    .nav-live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-family: "Manrope", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      line-height: 1;
-      white-space: nowrap;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-    }
-    .nav-live-badge.is-offline {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      color: #94a3b8;
-    }
-    .nav-live-badge.is-live {
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(153, 27, 27, 0.42));
-      border: 1px solid rgba(248, 113, 113, 0.75);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
-    }
-    .nav-live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .nav-live-badge.is-offline .nav-live-dot { background: #64748b; }
-    .nav-live-badge.is-live .nav-live-dot { background: #ef4444; }
-
     /* Licznik odwiedzających w stopce */
     .cp-visitor-counter {
       display: inline-flex;
@@ -738,13 +694,6 @@
           <a href="ekipa.html"><i data-lucide="users" class="nav-symbol"></i> Społeczność</a>
           <a href="forum.html" class="active"><i data-lucide="messages-square" class="nav-symbol"></i> Forum</a>
           <a href="regulamin.html"><i data-lucide="book-open" class="nav-symbol"></i> Regulamin</a>
-        </div>
-        <div class="nav-live-wrap" id="nav-live-wrap">
-          <span class="nav-live-caption" id="nav-live-caption">TRANSMISJA</span>
-          <a href="index.html#live" class="nav-live-badge is-offline" id="nav-live-badge" aria-label="Status transmisji na żywo">
-            <span class="nav-live-dot" id="nav-live-dot"></span>
-            <span class="nav-live-text" id="nav-live-text">BRAK TRANSMISJI</span>
-          </a>
         </div>
         <div class="cp-discord-auth-slot" id="cp-discord-auth-slot">
           <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn" onclick="cpDiscordLoginDirectOrModal()">
@@ -1557,26 +1506,7 @@
         syncHeaderScroll();
       });
     }
-
-    async function syncLiveBadge() {
-      try {
-        const res = await fetch('./youtube_live.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const navWrap = document.getElementById('nav-live-wrap');
-        const navBadge = document.getElementById('nav-live-badge');
-        const navText = document.getElementById('nav-live-text');
-        if (!navBadge || !navText) return;
-        if (data.is_live && data.video_id) {
-          if (navWrap) navWrap.classList.add('is-live');
-          navBadge.classList.remove('is-offline');
-          navBadge.classList.add('is-live');
-          navText.textContent = 'LIVE';
-        }
-      } catch (e) {}
-    }
-    document.addEventListener('DOMContentLoaded', syncLiveBadge);
-  </script>
+</script>
 
   <!-- LICZNIK ODWIEDZAJĄCYCH -->
   <script>
