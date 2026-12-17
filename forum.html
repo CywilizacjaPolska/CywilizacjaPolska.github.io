@@ -1044,12 +1044,68 @@
         openModal();
       }
       function openProfileModal(user) {
-        document.getElementById('cp-discord-modal-title').textContent = 'Twój profil Discord';
-        document.getElementById('cp-discord-modal-body').innerHTML = `<p>Zalogowano jako <strong>${escapeHtml(getDisplayName(user))}</strong>.</p>`;
-        document.getElementById('cp-discord-modal-footer').innerHTML = `<button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>`;
-        document.getElementById('cp-discord-logout-modal-btn').addEventListener('click', () => {
-          setStoredUser(null); notifyAuthChange(); closeModal(); showToast('Wylogowano z Discorda');
-        });
+        const titleEl = document.getElementById('cp-discord-modal-title');
+        const bodyEl = document.getElementById('cp-discord-modal-body');
+        const footerEl = document.getElementById('cp-discord-modal-footer');
+
+        const avatar = escapeHtml(getAvatarUrl(user));
+        const name = escapeHtml(getDisplayName(user));
+        const username = escapeHtml(user.username || 'brak');
+        const id = escapeHtml(user.id || '');
+
+        if (titleEl) titleEl.textContent = 'Twój profil Discord';
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:1rem;padding:0.75rem;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(229,185,78,0.28);">
+              <img src="${avatar}" alt="${name}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #e5b94e;" />
+              <div>
+                <div style="font-size:1rem;font-weight:800;color:#fff;">${name}</div>
+                <div style="font-size:0.8rem;color:#94a3b8;">@${username} · ID: ${id}</div>
+              </div>
+            </div>
+            <p style="margin-bottom:0;">
+              Jesteś zalogowany na stronie Cywilizacji Polska. Możesz przejść na serwer Discord lub wylogować się z tej przeglądarki.
+            </p>
+          `;
+        }
+        if (footerEl) {
+          const encodedUser = encodeURIComponent(user.id || '');
+          const encodedNick = encodeURIComponent(user.global_name || user.username || '');
+          const profileHref = `ekipa.html?user=${encodedUser}&nick=${encodedNick}#${encodedUser || 'profil'}`;
+          footerEl.innerHTML = `
+            <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
+            <a href="${escapeHtml(profileHref)}" id="cp-discord-community-profile-btn" class="cp-discord-btn-secondary" style="text-decoration:none;border-color:rgba(229,185,78,0.55);color:#f3c64f;">
+              <span>Mój profil w społeczności →</span>
+            </a>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;">
+              <span>Otwórz Discord ↗</span>
+            </a>
+          `;
+        }
+
+        const profileCommunityBtn = document.getElementById('cp-discord-community-profile-btn');
+        if (profileCommunityBtn) {
+          profileCommunityBtn.addEventListener('click', () => {
+            try {
+              localStorage.setItem('cp_selected_community_user_v1', JSON.stringify({
+                id: user.id || '',
+                username: user.username || '',
+                global_name: user.global_name || user.username || ''
+              }));
+            } catch (e) {}
+          });
+        }
+
+        const logoutBtn = document.getElementById('cp-discord-logout-modal-btn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            setStoredUser(null);
+            notifyAuthChange();
+            closeModal();
+            showToast('Wylogowano z Discorda');
+          });
+        }
+
         openModal();
       }
       function startDiscordOAuth(clientId) {
@@ -1102,7 +1158,6 @@
         } catch (err) {}
       }
 
-      const _origSetStoredUser = setStoredUser;
       document.addEventListener('DOMContentLoaded', async () => {
         const closeBtn = document.getElementById('cp-discord-modal-close');
         const backdrop = document.getElementById('cp-discord-modal-backdrop');
