@@ -382,6 +382,24 @@
       border: 1px solid rgba(212, 160, 23, 0.5);
       color: #fde68a;
     }
+    .t-badge--lock {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.52);
+      color: #fca5a5;
+    }
+    .forum-locked-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 0.95rem;
+      margin-top: 0.95rem;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.11);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
     .t-badge--valheim {
       background: rgba(56, 176, 120, 0.15);
       border: 1px solid rgba(56, 176, 120, 0.5);
@@ -1814,6 +1832,7 @@
             <div class="thread-top">
               <div class="thread-badges">
                 ${isPinnedCard ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : ''}
+                ${Boolean(t.locked || t.is_locked) ? `<span class="t-badge t-badge--lock"><i data-lucide="lock" style="width:11px;height:11px;"></i> Zamknięty</span>` : ''}
                 <span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>
               </div>
               <span class="thread-time">${timeAgo(t.created_at)}</span>
@@ -1859,10 +1878,15 @@
         supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
       ]);
       let localPinnedMap = {};
+      let localLockedMap = {};
       try {
         const rawPin = localStorage.getItem('cp_forum_pinned_v1');
         localPinnedMap = rawPin ? JSON.parse(rawPin) : {};
       } catch (e) { localPinnedMap = {}; }
+      try {
+        const rawLock = localStorage.getItem('cp_forum_locked_v1');
+        localLockedMap = rawLock ? JSON.parse(rawLock) : {};
+      } catch (e) { localLockedMap = {}; }
 
       if (!tRes.error && Array.isArray(tRes.data)) {
         threads = tRes.data.map(row => {
@@ -1870,7 +1894,11 @@
           const pinVal = hasDbPin
             ? Boolean(row.pinned ?? row.is_pinned)
             : Boolean(localPinnedMap[String(row.id)]);
-          return { ...row, pinned: pinVal, is_pinned: pinVal };
+          const hasDbLock = (typeof row.locked === 'boolean') || (typeof row.is_locked === 'boolean');
+          const lockVal = hasDbLock
+            ? Boolean(row.locked ?? row.is_locked)
+            : Boolean(localLockedMap[String(row.id)]);
+          return { ...row, pinned: pinVal, is_pinned: pinVal, locked: lockVal, is_locked: lockVal };
         });
       }
       postsByThread = {};
@@ -1903,7 +1931,8 @@
       const badgesEl = document.getElementById('td-badges');
       if (badgesEl) {
         badgesEl.innerHTML =
-          ((t.pinned || t.is_pinned) ? `<span class="t-badge t-badge--pin">Przypięty</span>` : '') +
+          ((t.pinned || t.is_pinned) ? `<span class="t-badge t-badge--pin"><i data-lucide="pin" style="width:11px;height:11px;"></i> Przypięty</span>` : '') +
+          ((t.locked || t.is_locked) ? `<span class="t-badge t-badge--lock"><i data-lucide="lock" style="width:11px;height:11px;"></i> Temat zamknięty</span>` : '') +
           `<span class="t-badge t-badge--${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</span>`;
       }
       const titleEl = document.getElementById('td-title');
@@ -2260,21 +2289,55 @@
         lockBtn.style.display = canModerate ? 'inline-flex' : 'none';
         if (lockLbl) lockLbl.textContent = isLocked ? 'Otwórz wątek' : 'Zamknij wątek';
         lockBtn.onclick = async () => {
-          if (!supabase || !canModerate) return;
+          if (!canModerate) return;
           const nextLocked = !isLocked;
           t.is_locked = nextLocked;
           t.locked = nextLocked;
-          const { error } = await supabase.from('forum_threads').update({ is_locked: nextLocked }).eq('id', t.id);
-          if (error) {
-            if (window.cpShowToast) window.cpShowToast(nextLocked ? 'Zamknięto wątek w sesji.' : 'Otwarto wątek w sesji.');
-          } else {
-            if (window.cpShowToast) window.cpShowToast(nextLocked ? 'Zamknięto wątek w bazie danych.' : 'Otwarto wątek w bazie danych.');
+
+          try {
+            const rawLock = localStorage.getItem('cp_forum_locked_v1');
+            const lockMap = rawLock ? JSON.parse(rawLock) : {};
+            lockMap[String(t.id)] = nextLocked;
+            localStorage.setItem('cp_forum_locked_v1', JSON.stringify(lockMap));
+          } catch (e) {}
+
+          let savedLockInDb = false;
+          if (supabase) {
+            const lRes1 = await supabase.from('forum_threads').update({ locked: nextLocked }).eq('id', t.id);
+            if (!lRes1.error) {
+              savedLockInDb = true;
+            } else {
+              const lRes2 = await supabase.from('forum_threads').update({ is_locked: nextLocked }).eq('id', t.id);
+              if (!lRes2.error) savedLockInDb = true;
+            }
           }
+
+          if (window.cpShowToast) {
+            window.cpShowToast(
+              savedLockInDb
+                ? (nextLocked ? 'Zamknięto wątek w bazie danych.' : 'Otwarto wątek w bazie danych.')
+                : (nextLocked ? 'Zamknięto wątek.' : 'Otwarto wątek.')
+            );
+          }
+          renderThreads();
           if (activeThreadId) openThreadDetail(activeThreadId, true);
         };
       }
 
       const replyFormEl = document.getElementById('reply-form');
+      let existingLockBanner = document.getElementById('td-locked-banner');
+      if (isLocked) {
+        if (!existingLockBanner && replyFormEl) {
+          existingLockBanner = document.createElement('div');
+          existingLockBanner.id = 'td-locked-banner';
+          existingLockBanner.className = 'forum-locked-banner';
+          existingLockBanner.innerHTML = `<i data-lucide="lock" style="width:15px;height:15px;flex-shrink:0;"></i><span>Ten wątek jest zamknięty — dodawanie nowych odpowiedzi zostało zablokowane.</span>`;
+          replyFormEl.insertAdjacentElement('beforebegin', existingLockBanner);
+        }
+      } else if (existingLockBanner) {
+        existingLockBanner.remove();
+      }
+
       if (replyFormEl) {
         const submitBtn = replyFormEl.querySelector('button[type="submit"]');
         const bodyInput = document.getElementById('reply-text');
@@ -2282,7 +2345,7 @@
           if (submitBtn) submitBtn.disabled = true;
           if (bodyInput) {
             bodyInput.disabled = true;
-            bodyInput.placeholder = 'Ten wątek został zamknięty przez administratora.';
+            bodyInput.placeholder = 'Ten wątek jest zamknięty — nie można dodać odpowiedzi.';
           }
         } else {
           if (submitBtn) submitBtn.disabled = false;
@@ -2490,6 +2553,11 @@
     document.getElementById('reply-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!supabase || !activeThreadId) return;
+      const curThread = threads.find(x => String(x.id) === String(activeThreadId));
+      if (curThread && Boolean(curThread.locked || curThread.is_locked) && !isForumStaff()) {
+        if (window.cpShowToast) window.cpShowToast('Ten wątek jest zamknięty — nie można dodać odpowiedzi.');
+        return;
+      }
       const user = window.cpGetCurrentUser ? window.cpGetCurrentUser() : null;
       if (!user || !user.id) {
         if (window.cpShowToast) window.cpShowToast('Zaloguj się przez Discord, aby pobrać nick automatycznie.');
