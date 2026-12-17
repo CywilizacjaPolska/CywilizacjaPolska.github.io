@@ -799,7 +799,68 @@
     transform: translateY(-5px);
     opacity: 1;
   }
-  </style>
+  
+    /* Panel Administratora / Moderacja forum */
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.48rem;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.52);
+      color: #fca5a5;
+    }
+    .reply-actions-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .mod-delete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 7px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mod-delete-btn:hover {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: rgba(248, 113, 113, 0.85);
+      color: #fff;
+    }
+    .reply-delete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .reply-delete-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.85);
+      color: #fff;
+    }
+</style>
 </head>
 <body class="cywilizacja-world-site">
 
@@ -1067,10 +1128,14 @@
       </div>
       <div id="td-meta" class="thread-detail-meta"></div>
       <div id="td-body" class="thread-detail-body"></div>
-      <div class="thread-detail-actions">
+      <div class="thread-detail-actions" style="justify-content:space-between; flex-wrap:wrap;">
         <button type="button" class="like-btn" id="td-like-btn">
           <i data-lucide="thumbs-up" style="width:15px;height:15px;"></i>
           <span>Polub (<span id="td-like-count">0</span>)</span>
+        </button>
+        <button type="button" class="mod-delete-btn" id="td-delete-thread-btn" style="display:none;">
+          <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+          <span>Usuń cały temat</span>
         </button>
       </div>
       <div class="replies-section">
@@ -1274,6 +1339,14 @@
     const SUPABASE_URL = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
 
+    // Lista ID Discord administratorów forum
+    const ADMIN_DISCORD_IDS = ['634884694248259584'];
+
+    function isForumAdmin(user = null) {
+      const currentUser = user || (window.cpGetCurrentUser ? window.cpGetCurrentUser() : null);
+      return Boolean(currentUser && currentUser.id && ADMIN_DISCORD_IDS.includes(String(currentUser.id)));
+    }
+
     const CATEGORIES = [
       { id: 'all', name: 'Wszystkie tematy', icon: 'layers' },
       { id: 'ogloszenia', name: 'Ogłoszenia', icon: 'megaphone' },
@@ -1396,7 +1469,7 @@
               <div class="thread-author">
                 <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
                 <span>${escapeHtml(authorName)}</span>
-                <span class="thread-author-role">${escapeHtml(t.author_role || 'GRACZ')}</span>
+                ${t.author_id && ADMIN_DISCORD_IDS.includes(String(t.author_id)) ? '<span class="admin-badge">Admin</span>' : `<span class="thread-author-role">${escapeHtml(t.author_role || 'GRACZ')}</span>`}
               </div>
               <div class="thread-metrics">
                 <span class="thread-metric"><i data-lucide="message-square"></i> ${repliesCount}</span>
@@ -1464,26 +1537,64 @@
       document.getElementById('td-body').textContent = bodyText;
       document.getElementById('td-like-count').textContent = t.likes || 0;
 
+      const canModerate = isForumAdmin();
+      const delThreadBtn = document.getElementById('td-delete-thread-btn');
+      if (delThreadBtn) {
+        delThreadBtn.style.display = canModerate ? 'inline-flex' : 'none';
+      }
+
       document.getElementById('td-replies-heading').textContent = `Odpowiedzi (${replies.length})`;
-      document.getElementById('td-replies-list').innerHTML = replies.length === 0
+      const repliesListEl = document.getElementById('td-replies-list');
+      repliesListEl.innerHTML = replies.length === 0
         ? `<p style="color:#94a3b8; font-size:0.88rem;">Brak odpowiedzi. Dodaj pierwszą!</p>`
         : replies.map(r => {
             const rAuthor = r.author_name || r.author || 'Gracz';
             const rAvatar = r.author_avatar || r.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
             const rBody = r.body || r.text || '';
+            const rIsAdmin = r.author_id && ADMIN_DISCORD_IDS.includes(String(r.author_id));
             return `
               <div class="reply-card">
                 <img class="reply-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
                 <div class="reply-content">
                   <div class="reply-meta">
-                    <span class="reply-author">${escapeHtml(rAuthor)}</span>
-                    <span>${timeAgo(r.created_at)}</span>
+                    <span style="display:inline-flex;align-items:center;gap:0.45rem;">
+                      <span class="reply-author">${escapeHtml(rAuthor)}</span>
+                      ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : ''}
+                    </span>
+                    <span class="reply-actions-right">
+                      <span>${timeAgo(r.created_at)}</span>
+                      ${canModerate ? `
+                        <button type="button" class="reply-delete-btn" data-reply-id="${escapeHtml(r.id)}" title="Usuń odpowiedź z bazy danych">
+                          <i data-lucide="trash-2" style="width:11px;height:11px;"></i>
+                          Usuń
+                        </button>
+                      ` : ''}
+                    </span>
                   </div>
                   <p class="reply-text">${escapeHtml(rBody)}</p>
                 </div>
               </div>
             `;
           }).join('');
+
+      if (canModerate) {
+        repliesListEl.querySelectorAll('.reply-delete-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!supabase || !isForumAdmin()) return;
+            const replyId = btn.getAttribute('data-reply-id');
+            if (!replyId) return;
+            if (!confirm('Czy na pewno chcesz trwale usunąć tę odpowiedź z forum i bazy danych?')) return;
+            const { error } = await supabase.from('forum_posts').delete().eq('id', replyId);
+            if (error) {
+              if (window.cpShowToast) window.cpShowToast('Błąd usuwania odpowiedzi: ' + error.message);
+              return;
+            }
+            await loadAllFromSupabase();
+            if (activeThreadId) openThreadDetail(activeThreadId, true);
+            if (window.cpShowToast) window.cpShowToast('Odpowiedź została usunięta z bazy danych.');
+          });
+        });
+      }
 
       if (!silent) {
         syncDiscordAuthorInputs();
@@ -1502,6 +1613,29 @@
       updateStats();
       renderThreads();
       await supabase.from('forum_threads').update({ likes: nextLikes }).eq('id', activeThreadId);
+    });
+
+    document.getElementById('td-delete-thread-btn').addEventListener('click', async () => {
+      if (!supabase || !activeThreadId || !isForumAdmin()) return;
+      if (!confirm('Czy na pewno chcesz trwale usunąć ten temat oraz wszystkie jego odpowiedzi z bazy danych?')) return;
+      const threadIdToDelete = activeThreadId;
+
+      const { error: postsErr } = await supabase.from('forum_posts').delete().eq('thread_id', threadIdToDelete);
+      if (postsErr) {
+        if (window.cpShowToast) window.cpShowToast('Błąd usuwania odpowiedzi tematu: ' + postsErr.message);
+        return;
+      }
+
+      const { error: threadErr } = await supabase.from('forum_threads').delete().eq('id', threadIdToDelete);
+      if (threadErr) {
+        if (window.cpShowToast) window.cpShowToast('Błąd usuwania tematu: ' + threadErr.message);
+        return;
+      }
+
+      activeThreadId = null;
+      document.getElementById('thread-detail-backdrop').classList.remove('is-open');
+      await loadAllFromSupabase();
+      if (window.cpShowToast) window.cpShowToast('Temat i jego odpowiedzi zostały usunięte z bazy danych.');
     });
 
     document.getElementById('reply-form').addEventListener('submit', async (e) => {
