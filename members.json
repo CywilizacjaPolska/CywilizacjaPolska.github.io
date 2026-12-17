@@ -1047,7 +1047,7 @@
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 58,
+    "joined_days": 59,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -2986,7 +2986,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-17T00:15:58.677332+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3545,7 +3545,7 @@
     "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 81,
+      "Mount & Blade II with Medal": 82,
       "Microsoft Visual Studio": 97,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3563,7 +3563,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-17T00:31:17.563882+00:00",
+        "timestamp": "2026-12-17T00:46:01.271854+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
@@ -3571,7 +3571,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-16T23:46:03.681545+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4214,7 +4214,7 @@
     "name": "Neruga",
     "handle": "@neruga.",
     "avatar": "https://cdn.discordapp.com/avatars/388723849551806465/8e295ebfcd095b0bfb63ee768ab4e205.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4233,7 +4233,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Conan Exiles",
     "game_counts": {
       "Conan Exiles": 1
