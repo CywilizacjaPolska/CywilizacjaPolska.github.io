@@ -102,33 +102,6 @@
       }
       .site-header .cp-discord-user-name { max-width: 78px; }
     }
-    /* Licznik odwiedzających w stopce */
-    .cp-visitor-counter {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: "Manrope", sans-serif;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      line-height: 1.3;
-      white-space: nowrap;
-    }
-    .cp-visitor-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
-      flex-shrink: 0;
-    }
-    .cp-visitor-count { color: #e5b94e; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .cp-visitor-sep { color: rgba(148, 163, 184, 0.4); }
-    .cp-visitor-today { color: #cbd5e1; font-weight: 600; font-variant-numeric: tabular-nums; }
-
     /* ==========================================================
        STYLE PODSTRONY FORUM
        ========================================================== */
@@ -1253,13 +1226,7 @@
     <div class="container footer-bottom">
       <span>© 2026 Cywilizacja Polska</span>
       <span>Valheim · Conan Exiles · Enshrouded</span>
-      <div class="cp-visitor-counter" id="cp-visitor-counter" aria-label="Licznik osób odwiedzających stronę">
-        <span class="cp-visitor-dot" aria-hidden="true"></span>
-        <span class="cp-visitor-label">Odwiedzający:</span>
-        <strong class="cp-visitor-count" id="cp-visitor-total-val">...</strong>
-        <span class="cp-visitor-sep" aria-hidden="true">·</span>
-        <span class="cp-visitor-today" id="cp-visitor-today-val">Dziś: ...</span>
-      </div>
+
       <a class="discord-link" href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer">Spotkajmy się na Discordzie ↗</a>
     </div>
   </footer>
@@ -2687,32 +2654,7 @@
 </script>
 
   <!-- LICZNIK ODWIEDZAJĄCYCH -->
-  <script>
-    (function initPermanentVisitorCounter() {
-      const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
-      const COUNTER_KEY_TOTAL = 'total-visits';
-      const CACHE_TOTAL_KEY = 'cp_visitor_cached_total_v1';
-      const TODAY_STORAGE_KEY = 'cp_visitor_today_stats_v1';
-      function fmt(n) { return Number.isFinite(Number(n)) ? Math.round(Number(n)).toLocaleString('pl-PL') : '—'; }
-      function render(total, today) {
-        const t = document.getElementById('cp-visitor-total-val');
-        const d = document.getElementById('cp-visitor-today-val');
-        if (t) t.textContent = fmt(total);
-        if (d) d.textContent = today !== null ? `Dziś: ${fmt(today)}` : '';
-      }
-      document.addEventListener('DOMContentLoaded', async () => {
-        try {
-          const cached = localStorage.getItem(CACHE_TOTAL_KEY);
-          if (cached) render(Number(cached), null);
-          const resp = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY_TOTAL}`, { cache: 'no-store' });
-          if (resp.ok) {
-            const data = await resp.json();
-            render(data.count ?? (data.data && data.data.count), null);
-          }
-        } catch (e) {}
-      });
-    })();
-  </script>
+  
 
   <script src="christmas-theme.js" defer></script>
 </body>
