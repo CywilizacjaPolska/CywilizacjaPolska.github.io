@@ -275,7 +275,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 4
+      "Farming Simulator 25": 5
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -288,7 +288,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-17T19:16:03.666797+00:00",
+        "timestamp": "2026-12-17T19:31:12.417162+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -366,11 +366,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Mount & Blade II: Bannerlord",
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 44,
-      "Mount & Blade II: Bannerlord": 1
+      "Mount & Blade II: Bannerlord": 2
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -378,9 +378,16 @@
     },
     "activity_log": [
       {
+        "game": "Mount & Blade II: Bannerlord",
+        "timestamp": "2026-12-17T19:31:12.417162+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
+      },
+      {
         "game": "Project Zomboid",
         "timestamp": "2026-12-17T19:01:38.161156+00:00",
-        "time": "Przed chwilą",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -499,7 +506,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "21.11.2023",
-    "joined_days": 1121,
+    "joined_days": 1122,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -934,7 +941,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.09.2025",
-    "joined_days": 465,
+    "joined_days": 466,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1556,7 +1563,7 @@
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 58,
+    "joined_days": 59,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -1614,7 +1621,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: Bajduzy 4 - CheatzFan",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 1,
@@ -2580,7 +2587,7 @@
     "game_counts": {
       "It Takes Two": 1,
       "Valheim": 2,
-      "Sons of the Forest": 5
+      "Sons of the Forest": 6
     },
     "game_icons": {
       "It Takes Two": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535",
@@ -2590,7 +2597,7 @@
     "activity_log": [
       {
         "game": "Sons of the Forest",
-        "timestamp": "2026-12-17T19:16:03.666797+00:00",
+        "timestamp": "2026-12-17T19:31:12.417162+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
@@ -2984,7 +2991,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 51,
+      "Arthion": 52,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -2994,7 +3001,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-17T19:16:03.666797+00:00",
+        "timestamp": "2026-12-17T19:31:12.417162+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3346,7 +3353,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "16.09.2025",
-    "joined_days": 456,
+    "joined_days": 457,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3608,7 +3615,7 @@
     ],
     "custom_status": "",
     "joined": "08.07.2022",
-    "joined_days": 1622,
+    "joined_days": 1623,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -4258,7 +4265,7 @@
       {
         "game": "Dune: Awakening",
         "timestamp": "2026-12-17T14:16:07.526199+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172710/0f0ad0bb035a431fd943411138f8c476106d507c/capsule_231x87.jpg?t=1796810456"
       },
