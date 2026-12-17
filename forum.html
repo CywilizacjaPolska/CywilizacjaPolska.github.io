@@ -180,6 +180,137 @@
       .forum-sidebar { position: static; }
     }
 
+    /* Box Ostatnie odpowiedzi w prawym sidebarze */
+    .recent-replies-box {
+      background: linear-gradient(165deg, rgba(16, 24, 42, 0.96), rgba(8, 12, 22, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.15rem 1.05rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+    }
+    .recent-replies-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .recent-replies-title {
+      font-family: "Cinzel", serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .recent-replies-toggle {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .recent-replies-toggle:hover {
+      border-color: rgba(212, 160, 23, 0.5);
+      color: #fde68a;
+    }
+    .recent-replies-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+    .recent-replies-list.is-collapsed {
+      display: none;
+    }
+    .recent-reply-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.78rem 0.82rem;
+      border-radius: 10px;
+      background: linear-gradient(150deg, rgba(19, 29, 51, 0.88), rgba(11, 17, 31, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .recent-reply-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(212, 160, 23, 0.48);
+      background: linear-gradient(150deg, rgba(24, 36, 62, 0.94), rgba(13, 20, 36, 0.98));
+    }
+    .recent-reply-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .recent-reply-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(212, 160, 23, 0.45);
+      flex-shrink: 0;
+      margin-top: 0.08rem;
+    }
+    .recent-reply-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .recent-reply-thread-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.28;
+      margin-bottom: 0.22rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .recent-reply-meta {
+      font-size: 0.71rem;
+      color: #94a3b8;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .recent-reply-author {
+      font-weight: 700;
+    }
+    .recent-reply-quote {
+      padding: 0.42rem 0.62rem;
+      border-radius: 0 6px 6px 0;
+      border-left: 2.5px solid #d4a017;
+      background: rgba(6, 10, 19, 0.72);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .recent-reply-quote-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e5b94e;
+      margin-right: 0.32rem;
+    }
+    .recent-reply-quote-text {
+      font-style: italic;
+      color: #e2e8f0;
+    }
+
     /* Poziomy pasek kategorii nad listą wątków */
     .forum-categories-bar {
       background: linear-gradient(155deg, rgba(16, 23, 38, 0.92), rgba(9, 13, 22, 0.97));
@@ -539,25 +670,6 @@
       gap: 0.5rem;
       color: #e2e8f0;
       font-weight: 600;
-      text-decoration: none;
-    }
-    .forum-user-link {
-      text-decoration: none;
-      transition: opacity 0.18s ease, filter 0.18s ease;
-      cursor: pointer;
-    }
-    .forum-user-link:hover {
-      opacity: 0.9;
-      filter: brightness(1.12);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .forum-avatar-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      cursor: pointer;
     }
     .thread-avatar {
       width: 24px;
@@ -1328,8 +1440,18 @@
             <div class="threads-list" id="threads-list"></div>
           </div>
 
-          <!-- SIDEBAR PO PRAWEJ STRONIE (ZASADY FORUM) -->
+          <!-- SIDEBAR PO PRAWEJ STRONIE (OSTATNIE ODPOWIEDZI + ZASADY FORUM) -->
           <aside class="forum-sidebar">
+            <div class="recent-replies-box" id="recent-replies-box">
+              <div class="recent-replies-header">
+                <h3 class="recent-replies-title">Ostatnie odpowiedzi</h3>
+                <button type="button" class="recent-replies-toggle" id="recent-replies-toggle" title="Zwiń lub rozwiń listę" aria-expanded="true">
+                  <i data-lucide="chevron-down" id="recent-replies-chevron" style="width:14px;height:14px;"></i>
+                </button>
+              </div>
+              <div class="recent-replies-list" id="recent-replies-list"></div>
+            </div>
+
             <div class="forum-panel-box">
               <h3><i data-lucide="shield"></i> Zasady forum</h3>
               <ul style="margin:0; padding-left:1.15rem; color:#cbd5e1; font-size:0.84rem; line-height:1.72; display:flex; flex-direction:column; gap:0.75rem;">
@@ -1866,22 +1988,6 @@
       };
     }
 
-    function getEkipaProfileUrl(userId, authorName) {
-      let idStr = userId ? String(userId).trim() : '';
-      const nameStr = authorName ? String(authorName).trim() : '';
-      if (!idStr && nameStr) {
-        const byName = EKIPA_ROLES_BY_NAME[nameStr.toLowerCase()];
-        if (byName && byName.id) idStr = String(byName.id).trim();
-      }
-      if (idStr) {
-        return `ekipa.html?user=${encodeURIComponent(idStr)}#${encodeURIComponent(idStr)}`;
-      }
-      if (nameStr) {
-        return `ekipa.html?member=${encodeURIComponent(nameStr)}`;
-      }
-      return 'ekipa.html';
-    }
-
     const DEFAULT_ROLE_COLORS = {
       admin: '#f87171',
       moderator: '#fb923c',
@@ -1904,6 +2010,83 @@
       if (diff < 3600) return `${Math.floor(diff / 60)} min temu`;
       if (diff < 86400) return `${Math.floor(diff / 3600)} godz. temu`;
       return `${Math.floor(diff / 86400)} dni temu`;
+    }
+
+    function renderRecentReplies() {
+      const listEl = document.getElementById('recent-replies-list');
+      if (!listEl) return;
+
+      const threadById = {};
+      for (const t of threads) {
+        threadById[String(t.id)] = t;
+      }
+
+      const flatReplies = [];
+      for (const [tId, arr] of Object.entries(postsByThread || {})) {
+        const parentThread = threadById[String(tId)];
+        if (!parentThread || !Array.isArray(arr)) continue;
+        for (const p of arr) {
+          flatReplies.push({ reply: p, thread: parentThread });
+        }
+      }
+
+      flatReplies.sort((a, b) => new Date(b.reply.created_at || 0).getTime() - new Date(a.reply.created_at || 0).getTime());
+      const topReplies = flatReplies.slice(0, 6);
+
+      if (topReplies.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.78rem;color:#94a3b8;padding:0.4rem 0.2rem;">Brak ostatnich odpowiedzi.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = topReplies.map(({ reply: p, thread: t }) => {
+        const rAuthor = p.author_name || p.author || 'Gracz';
+        const rAvatar = p.author_avatar || p.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
+        const rIsAdmin = p.author_id && ADMIN_DISCORD_IDS.includes(String(p.author_id));
+        const rMember = getMemberRoleInfo(p.author_id, rAuthor, rIsAdmin, p.author_color);
+        const rawBody = String(p.body || p.content || '').replace(/\s+/g, ' ').trim();
+        const shortBody = rawBody.length > 68 ? rawBody.slice(0, 65).trimEnd() + '...' : rawBody;
+        const whenStr = timeAgo(p.created_at);
+        return `
+          <div class="recent-reply-card" data-thread-id="${escapeHtml(t.id)}" title="Przejdź do wątku: ${escapeHtml(t.title)}">
+            <div class="recent-reply-top">
+              <img src="${escapeHtml(rAvatar)}" alt="" class="recent-reply-avatar" style="border-color:${escapeHtml(rMember.color)};" />
+              <div class="recent-reply-main">
+                <div class="recent-reply-thread-title">${escapeHtml(t.title)}</div>
+                <div class="recent-reply-meta">
+                  Przez <span class="recent-reply-author" style="color:${escapeHtml(rMember.color)};">${escapeHtml(rAuthor)}</span> · ${escapeHtml(whenStr)}
+                </div>
+              </div>
+            </div>
+            <div class="recent-reply-quote">
+              <span class="recent-reply-quote-label">Odpowiedź:</span><span class="recent-reply-quote-text">${escapeHtml(shortBody)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.recent-reply-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const tid = card.getAttribute('data-thread-id');
+          if (tid) openThreadDetail(tid);
+        });
+      });
+
+      const toggleBtn = document.getElementById('recent-replies-toggle');
+      const chevronEl = document.getElementById('recent-replies-chevron');
+      if (toggleBtn && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const collapsed = listEl.classList.toggle('is-collapsed');
+          toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+          if (chevronEl) {
+            chevronEl.setAttribute('data-lucide', collapsed ? 'chevron-right' : 'chevron-down');
+            if (window.lucide) window.lucide.createIcons();
+          }
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function updateStats() {
@@ -2012,10 +2195,8 @@
             ` : ''}
             <div class="thread-footer">
               <div class="thread-author">
-                <a class="forum-user-link thread-author" href="${escapeHtml(getEkipaProfileUrl(t.author_id, authorName))}" onclick="event.stopPropagation();" title="Zobacz profil w Społeczności (ekipa.html)">
-                  <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
-                  <span style="color:${escapeHtml(cardMemberInfo.color)};">${escapeHtml(authorName)}</span>
-                </a>
+                <img src="${escapeHtml(avatar)}" alt="" class="thread-avatar" />
+                <span style="color:${escapeHtml(cardMemberInfo.color)};">${escapeHtml(authorName)}</span>
                 ${cardIsAdmin ? '<span class="admin-badge">Admin</span>' : `<span class="thread-author-role">${escapeHtml(cardMemberInfo.role || t.author_role || 'GRACZ')}</span>`}
               </div>
               <div class="thread-metrics">
@@ -2072,6 +2253,7 @@
       }
       updateStats();
       renderCategories();
+      renderRecentReplies();
       renderThreads();
       if (activeThreadId) {
         const stillExists = threads.some(x => x.id === activeThreadId);
@@ -2151,11 +2333,11 @@
       const opNameColor = opMemberInfo.color;
       const tdSidebarEl = document.getElementById('td-sidebar'); if (tdSidebarEl) tdSidebarEl.innerHTML = `
         ${(opIsAdmin || opMemberInfo.isModerator || opMemberInfo.fromEkipa) ? `<div class="forum-role-ribbon" style="background:${escapeHtml(opNameColor)};"><i data-lucide="award" style="width:11px;height:11px;"></i>${escapeHtml(opRoleLabel)}</div>` : ''}
-        <a class="forum-user-link forum-post-author-name" href="${escapeHtml(getEkipaProfileUrl(t.author_id, authorName))}" title="Zobacz profil w Społeczności (ekipa.html)" style="color:${escapeHtml(opNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(authorName)}</span></a>
-        <a class="forum-avatar-link forum-avatar-ring" href="${escapeHtml(getEkipaProfileUrl(t.author_id, authorName))}" title="Zobacz profil w Społeczności (ekipa.html)" style="border:2px solid ${escapeHtml(opNameColor)};">
+        <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(authorName)}</span></div>
+        <div class="forum-avatar-ring" style="border:2px solid ${escapeHtml(opNameColor)};">
           <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" style="width:76px;height:76px;margin:0;border:none;" />
           <span class="forum-avatar-status-dot" title="Aktywny na forum"></span>
-        </a>
+        </div>
         <div class="forum-post-sidebar-info">
           <span class="forum-post-role-pill" style="border-color:${escapeHtml(opNameColor)};color:${escapeHtml(opNameColor)};padding:0.22rem 0.68rem;font-size:0.66rem;"><i data-lucide="shield" style="width:11px;height:11px;margin-right:0.3rem;vertical-align:-1px;"></i>${escapeHtml(opRoleLabel)}</span>
           ${buildActivityBadgesHtml(opUserThreadsCount, opUserPostsCount, opUserLikesCount)}
@@ -2230,11 +2412,11 @@
               <div class="forum-post-box">
                 <aside class="forum-post-sidebar">
                   ${(rIsAdmin || rMemberInfo.isModerator || rMemberInfo.fromEkipa) ? `<div class="forum-role-ribbon" style="background:${escapeHtml(rNameColor)};"><i data-lucide="award" style="width:11px;height:11px;"></i>${escapeHtml(rRoleLabel)}</div>` : ''}
-                  <a class="forum-user-link forum-post-author-name" href="${escapeHtml(getEkipaProfileUrl(r.author_id, rAuthor))}" title="Zobacz profil w Społeczności (ekipa.html)" style="color:${escapeHtml(rNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(rAuthor)}</span></a>
-                  <a class="forum-avatar-link forum-avatar-ring" href="${escapeHtml(getEkipaProfileUrl(r.author_id, rAuthor))}" title="Zobacz profil w Społeczności (ekipa.html)" style="border:2px solid ${escapeHtml(rNameColor)};">
+                  <div class="forum-post-author-name" style="color:${escapeHtml(rNameColor)};display:inline-flex;align-items:center;gap:0.36rem;font-size:0.96rem;"><i data-lucide="star" style="width:14px;height:14px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(rAuthor)}</span></div>
+                  <div class="forum-avatar-ring" style="border:2px solid ${escapeHtml(rNameColor)};">
                     <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" style="width:76px;height:76px;margin:0;border:none;" />
                     <span class="forum-avatar-status-dot" title="Aktywny na forum"></span>
-                  </a>
+                  </div>
                   <div class="forum-post-sidebar-info">
                     <span class="forum-post-role-pill" style="border-color:${escapeHtml(rNameColor)};color:${escapeHtml(rNameColor)};padding:0.22rem 0.68rem;font-size:0.66rem;"><i data-lucide="shield" style="width:11px;height:11px;margin-right:0.3rem;vertical-align:-1px;"></i>${escapeHtml(rRoleLabel)}</span>
                     ${buildActivityBadgesHtml(rUserThreadsCount, rUserPostsCount, rUserLikesCount)}
