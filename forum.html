@@ -720,14 +720,122 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
     .forum-post-sidebar {
-      padding: 0.95rem 0.8rem;
-      background: #0c0f15;
-      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      position: relative;
+      padding: 1.35rem 0.85rem 1.05rem;
+      background: linear-gradient(170deg, rgba(16, 22, 38, 0.96), rgba(9, 13, 24, 0.99));
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      gap: 0.55rem;
+      overflow: hidden;
+    }
+    .forum-role-ribbon {
+      position: absolute;
+      top: 0;
+      right: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.26rem 0.62rem;
+      border-radius: 0 0 7px 7px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0b0e14;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+    .forum-avatar-ring {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      border-radius: 50%;
+      margin: 0.1rem auto;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+    }
+    .forum-avatar-status-dot {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #0b0f19;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+    .forum-stat-tiles {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.42rem;
+      margin-top: 0.15rem;
+    }
+    .forum-stat-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+      padding: 0.48rem 0.58rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .forum-stat-tile--gold {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.24), rgba(161, 98, 7, 0.16));
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fef08a;
+    }
+    .forum-rank-banner-pill {
+      width: 100%;
+      padding: 0.44rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .forum-meta-strip-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.1rem;
+    }
+    .forum-meta-strip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.4rem;
+      padding: 0.42rem 0.62rem;
+      border-radius: 7px;
+      background: rgba(8, 12, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.68rem;
+    }
+    .forum-meta-strip-label {
+      color: #94a3b8;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .forum-meta-strip-val {
+      color: #f8fafc;
+      font-weight: 700;
     }
     .forum-post-author-name {
       font-weight: 800;
@@ -1988,20 +2096,36 @@
       const opTotalActivity = opUserThreadsCount + opUserPostsCount;
       const opNameColor = opMemberInfo.color;
       const tdSidebarEl = document.getElementById('td-sidebar'); if (tdSidebarEl) tdSidebarEl.innerHTML = `
-        <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};">${escapeHtml(authorName)}</div>
-        <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
+        ${(opIsAdmin || opMemberInfo.isModerator || opMemberInfo.fromEkipa) ? `<div class="forum-role-ribbon" style="background:${escapeHtml(opNameColor)};"><i data-lucide="award" style="width:10px;height:10px;"></i>${escapeHtml(opRoleLabel)}</div>` : ''}
+        <div class="forum-post-author-name" style="color:${escapeHtml(opNameColor)};display:inline-flex;align-items:center;gap:0.32rem;"><i data-lucide="star" style="width:13px;height:13px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(authorName)}</span></div>
+        <div class="forum-avatar-ring" style="border:2px solid ${escapeHtml(opNameColor)};">
+          <img class="forum-post-avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" style="margin:0;border:none;" />
+          <span class="forum-avatar-status-dot" title="Aktywny na forum"></span>
+        </div>
         <div class="forum-post-sidebar-info">
-          ${opIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(opRoleLabel)}</span>`}
-          <div class="forum-profile-subtitle">${escapeHtml(opTitleSub)}</div>
-          <div class="forum-profile-status"><span class="forum-profile-status-dot"></span>Aktywny</div>
+          <span class="forum-post-role-pill" style="border-color:${escapeHtml(opNameColor)};color:${escapeHtml(opNameColor)};"><i data-lucide="shield" style="width:11px;height:11px;margin-right:0.25rem;vertical-align:-1px;"></i>${escapeHtml(opRoleLabel)}</span>
           ${buildActivityBadgesHtml(opUserThreadsCount, opUserPostsCount, opUserLikesCount)}
-          <div class="forum-profile-stats">
-            <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Tematy</span><span class="forum-profile-stat-val">${opUserThreadsCount}</span></div>
-            <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Odpowiedzi</span><span class="forum-profile-stat-val">${opUserPostsCount}</span></div>
-            <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Polubienia</span><span class="forum-profile-stat-val">${opUserLikesCount}</span></div>
-            <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Łącznie wpisów</span><span class="forum-profile-stat-val">${opTotalActivity}</span></div>
+          <div class="forum-stat-tiles">
+            <div class="forum-stat-tile forum-stat-tile--gold" title="Polubienia">
+              <span>${opUserLikesCount}</span>
+              <i data-lucide="thumbs-up" style="width:13px;height:13px;"></i>
+            </div>
+            <div class="forum-stat-tile" title="Odpowiedzi">
+              <span>${opUserPostsCount}</span>
+              <i data-lucide="message-square" style="width:13px;height:13px;color:#94a3b8;"></i>
+            </div>
           </div>
-
+          <div class="forum-rank-banner-pill" title="${escapeHtml(opTitleSub)}">${escapeHtml(opTitleSub)}</div>
+          <div class="forum-meta-strip-list">
+            <div class="forum-meta-strip-row">
+              <span class="forum-meta-strip-label">Tematy</span>
+              <span class="forum-meta-strip-val">${opUserThreadsCount}</span>
+            </div>
+            <div class="forum-meta-strip-row">
+              <span class="forum-meta-strip-label">Łącznie wpisów</span>
+              <span class="forum-meta-strip-val">${opTotalActivity}</span>
+            </div>
+          </div>
         </div>
       `;
       if (document.getElementById('td-meta')) document.getElementById('td-meta').textContent = `Opublikowano ${timeAgo(t.created_at)}`;
@@ -2051,16 +2175,31 @@
             return `
               <div class="forum-post-box">
                 <aside class="forum-post-sidebar">
-                  <div class="forum-post-author-name" style="color:${escapeHtml(rNameColor)};">${escapeHtml(rAuthor)}</div>
-                  <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" />
+                  ${(rIsAdmin || rMemberInfo.isModerator || rMemberInfo.fromEkipa) ? `<div class="forum-role-ribbon" style="background:${escapeHtml(rNameColor)};"><i data-lucide="award" style="width:10px;height:10px;"></i>${escapeHtml(rRoleLabel)}</div>` : ''}
+                  <div class="forum-post-author-name" style="color:${escapeHtml(rNameColor)};display:inline-flex;align-items:center;gap:0.32rem;"><i data-lucide="star" style="width:13px;height:13px;fill:currentColor;flex-shrink:0;"></i><span>${escapeHtml(rAuthor)}</span></div>
+                  <div class="forum-avatar-ring" style="border:2px solid ${escapeHtml(rNameColor)};">
+                    <img class="forum-post-avatar" src="${escapeHtml(rAvatar)}" alt="${escapeHtml(rAuthor)}" style="margin:0;border:none;" />
+                    <span class="forum-avatar-status-dot" title="Aktywny na forum"></span>
+                  </div>
                   <div class="forum-post-sidebar-info">
-                    ${rIsAdmin ? `<span class="admin-badge">Admin</span>` : `<span class="forum-post-role-pill">${escapeHtml(rRoleLabel)}</span>`}
-                    <div class="forum-profile-subtitle">${escapeHtml(rTitleSub)}</div>
-                    <div class="forum-profile-status"><span class="forum-profile-status-dot"></span>Aktywny</div>
+                    <span class="forum-post-role-pill" style="border-color:${escapeHtml(rNameColor)};color:${escapeHtml(rNameColor)};"><i data-lucide="shield" style="width:11px;height:11px;margin-right:0.25rem;vertical-align:-1px;"></i>${escapeHtml(rRoleLabel)}</span>
                     ${buildActivityBadgesHtml(rUserThreadsCount, rUserPostsCount, rUserLikesCount)}
-                    <div class="forum-profile-stats">
-                      <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Tematy</span><span class="forum-profile-stat-val">${rUserThreadsCount}</span></div>
-                      <div class="forum-profile-stat-row"><span class="forum-profile-stat-label">Odpowiedzi</span><span class="forum-profile-stat-val">${rUserPostsCount}</span></div>
+                    <div class="forum-stat-tiles">
+                      <div class="forum-stat-tile forum-stat-tile--gold" title="Polubienia">
+                        <span>${rUserLikesCount}</span>
+                        <i data-lucide="thumbs-up" style="width:13px;height:13px;"></i>
+                      </div>
+                      <div class="forum-stat-tile" title="Odpowiedzi">
+                        <span>${rUserPostsCount}</span>
+                        <i data-lucide="message-square" style="width:13px;height:13px;color:#94a3b8;"></i>
+                      </div>
+                    </div>
+                    <div class="forum-rank-banner-pill" title="${escapeHtml(rTitleSub)}">${escapeHtml(rTitleSub)}</div>
+                    <div class="forum-meta-strip-list">
+                      <div class="forum-meta-strip-row">
+                        <span class="forum-meta-strip-label">Tematy</span>
+                        <span class="forum-meta-strip-val">${rUserThreadsCount}</span>
+                      </div>
                     </div>
                   </div>
                 </aside>
