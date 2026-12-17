@@ -1530,12 +1530,22 @@
     const SUPABASE_URL = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
 
-    // Lista ID Discord administratorów forum
+    // Lista ID Discord administratorów i moderatorów forum
     const ADMIN_DISCORD_IDS = ['634884694248259584'];
+    const MODERATOR_DISCORD_IDS = ['879347951506440222'];
 
     function isForumAdmin(user = null) {
       const currentUser = user || (window.cpGetCurrentUser ? window.cpGetCurrentUser() : null);
       return Boolean(currentUser && currentUser.id && ADMIN_DISCORD_IDS.includes(String(currentUser.id)));
+    }
+
+    function isForumModerator(user = null) {
+      const currentUser = user || (window.cpGetCurrentUser ? window.cpGetCurrentUser() : null);
+      return Boolean(currentUser && currentUser.id && MODERATOR_DISCORD_IDS.includes(String(currentUser.id)));
+    }
+
+    function isForumStaff(user = null) {
+      return isForumAdmin(user) || isForumModerator(user);
     }
 
     const CATEGORIES = [
@@ -1669,19 +1679,21 @@
       const idStr = userId ? String(userId).trim() : '';
       const nameStr = authorName ? String(authorName).trim().toLowerCase() : '';
       const ekipaEntry = (idStr && EKIPA_ROLES_BY_ID[idStr]) || (nameStr && EKIPA_ROLES_BY_NAME[nameStr]) || null;
+      const isModId = Boolean(idStr && MODERATOR_DISCORD_IDS.includes(idStr));
 
       const resolvedRole = (ekipaEntry && ekipaEntry.role)
         ? ekipaEntry.role
-        : (isAdminFlag ? 'Administrator' : 'Gracz');
+        : (isAdminFlag ? 'Administrator' : (isModId ? 'Moderator' : 'Gracz'));
 
       const resolvedColor =
         (ekipaEntry && ekipaEntry.color) ||
         normalizeRgbOrHexColor(explicitColor) ||
-        (isAdminFlag ? DEFAULT_ROLE_COLORS.admin : DEFAULT_ROLE_COLORS.member);
+        (isAdminFlag ? DEFAULT_ROLE_COLORS.admin : (isModId ? DEFAULT_ROLE_COLORS.moderator : DEFAULT_ROLE_COLORS.member));
 
       return {
         role: resolvedRole,
         color: resolvedColor,
+        isModerator: isModId,
         fromEkipa: Boolean(ekipaEntry && (ekipaEntry.role || ekipaEntry.color))
       };
     }
@@ -1822,8 +1834,20 @@
         supabase.from('forum_threads').select('*').order('created_at', { ascending: false }),
         supabase.from('forum_posts').select('*').order('created_at', { ascending: true })
       ]);
+      let localPinnedMap = {};
+      try {
+        const rawPin = localStorage.getItem('cp_forum_pinned_v1');
+        localPinnedMap = rawPin ? JSON.parse(rawPin) : {};
+      } catch (e) { localPinnedMap = {}; }
+
       if (!tRes.error && Array.isArray(tRes.data)) {
-        threads = tRes.data;
+        threads = tRes.data.map(row => {
+          const hasDbPin = (typeof row.pinned === 'boolean') || (typeof row.is_pinned === 'boolean');
+          const pinVal = hasDbPin
+            ? Boolean(row.pinned ?? row.is_pinned)
+            : Boolean(localPinnedMap[String(row.id)]);
+          return { ...row, pinned: pinVal, is_pinned: pinVal };
+        });
       }
       postsByThread = {};
       if (!pRes.error && Array.isArray(pRes.data)) {
@@ -1931,7 +1955,7 @@
       document.getElementById('td-body').textContent = bodyText;
       syncLikeButtonUI(t.id, t.likes || 0);
 
-      const canModerate = isForumAdmin();
+      const canModerate = isForumStaff();
       const delThreadBtn = document.getElementById('td-delete-thread-btn');
       if (delThreadBtn) {
         delThreadBtn.style.display = canModerate ? 'inline-flex' : 'none';
@@ -2028,7 +2052,7 @@
       if (canModerate) {
         repliesListEl.querySelectorAll('.reply-delete-btn').forEach(btn => {
           btn.addEventListener('click', async () => {
-            if (!supabase || !isForumAdmin()) return;
+            if (!supabase || !isForumStaff()) return;
             const replyId = btn.getAttribute('data-reply-id');
             if (!replyId) return;
             if (!confirm('Czy na pewno chcesz trwale usunąć tę odpowiedź z forum i bazy danych?')) return;
@@ -2142,7 +2166,7 @@
       }
 
       function canEditEntry(entryAuthorId) {
-        if (isForumAdmin()) return true;
+        if (isForumStaff()) return true;
         const myId = getCurrentForumUserId();
         return Boolean(myId && entryAuthorId && String(entryAuthorId) === myId);
       }
@@ -2168,18 +2192,39 @@
         pinBtn.style.display = canModerate ? 'inline-flex' : 'none';
         if (pinLbl) pinLbl.textContent = isPinned ? 'Odepnij' : 'Przypnij';
         pinBtn.onclick = async () => {
-          if (!supabase || !canModerate) return;
+          if (!canModerate) return;
           const nextPinned = !isPinned;
           t.is_pinned = nextPinned;
           t.pinned = nextPinned;
-          const { error } = await supabase.from('forum_threads').update({ is_pinned: nextPinned }).eq('id', t.id);
-          if (error) {
-            // Fallback jeśli kolumna is_pinned nie istnieje w tabeli
-            if (window.cpShowToast) window.cpShowToast(nextPinned ? 'Przypięto temat w sesji.' : 'Odpięto temat w sesji.');
-          } else {
-            if (window.cpShowToast) window.cpShowToast(nextPinned ? 'Przypięto temat w bazie danych.' : 'Odpięto temat w bazie danych.');
+
+          try {
+            const rawPin = localStorage.getItem('cp_forum_pinned_v1');
+            const pinMap = rawPin ? JSON.parse(rawPin) : {};
+            pinMap[String(t.id)] = nextPinned;
+            localStorage.setItem('cp_forum_pinned_v1', JSON.stringify(pinMap));
+          } catch (e) {}
+
+          let savedInDb = false;
+          if (supabase) {
+            const res1 = await supabase.from('forum_threads').update({ pinned: nextPinned }).eq('id', t.id);
+            if (!res1.error) {
+              savedInDb = true;
+            } else {
+              const res2 = await supabase.from('forum_threads').update({ is_pinned: nextPinned }).eq('id', t.id);
+              if (!res2.error) savedInDb = true;
+            }
           }
-          await loadAllFromSupabase();
+
+          if (window.cpShowToast) {
+            window.cpShowToast(
+              savedInDb
+                ? (nextPinned ? 'Przypięto temat w bazie danych.' : 'Odpięto temat w bazie danych.')
+                : (nextPinned ? 'Przypięto temat.' : 'Odpięto temat.')
+            );
+          }
+          updateStats();
+          renderCategories();
+          renderThreads();
           if (activeThreadId) openThreadDetail(activeThreadId, true);
         };
       }
@@ -2396,7 +2441,7 @@
     });
 
     document.getElementById('td-delete-thread-btn').addEventListener('click', async () => {
-      if (!supabase || !activeThreadId || !isForumAdmin()) return;
+      if (!supabase || !activeThreadId || !isForumStaff()) return;
       if (!confirm('Czy na pewno chcesz trwale usunąć ten temat oraz wszystkie jego odpowiedzi z bazy danych?')) return;
       const threadIdToDelete = activeThreadId;
 
