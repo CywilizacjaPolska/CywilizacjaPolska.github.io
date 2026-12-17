@@ -2106,12 +2106,64 @@
         openModal();
       }
       function openProfileModal(user) {
-        document.getElementById('cp-discord-modal-title').textContent = 'Twój profil Discord';
-        document.getElementById('cp-discord-modal-body').innerHTML = `<p>Zalogowano jako <strong>${escapeHtml(getDisplayName(user))}</strong>.</p>`;
-        document.getElementById('cp-discord-modal-footer').innerHTML = `<button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>`;
-        document.getElementById('cp-discord-logout-modal-btn').addEventListener('click', () => {
-          setStoredUser(null); notifyAuthChange(); closeModal(); showToast('Wylogowano z Discorda');
-        });
+        const modal = document.getElementById('cp-discord-modal');
+        const titleEl = document.getElementById('cp-discord-modal-title');
+        const bodyEl = document.getElementById('cp-discord-modal-body');
+        const footerEl = document.getElementById('cp-discord-modal-footer');
+        if (!titleEl || !bodyEl || !footerEl) return;
+
+        const displayName = getDisplayName(user);
+        const handle = user && user.username ? '@' + String(user.username).replace(/^@+/, '') : '';
+        const userId = user && user.id ? String(user.id) : '';
+        const avatarUrl = getAvatarUrl(user);
+        const profileHref = userId
+          ? `ekipa.html?user=${encodeURIComponent(userId)}#${encodeURIComponent(userId)}`
+          : `ekipa.html?user=${encodeURIComponent(displayName)}#${encodeURIComponent(displayName)}`;
+        const discordHref = 'https://discord.gg/jmFhmU2VWR';
+
+        if (modal) modal.style.maxWidth = '540px';
+        titleEl.textContent = 'TWÓJ PROFIL DISCORD';
+
+        bodyEl.innerHTML = `
+          <div style="display:flex;align-items:center;gap:0.9rem;padding:0.95rem 1rem;border-radius:10px;background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.22);margin-bottom:0.9rem;">
+            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(212,160,23,0.55);" />
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:800;font-size:1rem;color:#f8fafc;line-height:1.25;">${escapeHtml(displayName)}</div>
+              <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.2rem;word-break:break-all;">
+                ${handle ? `${escapeHtml(handle)}${userId ? ' · ' : ''}` : ''}${userId ? `ID: ${escapeHtml(userId)}` : ''}
+              </div>
+            </div>
+          </div>
+          <p style="margin:0;font-size:0.84rem;color:#cbd5e1;line-height:1.45;">
+            Jesteś zalogowany na stronie Cywilizacji Polska. Możesz przejść na serwer Discord lub wylogować się z tej przeglądarki.
+          </p>
+        `;
+
+        footerEl.style.display = 'flex';
+        footerEl.style.alignItems = 'center';
+        footerEl.style.justifyContent = 'flex-start';
+        footerEl.style.gap = '0.55rem';
+        footerEl.style.flexWrap = 'wrap';
+        footerEl.innerHTML = `
+          <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
+          <a href="${escapeHtml(profileHref)}" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.45rem 0.8rem;border-radius:8px;border:1px solid rgba(212,160,23,0.55);background:rgba(212,160,23,0.12);color:#fde68a;font-size:0.8rem;font-weight:700;text-decoration:none;">
+            <span>Mój profil w społeczności →</span>
+          </a>
+          <a href="${escapeHtml(discordHref)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.45rem 0.85rem;border-radius:8px;background:#4f46e5;color:#fff;font-size:0.8rem;font-weight:700;text-decoration:none;">
+            <span>Otwórz Discord ↗</span>
+          </a>
+        `;
+
+        const logoutBtn = document.getElementById('cp-discord-logout-modal-btn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            setStoredUser(null);
+            notifyAuthChange();
+            closeModal();
+            showToast('Wylogowano z Discorda');
+          });
+        }
+
         openModal();
       }
       function startDiscordOAuth(clientId) {
