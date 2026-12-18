@@ -1897,7 +1897,7 @@
                 <div id="members-container" class="members-grid"></div>
         <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
 
-        <section id="discord-staff-section" class="cp-discord-staff-section" aria-label="Administracja Discord">
+        <section id="discord-staff-section" class="cp-discord-staff-section" style="display: none;" aria-label="Administracja Discord">
           <div class="cp-discord-staff-header">
             <h2 class="cp-discord-staff-title">Administracja Discord</h2>
             <div class="cp-discord-staff-roles">
@@ -3277,21 +3277,37 @@
       return card;
     }
 
-    const EXCLUDED_DISCORD_STAFF_NAMES = new Set([
+    const MAIN_ADMIN_NAMES = new Set([
+      "ej-dżej",
       "ej-dżej #2",
       "psycho1425"
     ]);
 
-    function isExcludedFromDiscordStaffSection(member) {
+    function normalizeMemberNameKey(member) {
+      return String((member && member.name) || "").trim().toLowerCase();
+    }
+
+    function isMainAdminMember(member) {
       if (!member) return false;
-      const name = String(member.name || "").trim().toLowerCase();
-      return EXCLUDED_DISCORD_STAFF_NAMES.has(name);
+      return MAIN_ADMIN_NAMES.has(normalizeMemberNameKey(member));
+    }
+
+    function isExcludedFromDiscordStaffSection(member) {
+      return isMainAdminMember(member);
     }
 
     function renderDiscordStaffSection(membersList) {
       const sectionEl = document.getElementById("discord-staff-section");
       const staffGrid = document.getElementById("discord-staff-container");
       if (!sectionEl || !staffGrid) return;
+
+      if (currentFilter !== "admin") {
+        sectionEl.style.display = "none";
+        staffGrid.innerHTML = "";
+        return;
+      }
+
+      sectionEl.style.display = "";
 
       const staffMembers = (Array.isArray(membersList) ? membersList : [])
         .filter(m => hasDiscordAdminOrModRole(m) && !isExcludedFromDiscordStaffSection(m));
@@ -3371,7 +3387,7 @@
       if (currentFilter === "online") {
         filtered = filtered.filter(m => m.status === "online");
       } else if (currentFilter === "admin") {
-        filtered = filtered.filter(m => isAdminOrMod(m));
+        filtered = filtered.filter(m => isMainAdminMember(m));
       }
 
       const searchInput = document.getElementById("search-input");
