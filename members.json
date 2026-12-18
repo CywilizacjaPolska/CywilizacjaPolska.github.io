@@ -366,10 +366,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Project Zomboid",
     "faction": "Project Zomboid",
     "game_counts": {
-      "Project Zomboid": 44,
+      "Project Zomboid": 45,
       "Mount & Blade II: Bannerlord": 15
     },
     "game_icons": {
@@ -378,9 +378,16 @@
     },
     "activity_log": [
       {
+        "game": "Project Zomboid",
+        "timestamp": "2026-12-18T17:46:04.208876+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
+      },
+      {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-17T22:46:03.776339+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -511,7 +518,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-17T22:46:03.776339+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       }
@@ -630,7 +637,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -661,12 +668,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "",
+    "custom_status": "DETERMINACJA",
     "joined": "17.09.2024",
     "joined_days": 821,
     "veteran_title": "Legenda Osady",
@@ -1747,7 +1754,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-18T11:31:34.969033+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -1761,7 +1768,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-17T21:45:56.034664+00:00",
-        "time": "19 godz. temu",
+        "time": "20 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -1835,7 +1842,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "30.09.2024",
-    "joined_days": 808,
+    "joined_days": 809,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3021,7 +3028,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 87,
+      "Arthion": 88,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3031,7 +3038,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-18T17:31:26.171335+00:00",
+        "timestamp": "2026-12-18T17:46:04.208876+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3591,7 +3598,7 @@
     "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 98,
+      "Mount & Blade II with Medal": 99,
       "Microsoft Visual Studio": 104,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3609,7 +3616,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-18T17:31:26.171335+00:00",
+        "timestamp": "2026-12-18T17:46:04.208876+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
@@ -3617,21 +3624,21 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-18T17:16:21.987569+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-18T17:01:40.710771+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-18T16:46:07.974136+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3946,7 +3953,7 @@
       {
         "game": "Sea of Thieves",
         "timestamp": "2026-12-18T10:46:02.580880+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
       }
