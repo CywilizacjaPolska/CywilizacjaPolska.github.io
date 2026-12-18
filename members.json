@@ -1732,7 +1732,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 43,
+      "Warframe": 44,
       "Wand": 1,
       "Date Everything!": 1
     },
@@ -1746,7 +1746,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-18T04:15:58.141092+00:00",
+        "timestamp": "2026-12-18T04:31:17.288747+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773406413619200.png"
@@ -2628,7 +2628,7 @@
       {
         "game": "Sons of the Forest",
         "timestamp": "2026-12-17T19:31:12.417162+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
       },
@@ -3032,7 +3032,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-18T01:16:05.551749+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3227,7 +3227,7 @@
     "name": "Qubi",
     "handle": "@qubi2224",
     "avatar": "https://cdn.discordapp.com/avatars/623565816327045124/cd5b056106721241c83db22d45e6988d.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3266,7 +3266,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -4295,7 +4295,7 @@
       {
         "game": "Dune: Awakening",
         "timestamp": "2026-12-17T14:16:07.526199+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172710/0f0ad0bb035a431fd943411138f8c476106d507c/capsule_231x87.jpg?t=1796810456"
       },
