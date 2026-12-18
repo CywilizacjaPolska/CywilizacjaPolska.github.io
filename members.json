@@ -220,7 +220,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -267,7 +267,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Cyberpunk 2077",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -2823,7 +2823,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-18T10:16:21.972472+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3032,7 +3032,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-18T01:16:05.551749+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3591,7 +3591,7 @@
     "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 91,
+      "Mount & Blade II with Medal": 92,
       "Microsoft Visual Studio": 97,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3609,7 +3609,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-18T14:01:40.979058+00:00",
+        "timestamp": "2026-12-18T14:16:27.857109+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
