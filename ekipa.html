@@ -1698,18 +1698,38 @@
 }
 
 
-/* Sekcja Administracja Discord pod główną listą członków */
+/* Nagłówek nad główną listą (Główna Administracja) */
+.cp-main-crew-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(229, 185, 78, 0.22);
+}
+
+.cp-main-crew-title {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5d373;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Sekcja Administracja Discord pod główną listą członków — bez ramki i tła w tle */
 .cp-discord-staff-section {
   margin-top: 2.6rem;
-  padding: 1.45rem 1.5rem 1.65rem;
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(229, 185, 78, 0.14), transparent 65%),
-    linear-gradient(180deg, rgba(15, 22, 36, 0.96) 0%, rgba(7, 10, 18, 0.99) 100%);
-  border: 1px solid rgba(229, 185, 78, 0.28);
-  box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 230, 150, 0.1);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .cp-discord-staff-header {
@@ -1871,6 +1891,9 @@
           <div id="top3-podium" class="cp-top3-banner"></div>
         </section>
 
+                <div class="cp-main-crew-header">
+                  <h2 class="cp-main-crew-title">Główna Administracja</h2>
+                </div>
                 <div id="members-container" class="members-grid"></div>
         <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
 
@@ -3147,8 +3170,15 @@
     }
 
     function isAdminOrMod(member) {
+      if (!member) return false;
       const role = (member.role || "").toLowerCase();
-      return role.includes("wódz") || role.includes("admin") || role.includes("moderator") || role.includes("właściciel") || role.includes("👑");
+      const matchesLegacyOrRoleName =
+        role.includes("wódz") ||
+        role.includes("admin") ||
+        role.includes("moderator") ||
+        role.includes("właściciel") ||
+        role.includes("👑");
+      return matchesLegacyOrRoleName || hasDiscordAdminOrModRole(member);
     }
 
     const DISCORD_STAFF_ROLE_NAMES = [
@@ -3247,12 +3277,24 @@
       return card;
     }
 
+    const EXCLUDED_DISCORD_STAFF_NAMES = new Set([
+      "ej-dżej #2",
+      "psycho1425"
+    ]);
+
+    function isExcludedFromDiscordStaffSection(member) {
+      if (!member) return false;
+      const name = String(member.name || "").trim().toLowerCase();
+      return EXCLUDED_DISCORD_STAFF_NAMES.has(name);
+    }
+
     function renderDiscordStaffSection(membersList) {
       const sectionEl = document.getElementById("discord-staff-section");
       const staffGrid = document.getElementById("discord-staff-container");
       if (!sectionEl || !staffGrid) return;
 
-      const staffMembers = (Array.isArray(membersList) ? membersList : []).filter(hasDiscordAdminOrModRole);
+      const staffMembers = (Array.isArray(membersList) ? membersList : [])
+        .filter(m => hasDiscordAdminOrModRole(m) && !isExcludedFromDiscordStaffSection(m));
       staffGrid.innerHTML = "";
 
       if (staffMembers.length === 0) {
