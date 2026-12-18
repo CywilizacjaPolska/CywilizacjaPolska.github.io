@@ -1018,7 +1018,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 38,
+      "Call of Duty®: Modern Warfare 4": 39,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1
     },
@@ -1030,7 +1030,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-18T10:01:38.983536+00:00",
+        "timestamp": "2026-12-18T10:16:21.972472+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1732,7 +1732,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 66,
+      "Warframe": 67,
       "Wand": 1,
       "Date Everything!": 1
     },
@@ -1746,7 +1746,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-18T10:01:38.983536+00:00",
+        "timestamp": "2026-12-18T10:16:21.972472+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2544,7 +2544,7 @@
     "name": "Chobit",
     "handle": "@smerfchobit",
     "avatar": "https://cdn.discordapp.com/avatars/210434106012598272/3240887b48c638ab710a53de1ab3bea0.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2567,7 +2567,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2809,7 +2809,7 @@
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
-      "Heroes III ∙ Horn of the Abyss": 14,
+      "Heroes III ∙ Horn of the Abyss": 15,
       "Rocket League": 4,
       "Path of Exile 2": 1
     },
@@ -2822,7 +2822,7 @@
     "activity_log": [
       {
         "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-18T10:01:38.983536+00:00",
+        "timestamp": "2026-12-18T10:16:21.972472+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
@@ -3032,7 +3032,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-18T01:16:05.551749+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3937,7 +3937,7 @@
     "main_game": "Sea of Thieves",
     "faction": "Sea of Thieves",
     "game_counts": {
-      "Sea of Thieves": 2
+      "Sea of Thieves": 3
     },
     "game_icons": {
       "Sea of Thieves": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
@@ -3945,7 +3945,7 @@
     "activity_log": [
       {
         "game": "Sea of Thieves",
-        "timestamp": "2026-12-18T10:01:38.983536+00:00",
+        "timestamp": "2026-12-18T10:16:21.972472+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
@@ -4291,10 +4291,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Call of Duty®: Modern Warfare 4",
+    "main_game": "Conan Exiles",
     "faction": "Counter-Strike 2",
     "game_counts": {
-      "Conan Exiles": 1,
+      "Conan Exiles": 2,
       "Counter-Strike 2": 9,
       "Dune: Awakening": 3,
       "Call of Duty®: Modern Warfare 4": 2
@@ -4307,23 +4307,30 @@
     },
     "activity_log": [
       {
+        "game": "Conan Exiles",
+        "timestamp": "2026-12-18T10:16:21.972472+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1794495825"
+      },
+      {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-18T10:01:38.983536+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1797360964"
       },
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-18T09:31:24.895006+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
       {
         "game": "Dune: Awakening",
         "timestamp": "2026-12-17T14:16:07.526199+00:00",
-        "time": "19 godz. temu",
+        "time": "20 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172710/0f0ad0bb035a431fd943411138f8c476106d507c/capsule_231x87.jpg?t=1796810456"
       },
@@ -4333,13 +4340,6 @@
         "time": "20 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
-      },
-      {
-        "game": "Conan Exiles",
-        "timestamp": "2026-12-15T13:54:16.811202+00:00",
-        "time": "2 d. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1794495825"
       }
     ],
     "custom_status": "",
