@@ -123,7 +123,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "08.03.2025",
-    "joined_days": 649,
+    "joined_days": 650,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -275,7 +275,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 12
+      "Farming Simulator 25": 13
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -288,7 +288,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-18T18:46:07.281238+00:00",
+        "timestamp": "2026-12-18T19:01:52.864316+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -380,7 +380,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-18T18:01:36.413894+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -394,7 +394,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-17T19:01:38.161156+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -1038,7 +1038,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-18T11:01:34.175646+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1214,7 +1214,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1249,7 +1249,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1656,14 +1656,14 @@
       {
         "game": "Counter-Strike 2 with Medal",
         "timestamp": "2026-12-17T21:01:36.009579+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       },
       {
         "game": "GTA V with Medal",
         "timestamp": "2026-12-17T20:01:29.325632+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/pvypTJUwzWWzwBC_atZqnQiBK59G0cgYUSCYF_0GXPw/https/cdn.medal.tv/asset/games/gta-v/icon-1686224751240.jpg"
       },
@@ -1761,7 +1761,7 @@
       {
         "game": "Date Everything!",
         "timestamp": "2026-12-18T00:01:34.377226+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
       },
@@ -2320,7 +2320,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.11.2024",
-    "joined_days": 770,
+    "joined_days": 771,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2983,8 +2983,8 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 59,
-    "veteran_title": "Zwiadowca",
+    "joined_days": 60,
+    "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
       "armor": "Brak",
@@ -3028,7 +3028,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 92,
+      "Arthion": 93,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3038,7 +3038,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-18T18:46:07.281238+00:00",
+        "timestamp": "2026-12-18T19:01:52.864316+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3598,7 +3598,7 @@
     "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 102,
+      "Mount & Blade II with Medal": 103,
       "Microsoft Visual Studio": 105,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3616,7 +3616,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-18T18:46:07.281238+00:00",
+        "timestamp": "2026-12-18T19:01:52.864316+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
@@ -3624,7 +3624,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-18T18:01:36.413894+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3645,7 +3645,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-18T17:01:40.710771+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       }
@@ -3807,7 +3807,7 @@
       "Rainbow Six Siege": 4,
       "Dishonored 2": 1,
       "Witchfire": 2,
-      "Half-Life": 1
+      "Half-Life": 2
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3832,7 +3832,7 @@
     "activity_log": [
       {
         "game": "Half-Life",
-        "timestamp": "2026-12-18T18:46:07.281238+00:00",
+        "timestamp": "2026-12-18T19:01:52.864316+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545"
@@ -4348,7 +4348,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 205,
+    "joined_days": 206,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
