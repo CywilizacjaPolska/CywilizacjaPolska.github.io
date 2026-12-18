@@ -1018,7 +1018,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 25,
+      "Call of Duty®: Modern Warfare 4": 26,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1
     },
@@ -1030,7 +1030,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-18T06:46:14.526464+00:00",
+        "timestamp": "2026-12-18T07:01:26.622244+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1732,7 +1732,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 53,
+      "Warframe": 54,
       "Wand": 1,
       "Date Everything!": 1
     },
@@ -1746,7 +1746,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-18T06:46:14.526464+00:00",
+        "timestamp": "2026-12-18T07:01:26.622244+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2529,7 +2529,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "10.09.2025",
-    "joined_days": 463,
+    "joined_days": 464,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
