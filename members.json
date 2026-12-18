@@ -1031,7 +1031,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-18T11:01:34.175646+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1732,24 +1732,24 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 71,
+      "Warframe": 72,
       "Wand": 1,
       "Date Everything!": 1
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
       "Enshrouded": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795",
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773983046533120.png",
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png",
       "Wand": "https://media.discordapp.net/external/c3904LrmG1pU_wxxA5IviLw0c-6GNA2KyhjZB9p9er8/https/api-cdn.wemod.com/steam_community/1203620/client_icon/96.webp",
       "Date Everything!": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-18T11:16:22.476886+00:00",
+        "timestamp": "2026-12-18T11:31:34.969033+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773983046533120.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Date Everything!",
@@ -2427,7 +2427,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.08.2026",
-    "joined_days": 132,
+    "joined_days": 133,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -2544,7 +2544,7 @@
     "name": "Chobit",
     "handle": "@smerfchobit",
     "avatar": "https://cdn.discordapp.com/avatars/210434106012598272/3240887b48c638ab710a53de1ab3bea0.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2567,7 +2567,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2628,7 +2628,7 @@
       {
         "game": "Sons of the Forest",
         "timestamp": "2026-12-17T19:31:12.417162+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
       },
@@ -3946,7 +3946,7 @@
       {
         "game": "Sea of Thieves",
         "timestamp": "2026-12-18T10:46:02.580880+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
       }
