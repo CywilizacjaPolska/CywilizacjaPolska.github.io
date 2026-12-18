@@ -267,7 +267,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: W te noc - SKALAR",
+    "main_game": "Słucha Spotify: Sextasy - EAST CLUBBERS",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -289,7 +289,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-18T19:46:04.655046+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1022,10 +1022,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 42,
+      "Call of Duty®: Modern Warfare 4": 43,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1
     },
@@ -1037,8 +1037,8 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-18T11:01:34.175646+00:00",
-        "time": "9 godz. temu",
+        "timestamp": "2026-12-18T20:31:34.799120+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1670,7 +1670,7 @@
       {
         "game": "Minecraft with Medal",
         "timestamp": "2026-12-12T20:30:06.569857+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/ZcNs_oy_EuthQYQl36NuAfkwqNrypmhmPckkqDJwBno/https/cdn.medal.tv/asset/games/minecraft/icon-1689192302783.jpg"
       },
@@ -1737,7 +1737,7 @@
     "main_game": "NARAKA: BLADEPOINT",
     "faction": "Warframe",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 12,
+      "NARAKA: BLADEPOINT": 13,
       "Enshrouded": 33,
       "Warframe": 72,
       "Wand": 1,
@@ -1753,7 +1753,7 @@
     "activity_log": [
       {
         "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2026-12-18T20:16:07.741847+00:00",
+        "timestamp": "2026-12-18T20:31:34.799120+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
@@ -2830,7 +2830,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-18T10:16:21.972472+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3028,7 +3028,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 98,
+      "Arthion": 99,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3038,7 +3038,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-18T20:16:07.741847+00:00",
+        "timestamp": "2026-12-18T20:31:34.799120+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3060,7 +3060,7 @@
     ],
     "custom_status": "",
     "joined": "09.09.2025",
-    "joined_days": 464,
+    "joined_days": 465,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3273,7 +3273,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Kompas - Gibbs",
+    "main_game": "Słucha Spotify: Więzień Wizerunku - Zeamsone",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3595,11 +3595,11 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Conan Exiles with Medal",
+    "main_game": "Microsoft Visual Studio",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 104,
-      "Microsoft Visual Studio": 106,
+      "Microsoft Visual Studio": 107,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
@@ -3617,23 +3617,30 @@
     },
     "activity_log": [
       {
+        "game": "Microsoft Visual Studio",
+        "timestamp": "2026-12-18T20:31:34.799120+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
+      {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-18T20:16:07.741847+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-18T19:31:36.227886+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-18T19:16:19.944054+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3643,13 +3650,6 @@
         "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
-      },
-      {
-        "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-18T17:46:04.208876+00:00",
-        "time": "2 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       }
     ],
     "custom_status": "",
@@ -3738,7 +3738,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -3789,7 +3789,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Tom Clancy's Ghost Recon: Wildlands",
     "game_counts": {
       "The Ascent": 1,
@@ -3835,7 +3835,7 @@
       {
         "game": "Half-Life",
         "timestamp": "2026-12-18T20:01:32.047435+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545"
       },
