@@ -387,7 +387,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-17T19:01:38.161156+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -1378,7 +1378,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-17T18:01:27.003440+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1649,14 +1649,14 @@
       {
         "game": "Counter-Strike 2 with Medal",
         "timestamp": "2026-12-17T21:01:36.009579+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       },
       {
         "game": "GTA V with Medal",
         "timestamp": "2026-12-17T20:01:29.325632+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/pvypTJUwzWWzwBC_atZqnQiBK59G0cgYUSCYF_0GXPw/https/cdn.medal.tv/asset/games/gta-v/icon-1686224751240.jpg"
       },
@@ -1732,7 +1732,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 45,
+      "Warframe": 46,
       "Wand": 1,
       "Date Everything!": 1
     },
@@ -1746,7 +1746,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-18T04:46:32.962890+00:00",
+        "timestamp": "2026-12-18T05:01:40.053597+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -1754,7 +1754,7 @@
       {
         "game": "Date Everything!",
         "timestamp": "2026-12-18T00:01:34.377226+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
       },
