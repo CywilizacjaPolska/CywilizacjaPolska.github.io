@@ -275,7 +275,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 13
+      "Farming Simulator 25": 14
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -288,7 +288,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-18T19:01:52.864316+00:00",
+        "timestamp": "2026-12-18T19:16:19.944054+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -1214,7 +1214,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1249,7 +1249,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1324,7 +1324,7 @@
     "name": "Raku",
     "handle": "@raku026",
     "avatar": "https://cdn.discordapp.com/avatars/698981552419504230/e5e25896a09171a19ac3051827dc10b6.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1367,7 +1367,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
@@ -1418,7 +1418,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       }
     ],
-    "custom_status": "",
+    "custom_status": "Ci co łby pejsate mają w dołach z wapnem zawitają",
     "joined": "14.03.2026",
     "joined_days": 278,
     "veteran_title": "Weteran Survivalu",
@@ -3028,7 +3028,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 93,
+      "Arthion": 94,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3038,7 +3038,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-18T19:01:52.864316+00:00",
+        "timestamp": "2026-12-18T19:16:19.944054+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3105,7 +3105,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "09.08.2026",
-    "joined_days": 130,
+    "joined_days": 131,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -3598,7 +3598,7 @@
     "main_game": "Mount & Blade II with Medal",
     "faction": "Microsoft Visual Studio",
     "game_counts": {
-      "Mount & Blade II with Medal": 103,
+      "Mount & Blade II with Medal": 104,
       "Microsoft Visual Studio": 105,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3616,7 +3616,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-18T19:01:52.864316+00:00",
+        "timestamp": "2026-12-18T19:16:19.944054+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
@@ -3807,7 +3807,7 @@
       "Rainbow Six Siege": 4,
       "Dishonored 2": 1,
       "Witchfire": 2,
-      "Half-Life": 2
+      "Half-Life": 3
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3832,7 +3832,7 @@
     "activity_log": [
       {
         "game": "Half-Life",
-        "timestamp": "2026-12-18T19:01:52.864316+00:00",
+        "timestamp": "2026-12-18T19:16:19.944054+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545"
