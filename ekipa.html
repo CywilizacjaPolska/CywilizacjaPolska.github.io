@@ -1895,7 +1895,6 @@
                   <h2 class="cp-main-crew-title">Główna Administracja</h2>
                 </div>
                 <div id="members-container" class="members-grid"></div>
-        <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
 
         <section id="discord-staff-section" class="cp-discord-staff-section" style="display: none;" aria-label="Administracja Discord">
           <div class="cp-discord-staff-header">
@@ -1907,6 +1906,8 @@
           </div>
           <div id="discord-staff-container" class="members-grid cp-discord-staff-grid"></div>
         </section>
+
+        <nav id="pagination-bar" class="cp-pagination-bar" aria-label="Strony listy członków"></nav>
       </section>
     </div>
 
@@ -2429,16 +2430,25 @@
       }
     }
 
+    function getDiscordStaffMembersList(membersList) {
+      return (Array.isArray(membersList) ? membersList : [])
+        .filter(m => hasDiscordAdminOrModRole(m) && !isExcludedFromDiscordStaffSection(m));
+    }
+
     function renderPaginationBar(totalItems) {
       const bar = document.getElementById("pagination-bar");
       if (!bar) return;
 
-      const totalPages = Math.max(1, Math.ceil(totalItems / MEMBERS_PER_PAGE));
+      const effectiveTotal = currentFilter === "admin"
+        ? totalItems + getDiscordStaffMembersList(allMembers).length
+        : totalItems;
+
+      const totalPages = Math.max(1, Math.ceil(effectiveTotal / MEMBERS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
 
-      if (totalItems <= MEMBERS_PER_PAGE) {
-        bar.innerHTML = totalItems > 0
-          ? `<div class="cp-pagination-info">Wyświetlono wszystkich (${totalItems}) członków</div>`
+      if (effectiveTotal <= MEMBERS_PER_PAGE) {
+        bar.innerHTML = effectiveTotal > 0
+          ? `<div class="cp-pagination-info">Wyświetlono wszystkich (${effectiveTotal}) członków</div>`
           : "";
         return;
       }
@@ -3309,8 +3319,7 @@
 
       sectionEl.style.display = "";
 
-      const staffMembers = (Array.isArray(membersList) ? membersList : [])
-        .filter(m => hasDiscordAdminOrModRole(m) && !isExcludedFromDiscordStaffSection(m));
+      const staffMembers = getDiscordStaffMembersList(membersList);
       staffGrid.innerHTML = "";
 
       if (staffMembers.length === 0) {
