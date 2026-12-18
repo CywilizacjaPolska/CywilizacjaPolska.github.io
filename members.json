@@ -1378,7 +1378,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-17T18:01:27.003440+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1656,7 +1656,7 @@
       {
         "game": "GTA V with Medal",
         "timestamp": "2026-12-17T20:01:29.325632+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/pvypTJUwzWWzwBC_atZqnQiBK59G0cgYUSCYF_0GXPw/https/cdn.medal.tv/asset/games/gta-v/icon-1686224751240.jpg"
       },
@@ -1732,7 +1732,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 10,
       "Enshrouded": 33,
-      "Warframe": 29,
+      "Warframe": 30,
       "Wand": 1,
       "Date Everything!": 1
     },
@@ -1746,7 +1746,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-18T00:46:15.845687+00:00",
+        "timestamp": "2026-12-18T01:01:35.721546+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
@@ -1754,7 +1754,7 @@
       {
         "game": "Date Everything!",
         "timestamp": "2026-12-18T00:01:34.377226+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
       },
@@ -3021,7 +3021,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 73,
+      "Arthion": 74,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3031,7 +3031,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-18T00:46:15.845687+00:00",
+        "timestamp": "2026-12-18T01:01:35.721546+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3039,7 +3039,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-13T00:59:38.236240+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
