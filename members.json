@@ -387,7 +387,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-18T18:01:36.413894+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -1399,7 +1399,7 @@
       {
         "game": "Warhammer 40,000: Rogue Trader",
         "timestamp": "2026-12-13T12:48:02.766382+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
       },
@@ -1746,7 +1746,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 16,
       "Enshrouded": 33,
-      "Warframe": 76,
+      "Warframe": 77,
       "Wand": 1,
       "Date Everything!": 20
     },
@@ -1760,7 +1760,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T12:46:15.124043+00:00",
+        "timestamp": "2026-12-19T13:01:49.916100+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2098,7 +2098,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 15
+      "Warframe": 16
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2106,7 +2106,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T12:46:15.124043+00:00",
+        "timestamp": "2026-12-19T13:01:49.916100+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2254,7 +2254,7 @@
     "faction": "Battlefield 6",
     "game_counts": {
       "Fortnite": 1,
-      "Battlefield 6": 5
+      "Battlefield 6": 6
     },
     "game_icons": {
       "Fortnite": null,
@@ -2263,7 +2263,7 @@
     "activity_log": [
       {
         "game": "Battlefield 6",
-        "timestamp": "2026-12-19T12:46:15.124043+00:00",
+        "timestamp": "2026-12-19T13:01:49.916100+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
@@ -2792,7 +2792,7 @@
     "name": "Kolega_Kevin",
     "handle": "@kolega_kevin",
     "avatar": "https://cdn.discordapp.com/avatars/397792352120471552/d9193c5ff32886b3af88a5cc138bd063.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2819,7 +2819,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Path of Exile 2",
+    "main_game": "Brak",
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
@@ -2837,7 +2837,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-19T12:46:15.124043+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -2870,7 +2870,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       }
     ],
-    "custom_status": "Pyka w sudoku albo pracuję",
+    "custom_status": "",
     "joined": "07.09.2025",
     "joined_days": 467,
     "veteran_title": "Legenda Osady",
@@ -3046,7 +3046,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-19T12:16:04.476004+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3817,7 +3817,7 @@
       "Dishonored 2": 1,
       "Witchfire": 2,
       "Half-Life": 6,
-      "ROBLOX": 2
+      "ROBLOX": 3
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3843,7 +3843,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2026-12-19T12:46:15.124043+00:00",
+        "timestamp": "2026-12-19T13:01:49.916100+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -3851,7 +3851,7 @@
       {
         "game": "Half-Life",
         "timestamp": "2026-12-18T20:01:32.047435+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545"
       },
