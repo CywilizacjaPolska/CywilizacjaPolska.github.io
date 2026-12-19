@@ -178,9 +178,9 @@
     "messages": 0,
     "voice_time": "0h 0m",
     "main_game": "HELLDIVERS 2",
-    "faction": "The Witcher 3: Wild Hunt",
+    "faction": "HELLDIVERS 2",
     "game_counts": {
-      "HELLDIVERS 2": 5,
+      "HELLDIVERS 2": 6,
       "The Witcher 3: Wild Hunt": 6
     },
     "game_icons": {
@@ -190,7 +190,7 @@
     "activity_log": [
       {
         "game": "HELLDIVERS 2",
-        "timestamp": "2026-12-19T00:01:54.976873+00:00",
+        "timestamp": "2026-12-19T00:16:07.413596+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
@@ -1748,7 +1748,7 @@
       "Enshrouded": 33,
       "Warframe": 73,
       "Wand": 1,
-      "Date Everything!": 7
+      "Date Everything!": 8
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1760,7 +1760,7 @@
     "activity_log": [
       {
         "game": "Date Everything!",
-        "timestamp": "2026-12-19T00:01:54.976873+00:00",
+        "timestamp": "2026-12-19T00:16:07.413596+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
@@ -1768,7 +1768,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-18T22:16:06.653666+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -3035,7 +3035,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 113,
+      "Arthion": 114,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3045,7 +3045,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T00:01:54.976873+00:00",
+        "timestamp": "2026-12-19T00:16:07.413596+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3602,10 +3602,10 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "😶‍🌫️ Męcząca ta fabuła robi ją ktoś? help...  -   Mount & Blade II Bannerlord AI Influencer #6 🔥  PL",
+    "main_game": "Mount & Blade II with Medal",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
-      "Mount & Blade II with Medal": 109,
+      "Mount & Blade II with Medal": 110,
       "Microsoft Visual Studio": 108,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
@@ -3625,8 +3625,8 @@
     "activity_log": [
       {
         "game": "Mount & Blade II with Medal",
-        "timestamp": "2026-12-18T22:46:04.424740+00:00",
-        "time": "1 godz. temu",
+        "timestamp": "2026-12-19T00:16:07.413596+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
