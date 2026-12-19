@@ -296,7 +296,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-18T19:46:04.655046+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1746,24 +1746,24 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 16,
       "Enshrouded": 33,
-      "Warframe": 75,
+      "Warframe": 76,
       "Wand": 1,
       "Date Everything!": 20
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
       "Enshrouded": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795",
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773643215372298.png",
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png",
       "Wand": "https://media.discordapp.net/external/c3904LrmG1pU_wxxA5IviLw0c-6GNA2KyhjZB9p9er8/https/api-cdn.wemod.com/steam_community/1203620/client_icon/96.webp",
       "Date Everything!": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T12:31:26.895983+00:00",
+        "timestamp": "2026-12-19T12:46:15.124043+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773643215372298.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Date Everything!",
@@ -1789,7 +1789,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-18T20:31:34.799120+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
@@ -2098,7 +2098,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 14
+      "Warframe": 15
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2106,7 +2106,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T12:31:26.895983+00:00",
+        "timestamp": "2026-12-19T12:46:15.124043+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2250,11 +2250,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Battlefield 6",
     "faction": "Battlefield 6",
     "game_counts": {
       "Fortnite": 1,
-      "Battlefield 6": 4
+      "Battlefield 6": 5
     },
     "game_icons": {
       "Fortnite": null,
@@ -2263,8 +2263,8 @@
     "activity_log": [
       {
         "game": "Battlefield 6",
-        "timestamp": "2026-12-16T22:50:46.111452+00:00",
-        "time": "2 d. temu",
+        "timestamp": "2026-12-19T12:46:15.124043+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2825,7 +2825,7 @@
       "Diablo II: Resurrected – Infernal Edition": 2,
       "Heroes III ∙ Horn of the Abyss": 22,
       "Rocket League": 4,
-      "Path of Exile 2": 4
+      "Path of Exile 2": 5
     },
     "game_icons": {
       "Diablo II: Resurrected – Infernal Edition": null,
@@ -2836,7 +2836,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-19T12:31:26.895983+00:00",
+        "timestamp": "2026-12-19T12:46:15.124043+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -3046,7 +3046,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-19T12:16:04.476004+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3626,7 +3626,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-19T02:46:07.911518+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3647,7 +3647,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-19T01:31:29.482927+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3817,7 +3817,7 @@
       "Dishonored 2": 1,
       "Witchfire": 2,
       "Half-Life": 6,
-      "ROBLOX": 1
+      "ROBLOX": 2
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3843,7 +3843,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2026-12-19T12:31:26.895983+00:00",
+        "timestamp": "2026-12-19T12:46:15.124043+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
