@@ -180,7 +180,7 @@
     "main_game": "HELLDIVERS 2",
     "faction": "HELLDIVERS 2",
     "game_counts": {
-      "HELLDIVERS 2": 8,
+      "HELLDIVERS 2": 9,
       "The Witcher 3: Wild Hunt": 6
     },
     "game_icons": {
@@ -190,7 +190,7 @@
     "activity_log": [
       {
         "game": "HELLDIVERS 2",
-        "timestamp": "2026-12-19T00:46:06.971287+00:00",
+        "timestamp": "2026-12-19T01:01:31.149548+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
@@ -1748,7 +1748,7 @@
       "Enshrouded": 33,
       "Warframe": 73,
       "Wand": 1,
-      "Date Everything!": 10
+      "Date Everything!": 11
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1760,7 +1760,7 @@
     "activity_log": [
       {
         "game": "Date Everything!",
-        "timestamp": "2026-12-19T00:46:06.971287+00:00",
+        "timestamp": "2026-12-19T01:01:31.149548+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
@@ -3005,7 +3005,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/27c3620a8944f5450125e682cf0106e8.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3032,7 +3032,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Arthion",
+    "main_game": "Brak",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 116,
@@ -3046,14 +3046,14 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-19T00:46:06.971287+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-13T00:59:38.236240+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3606,7 +3606,7 @@
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 111,
-      "Microsoft Visual Studio": 109,
+      "Microsoft Visual Studio": 110,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
@@ -3625,7 +3625,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-19T00:46:06.971287+00:00",
+        "timestamp": "2026-12-19T01:01:31.149548+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3633,14 +3633,14 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-19T00:31:16.319691+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-18T20:46:39.659182+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
