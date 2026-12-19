@@ -55,7 +55,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-19T18:46:07.640774+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -283,7 +283,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: W stronę słońca - Popek; DJ OMEN; Motion",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -386,7 +386,7 @@
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 46,
-      "Mount & Blade II: Bannerlord": 33
+      "Mount & Blade II: Bannerlord": 34
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -395,7 +395,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-19T19:01:32.598764+00:00",
+        "timestamp": "2026-12-19T19:15:59.315054+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
@@ -417,7 +417,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-17T19:01:38.161156+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -1401,7 +1401,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-19T18:46:07.640774+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1750,7 +1750,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Widnokrąg - Pawbeats; Zeus",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 16,
@@ -1770,7 +1770,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-19T18:31:14.692034+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2107,7 +2107,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 40
+      "Warframe": 41
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -2115,7 +2115,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T19:01:32.598764+00:00",
+        "timestamp": "2026-12-19T19:15:59.315054+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -2263,7 +2263,7 @@
     "faction": "Battlefield 6",
     "game_counts": {
       "Fortnite": 1,
-      "Battlefield 6": 21
+      "Battlefield 6": 22
     },
     "game_icons": {
       "Fortnite": null,
@@ -2272,7 +2272,7 @@
     "activity_log": [
       {
         "game": "Battlefield 6",
-        "timestamp": "2026-12-19T19:01:32.598764+00:00",
+        "timestamp": "2026-12-19T19:15:59.315054+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
@@ -2302,7 +2302,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2329,7 +2329,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3044,7 +3044,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 139,
+      "Arthion": 140,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3054,7 +3054,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T19:01:32.598764+00:00",
+        "timestamp": "2026-12-19T19:15:59.315054+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3121,7 +3121,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "09.08.2026",
-    "joined_days": 131,
+    "joined_days": 132,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -3963,7 +3963,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Imperium's Dream - Colm R. McGuinness",
+    "main_game": "Słucha Spotify: Blood For The Blood God - Colm R. McGuinness",
     "faction": "Battlefield V",
     "game_counts": {
       "Sea of Thieves": 5,
@@ -3995,7 +3995,7 @@
       {
         "game": "Battlefield V",
         "timestamp": "2026-12-18T23:01:54.660141+00:00",
-        "time": "19 godz. temu",
+        "time": "20 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238810/capsule_231x87.jpg?t=1772707365"
       },
