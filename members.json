@@ -44,7 +44,7 @@
     "game_counts": {
       "Tom Clancy's The Division 2": 8,
       "Tom Clancy's The Division": 6,
-      "Dying Light 2: Stay Human - Reloaded Edition": 13
+      "Dying Light 2: Stay Human - Reloaded Edition": 14
     },
     "game_icons": {
       "Tom Clancy's The Division 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334",
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
-        "timestamp": "2026-12-19T21:16:05.163005+00:00",
+        "timestamp": "2026-12-19T21:31:21.318664+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -236,7 +236,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -283,7 +283,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -396,7 +396,7 @@
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-19T19:31:14.203904+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -638,7 +638,7 @@
     ],
     "custom_status": "",
     "joined": "22.02.2025",
-    "joined_days": 664,
+    "joined_days": 665,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1770,21 +1770,21 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-19T18:31:14.692034+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Date Everything!",
         "timestamp": "2026-12-19T03:16:16.663699+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-18T22:16:06.653666+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2107,18 +2107,18 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 49
+      "Warframe": 50
     },
     "game_icons": {
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773406413619200.png"
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773518233763840.png"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T21:16:05.163005+00:00",
+        "timestamp": "2026-12-19T21:31:21.318664+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773406413619200.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773518233763840.png"
       }
     ],
     "custom_status": "",
@@ -2273,7 +2273,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-19T21:01:29.796527+00:00",
-        "time": "Przed chwilą",
+        "time": "29 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2834,7 +2834,7 @@
       "Diablo II: Resurrected – Infernal Edition": 2,
       "Heroes III ∙ Horn of the Abyss": 22,
       "Rocket League": 4,
-      "Path of Exile 2": 9
+      "Path of Exile 2": 10
     },
     "game_icons": {
       "Diablo II: Resurrected – Infernal Edition": null,
@@ -2845,7 +2845,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-19T21:16:05.163005+00:00",
+        "timestamp": "2026-12-19T21:31:21.318664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -2853,7 +2853,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-19T11:16:19.604675+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3044,7 +3044,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 148,
+      "Arthion": 149,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3054,7 +3054,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T21:16:05.163005+00:00",
+        "timestamp": "2026-12-19T21:31:21.318664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3289,7 +3289,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: LOVE - QMPLE; Gibbs; shhieda; przyłu; Filipek",
+    "main_game": "Słucha Spotify: Era 0 waste - VAE VISTIC",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3635,7 +3635,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-19T20:46:08.884180+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3649,7 +3649,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-19T13:31:19.969798+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3663,7 +3663,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-19T02:31:18.562065+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -3817,7 +3817,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 6,
+      "Bellwright": 7,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3852,7 +3852,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-19T21:16:05.163005+00:00",
+        "timestamp": "2026-12-19T21:31:21.318664+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -3981,14 +3981,14 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-19T11:16:19.604675+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
       {
         "game": "Battlefield 1",
         "timestamp": "2026-12-19T10:16:10.568122+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238840/capsule_231x87.jpg?t=1777324289"
       },
