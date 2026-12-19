@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Dying Light 2: Stay Human - Reloaded Edition",
     "game_counts": {
-      "Tom Clancy's The Division 2": 10,
+      "Tom Clancy's The Division 2": 11,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 14
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-19T22:01:30.867831+00:00",
+        "timestamp": "2026-12-19T22:16:10.763113+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -62,7 +62,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-19T21:31:21.318664+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -207,7 +207,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-19T01:15:59.914937+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -298,7 +298,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 37
+      "Farming Simulator 25": 38
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -311,7 +311,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-19T22:01:30.867831+00:00",
+        "timestamp": "2026-12-19T22:16:10.763113+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -698,7 +698,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "17.09.2024",
-    "joined_days": 822,
+    "joined_days": 823,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1443,7 +1443,7 @@
     ],
     "custom_status": "",
     "joined": "14.03.2026",
-    "joined_days": 279,
+    "joined_days": 280,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1620,7 +1620,7 @@
     "name": "xMonst33rekk",
     "handle": "@yung_monsteerek",
     "avatar": "https://cdn.discordapp.com/avatars/1185613852306575360/fcd9aaf38b24a52a3d9ed54c6f438112.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1663,7 +1663,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Słucha Spotify: peugot 206cc (winter freestyle) - CheatzFan",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 2,
@@ -1705,7 +1705,7 @@
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       }
     ],
-    "custom_status": "",
+    "custom_status": "𝓢𝓞𝓑𝓔𝓡",
     "joined": "27.02.2026",
     "joined_days": 294,
     "veteran_title": "Weteran Survivalu",
@@ -1791,7 +1791,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-18T22:16:06.653666+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2114,18 +2114,18 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 52
+      "Warframe": 53
     },
     "game_icons": {
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T22:01:30.867831+00:00",
+        "timestamp": "2026-12-19T22:16:10.763113+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
       }
     ],
     "custom_status": "",
@@ -2175,7 +2175,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.04.2025",
-    "joined_days": 598,
+    "joined_days": 599,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2514,7 +2514,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 539,
+    "joined_days": 540,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2665,7 +2665,7 @@
       {
         "game": "Valheim",
         "timestamp": "2026-12-16T22:11:04.826150+00:00",
-        "time": "2 d. temu",
+        "time": "3 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
       },
@@ -2841,7 +2841,7 @@
       "Diablo II: Resurrected – Infernal Edition": 2,
       "Heroes III ∙ Horn of the Abyss": 22,
       "Rocket League": 4,
-      "Path of Exile 2": 12
+      "Path of Exile 2": 13
     },
     "game_icons": {
       "Diablo II: Resurrected – Infernal Edition": null,
@@ -2852,7 +2852,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-19T22:01:30.867831+00:00",
+        "timestamp": "2026-12-19T22:16:10.763113+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -3051,7 +3051,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 151,
+      "Arthion": 152,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3061,7 +3061,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T22:01:30.867831+00:00",
+        "timestamp": "2026-12-19T22:16:10.763113+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3824,7 +3824,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 9,
+      "Bellwright": 10,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3859,7 +3859,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-19T22:01:30.867831+00:00",
+        "timestamp": "2026-12-19T22:16:10.763113+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -3995,14 +3995,14 @@
       {
         "game": "Battlefield 1",
         "timestamp": "2026-12-19T10:16:10.568122+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238840/capsule_231x87.jpg?t=1777324289"
       },
       {
         "game": "Battlefield V",
         "timestamp": "2026-12-18T23:01:54.660141+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238810/capsule_231x87.jpg?t=1772707365"
       },
