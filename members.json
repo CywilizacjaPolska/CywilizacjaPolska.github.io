@@ -282,7 +282,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 26
+      "Farming Simulator 25": 27
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -295,7 +295,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -317,7 +317,7 @@
       {
         "game": "7 Days to Die",
         "timestamp": "2026-12-12T15:42:33.818801+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/capsule_231x87.jpg?t=1796335623"
       },
@@ -346,7 +346,7 @@
     "name": "you made me poco loco",
     "handle": "@pumeks.",
     "avatar": "https://cdn.discordapp.com/avatars/1096470876272197764/49c9d09cb3304c659cd9892f44b5c459.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -373,11 +373,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Mount & Blade II: Bannerlord",
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 46,
-      "Mount & Blade II: Bannerlord": 19
+      "Mount & Blade II: Bannerlord": 20
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -386,8 +386,8 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-19T14:16:19.191801+00:00",
-        "time": "1 godz. temu",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -793,7 +793,7 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2026-12-15T15:39:42.486479+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
@@ -1378,7 +1378,7 @@
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
-      "Wartales": 19,
+      "Wartales": 20,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 2
     },
@@ -1391,7 +1391,7 @@
     "activity_log": [
       {
         "game": "Wartales",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
@@ -1746,7 +1746,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 16,
       "Enshrouded": 33,
-      "Warframe": 87,
+      "Warframe": 88,
       "Wand": 1,
       "Date Everything!": 20
     },
@@ -1760,7 +1760,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2098,7 +2098,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 26
+      "Warframe": 27
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2106,7 +2106,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2114,7 +2114,7 @@
     ],
     "custom_status": "",
     "joined": "09.03.2025",
-    "joined_days": 649,
+    "joined_days": 650,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2264,7 +2264,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-19T15:01:33.275408+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2792,7 +2792,7 @@
     "name": "Kolega_Kevin",
     "handle": "@kolega_kevin",
     "avatar": "https://cdn.discordapp.com/avatars/397792352120471552/d9193c5ff32886b3af88a5cc138bd063.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2819,7 +2819,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
@@ -2870,7 +2870,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       }
     ],
-    "custom_status": "",
+    "custom_status": "Pyka w sudoku albo pracuję",
     "joined": "07.09.2025",
     "joined_days": 467,
     "veteran_title": "Legenda Osady",
@@ -3035,7 +3035,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 125,
+      "Arthion": 126,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3045,7 +3045,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3611,7 +3611,7 @@
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
-      "Conan Exiles with Medal": 7
+      "Conan Exiles with Medal": 8
     },
     "game_icons": {
       "Mount & Blade II with Medal": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg",
@@ -3625,7 +3625,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles with Medal",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
@@ -3730,7 +3730,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.05.2025",
-    "joined_days": 568,
+    "joined_days": 569,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3817,7 +3817,7 @@
       "Dishonored 2": 1,
       "Witchfire": 2,
       "Half-Life": 6,
-      "ROBLOX": 13
+      "ROBLOX": 14
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3843,7 +3843,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2026-12-19T15:31:40.629619+00:00",
+        "timestamp": "2026-12-19T15:45:58.699167+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -3865,7 +3865,7 @@
       {
         "game": "Dishonored 2",
         "timestamp": "2026-12-15T15:39:42.486479+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/403640/capsule_231x87.jpg?t=1750785918"
       },
@@ -3954,7 +3954,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: A Court of Fangs & Red Flags (Inspired by Dungeons & Dragons) - Colm R. McGuinness; Annapantsu",
+    "main_game": "Słucha Spotify: A Troll Is Not A Familiar (Inspired by Dungeons & Dragons) - Colm R. McGuinness",
     "faction": "Battlefield V",
     "game_counts": {
       "Sea of Thieves": 5,
