@@ -138,7 +138,7 @@
     "name": "Killer_ghost1900",
     "handle": "@killer_ghost1900.",
     "avatar": "https://cdn.discordapp.com/avatars/1489385320159121572/88aef4a535253de2fa27ea5aff90a529.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -177,7 +177,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "HELLDIVERS 2",
+    "main_game": "Brak",
     "faction": "HELLDIVERS 2",
     "game_counts": {
       "HELLDIVERS 2": 10,
@@ -191,7 +191,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-19T01:15:59.914937+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -1045,7 +1045,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-18T21:31:24.437594+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1748,7 +1748,7 @@
       "Enshrouded": 33,
       "Warframe": 73,
       "Wand": 1,
-      "Date Everything!": 12
+      "Date Everything!": 13
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1760,7 +1760,7 @@
     "activity_log": [
       {
         "game": "Date Everything!",
-        "timestamp": "2026-12-19T01:15:59.914937+00:00",
+        "timestamp": "2026-12-19T01:31:29.482927+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
@@ -1768,14 +1768,14 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-18T22:16:06.653666+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-18T21:31:24.437594+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2837,7 +2837,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-18T10:16:21.972472+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3046,7 +3046,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-19T00:46:06.971287+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3603,10 +3603,10 @@
     "messages": 5,
     "voice_time": "0h 0m",
     "main_game": "Microsoft Visual Studio",
-    "faction": "Mount & Blade II with Medal",
+    "faction": "Microsoft Visual Studio",
     "game_counts": {
       "Mount & Blade II with Medal": 111,
-      "Microsoft Visual Studio": 111,
+      "Microsoft Visual Studio": 112,
       "Bellwright with Medal": 1,
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
@@ -3625,7 +3625,7 @@
     "activity_log": [
       {
         "game": "Microsoft Visual Studio",
-        "timestamp": "2026-12-19T01:15:59.914937+00:00",
+        "timestamp": "2026-12-19T01:31:29.482927+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3633,7 +3633,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-19T00:31:16.319691+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3647,7 +3647,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-18T20:16:07.741847+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -4422,7 +4422,7 @@
     "name": "𝖂𝖎𝖙𝖈𝖍 𝕭𝖑𝖆𝖈𝖐",
     "handle": "@witchblack",
     "avatar": "https://cdn.discordapp.com/avatars/330743441199857675/dd40fe6b600c9e4dc616bf070ec8646d.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4441,7 +4441,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
