@@ -55,7 +55,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-19T18:46:07.640774+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -283,7 +283,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Situation - 12\" Remix - Yazoo",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -382,7 +382,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Mount & Blade II: Bannerlord",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 46,
@@ -396,7 +396,7 @@
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-19T19:31:14.203904+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -1054,7 +1054,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-18T21:31:24.437594+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1401,7 +1401,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-19T18:46:07.640774+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1770,7 +1770,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-19T18:31:14.692034+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -1791,14 +1791,14 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-18T21:31:24.437594+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-18T20:31:34.799120+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
@@ -2107,7 +2107,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 42
+      "Warframe": 43
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -2115,7 +2115,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T19:31:14.203904+00:00",
+        "timestamp": "2026-12-19T19:46:01.318152+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -2263,7 +2263,7 @@
     "faction": "Battlefield 6",
     "game_counts": {
       "Fortnite": 1,
-      "Battlefield 6": 23
+      "Battlefield 6": 24
     },
     "game_icons": {
       "Fortnite": null,
@@ -2272,7 +2272,7 @@
     "activity_log": [
       {
         "game": "Battlefield 6",
-        "timestamp": "2026-12-19T19:31:14.203904+00:00",
+        "timestamp": "2026-12-19T19:46:01.318152+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
@@ -3044,7 +3044,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 141,
+      "Arthion": 142,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3054,7 +3054,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T19:31:14.203904+00:00",
+        "timestamp": "2026-12-19T19:46:01.318152+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3470,7 +3470,7 @@
     "name": "biallywillk",
     "handle": "@biallywillk",
     "avatar": "https://cdn.discordapp.com/avatars/791656655255109633/07980fdfcdf06b68b5d895e79eee7368.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Zweryfikowany/a✅",
     "role_color": "#9aff9a",
     "all_roles": [
@@ -3505,7 +3505,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3635,21 +3635,21 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-19T16:31:17.274331+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-19T15:45:58.699167+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-19T13:31:19.969798+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3663,7 +3663,7 @@
       {
         "game": "Microsoft Visual Studio",
         "timestamp": "2026-12-19T02:31:18.562065+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -3853,7 +3853,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-19T15:45:58.699167+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -3963,7 +3963,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Lowlands Away - Colm R. McGuinness",
+    "main_game": "Słucha Spotify: Waka Waka (This Time for Africa) - Rock Version - Kenke",
     "faction": "Battlefield V",
     "game_counts": {
       "Sea of Thieves": 5,
