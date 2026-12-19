@@ -44,7 +44,7 @@
     "game_counts": {
       "Tom Clancy's The Division 2": 8,
       "Tom Clancy's The Division": 6,
-      "Dying Light 2: Stay Human - Reloaded Edition": 2
+      "Dying Light 2: Stay Human - Reloaded Edition": 3
     },
     "game_icons": {
       "Tom Clancy's The Division 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334",
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -200,7 +200,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-19T01:15:59.914937+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -291,7 +291,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 32
+      "Farming Simulator 25": 33
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -304,7 +304,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -386,7 +386,7 @@
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 46,
-      "Mount & Blade II: Bannerlord": 25
+      "Mount & Blade II: Bannerlord": 26
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -395,7 +395,7 @@
     "activity_log": [
       {
         "game": "Mount & Blade II: Bannerlord",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
@@ -1387,7 +1387,7 @@
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
-      "Wartales": 25,
+      "Wartales": 26,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 2
     },
@@ -1400,7 +1400,7 @@
     "activity_log": [
       {
         "game": "Wartales",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
@@ -1755,24 +1755,24 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 16,
       "Enshrouded": 33,
-      "Warframe": 93,
+      "Warframe": 94,
       "Wand": 1,
       "Date Everything!": 20
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
       "Enshrouded": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795",
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png",
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png",
       "Wand": "https://media.discordapp.net/external/c3904LrmG1pU_wxxA5IviLw0c-6GNA2KyhjZB9p9er8/https/api-cdn.wemod.com/steam_community/1203620/client_icon/96.webp",
       "Date Everything!": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Date Everything!",
@@ -2107,7 +2107,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 32
+      "Warframe": 33
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -2115,7 +2115,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/423896090950107155.png"
@@ -2874,7 +2874,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-14T17:09:23.793128+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       }
@@ -3044,7 +3044,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 131,
+      "Arthion": 132,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3054,7 +3054,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-19T17:01:55.068114+00:00",
+        "timestamp": "2026-12-19T17:16:03.287735+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3353,7 +3353,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "15.02.2026",
-    "joined_days": 306,
+    "joined_days": 307,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -3635,7 +3635,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-19T16:31:17.274331+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3963,7 +3963,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Wind - Akeboshi",
+    "main_game": "Słucha Spotify: Numb Little Bug - Piano Version - Em Beihold",
     "faction": "Battlefield V",
     "game_counts": {
       "Sea of Thieves": 5,
