@@ -55,14 +55,14 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-20T16:46:10.470479+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-20T01:16:08.248825+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -305,7 +305,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 56
+      "Farming Simulator 25": 57
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -318,7 +318,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-20T17:16:03.677241+00:00",
+        "timestamp": "2026-12-20T17:31:21.244966+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -419,7 +419,7 @@
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-19T19:31:14.203904+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -1226,7 +1226,7 @@
       {
         "game": "GeForce NOW",
         "timestamp": "2026-12-20T16:16:16.218829+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/481331590383796224/512592149783642114.png"
       },
@@ -1412,7 +1412,7 @@
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
-      "Wartales": 63,
+      "Wartales": 64,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 2
     },
@@ -1425,7 +1425,7 @@
     "activity_log": [
       {
         "game": "Wartales",
-        "timestamp": "2026-12-20T17:16:03.677241+00:00",
+        "timestamp": "2026-12-20T17:31:21.244966+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
@@ -1740,7 +1740,7 @@
     "name": "𝕊𝕒𝕝𝕚 𓃦",
     "handle": "@sali_white_wolf",
     "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/3c9be0e6f749b23478bca597e16023e5.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1775,7 +1775,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: A Nuż - Vixen; Tabb",
+    "main_game": "Brak",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 20,
@@ -1818,7 +1818,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-19T18:31:14.692034+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -1830,7 +1830,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292"
       }
     ],
-    "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
+    "custom_status": "",
     "joined": "20.06.2025",
     "joined_days": 548,
     "veteran_title": "Legenda Osady",
@@ -2134,18 +2134,18 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 90
+      "Warframe": 91
     },
     "game_icons": {
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773183247286282.png"
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-20T17:16:03.677241+00:00",
+        "timestamp": "2026-12-20T17:31:21.244966+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773183247286282.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       }
     ],
     "custom_status": "",
@@ -2882,7 +2882,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-19T22:16:10.763113+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -3050,7 +3050,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/27c3620a8944f5450125e682cf0106e8.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3077,7 +3077,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 182,
@@ -3091,7 +3091,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-20T16:46:10.470479+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3687,7 +3687,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-20T03:31:17.230372+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3855,7 +3855,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 32,
+      "Bellwright": 33,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3890,7 +3890,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-20T17:16:03.677241+00:00",
+        "timestamp": "2026-12-20T17:31:21.244966+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
