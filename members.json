@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
-      "Tom Clancy's The Division 2": 20,
+      "Tom Clancy's The Division 2": 21,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 14
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-20T00:31:21.379799+00:00",
+        "timestamp": "2026-12-20T00:46:30.309131+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -298,7 +298,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 47
+      "Farming Simulator 25": 48
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -311,7 +311,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-20T00:31:21.379799+00:00",
+        "timestamp": "2026-12-20T00:46:30.309131+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -1096,7 +1096,7 @@
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 61,
+    "joined_days": 62,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -1408,7 +1408,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-19T18:46:07.640774+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1765,7 +1765,7 @@
       "Warframe": 100,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 1
+      "CLIP STUDIO": 2
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1778,7 +1778,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-20T00:31:21.379799+00:00",
+        "timestamp": "2026-12-20T00:46:30.309131+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -1786,14 +1786,14 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-20T00:01:37.677833+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-19T23:45:57.747148+00:00",
-        "time": "45 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2125,7 +2125,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-20T00:16:21.338393+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       }
@@ -3053,7 +3053,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 161,
+      "Arthion": 162,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3063,7 +3063,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-20T00:31:21.379799+00:00",
+        "timestamp": "2026-12-20T00:46:30.309131+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3644,14 +3644,14 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-19T20:46:08.884180+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-19T15:45:58.699167+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -3665,7 +3665,7 @@
       {
         "game": "Mount & Blade II with Medal",
         "timestamp": "2026-12-19T02:46:07.911518+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/d__V6Escz61iAUJnVv0L3UAyA51zwfKxECcyvD20Yb4/https/cdn.medal.tv/games/1160/cover.jpg"
       },
@@ -3826,7 +3826,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 19,
+      "Bellwright": 20,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3861,7 +3861,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-20T00:31:21.379799+00:00",
+        "timestamp": "2026-12-20T00:46:30.309131+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -3869,7 +3869,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-19T15:45:58.699167+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
