@@ -197,7 +197,7 @@
     "faction": "HELLDIVERS 2",
     "game_counts": {
       "HELLDIVERS 2": 10,
-      "The Witcher 3: Wild Hunt": 7
+      "The Witcher 3: Wild Hunt": 8
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -206,7 +206,7 @@
     "activity_log": [
       {
         "game": "The Witcher 3: Wild Hunt",
-        "timestamp": "2026-12-20T06:46:12.520656+00:00",
+        "timestamp": "2026-12-20T07:01:44.013655+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
@@ -319,7 +319,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-20T00:46:30.309131+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1772,7 +1772,7 @@
       "Warframe": 100,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 26
+      "CLIP STUDIO": 27
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1785,7 +1785,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-20T06:46:12.520656+00:00",
+        "timestamp": "2026-12-20T07:01:44.013655+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -1793,7 +1793,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-20T00:01:37.677833+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2289,7 +2289,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-19T21:01:29.796527+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -2568,7 +2568,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "10.09.2025",
-    "joined_days": 465,
+    "joined_days": 466,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
