@@ -4,7 +4,7 @@
     "name": "johnny.006",
     "handle": "@johnny.006",
     "avatar": "https://cdn.discordapp.com/avatars/688503971748511805/c36a84effcda7d198471e206471aa8de.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🛡️║𝗔𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#ff0000",
     "all_roles": [
@@ -39,7 +39,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
       "Tom Clancy's The Division 2": 23,
@@ -319,7 +319,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-20T00:46:30.309131+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -703,7 +703,7 @@
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "DETERMINACJA",
+    "custom_status": "",
     "joined": "17.09.2024",
     "joined_days": 823,
     "veteran_title": "Legenda Osady",
@@ -1401,7 +1401,7 @@
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
-      "Wartales": 45,
+      "Wartales": 46,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 2
     },
@@ -1414,7 +1414,7 @@
     "activity_log": [
       {
         "game": "Wartales",
-        "timestamp": "2026-12-20T12:46:05.515830+00:00",
+        "timestamp": "2026-12-20T13:01:58.526961+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
@@ -1422,7 +1422,7 @@
       {
         "game": "Warhammer 40,000: Rogue Trader",
         "timestamp": "2026-12-13T12:48:02.766382+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
       },
@@ -1764,7 +1764,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: A Nuż - Vixen; Tabb",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 20,
@@ -1793,7 +1793,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-20T00:01:37.677833+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2123,7 +2123,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 72
+      "Warframe": 73
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2131,7 +2131,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-20T12:46:05.515830+00:00",
+        "timestamp": "2026-12-20T13:01:58.526961+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2289,7 +2289,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-19T21:01:29.796527+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -3871,7 +3871,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-20T02:46:08.610618+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
@@ -3981,7 +3981,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: A Court of Fangs & Red Flags (Inspired by Dungeons & Dragons) - Colm R. McGuinness; Annapantsu",
+    "main_game": "Słucha Spotify: Wind - Akeboshi",
     "faction": "Battlefield V",
     "game_counts": {
       "Sea of Thieves": 5,
