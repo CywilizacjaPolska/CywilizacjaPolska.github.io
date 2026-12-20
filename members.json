@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Dying Light 2: Stay Human - Reloaded Edition",
     "game_counts": {
-      "Tom Clancy's The Division 2": 28,
+      "Tom Clancy's The Division 2": 29,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 30
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-20T21:31:25.741606+00:00",
+        "timestamp": "2026-12-20T21:46:03.846563+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -196,7 +196,7 @@
     "main_game": "HELLDIVERS 2",
     "faction": "The Witcher 3: Wild Hunt",
     "game_counts": {
-      "HELLDIVERS 2": 11,
+      "HELLDIVERS 2": 12,
       "The Witcher 3: Wild Hunt": 14
     },
     "game_icons": {
@@ -206,7 +206,7 @@
     "activity_log": [
       {
         "game": "HELLDIVERS 2",
-        "timestamp": "2026-12-20T21:31:25.741606+00:00",
+        "timestamp": "2026-12-20T21:46:03.846563+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
@@ -613,7 +613,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 64,
+      "World of Warcraft: Forever": 65,
       "CurseForge": 6,
       "Path of Exile 2": 3
     },
@@ -625,7 +625,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-20T21:31:25.741606+00:00",
+        "timestamp": "2026-12-20T21:46:03.846563+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -1262,7 +1262,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1297,7 +1297,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1433,7 +1433,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1645,7 +1645,7 @@
     "name": "xMonst33rekk",
     "handle": "@yung_monsteerek",
     "avatar": "https://cdn.discordapp.com/avatars/1185613852306575360/fcd9aaf38b24a52a3d9ed54c6f438112.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1688,7 +1688,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: jeden dzień - Cheatz",
+    "main_game": "Brak",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 2,
@@ -1730,7 +1730,7 @@
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       }
     ],
-    "custom_status": "𝓢𝓞𝓑𝓔𝓡",
+    "custom_status": "",
     "joined": "27.02.2026",
     "joined_days": 295,
     "veteran_title": "Weteran Survivalu",
@@ -1818,7 +1818,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-19T23:45:57.747148+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -1949,7 +1949,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "23.12.2024",
-    "joined_days": 726,
+    "joined_days": 727,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2047,7 +2047,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1144,
+    "joined_days": 1145,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2096,7 +2096,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.11.2023",
-    "joined_days": 1144,
+    "joined_days": 1145,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2150,7 +2150,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-20T21:01:36.127517+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       }
@@ -2687,7 +2687,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-20T21:01:36.127517+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -2871,25 +2871,34 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Dark Souls: Remastered",
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
       "Heroes III ∙ Horn of the Abyss": 25,
       "Rocket League": 4,
-      "Path of Exile 2": 19
+      "Path of Exile 2": 19,
+      "Dark Souls: Remastered": 1
     },
     "game_icons": {
       "Diablo II: Resurrected – Infernal Edition": null,
       "Heroes III ∙ Horn of the Abyss": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png",
       "Rocket League": null,
-      "Path of Exile 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
+      "Path of Exile 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047",
+      "Dark Souls: Remastered": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/capsule_231x87.jpg?t=1778518110"
     },
     "activity_log": [
       {
+        "game": "Dark Souls: Remastered",
+        "timestamp": "2026-12-20T21:46:03.846563+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/capsule_231x87.jpg?t=1778518110"
+      },
+      {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -2913,13 +2922,6 @@
         "time": "6 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
-      },
-      {
-        "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-14T18:34:30.777922+00:00",
-        "time": "6 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       }
     ],
     "custom_status": "Pyka w sudoku albo pracuję",
@@ -3087,7 +3089,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 195,
+      "Arthion": 196,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3097,7 +3099,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-20T21:31:25.741606+00:00",
+        "timestamp": "2026-12-20T21:46:03.846563+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3464,7 +3466,7 @@
     "name": "Yacetari",
     "handle": "@findubinian",
     "avatar": "https://cdn.discordapp.com/avatars/317993281868791809/a_2ee44460017f38f8aab5e5cf7047935a.gif?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3491,7 +3493,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Teamfight Tactics",
+    "main_game": "Brak",
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 4,
@@ -3505,7 +3507,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-20T21:31:25.741606+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -3883,7 +3885,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 48,
+      "Bellwright": 49,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3918,7 +3920,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-20T21:31:25.741606+00:00",
+        "timestamp": "2026-12-20T21:46:03.846563+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
