@@ -44,7 +44,7 @@
     "game_counts": {
       "Tom Clancy's The Division 2": 23,
       "Tom Clancy's The Division": 6,
-      "Dying Light 2: Stay Human - Reloaded Edition": 21
+      "Dying Light 2: Stay Human - Reloaded Edition": 22
     },
     "game_icons": {
       "Tom Clancy's The Division 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334",
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
-        "timestamp": "2026-12-20T15:27:30.519097+00:00",
+        "timestamp": "2026-12-20T15:31:25.477013+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -69,7 +69,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-19T21:31:21.318664+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -207,7 +207,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-20T08:31:22.437975+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
@@ -412,14 +412,14 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-20T14:46:18.993864+00:00",
-        "time": "41 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-19T19:31:14.203904+00:00",
-        "time": "19 godz. temu",
+        "time": "20 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -1403,7 +1403,7 @@
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
-      "Wartales": 55,
+      "Wartales": 56,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 2
     },
@@ -1416,7 +1416,7 @@
     "activity_log": [
       {
         "game": "Wartales",
-        "timestamp": "2026-12-20T15:27:30.519097+00:00",
+        "timestamp": "2026-12-20T15:31:25.477013+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
@@ -1766,7 +1766,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: A Nuż - Vixen; Tabb",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 20,
@@ -1809,7 +1809,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-19T18:31:14.692034+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2125,7 +2125,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 82
+      "Warframe": 83
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2133,7 +2133,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-20T15:27:30.519097+00:00",
+        "timestamp": "2026-12-20T15:31:25.477013+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2659,7 +2659,7 @@
       "It Takes Two": 1,
       "Valheim": 2,
       "Sons of the Forest": 6,
-      "Path of Exile 2": 3
+      "Path of Exile 2": 4
     },
     "game_icons": {
       "It Takes Two": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535",
@@ -2670,7 +2670,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-20T15:27:30.519097+00:00",
+        "timestamp": "2026-12-20T15:31:25.477013+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -3071,7 +3071,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 176,
+      "Arthion": 177,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3081,7 +3081,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-20T15:27:30.519097+00:00",
+        "timestamp": "2026-12-20T15:31:25.477013+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3209,7 +3209,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "28.06.2025",
-    "joined_days": 539,
+    "joined_days": 540,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3643,7 +3643,7 @@
     "game_counts": {
       "Mount & Blade II with Medal": 115,
       "Microsoft Visual Studio": 114,
-      "Bellwright with Medal": 7,
+      "Bellwright with Medal": 8,
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
@@ -3663,7 +3663,7 @@
     "activity_log": [
       {
         "game": "Bellwright with Medal",
-        "timestamp": "2026-12-20T15:27:30.519097+00:00",
+        "timestamp": "2026-12-20T15:31:25.477013+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
@@ -3678,7 +3678,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-20T03:31:17.230372+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3992,7 +3992,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Est-ce que tu m'aimes ? - Pilule bleue - GIMS",
+    "main_game": "Słucha Spotify: NIGHT DANCER - imase",
     "faction": "Battlefield V",
     "game_counts": {
       "Sea of Thieves": 5,
@@ -4036,7 +4036,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
       }
     ],
-    "custom_status": "Si vis pacem, para bellum",
+    "custom_status": "",
     "joined": "04.06.2026",
     "joined_days": 199,
     "veteran_title": "Weteran Survivalu",
