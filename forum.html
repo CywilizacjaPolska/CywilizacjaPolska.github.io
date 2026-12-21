@@ -2279,7 +2279,7 @@
       { id: 'dyskusja', name: 'Ogólna dyskusja', icon: 'message-circle' }
     ];
 
-    const hasConfig = SUPABASE_URL.startsWith('https://') && !SUPABASE_KEY.startsWith('WKLEJ_');
+    const hasConfig = SUPABASE_URL.startsWith('https://') && !SUPABASE_KEY.startsWith('sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv');
     const supabase = hasConfig ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     let threads = [];
