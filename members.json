@@ -69,7 +69,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-20T19:01:33.570484+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -139,7 +139,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "08.03.2025",
-    "joined_days": 652,
+    "joined_days": 653,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -196,7 +196,7 @@
     "main_game": "HELLDIVERS 2",
     "faction": "HELLDIVERS 2",
     "game_counts": {
-      "HELLDIVERS 2": 21,
+      "HELLDIVERS 2": 22,
       "The Witcher 3: Wild Hunt": 14
     },
     "game_icons": {
@@ -206,7 +206,7 @@
     "activity_log": [
       {
         "game": "HELLDIVERS 2",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
+        "timestamp": "2026-12-21T19:01:40.105761+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
@@ -419,7 +419,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-21T18:31:23.182638+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -447,7 +447,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-17T19:01:38.161156+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       }
@@ -615,7 +615,7 @@
     "game_counts": {
       "World of Warcraft: Forever": 71,
       "CurseForge": 6,
-      "Path of Exile 2": 15
+      "Path of Exile 2": 16
     },
     "game_icons": {
       "World of Warcraft: Forever": null,
@@ -625,7 +625,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
+        "timestamp": "2026-12-21T19:01:40.105761+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -1064,7 +1064,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 55,
+      "Call of Duty®: Modern Warfare 4": 56,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
       "Path of Exile 2": 1
@@ -1078,7 +1078,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
+        "timestamp": "2026-12-21T19:01:40.105761+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1186,7 +1186,7 @@
     "name": "Juzik",
     "handle": "@juzik97",
     "avatar": "https://cdn.discordapp.com/avatars/518380247364665354/2c47c278fb4851edd8428e9036d57d1a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1221,7 +1221,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Monster Hunter Rise",
+    "main_game": "Brak",
     "faction": "Wand",
     "game_counts": {
       "Wand": 3,
@@ -1237,7 +1237,7 @@
       {
         "game": "Monster Hunter Rise",
         "timestamp": "2026-12-21T18:46:02.922394+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/capsule_231x87.jpg?t=1792548454"
       },
@@ -1256,7 +1256,7 @@
         "icon": "https://media.discordapp.net/external/vbb0bkPipWPrM4urmczjaxMM3-foYSwsa3hSjdUJd5c/https/api-cdn.wemod.com/steam_community/1446780/client_icon/96.webp"
       }
     ],
-    "custom_status": "Margonem",
+    "custom_status": "",
     "joined": "18.06.2025",
     "joined_days": 550,
     "veteran_title": "Legenda Osady",
@@ -1444,7 +1444,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-21T16:01:37.451050+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1796,7 +1796,7 @@
     "main_game": "NARAKA: BLADEPOINT",
     "faction": "Warframe",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 24,
+      "NARAKA: BLADEPOINT": 25,
       "Enshrouded": 33,
       "Warframe": 121,
       "Wand": 1,
@@ -1814,7 +1814,7 @@
     "activity_log": [
       {
         "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
+        "timestamp": "2026-12-21T19:01:40.105761+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
@@ -1822,7 +1822,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-21T18:01:55.836652+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2153,7 +2153,7 @@
     "faction": "Warframe",
     "game_counts": {
       "Warframe": 138,
-      "Counter-Strike 2": 3
+      "Counter-Strike 2": 4
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png",
@@ -2162,7 +2162,7 @@
     "activity_log": [
       {
         "game": "Counter-Strike 2",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
+        "timestamp": "2026-12-21T19:01:40.105761+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
@@ -2390,7 +2390,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.11.2024",
-    "joined_days": 773,
+    "joined_days": 774,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2707,7 +2707,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-20T21:01:36.127517+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -2911,28 +2911,28 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-21T17:46:22.508184+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Dark Souls: Remastered",
         "timestamp": "2026-12-20T21:46:03.846563+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/capsule_231x87.jpg?t=1778518110"
       },
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-20T20:01:31.813486+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -3064,7 +3064,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 62,
+    "joined_days": 63,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -3109,7 +3109,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 233,
+      "Arthion": 234,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3119,7 +3119,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
+        "timestamp": "2026-12-21T19:01:40.105761+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3529,7 +3529,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-21T12:01:37.235034+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3543,7 +3543,7 @@
       {
         "game": "WARDOGS",
         "timestamp": "2026-12-21T09:46:04.582475+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577"
       },
@@ -3748,7 +3748,7 @@
       {
         "game": "Unreal Editor – Bellwright",
         "timestamp": "2026-12-21T14:01:39.307488+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -3968,7 +3968,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-21T18:16:23.305687+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
@@ -4510,7 +4510,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 208,
+    "joined_days": 209,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
