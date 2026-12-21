@@ -3553,17 +3553,15 @@
     });
   </script>
 
-  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH -->
+  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH (GLOBALNY, BEZ ZAPISU LOKALNEGO) -->
   <script>
-    (function initPermanentVisitorCounter() {
+    (function initGlobalVisitorCounter() {
       if (window.__cpVisitorCounterInit) return;
       window.__cpVisitorCounterInit = true;
 
       const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
       const COUNTER_KEY_TOTAL = 'total-visits';
       const SESSION_MARK_KEY = 'cp_visitor_session_counted_v1';
-      const CACHE_TOTAL_KEY = 'cp_visitor_cached_total_v1';
-      const TODAY_STORAGE_KEY = 'cp_visitor_today_stats_v1';
 
       function formatNumberPL(num) {
         const n = Number(num);
@@ -3616,21 +3614,6 @@
           alreadyCountedInSession = sessionStorage.getItem(SESSION_MARK_KEY) === '1';
         } catch (e) {}
 
-        try {
-          const cachedTotal = localStorage.getItem(CACHE_TOTAL_KEY);
-          const cachedTodayRaw = localStorage.getItem(TODAY_STORAGE_KEY);
-          let cachedToday = null;
-          if (cachedTodayRaw) {
-            const parsed = JSON.parse(cachedTodayRaw);
-            if (parsed && parsed.date === getTodayDateStr()) {
-              cachedToday = parsed.count;
-            }
-          }
-          if (cachedTotal) {
-            renderVisitorValues(Number(cachedTotal), cachedToday);
-          }
-        } catch (e) {}
-
         const shouldHit = !alreadyCountedInSession;
         const todayKey = getTodayKey();
 
@@ -3646,37 +3629,9 @@
             } catch (e) {}
           }
 
-          try {
-            localStorage.setItem(CACHE_TOTAL_KEY, String(totalCount));
-            if (typeof todayCount === 'number') {
-              localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({
-                date: getTodayDateStr(),
-                count: todayCount
-              }));
-            }
-          } catch (e) {}
-
           renderVisitorValues(totalCount, todayCount);
         } catch (e) {
-          let fallbackTotal = 1;
-          let fallbackToday = 1;
-          try {
-            fallbackTotal = Math.max(1, Number(localStorage.getItem(CACHE_TOTAL_KEY) || 0) + (shouldHit ? 1 : 0));
-            localStorage.setItem(CACHE_TOTAL_KEY, String(fallbackTotal));
-
-            const rawToday = localStorage.getItem(TODAY_STORAGE_KEY);
-            const todayStr = getTodayDateStr();
-            if (rawToday) {
-              const parsed = JSON.parse(rawToday);
-              if (parsed && parsed.date === todayStr) {
-                fallbackToday = Math.max(1, Number(parsed.count || 0) + (shouldHit ? 1 : 0));
-              }
-            }
-            localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({ date: todayStr, count: fallbackToday }));
-            if (shouldHit) sessionStorage.setItem(SESSION_MARK_KEY, '1');
-          } catch (err) {}
-
-          renderVisitorValues(fallbackTotal, fallbackToday);
+          renderVisitorValues('—', null);
         }
       }
 
