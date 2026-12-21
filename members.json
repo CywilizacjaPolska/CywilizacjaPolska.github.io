@@ -62,7 +62,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-20T19:01:33.570484+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -419,7 +419,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-20T14:46:18.993864+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -579,7 +579,7 @@
     "name": "Finem",
     "handle": "@finem",
     "avatar": "https://cdn.discordapp.com/avatars/281862782163615749/3a782b781a3e59c6aab58f3dc7b27ce3.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -610,7 +610,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
       "World of Warcraft: Forever": 66,
@@ -633,7 +633,7 @@
       {
         "game": "CurseForge",
         "timestamp": "2026-12-20T18:01:31.705461+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/udQA5YXW7Ecka15TdWc2VvIzSXthsccEnwtutuaex8E/https/curseforge.overwolf.com/app/games/world-of-warcraft/assets/logo.webp"
       },
@@ -1433,7 +1433,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -1804,14 +1804,14 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-21T11:15:59.495250+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-21T11:01:43.896021+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2141,18 +2141,18 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 116
+      "Warframe": 117
     },
     "game_icons": {
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773406413619200.png"
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T11:46:07.209025+00:00",
+        "timestamp": "2026-12-21T12:01:37.235034+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773406413619200.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       }
     ],
     "custom_status": "",
@@ -2687,7 +2687,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-20T21:01:36.127517+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -2905,14 +2905,14 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-20T20:01:31.813486+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -3086,7 +3086,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Arthion",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 208,
@@ -3100,7 +3100,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-21T11:46:07.209025+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3497,7 +3497,7 @@
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 20,
+      "Teamfight Tactics": 21,
       "Valor Mortis": 3
     },
     "game_icons": {
@@ -3508,7 +3508,7 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2026-12-21T11:46:07.209025+00:00",
+        "timestamp": "2026-12-21T12:01:37.235034+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3726,7 +3726,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-21T11:31:23.089587+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -4542,7 +4542,7 @@
     "name": "𝖂𝖎𝖙𝖈𝖍 𝕭𝖑𝖆𝖈𝖐",
     "handle": "@witchblack",
     "avatar": "https://cdn.discordapp.com/avatars/330743441199857675/dd40fe6b600c9e4dc616bf070ec8646d.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4561,7 +4561,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
