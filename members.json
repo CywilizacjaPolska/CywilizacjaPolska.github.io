@@ -257,7 +257,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -615,7 +615,7 @@
     "game_counts": {
       "World of Warcraft: Forever": 71,
       "CurseForge": 6,
-      "Path of Exile 2": 22
+      "Path of Exile 2": 23
     },
     "game_icons": {
       "World of Warcraft: Forever": null,
@@ -625,7 +625,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-21T20:31:44.974182+00:00",
+        "timestamp": "2026-12-21T20:46:10.924633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -676,7 +676,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -707,7 +707,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1237,7 +1237,7 @@
       {
         "game": "Monster Hunter Rise",
         "timestamp": "2026-12-21T18:46:02.922394+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/capsule_231x87.jpg?t=1792548454"
       },
@@ -1444,7 +1444,7 @@
       {
         "game": "Warhammer 40,000: Rogue Trader",
         "timestamp": "2026-12-21T20:01:44.203130+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
       },
@@ -1798,7 +1798,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 28,
       "Enshrouded": 33,
-      "Warframe": 122,
+      "Warframe": 123,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 36
@@ -1814,7 +1814,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T20:31:44.974182+00:00",
+        "timestamp": "2026-12-21T20:46:10.924633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -1822,7 +1822,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-21T19:46:16.066964+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2153,7 +2153,7 @@
     "faction": "Warframe",
     "game_counts": {
       "Warframe": 138,
-      "Counter-Strike 2": 10
+      "Counter-Strike 2": 11
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png",
@@ -2162,7 +2162,7 @@
     "activity_log": [
       {
         "game": "Counter-Strike 2",
-        "timestamp": "2026-12-21T20:31:44.974182+00:00",
+        "timestamp": "2026-12-21T20:46:10.924633+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
@@ -2621,7 +2621,7 @@
     "name": "Chobit",
     "handle": "@smerfchobit",
     "avatar": "https://cdn.discordapp.com/avatars/210434106012598272/3240887b48c638ab710a53de1ab3bea0.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2644,7 +2644,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2918,14 +2918,14 @@
       {
         "game": "Dark Souls: Remastered",
         "timestamp": "2026-12-20T21:46:03.846563+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/capsule_231x87.jpg?t=1778518110"
       },
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3109,7 +3109,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 240,
+      "Arthion": 241,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3119,7 +3119,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-21T20:31:44.974182+00:00",
+        "timestamp": "2026-12-21T20:46:10.924633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3543,7 +3543,7 @@
       {
         "game": "WARDOGS",
         "timestamp": "2026-12-21T09:46:04.582475+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577"
       },
@@ -3658,7 +3658,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "22.05.2026",
-    "joined_days": 212,
+    "joined_days": 213,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -3748,7 +3748,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-21T20:16:09.098262+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3867,7 +3867,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -3918,7 +3918,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Bellwright",
     "game_counts": {
       "The Ascent": 1,
