@@ -40,11 +40,11 @@
     "messages": 0,
     "voice_time": "0h 0m",
     "main_game": "Dying Light 2: Stay Human - Reloaded Edition",
-    "faction": "Tom Clancy's The Division 2",
+    "faction": "Dying Light 2: Stay Human - Reloaded Edition",
     "game_counts": {
       "Tom Clancy's The Division 2": 35,
       "Tom Clancy's The Division": 6,
-      "Dying Light 2: Stay Human - Reloaded Edition": 35
+      "Dying Light 2: Stay Human - Reloaded Edition": 36
     },
     "game_icons": {
       "Tom Clancy's The Division 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334",
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
-        "timestamp": "2026-12-21T17:02:52.111455+00:00",
+        "timestamp": "2026-12-21T17:16:09.567814+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -408,7 +408,7 @@
     "game_counts": {
       "Project Zomboid": 46,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 17
+      "Far Cry 4": 18
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -418,7 +418,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-21T17:02:52.111455+00:00",
+        "timestamp": "2026-12-21T17:16:09.567814+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -615,7 +615,7 @@
     "game_counts": {
       "World of Warcraft: Forever": 71,
       "CurseForge": 6,
-      "Path of Exile 2": 8
+      "Path of Exile 2": 9
     },
     "game_icons": {
       "World of Warcraft: Forever": null,
@@ -625,7 +625,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-21T17:02:52.111455+00:00",
+        "timestamp": "2026-12-21T17:16:09.567814+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -712,7 +712,7 @@
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "DETERMINACJA",
+    "custom_status": "",
     "joined": "17.09.2024",
     "joined_days": 824,
     "veteran_title": "Legenda Osady",
@@ -1086,7 +1086,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-21T12:16:04.254259+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -1806,7 +1806,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-21T11:15:59.495250+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2143,7 +2143,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 137
+      "Warframe": 138
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
@@ -2151,7 +2151,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T17:02:52.111455+00:00",
+        "timestamp": "2026-12-21T17:16:09.567814+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
@@ -2309,7 +2309,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-21T01:16:08.358778+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -3091,7 +3091,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 226,
+      "Arthion": 227,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3101,7 +3101,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-21T17:02:52.111455+00:00",
+        "timestamp": "2026-12-21T17:16:09.567814+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3400,7 +3400,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "15.02.2026",
-    "joined_days": 308,
+    "joined_days": 309,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -3532,7 +3532,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-21T09:16:05.856745+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -3922,7 +3922,7 @@
       "Witchfire": 2,
       "Half-Life": 6,
       "ROBLOX": 14,
-      "Diablo III": 2
+      "Diablo III": 3
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3949,7 +3949,7 @@
     "activity_log": [
       {
         "game": "Diablo III",
-        "timestamp": "2026-12-21T17:02:52.111455+00:00",
+        "timestamp": "2026-12-21T17:16:09.567814+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
