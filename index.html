@@ -3553,11 +3553,14 @@
     });
   </script>
 
-  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH (GLOBALNY, BEZ ZAPISU LOKALNEGO) -->
+  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH (SUPABASE + FALLBACK) -->
   <script>
     (function initGlobalVisitorCounter() {
       if (window.__cpVisitorCounterInit) return;
       window.__cpVisitorCounterInit = true;
+
+      const SUPABASE_URL = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
 
       const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
       const COUNTER_KEY_TOTAL = 'total-visits';
@@ -3577,10 +3580,6 @@
         return `${y}-${m}-${d}`;
       }
 
-      function getTodayKey() {
-        return `visits-${getTodayDateStr()}`;
-      }
-
       function renderVisitorValues(totalVal, todayVal) {
         const totalEl = document.getElementById('cp-visitor-total-val');
         const todayEl = document.getElementById('cp-visitor-today-val');
@@ -3595,7 +3594,53 @@
         }
       }
 
-      async function fetchCounterApi(key, hit) {
+      async function fetchSupabaseCounter(shouldHit) {
+        const todayStr = getTodayDateStr();
+        const headers = {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json'
+        };
+
+        if (shouldHit) {
+          const rpcResp = await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_visitor_counter`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ p_day: todayStr }),
+            cache: 'no-store'
+          });
+          if (rpcResp.ok) {
+            const data = await rpcResp.json();
+            const row = Array.isArray(data) ? data[0] : data;
+            if (row && typeof row.total_count === 'number') {
+              return { total: row.total_count, today: Number(row.today_count ?? 0) };
+            }
+          }
+        }
+
+        const [totalResp, todayResp] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/site_visitors?id=eq.total&select=count`, { headers, cache: 'no-store' }),
+          fetch(`${SUPABASE_URL}/rest/v1/site_visitor_days?day=eq.${encodeURIComponent(todayStr)}&select=count`, { headers, cache: 'no-store' })
+        ]);
+
+        if (!totalResp.ok) throw new Error('Supabase total HTTP ' + totalResp.status);
+        const totalRows = await totalResp.json();
+        if (!Array.isArray(totalRows) || !totalRows.length) throw new Error('No total row');
+
+        let todayVal = null;
+        if (todayResp.ok) {
+          const todayRows = await todayResp.json();
+          if (Array.isArray(todayRows) && todayRows.length) {
+            todayVal = Number(todayRows[0].count);
+          } else {
+            todayVal = 0;
+          }
+        }
+
+        return { total: Number(totalRows[0].count), today: todayVal };
+      }
+
+      async function fetchCounterApiFallback(key, hit) {
         const action = hit ? '/up' : '';
         const url = `https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(key)}${action}`;
         const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
@@ -3615,20 +3660,28 @@
         } catch (e) {}
 
         const shouldHit = !alreadyCountedInSession;
-        const todayKey = getTodayKey();
 
         try {
+          const sbResult = await fetchSupabaseCounter(shouldHit);
+          if (shouldHit) {
+            try { sessionStorage.setItem(SESSION_MARK_KEY, '1'); } catch (e) {}
+          }
+          renderVisitorValues(sbResult.total, sbResult.today);
+          return;
+        } catch (sbErr) {
+          // Fallback do CounterAPI jeśli tabele/RPC w Supabase nie są jeszcze utworzone
+        }
+
+        try {
+          const todayKey = `visits-${getTodayDateStr()}`;
           const [totalCount, todayCount] = await Promise.all([
-            fetchCounterApi(COUNTER_KEY_TOTAL, shouldHit),
-            fetchCounterApi(todayKey, shouldHit).catch(() => null)
+            fetchCounterApiFallback(COUNTER_KEY_TOTAL, shouldHit),
+            fetchCounterApiFallback(todayKey, shouldHit).catch(() => null)
           ]);
 
           if (shouldHit) {
-            try {
-              sessionStorage.setItem(SESSION_MARK_KEY, '1');
-            } catch (e) {}
+            try { sessionStorage.setItem(SESSION_MARK_KEY, '1'); } catch (e) {}
           }
-
           renderVisitorValues(totalCount, todayCount);
         } catch (e) {
           renderVisitorValues('—', null);
