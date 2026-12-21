@@ -207,7 +207,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-20T22:31:24.312542+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -326,7 +326,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-20T20:31:22.796867+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1077,7 +1077,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-21T09:01:37.506585+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1787,7 +1787,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 20,
       "Enshrouded": 33,
-      "Warframe": 114,
+      "Warframe": 115,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 36
@@ -1803,7 +1803,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T09:31:18.872338+00:00",
+        "timestamp": "2026-12-21T09:46:04.582475+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2141,7 +2141,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 107
+      "Warframe": 108
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2149,7 +2149,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T09:31:18.872338+00:00",
+        "timestamp": "2026-12-21T09:46:04.582475+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2844,7 +2844,7 @@
     "name": "Kolega_Kevin",
     "handle": "@kolega_kevin",
     "avatar": "https://cdn.discordapp.com/avatars/397792352120471552/d9193c5ff32886b3af88a5cc138bd063.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2871,7 +2871,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
@@ -2898,7 +2898,7 @@
       {
         "game": "Dark Souls: Remastered",
         "timestamp": "2026-12-20T21:46:03.846563+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/capsule_231x87.jpg?t=1778518110"
       },
@@ -2924,7 +2924,7 @@
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       }
     ],
-    "custom_status": "",
+    "custom_status": "Pyka w sudoku albo pracuję",
     "joined": "07.09.2025",
     "joined_days": 469,
     "veteran_title": "Legenda Osady",
@@ -3496,7 +3496,7 @@
     "main_game": "WARDOGS",
     "faction": "Teamfight Tactics",
     "game_counts": {
-      "WARDOGS": 5,
+      "WARDOGS": 6,
       "Teamfight Tactics": 16
     },
     "game_icons": {
@@ -3506,7 +3506,7 @@
     "activity_log": [
       {
         "game": "WARDOGS",
-        "timestamp": "2026-12-21T09:31:18.872338+00:00",
+        "timestamp": "2026-12-21T09:46:04.582475+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577"
@@ -3514,14 +3514,14 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-21T09:16:05.856745+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
       {
         "game": "WARDOGS",
         "timestamp": "2026-12-20T19:31:21.489947+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577"
       }
@@ -3543,7 +3543,7 @@
     "name": "biallywillk",
     "handle": "@biallywillk",
     "avatar": "https://cdn.discordapp.com/avatars/791656655255109633/07980fdfcdf06b68b5d895e79eee7368.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Zweryfikowany/a✅",
     "role_color": "#9aff9a",
     "all_roles": [
@@ -3578,7 +3578,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3710,7 +3710,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-20T20:31:22.796867+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -4084,7 +4084,7 @@
     ],
     "custom_status": "",
     "joined": "04.06.2026",
-    "joined_days": 199,
+    "joined_days": 200,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
