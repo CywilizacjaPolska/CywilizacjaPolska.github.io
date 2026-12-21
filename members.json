@@ -626,7 +626,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-20T22:01:42.899065+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1169,7 +1169,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "14.06.2025",
-    "joined_days": 554,
+    "joined_days": 555,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1262,7 +1262,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1297,7 +1297,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1804,14 +1804,14 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-21T01:01:53.675400+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "CLIP STUDIO",
         "timestamp": "2026-12-20T09:15:59.941751+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -2111,7 +2111,7 @@
     "name": "Młody Gipsy",
     "handle": "@mlodygipsy",
     "avatar": "https://cdn.discordapp.com/avatars/401424418720448514/828c3ab4a6267592bcb88bd3ca41941a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2138,7 +2138,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Warframe",
     "game_counts": {
       "Warframe": 105
@@ -3497,7 +3497,7 @@
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 4,
-      "Teamfight Tactics": 11
+      "Teamfight Tactics": 12
     },
     "game_icons": {
       "WARDOGS": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577",
@@ -3506,7 +3506,7 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2026-12-21T08:01:36.233875+00:00",
+        "timestamp": "2026-12-21T08:16:05.905904+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -3630,7 +3630,7 @@
     "name": "Ej-dżej",
     "handle": "@endriu799111",
     "avatar": "https://cdn.discordapp.com/avatars/879347951506440222/b4b6f30a9b6e4bc510f868af34105c94.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👑║𝗪ł𝗮𝘀́𝗰𝗶𝗰𝗶𝗲𝗹",
     "role_color": "#f1c40f",
     "all_roles": [
@@ -3677,7 +3677,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3921,7 +3921,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-21T03:01:37.281495+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
