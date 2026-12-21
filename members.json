@@ -403,12 +403,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Far Cry 4",
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 46,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 6
+      "Far Cry 4": 7
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -418,8 +418,8 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-20T14:46:18.993864+00:00",
-        "time": "23 godz. temu",
+        "timestamp": "2026-12-21T14:16:03.564964+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -626,7 +626,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-21T13:16:23.911886+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1079,7 +1079,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-21T13:46:22.157361+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1806,14 +1806,14 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-21T11:15:59.495250+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-21T11:01:43.896021+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2143,7 +2143,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 125
+      "Warframe": 126
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773643215372298.png"
@@ -2151,7 +2151,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T14:01:39.307488+00:00",
+        "timestamp": "2026-12-21T14:16:03.564964+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773643215372298.png"
@@ -3088,7 +3088,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Arthion",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 215,
@@ -3102,7 +3102,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-21T14:01:39.307488+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3702,7 +3702,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Unreal Editor – Bellwright",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3730,7 +3730,7 @@
       {
         "game": "Unreal Editor – Bellwright",
         "timestamp": "2026-12-21T14:01:39.307488+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -3948,7 +3948,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-21T13:16:23.911886+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
