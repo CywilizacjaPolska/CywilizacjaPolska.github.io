@@ -3553,26 +3553,17 @@
     });
   </script>
 
-  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH (SUPABASE RPC) -->
+  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH -->
   <script>
     (function initPermanentVisitorCounter() {
       if (window.__cpVisitorCounterInit) return;
       window.__cpVisitorCounterInit = true;
 
-      const SUPABASE_URL = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
-      const DEFAULT_ANON_KEY = 'TWOJ_PUBLICZNY_ANON_KEY';
-      const STORAGE_ANON_KEY = 'cp_supabase_anon_key_v1';
-      const SESSION_MARK_KEY = 'cp_visitor_session_counted_v2';
-      const CACHE_TOTAL_KEY = 'cp_visitor_cached_total_v2';
-      const TODAY_STORAGE_KEY = 'cp_visitor_today_stats_v2';
-
-      function getAnonKey() {
-        try {
-          const saved = (localStorage.getItem(STORAGE_ANON_KEY) || '').trim();
-          if (saved) return saved;
-        } catch (e) {}
-        return DEFAULT_ANON_KEY.trim();
-      }
+      const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
+      const COUNTER_KEY_TOTAL = 'total-visits';
+      const SESSION_MARK_KEY = 'cp_visitor_session_counted_v1';
+      const CACHE_TOTAL_KEY = 'cp_visitor_cached_total_v1';
+      const TODAY_STORAGE_KEY = 'cp_visitor_today_stats_v1';
 
       function formatNumberPL(num) {
         const n = Number(num);
@@ -3581,7 +3572,15 @@
       }
 
       function getTodayDateStr() {
-        return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getTodayKey() {
+        return `visits-${getTodayDateStr()}`;
       }
 
       function renderVisitorValues(totalVal, todayVal) {
@@ -3598,80 +3597,86 @@
         }
       }
 
+      async function fetchCounterApi(key, hit) {
+        const action = hit ? '/up' : '';
+        const url = `https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(key)}${action}`;
+        const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!resp.ok) throw new Error('Counter API HTTP ' + resp.status);
+        const data = await resp.json();
+        if (typeof data.count === 'number') return data.count;
+        if (data.data && typeof data.data.count === 'number') return data.data.count;
+        throw new Error('Invalid counter payload');
+      }
+
       async function updateVisitorCounter() {
         if (!document.getElementById('cp-visitor-counter')) return;
 
-        const todayStr = getTodayDateStr();
-        const sessionKey = `${SESSION_MARK_KEY}_${todayStr}`;
-
         let alreadyCountedInSession = false;
         try {
-          alreadyCountedInSession = sessionStorage.getItem(sessionKey) === '1';
+          alreadyCountedInSession = sessionStorage.getItem(SESSION_MARK_KEY) === '1';
         } catch (e) {}
 
-        let cachedTotal = null;
-        let cachedToday = null;
         try {
-          const rawTotal = localStorage.getItem(CACHE_TOTAL_KEY);
-          if (rawTotal !== null) cachedTotal = Number(rawTotal);
-
-          const rawToday = localStorage.getItem(TODAY_STORAGE_KEY);
-          if (rawToday) {
-            const parsed = JSON.parse(rawToday);
-            if (parsed && parsed.date === todayStr) {
-              cachedToday = Number(parsed.count);
+          const cachedTotal = localStorage.getItem(CACHE_TOTAL_KEY);
+          const cachedTodayRaw = localStorage.getItem(TODAY_STORAGE_KEY);
+          let cachedToday = null;
+          if (cachedTodayRaw) {
+            const parsed = JSON.parse(cachedTodayRaw);
+            if (parsed && parsed.date === getTodayDateStr()) {
+              cachedToday = parsed.count;
             }
           }
-          if (cachedTotal !== null || cachedToday !== null) {
-            renderVisitorValues(cachedTotal ?? 0, cachedToday);
+          if (cachedTotal) {
+            renderVisitorValues(Number(cachedTotal), cachedToday);
           }
         } catch (e) {}
 
-        const anonKey = getAnonKey();
-        if (!anonKey || anonKey === 'TWOJ_PUBLICZNY_ANON_KEY') {
-          if (cachedTotal === null) renderVisitorValues('—', null);
-          return;
-        }
-
-        const shouldIncrement = !alreadyCountedInSession;
+        const shouldHit = !alreadyCountedInSession;
+        const todayKey = getTodayKey();
 
         try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/track_visit`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': anonKey,
-              'Authorization': `Bearer ${anonKey}`
-            },
-            body: JSON.stringify({ should_increment: shouldIncrement }),
-            cache: 'no-store'
-          });
+          const [totalCount, todayCount] = await Promise.all([
+            fetchCounterApi(COUNTER_KEY_TOTAL, shouldHit),
+            fetchCounterApi(todayKey, shouldHit).catch(() => null)
+          ]);
 
-          if (!res.ok) throw new Error(`Supabase RPC HTTP ${res.status}`);
-
-          const rows = await res.json();
-          const stats = Array.isArray(rows) ? rows[0] : rows;
-          const totalCount = Number(stats?.total_visits ?? 0);
-          const todayCount = Number(stats?.today_visits ?? 0);
-
-          if (shouldIncrement) {
+          if (shouldHit) {
             try {
-              sessionStorage.setItem(sessionKey, '1');
+              sessionStorage.setItem(SESSION_MARK_KEY, '1');
             } catch (e) {}
           }
 
           try {
             localStorage.setItem(CACHE_TOTAL_KEY, String(totalCount));
-            localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({
-              date: todayStr,
-              count: todayCount
-            }));
+            if (typeof todayCount === 'number') {
+              localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({
+                date: getTodayDateStr(),
+                count: todayCount
+              }));
+            }
           } catch (e) {}
 
           renderVisitorValues(totalCount, todayCount);
-        } catch (err) {
-          console.warn('Nie udało się pobrać licznika z Supabase:', err);
-          if (cachedTotal === null) renderVisitorValues('—', null);
+        } catch (e) {
+          let fallbackTotal = 1;
+          let fallbackToday = 1;
+          try {
+            fallbackTotal = Math.max(1, Number(localStorage.getItem(CACHE_TOTAL_KEY) || 0) + (shouldHit ? 1 : 0));
+            localStorage.setItem(CACHE_TOTAL_KEY, String(fallbackTotal));
+
+            const rawToday = localStorage.getItem(TODAY_STORAGE_KEY);
+            const todayStr = getTodayDateStr();
+            if (rawToday) {
+              const parsed = JSON.parse(rawToday);
+              if (parsed && parsed.date === todayStr) {
+                fallbackToday = Math.max(1, Number(parsed.count || 0) + (shouldHit ? 1 : 0));
+              }
+            }
+            localStorage.setItem(TODAY_STORAGE_KEY, JSON.stringify({ date: todayStr, count: fallbackToday }));
+            if (shouldHit) sessionStorage.setItem(SESSION_MARK_KEY, '1');
+          } catch (err) {}
+
+          renderVisitorValues(fallbackTotal, fallbackToday);
         }
       }
 
