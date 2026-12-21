@@ -3553,7 +3553,7 @@
     });
   </script>
 
-  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH (SUPABASE + FALLBACK) -->
+  <!-- STAŁY LICZNIK OSÓB ODWIEDZAJĄCYCH (SUPABASE — 1 TABELA LUB RPC, BEZ SPAMU 404) -->
   <script>
     (function initGlobalVisitorCounter() {
       if (window.__cpVisitorCounterInit) return;
@@ -3561,9 +3561,6 @@
 
       const SUPABASE_URL = 'https://zvqavtfyqvxmpwcggqqg.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_Rw4zHxg9_4MBsV7uN1eHQw_I9OEEHjv';
-
-      const COUNTER_NAMESPACE = 'cywilizacjapolska-github-io';
-      const COUNTER_KEY_TOTAL = 'total-visits';
       const SESSION_MARK_KEY = 'cp_visitor_session_counted_v1';
 
       function formatNumberPL(num) {
@@ -3594,63 +3591,6 @@
         }
       }
 
-      async function fetchSupabaseCounter(shouldHit) {
-        const todayStr = getTodayDateStr();
-        const headers = {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        };
-
-        if (shouldHit) {
-          const rpcResp = await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_visitor_counter`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ p_day: todayStr }),
-            cache: 'no-store'
-          });
-          if (rpcResp.ok) {
-            const data = await rpcResp.json();
-            const row = Array.isArray(data) ? data[0] : data;
-            if (row && typeof row.total_count === 'number') {
-              return { total: row.total_count, today: Number(row.today_count ?? 0) };
-            }
-          }
-        }
-
-        const [totalResp, todayResp] = await Promise.all([
-          fetch(`${SUPABASE_URL}/rest/v1/site_visitors?id=eq.total&select=count`, { headers, cache: 'no-store' }),
-          fetch(`${SUPABASE_URL}/rest/v1/site_visitor_days?day=eq.${encodeURIComponent(todayStr)}&select=count`, { headers, cache: 'no-store' })
-        ]);
-
-        if (!totalResp.ok) throw new Error('Supabase total HTTP ' + totalResp.status);
-        const totalRows = await totalResp.json();
-        if (!Array.isArray(totalRows) || !totalRows.length) throw new Error('No total row');
-
-        let todayVal = null;
-        if (todayResp.ok) {
-          const todayRows = await todayResp.json();
-          if (Array.isArray(todayRows) && todayRows.length) {
-            todayVal = Number(todayRows[0].count);
-          } else {
-            todayVal = 0;
-          }
-        }
-
-        return { total: Number(totalRows[0].count), today: todayVal };
-      }
-
-      async function fetchCounterApiFallback(key, hit) {
-        const action = hit ? '/up' : '';
-        const url = `https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(key)}${action}`;
-        const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
-        if (!resp.ok) throw new Error('Counter API HTTP ' + resp.status);
-        const data = await resp.json();
-        if (typeof data.count === 'number') return data.count;
-        if (data.data && typeof data.data.count === 'number') return data.data.count;
-        throw new Error('Invalid counter payload');
-      }
-
       async function updateVisitorCounter() {
         if (!document.getElementById('cp-visitor-counter')) return;
 
@@ -3660,29 +3600,57 @@
         } catch (e) {}
 
         const shouldHit = !alreadyCountedInSession;
+        const todayStr = getTodayDateStr();
+        const headers = {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json'
+        };
 
         try {
-          const sbResult = await fetchSupabaseCounter(shouldHit);
           if (shouldHit) {
-            try { sessionStorage.setItem(SESSION_MARK_KEY, '1'); } catch (e) {}
-          }
-          renderVisitorValues(sbResult.total, sbResult.today);
-          return;
-        } catch (sbErr) {
-          // Fallback do CounterAPI jeśli tabele/RPC w Supabase nie są jeszcze utworzone
-        }
+            const rpcResp = await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_visitor_counter`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ p_day: todayStr }),
+              cache: 'no-store'
+            });
 
-        try {
-          const todayKey = `visits-${getTodayDateStr()}`;
-          const [totalCount, todayCount] = await Promise.all([
-            fetchCounterApiFallback(COUNTER_KEY_TOTAL, shouldHit),
-            fetchCounterApiFallback(todayKey, shouldHit).catch(() => null)
-          ]);
-
-          if (shouldHit) {
-            try { sessionStorage.setItem(SESSION_MARK_KEY, '1'); } catch (e) {}
+            if (rpcResp.ok) {
+              const data = await rpcResp.json();
+              const row = Array.isArray(data) ? data[0] : data;
+              if (row && typeof row.total_count === 'number') {
+                try { sessionStorage.setItem(SESSION_MARK_KEY, '1'); } catch (e) {}
+                renderVisitorValues(row.total_count, Number(row.today_count ?? 0));
+                return;
+              }
+            }
           }
-          renderVisitorValues(totalCount, todayCount);
+
+          const totalResp = await fetch(
+            `${SUPABASE_URL}/rest/v1/site_visitors?id=eq.total&select=count`,
+            { headers, cache: 'no-store' }
+          );
+
+          if (totalResp.ok) {
+            const totalRows = await totalResp.json();
+            if (Array.isArray(totalRows) && totalRows.length) {
+              const totalVal = Number(totalRows[0].count);
+              let todayVal = null;
+              const dayResp = await fetch(
+                `${SUPABASE_URL}/rest/v1/site_visitor_days?day=eq.${encodeURIComponent(todayStr)}&select=count`,
+                { headers, cache: 'no-store' }
+              );
+              if (dayResp.ok) {
+                const dayRows = await dayResp.json();
+                todayVal = Array.isArray(dayRows) && dayRows.length ? Number(dayRows[0].count) : 0;
+              }
+              renderVisitorValues(totalVal, todayVal);
+              return;
+            }
+          }
+
+          renderVisitorValues('—', null);
         } catch (e) {
           renderVisitorValues('—', null);
         }
