@@ -1867,6 +1867,14 @@
   }
 }
 
+
+/* === FOOTER OVERLAP FIX (FLOATING DISCORD BTN) === */
+@media (min-width: 769px) {
+  .site-footer .footer-bottom {
+    padding-right: 4.5rem !important;
+  }
+}
+
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -3623,6 +3631,10 @@
                 renderVisitorValues(row.total_count, Number(row.today_count ?? 0));
                 return;
               }
+            } else if (rpcResp.status === 401 || rpcResp.status === 403) {
+              // Zatrzymaj dalsze zapytania GET, jeśli klucz API lub RLS/uprawnienia w Supabase odrzucają dostęp
+              renderVisitorValues('—', null);
+              return;
             }
           }
 
