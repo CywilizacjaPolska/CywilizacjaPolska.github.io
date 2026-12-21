@@ -408,7 +408,7 @@
     "game_counts": {
       "Project Zomboid": 46,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 8
+      "Far Cry 4": 9
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -418,7 +418,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-21T14:31:29.630670+00:00",
+        "timestamp": "2026-12-21T14:46:29.805641+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -1014,7 +1014,7 @@
     "name": "EasyCyngiel",
     "handle": "@easycyngiel",
     "avatar": "https://cdn.discordapp.com/avatars/365398211000664064/a3100caa9c54df71229a811079c57bba.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1061,7 +1061,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
       "Call of Duty®: Modern Warfare 4": 52,
@@ -1079,7 +1079,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-21T13:46:22.157361+00:00",
-        "time": "45 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1435,7 +1435,7 @@
       {
         "game": "Wartales",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       },
@@ -2143,7 +2143,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 127
+      "Warframe": 128
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2151,7 +2151,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-21T14:31:29.630670+00:00",
+        "timestamp": "2026-12-21T14:46:29.805641+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2846,7 +2846,7 @@
     "name": "Kolega_Kevin",
     "handle": "@kolega_kevin",
     "avatar": "https://cdn.discordapp.com/avatars/397792352120471552/d9193c5ff32886b3af88a5cc138bd063.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -2873,7 +2873,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
@@ -2900,14 +2900,14 @@
       {
         "game": "Dark Souls: Remastered",
         "timestamp": "2026-12-20T21:46:03.846563+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/capsule_231x87.jpg?t=1778518110"
       },
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-20T20:46:09.284888+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -2926,7 +2926,7 @@
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       }
     ],
-    "custom_status": "",
+    "custom_status": "Pyka w sudoku albo pracuję",
     "joined": "07.09.2025",
     "joined_days": 469,
     "veteran_title": "Legenda Osady",
@@ -3091,7 +3091,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 216,
+      "Arthion": 217,
       "Counter-Strike 2": 3
     },
     "game_icons": {
@@ -3101,7 +3101,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-21T14:31:29.630670+00:00",
+        "timestamp": "2026-12-21T14:46:29.805641+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3525,7 +3525,7 @@
       {
         "game": "WARDOGS",
         "timestamp": "2026-12-21T09:46:04.582475+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577"
       },
@@ -3730,7 +3730,7 @@
       {
         "game": "Unreal Editor – Bellwright",
         "timestamp": "2026-12-21T14:01:39.307488+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
