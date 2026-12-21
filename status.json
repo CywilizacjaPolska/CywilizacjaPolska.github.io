@@ -8,7 +8,7 @@
     "players": "0/0"
   },
   "enshrouded": {
-    "online": false,
-    "players": "0/0"
+    "online": true,
+    "players": "0/10"
   }
 }
