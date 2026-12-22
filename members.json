@@ -613,7 +613,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 77,
+      "World of Warcraft: Forever": 78,
       "CurseForge": 6,
       "Path of Exile 2": 31
     },
@@ -625,7 +625,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-22T00:16:08.245863+00:00",
+        "timestamp": "2026-12-22T00:31:23.137115+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -640,7 +640,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-21T13:16:23.911886+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1079,7 +1079,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-21T19:16:08.588318+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1798,7 +1798,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 28,
       "Enshrouded": 33,
-      "Warframe": 137,
+      "Warframe": 138,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 36
@@ -1814,7 +1814,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T00:16:08.245863+00:00",
+        "timestamp": "2026-12-22T00:31:23.137115+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2152,32 +2152,32 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 144,
+      "Warframe": 145,
       "Counter-Strike 2": 17
     },
     "game_icons": {
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773214696046593.png",
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422774006710534154.png",
       "Counter-Strike 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T00:16:08.245863+00:00",
+        "timestamp": "2026-12-22T00:31:23.137115+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773214696046593.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422774006710534154.png"
       },
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-21T22:16:19.755952+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-21T17:16:09.567814+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
       }
@@ -2334,7 +2334,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-21T01:16:08.358778+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -3116,7 +3116,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 247,
+      "Arthion": 248,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3128,7 +3128,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-22T00:16:08.245863+00:00",
+        "timestamp": "2026-12-22T00:31:23.137115+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3143,7 +3143,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-21T21:16:22.593332+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3561,7 +3561,7 @@
       {
         "game": "League of Legends",
         "timestamp": "2026-12-21T21:31:19.880338+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1276790/capsule_231x87.jpg?t=1709574331"
       },
@@ -3604,7 +3604,7 @@
     "name": "biallywillk",
     "handle": "@biallywillk",
     "avatar": "https://cdn.discordapp.com/avatars/791656655255109633/07980fdfcdf06b68b5d895e79eee7368.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Zweryfikowany/a✅",
     "role_color": "#9aff9a",
     "all_roles": [
@@ -3639,7 +3639,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3773,7 +3773,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-21T22:16:19.755952+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3787,7 +3787,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-21T11:31:23.089587+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3955,7 +3955,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 85,
+      "Bellwright": 86,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3992,7 +3992,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-22T00:16:08.245863+00:00",
+        "timestamp": "2026-12-22T00:31:23.137115+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -4007,7 +4007,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-21T13:16:23.911886+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
