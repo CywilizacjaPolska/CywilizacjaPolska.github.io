@@ -257,7 +257,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -1067,7 +1067,7 @@
       "Call of Duty®: Modern Warfare 4": 62,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
-      "Path of Exile 2": 3
+      "Path of Exile 2": 4
     },
     "game_icons": {
       "Call of Duty®: Modern Warfare 4": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974",
@@ -1078,7 +1078,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-22T09:02:03.933860+00:00",
+        "timestamp": "2026-12-22T09:16:06.234377+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -1086,14 +1086,14 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-22T08:31:29.934759+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-21T12:16:04.254259+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -1798,7 +1798,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 28,
       "Enshrouded": 33,
-      "Warframe": 153,
+      "Warframe": 154,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 36
@@ -1814,7 +1814,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T09:02:03.933860+00:00",
+        "timestamp": "2026-12-22T09:16:06.234377+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -1836,7 +1836,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-21T11:15:59.495250+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -3536,12 +3536,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Valor Mortis",
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
       "Teamfight Tactics": 31,
-      "Valor Mortis": 3,
+      "Valor Mortis": 4,
       "League of Legends": 1
     },
     "game_icons": {
@@ -3552,9 +3552,16 @@
     },
     "activity_log": [
       {
+        "game": "Valor Mortis",
+        "timestamp": "2026-12-22T09:16:06.234377+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828710/b2622870180a0aab8c8c3274dd76fcc9f6db58bc/capsule_231x87_alt_assets_3_polish.jpg?t=1797232036"
+      },
+      {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-22T08:46:05.286266+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3578,13 +3585,6 @@
         "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828710/b2622870180a0aab8c8c3274dd76fcc9f6db58bc/capsule_231x87_alt_assets_3_polish.jpg?t=1797232036"
-      },
-      {
-        "game": "WARDOGS",
-        "timestamp": "2026-12-21T09:46:04.582475+00:00",
-        "time": "23 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/11d3bb7607c5568c61108fe70e7c670b4940269e/capsule_231x87.jpg?t=1794488577"
       }
     ],
     "custom_status": "",
@@ -4550,7 +4550,7 @@
     "name": "SoCoCold",
     "handle": "@sococold",
     "avatar": "https://cdn.discordapp.com/avatars/391135232029360130/8a3d3e9afd5f0da8239dd4f4edcef012.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4569,7 +4569,7 @@
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
