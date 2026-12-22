@@ -62,7 +62,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-20T23:16:25.673981+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -419,7 +419,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-22T19:16:28.250268+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -613,7 +613,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 110,
+      "World of Warcraft: Forever": 111,
       "CurseForge": 6,
       "Path of Exile 2": 31,
       "Valheim": 5,
@@ -629,7 +629,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-22T23:16:11.206457+00:00",
+        "timestamp": "2026-12-22T23:31:43.668789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -637,14 +637,14 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-22T18:16:14.881034+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-22T17:31:25.352339+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -658,7 +658,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-22T11:16:26.152233+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -1083,14 +1083,14 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-22T09:31:38.413484+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-22T08:31:29.934759+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1802,7 +1802,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 31,
       "Enshrouded": 33,
-      "Warframe": 164,
+      "Warframe": 165,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 36
@@ -1818,7 +1818,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T23:16:11.206457+00:00",
+        "timestamp": "2026-12-22T23:31:43.668789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -1826,7 +1826,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-22T16:16:11.724837+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2156,7 +2156,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 184,
+      "Warframe": 185,
       "Counter-Strike 2": 26
     },
     "game_icons": {
@@ -2166,7 +2166,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T23:16:11.206457+00:00",
+        "timestamp": "2026-12-22T23:31:43.668789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
@@ -2920,7 +2920,7 @@
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
-      "Heroes III ∙ Horn of the Abyss": 60,
+      "Heroes III ∙ Horn of the Abyss": 61,
       "Rocket League": 4,
       "Path of Exile 2": 19,
       "Dark Souls: Remastered": 1
@@ -2935,7 +2935,7 @@
     "activity_log": [
       {
         "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-22T23:16:11.206457+00:00",
+        "timestamp": "2026-12-22T23:31:43.668789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
@@ -3134,7 +3134,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 295,
+      "Arthion": 296,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3146,7 +3146,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-22T23:16:11.206457+00:00",
+        "timestamp": "2026-12-22T23:31:43.668789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3973,7 +3973,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 110,
+      "Bellwright": 111,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -4012,7 +4012,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-22T23:16:11.206457+00:00",
+        "timestamp": "2026-12-22T23:31:43.668789+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -4210,7 +4210,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 154,
+    "joined_days": 155,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -4369,7 +4369,7 @@
     ],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 154,
+    "joined_days": 155,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
