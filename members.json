@@ -257,7 +257,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Farming Simulator 25",
+    "main_game": "Brak",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -326,7 +326,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-22T19:31:45.256473+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -419,7 +419,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-22T19:16:28.250268+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -613,7 +613,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 95,
+      "World of Warcraft: Forever": 96,
       "CurseForge": 6,
       "Path of Exile 2": 31,
       "Valheim": 5,
@@ -629,7 +629,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-22T19:31:45.256473+00:00",
+        "timestamp": "2026-12-22T19:46:14.193087+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -2156,7 +2156,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 169,
+      "Warframe": 170,
       "Counter-Strike 2": 26
     },
     "game_icons": {
@@ -2166,7 +2166,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T19:31:45.256473+00:00",
+        "timestamp": "2026-12-22T19:46:14.193087+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2920,7 +2920,7 @@
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
-      "Heroes III ∙ Horn of the Abyss": 51,
+      "Heroes III ∙ Horn of the Abyss": 52,
       "Rocket League": 4,
       "Path of Exile 2": 19,
       "Dark Souls: Remastered": 1
@@ -2935,7 +2935,7 @@
     "activity_log": [
       {
         "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-22T19:31:45.256473+00:00",
+        "timestamp": "2026-12-22T19:46:14.193087+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
@@ -3134,7 +3134,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 280,
+      "Arthion": 281,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3146,7 +3146,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-22T19:31:45.256473+00:00",
+        "timestamp": "2026-12-22T19:46:14.193087+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3586,7 +3586,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-22T08:46:05.286266+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3973,7 +3973,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 95,
+      "Bellwright": 96,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -4012,7 +4012,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-22T19:31:45.256473+00:00",
+        "timestamp": "2026-12-22T19:46:14.193087+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -4020,14 +4020,14 @@
       {
         "game": "TBH Task Bar Hero",
         "timestamp": "2026-12-22T15:46:07.129631+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3678970/3872c7a06f0fdce47a7253725ed19f1545833b93/capsule_231x87_alt_assets_2_polish.jpg?t=1797832032"
       },
       {
         "game": "Bellwright",
         "timestamp": "2026-12-22T01:46:02.285201+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
