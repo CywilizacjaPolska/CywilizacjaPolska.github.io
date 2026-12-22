@@ -55,7 +55,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-21T17:31:38.214802+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -403,12 +403,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Far Cry 4",
     "faction": "Project Zomboid",
     "game_counts": {
       "Project Zomboid": 46,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 23
+      "Far Cry 4": 24
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -418,8 +418,8 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-21T18:31:23.182638+00:00",
-        "time": "21 godz. temu",
+        "timestamp": "2026-12-22T15:46:07.129631+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -579,7 +579,7 @@
     "name": "Finem",
     "handle": "@finem",
     "avatar": "https://cdn.discordapp.com/avatars/281862782163615749/3a782b781a3e59c6aab58f3dc7b27ce3.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -610,7 +610,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
       "World of Warcraft: Forever": 84,
@@ -678,7 +678,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -709,12 +709,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "",
+    "custom_status": "DETERMINACJA",
     "joined": "17.09.2024",
     "joined_days": 825,
     "veteran_title": "Legenda Osady",
@@ -827,7 +827,7 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2026-12-15T15:39:42.486479+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
@@ -1081,7 +1081,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-22T09:31:38.413484+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -1239,7 +1239,7 @@
       {
         "game": "Monster Hunter Rise",
         "timestamp": "2026-12-21T18:46:02.922394+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/capsule_231x87.jpg?t=1792548454"
       },
@@ -1275,7 +1275,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1310,7 +1310,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1385,7 +1385,7 @@
     "name": "Raku",
     "handle": "@raku026",
     "avatar": "https://cdn.discordapp.com/avatars/698981552419504230/e5e25896a09171a19ac3051827dc10b6.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1428,7 +1428,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
@@ -1479,7 +1479,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"
       }
     ],
-    "custom_status": "",
+    "custom_status": "Ci co łby pejsate mają w dołach z wapnem zawitają",
     "joined": "14.03.2026",
     "joined_days": 282,
     "veteran_title": "Weteran Survivalu",
@@ -1795,10 +1795,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Bletka - Opał; Gibbs",
+    "main_game": "NARAKA: BLADEPOINT",
     "faction": "Warframe",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 28,
+      "NARAKA: BLADEPOINT": 29,
       "Enshrouded": 33,
       "Warframe": 154,
       "Wand": 1,
@@ -1814,6 +1814,13 @@
       "CLIP STUDIO": null
     },
     "activity_log": [
+      {
+        "game": "NARAKA: BLADEPOINT",
+        "timestamp": "2026-12-22T15:46:07.129631+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
+      },
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T09:16:06.234377+00:00",
@@ -1841,13 +1848,6 @@
         "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
-      },
-      {
-        "game": "Warframe",
-        "timestamp": "2026-12-21T11:01:43.896021+00:00",
-        "time": "1 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       }
     ],
     "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
@@ -2155,7 +2155,7 @@
     "faction": "Warframe",
     "game_counts": {
       "Warframe": 160,
-      "Counter-Strike 2": 19
+      "Counter-Strike 2": 20
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422774036381302794.png",
@@ -2164,7 +2164,7 @@
     "activity_log": [
       {
         "game": "Counter-Strike 2",
-        "timestamp": "2026-12-22T15:31:37.501500+00:00",
+        "timestamp": "2026-12-22T15:46:07.129631+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
@@ -2172,7 +2172,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T15:01:49.248492+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422774036381302794.png"
       },
@@ -2193,7 +2193,7 @@
     ],
     "custom_status": "",
     "joined": "09.03.2025",
-    "joined_days": 652,
+    "joined_days": 653,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3125,7 +3125,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 264,
+      "Arthion": 265,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3137,7 +3137,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-22T15:31:37.501500+00:00",
+        "timestamp": "2026-12-22T15:46:07.129631+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3577,7 +3577,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-22T08:46:05.286266+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3782,7 +3782,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-22T04:31:48.832329+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3886,7 +3886,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.05.2025",
-    "joined_days": 571,
+    "joined_days": 572,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3975,7 +3975,7 @@
       "Half-Life": 6,
       "ROBLOX": 14,
       "Diablo III": 4,
-      "TBH Task Bar Hero": 4
+      "TBH Task Bar Hero": 5
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -4003,7 +4003,7 @@
     "activity_log": [
       {
         "game": "TBH Task Bar Hero",
-        "timestamp": "2026-12-22T15:31:37.501500+00:00",
+        "timestamp": "2026-12-22T15:46:07.129631+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3678970/3872c7a06f0fdce47a7253725ed19f1545833b93/capsule_231x87_alt_assets_2_polish.jpg?t=1797832032"
@@ -4011,14 +4011,14 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-22T01:46:02.285201+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
       {
         "game": "Diablo III",
         "timestamp": "2026-12-21T17:31:38.214802+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -4032,7 +4032,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-19T15:45:58.699167+00:00",
-        "time": "2 d. temu",
+        "time": "3 d. temu",
         "tag": "Nowy gracz",
         "icon": null
       }
@@ -4561,7 +4561,7 @@
     "name": "SoCoCold",
     "handle": "@sococold",
     "avatar": "https://cdn.discordapp.com/avatars/391135232029360130/8a3d3e9afd5f0da8239dd4f4edcef012.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4580,7 +4580,7 @@
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
