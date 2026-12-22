@@ -69,7 +69,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-20T19:01:33.570484+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -139,7 +139,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "08.03.2025",
-    "joined_days": 653,
+    "joined_days": 654,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -312,7 +312,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 68
+      "Farming Simulator 25": 69
     },
     "game_icons": {
       "Cyberpunk 2077": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e104809f1370b37190ab346ff28f2dbf5037fed6/capsule_231x87_alt_assets_9.jpg?t=1794474878",
@@ -325,7 +325,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -408,7 +408,7 @@
     "game_counts": {
       "Project Zomboid": 46,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 33
+      "Far Cry 4": 34
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -418,7 +418,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -613,7 +613,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 92,
+      "World of Warcraft: Forever": 93,
       "CurseForge": 6,
       "Path of Exile 2": 31,
       "Valheim": 5,
@@ -629,7 +629,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -637,7 +637,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2026-12-22T18:16:14.881034+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -651,7 +651,7 @@
       {
         "game": "Valheim",
         "timestamp": "2026-12-22T12:46:45.901397+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
       },
@@ -1819,7 +1819,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T18:01:39.618873+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2156,7 +2156,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 166,
+      "Warframe": 167,
       "Counter-Strike 2": 26
     },
     "game_icons": {
@@ -2166,7 +2166,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -2415,7 +2415,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.11.2024",
-    "joined_days": 774,
+    "joined_days": 775,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2920,7 +2920,7 @@
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
-      "Heroes III ∙ Horn of the Abyss": 48,
+      "Heroes III ∙ Horn of the Abyss": 49,
       "Rocket League": 4,
       "Path of Exile 2": 19,
       "Dark Souls: Remastered": 1
@@ -2935,7 +2935,7 @@
     "activity_log": [
       {
         "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
@@ -3089,7 +3089,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 63,
+    "joined_days": 64,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -3134,7 +3134,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 277,
+      "Arthion": 278,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3146,7 +3146,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3395,7 +3395,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: FALA - Guzior; Oskar83",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3973,7 +3973,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 92,
+      "Bellwright": 93,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -4012,7 +4012,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-22T18:46:22.460191+00:00",
+        "timestamp": "2026-12-22T19:01:35.631572+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -4555,7 +4555,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 209,
+    "joined_days": 210,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
