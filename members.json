@@ -613,7 +613,7 @@
     "main_game": "World of Warcraft: Forever",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
-      "World of Warcraft: Forever": 105,
+      "World of Warcraft: Forever": 106,
       "CurseForge": 6,
       "Path of Exile 2": 31,
       "Valheim": 5,
@@ -629,7 +629,7 @@
     "activity_log": [
       {
         "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-22T22:01:42.823500+00:00",
+        "timestamp": "2026-12-22T22:16:08.397474+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -718,7 +718,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "17.09.2024",
-    "joined_days": 825,
+    "joined_days": 826,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1483,7 +1483,7 @@
     ],
     "custom_status": "",
     "joined": "14.03.2026",
-    "joined_days": 282,
+    "joined_days": 283,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1833,7 +1833,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T09:16:06.234377+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2156,7 +2156,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 179,
+      "Warframe": 180,
       "Counter-Strike 2": 26
     },
     "game_icons": {
@@ -2166,7 +2166,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-22T22:01:42.823500+00:00",
+        "timestamp": "2026-12-22T22:16:08.397474+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
@@ -2174,14 +2174,14 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-22T17:16:05.901300+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T15:01:49.248492+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422774036381302794.png"
       },
@@ -2247,7 +2247,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "29.04.2025",
-    "joined_days": 601,
+    "joined_days": 602,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2586,7 +2586,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 542,
+    "joined_days": 543,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2746,7 +2746,7 @@
       {
         "game": "Valheim",
         "timestamp": "2026-12-16T22:11:04.826150+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
       },
@@ -2920,7 +2920,7 @@
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
-      "Heroes III ∙ Horn of the Abyss": 55,
+      "Heroes III ∙ Horn of the Abyss": 56,
       "Rocket League": 4,
       "Path of Exile 2": 19,
       "Dark Souls: Remastered": 1
@@ -2935,7 +2935,7 @@
     "activity_log": [
       {
         "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-22T22:01:42.823500+00:00",
+        "timestamp": "2026-12-22T22:16:08.397474+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
@@ -3134,7 +3134,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 290,
+      "Arthion": 291,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3146,7 +3146,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-22T22:01:42.823500+00:00",
+        "timestamp": "2026-12-22T22:16:08.397474+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3791,7 +3791,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-22T17:02:03.949937+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3973,7 +3973,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 105,
+      "Bellwright": 106,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -4012,7 +4012,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-22T22:01:42.823500+00:00",
+        "timestamp": "2026-12-22T22:16:08.397474+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
