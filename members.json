@@ -257,7 +257,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -419,14 +419,14 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-23T18:16:23.896253+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
       {
         "game": "Mount & Blade II: Bannerlord",
         "timestamp": "2026-12-19T19:31:14.203904+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/capsule_231x87.jpg?t=1797001968"
       },
@@ -564,7 +564,7 @@
     ],
     "custom_status": "",
     "joined": "21.11.2023",
-    "joined_days": 1127,
+    "joined_days": 1128,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1003,7 +1003,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.09.2025",
-    "joined_days": 471,
+    "joined_days": 472,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1437,7 +1437,7 @@
       "Wartales": 76,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 3,
-      "Going Medieval": 1
+      "Going Medieval": 2
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1449,7 +1449,7 @@
     "activity_log": [
       {
         "game": "Going Medieval",
-        "timestamp": "2026-12-23T19:16:13.402161+00:00",
+        "timestamp": "2026-12-23T19:31:34.497648+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
@@ -1647,7 +1647,7 @@
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 64,
+    "joined_days": 65,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -1764,7 +1764,7 @@
     "name": "𝕊𝕒𝕝𝕚 𓃦",
     "handle": "@sali_white_wolf",
     "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/3c9be0e6f749b23478bca597e16023e5.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1799,7 +1799,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 31,
@@ -1854,7 +1854,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
     ],
-    "custom_status": "",
+    "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
     "joined": "20.06.2025",
     "joined_days": 551,
     "veteran_title": "Legenda Osady",
@@ -2741,7 +2741,7 @@
       {
         "game": "Sons of the Forest",
         "timestamp": "2026-12-17T19:31:12.417162+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/capsule_231x87.jpg?t=1708624856"
       },
@@ -3133,10 +3133,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 315,
+      "Arthion": 316,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3148,8 +3148,8 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-23T18:46:05.266296+00:00",
-        "time": "30 min. temu",
+        "timestamp": "2026-12-23T19:31:34.497648+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3514,7 +3514,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "16.09.2025",
-    "joined_days": 462,
+    "joined_days": 463,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3560,7 +3560,7 @@
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 50,
+      "Teamfight Tactics": 51,
       "Valor Mortis": 11,
       "League of Legends": 4,
       "Slime Rancher": 2
@@ -3575,7 +3575,7 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2026-12-23T19:16:13.402161+00:00",
+        "timestamp": "2026-12-23T19:31:34.497648+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3590,7 +3590,7 @@
       {
         "game": "Slime Rancher",
         "timestamp": "2026-12-23T09:31:24.025878+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/443564201349218305/443572732945498123.png"
       },
@@ -3767,7 +3767,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "⚔️ Rozbudowa na Tier 3 i wyzwalanie wsi - Bellwright 👉 [NA ŻYWO🔴] #05",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3804,7 +3804,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-23T09:31:24.025878+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3832,7 +3832,7 @@
     ],
     "custom_status": "",
     "joined": "08.07.2022",
-    "joined_days": 1628,
+    "joined_days": 1629,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -4028,7 +4028,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-23T02:31:20.729562+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
