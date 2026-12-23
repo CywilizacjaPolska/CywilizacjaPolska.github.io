@@ -651,7 +651,7 @@
       {
         "game": "Valheim",
         "timestamp": "2026-12-22T12:46:45.901397+00:00",
-        "time": "19 godz. temu",
+        "time": "20 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
       },
@@ -1065,13 +1065,13 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Call of Duty®: Modern Warfare 4",
+    "main_game": "Path of Exile 2",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
       "Call of Duty®: Modern Warfare 4": 70,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
-      "Path of Exile 2": 5
+      "Path of Exile 2": 6
     },
     "game_icons": {
       "Call of Duty®: Modern Warfare 4": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974",
@@ -1081,9 +1081,16 @@
     },
     "activity_log": [
       {
+        "game": "Path of Exile 2",
+        "timestamp": "2026-12-23T09:02:02.892159+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
+      },
+      {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-23T08:46:07.415454+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1107,13 +1114,6 @@
         "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
-      },
-      {
-        "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-21T10:31:24.764848+00:00",
-        "time": "1 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       }
     ],
     "custom_status": "",
@@ -1762,7 +1762,7 @@
     "name": "𝕊𝕒𝕝𝕚 𓃦",
     "handle": "@sali_white_wolf",
     "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/3c9be0e6f749b23478bca597e16023e5.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1797,7 +1797,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 31,
@@ -1819,14 +1819,14 @@
       {
         "game": "CLIP STUDIO",
         "timestamp": "2026-12-23T07:01:52.420472+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-23T02:46:08.742372+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
       },
@@ -1852,7 +1852,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
     ],
-    "custom_status": "",
+    "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
     "joined": "20.06.2025",
     "joined_days": 550,
     "veteran_title": "Legenda Osady",
@@ -2181,7 +2181,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T15:01:49.248492+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422774036381302794.png"
       },
@@ -2936,7 +2936,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-23T00:01:47.900387+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3559,7 +3559,7 @@
     "game_counts": {
       "WARDOGS": 6,
       "Teamfight Tactics": 44,
-      "Valor Mortis": 10,
+      "Valor Mortis": 11,
       "League of Legends": 1
     },
     "game_icons": {
@@ -3571,7 +3571,7 @@
     "activity_log": [
       {
         "game": "Valor Mortis",
-        "timestamp": "2026-12-23T08:46:07.415454+00:00",
+        "timestamp": "2026-12-23T09:02:02.892159+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828710/b2622870180a0aab8c8c3274dd76fcc9f6db58bc/capsule_231x87_alt_assets_3_polish.jpg?t=1797232036"
@@ -3579,14 +3579,14 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-23T08:01:36.335708+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Valor Mortis",
         "timestamp": "2026-12-22T10:01:38.999592+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828710/b2622870180a0aab8c8c3274dd76fcc9f6db58bc/capsule_231x87_alt_assets_3_polish.jpg?t=1797232036"
       },
