@@ -1805,7 +1805,7 @@
       "Warframe": 178,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 37
+      "CLIP STUDIO": 38
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1818,7 +1818,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-23T06:01:43.489933+00:00",
+        "timestamp": "2026-12-23T06:16:10.305069+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -1840,7 +1840,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T09:16:06.234377+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2167,21 +2167,21 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-23T00:16:04.865597+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-22T17:16:05.901300+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T15:01:49.248492+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422774036381302794.png"
       },
@@ -2936,7 +2936,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-23T00:01:47.900387+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -3554,11 +3554,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Teamfight Tactics",
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 36,
+      "Teamfight Tactics": 37,
       "Valor Mortis": 7,
       "League of Legends": 1
     },
@@ -3571,8 +3571,8 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2026-12-22T11:46:18.961900+00:00",
-        "time": "18 godz. temu",
+        "timestamp": "2026-12-23T06:16:10.305069+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
       },
