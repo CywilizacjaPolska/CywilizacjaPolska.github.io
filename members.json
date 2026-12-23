@@ -55,7 +55,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-23T17:16:10.446747+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -361,7 +361,7 @@
     ],
     "custom_status": "",
     "joined": "28.09.2024",
-    "joined_days": 815,
+    "joined_days": 816,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -408,7 +408,7 @@
     "game_counts": {
       "Project Zomboid": 46,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 41
+      "Far Cry 4": 42
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -418,7 +418,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-23T17:46:11.236655+00:00",
+        "timestamp": "2026-12-23T18:01:42.336882+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -433,7 +433,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-18T18:01:36.413894+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -2676,7 +2676,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "08.08.2025",
-    "joined_days": 501,
+    "joined_days": 502,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3134,7 +3134,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 311,
+      "Arthion": 312,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3146,7 +3146,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-23T17:46:11.236655+00:00",
+        "timestamp": "2026-12-23T18:01:42.336882+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3417,7 +3417,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3452,7 +3452,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3602,7 +3602,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-23T08:01:36.335708+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -3795,7 +3795,7 @@
       {
         "game": "Unreal Engine with Medal",
         "timestamp": "2026-12-23T17:16:10.446747+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/tZZ-sfzc7MoJi8ZXwaBvM7TAVAjMrpM0X0foO0xT8hw/https/cdn.medal.tv/asset/games/unreal-engine/cover-1665520110366.jpg"
       },
@@ -4520,7 +4520,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 210,
+    "joined_days": 211,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -4602,7 +4602,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "28.05.2026",
-    "joined_days": 208,
+    "joined_days": 209,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
