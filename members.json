@@ -419,7 +419,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-22T19:16:28.250268+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -658,7 +658,7 @@
       {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-22T11:16:26.152233+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -1802,7 +1802,7 @@
     "game_counts": {
       "NARAKA: BLADEPOINT": 31,
       "Enshrouded": 33,
-      "Warframe": 176,
+      "Warframe": 177,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 36
@@ -1818,7 +1818,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-23T02:16:19.865399+00:00",
+        "timestamp": "2026-12-23T02:31:20.729562+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -3973,7 +3973,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 122,
+      "Bellwright": 123,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -4012,7 +4012,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-23T02:16:19.865399+00:00",
+        "timestamp": "2026-12-23T02:31:20.729562+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -4570,7 +4570,7 @@
     "name": "SoCoCold",
     "handle": "@sococold",
     "avatar": "https://cdn.discordapp.com/avatars/391135232029360130/8a3d3e9afd5f0da8239dd4f4edcef012.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4589,7 +4589,7 @@
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
