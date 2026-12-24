@@ -62,14 +62,14 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-24T14:31:27.637828+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-24T12:31:27.132226+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1094,7 +1094,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-24T23:01:41.033895+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1383,7 +1383,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "04.10.2024",
-    "joined_days": 810,
+    "joined_days": 811,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1398,7 +1398,7 @@
     "name": "Raku",
     "handle": "@raku026",
     "avatar": "https://cdn.discordapp.com/avatars/698981552419504230/e5e25896a09171a19ac3051827dc10b6.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1441,7 +1441,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
@@ -1461,7 +1461,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1494,7 +1494,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       }
     ],
-    "custom_status": "Ci co łby pejsate mają w dołach z wapnem zawitają",
+    "custom_status": "",
     "joined": "14.03.2026",
     "joined_days": 285,
     "veteran_title": "Weteran Survivalu",
@@ -1564,7 +1564,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1607,7 +1607,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 2,
@@ -1722,7 +1722,7 @@
       "Counter-Strike 2 with Medal": 18,
       "Minecraft with Medal": 1,
       "GTA V with Medal": 2,
-      "Schedule I with Medal": 4,
+      "Schedule I with Medal": 5,
       "Sekiro: Shadows Die Twice with Medal": 1,
       "PayDay 2 with Medal": 2,
       "Rocket League with Medal": 2
@@ -1739,7 +1739,7 @@
     "activity_log": [
       {
         "game": "Schedule I with Medal",
-        "timestamp": "2026-12-24T23:31:26.293769+00:00",
+        "timestamp": "2026-12-24T23:46:05.754451+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/UFsgiHgtDcm1gBbKkFSm6Xscq3PdBkvEsLglmkh2kPk/https/cdn.medal.tv/asset/games/schedule-i-free-sample/icon-1737250012118.jpg"
@@ -1747,7 +1747,7 @@
       {
         "game": "Rocket League with Medal",
         "timestamp": "2026-12-24T23:01:41.033895+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/EAIthTzEkepjAAsUf0EP6j2r3QCnYLd3IgLeIi66u9I/https/cdn.medal.tv/asset/games/rocket-league/icon-1734632850188.jpg"
       },
@@ -3065,7 +3065,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 363,
+      "Arthion": 364,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3077,7 +3077,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-24T23:31:26.293769+00:00",
+        "timestamp": "2026-12-24T23:46:05.754451+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3085,7 +3085,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3458,7 +3458,7 @@
     "name": "Yacetari",
     "handle": "@findubinian",
     "avatar": "https://cdn.discordapp.com/avatars/317993281868791809/a_2ee44460017f38f8aab5e5cf7047935a.gif?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3485,7 +3485,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
@@ -3513,7 +3513,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3734,7 +3734,7 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-24T21:46:01.719958+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -3916,7 +3916,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 156,
+      "Bellwright": 157,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3957,7 +3957,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-24T23:31:26.293769+00:00",
+        "timestamp": "2026-12-24T23:46:05.754451+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
