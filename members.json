@@ -197,7 +197,7 @@
     "faction": "HELLDIVERS 2",
     "game_counts": {
       "HELLDIVERS 2": 24,
-      "The Witcher 3: Wild Hunt": 21
+      "The Witcher 3: Wild Hunt": 22
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -206,7 +206,7 @@
     "activity_log": [
       {
         "game": "The Witcher 3: Wild Hunt",
-        "timestamp": "2026-12-23T23:46:05.814236+00:00",
+        "timestamp": "2026-12-24T00:01:42.213534+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
@@ -1106,7 +1106,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-23T08:46:07.415454+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1459,7 +1459,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-23T21:46:08.345547+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1736,14 +1736,14 @@
       {
         "game": "PayDay 2 with Medal",
         "timestamp": "2026-12-23T23:16:08.997492+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/6m52e1Ee4hONe-2iNIgcb8C0j8i1OZpJW1x6aRmdXFM/https/cdn.medal.tv/assets/img/steam/apps/218620/icon-vGv4Ehu0GlUAdPUWUdaVJplqJwo%3D.jpg"
       },
       {
         "game": "Sekiro: Shadows Die Twice with Medal",
         "timestamp": "2026-12-23T22:46:10.700254+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/st3vhWFlqioFF8ipwNvPSTPfUCqi4G9mrYrec-EJLmw/https/cdn.medal.tv/games/407/cover.jpg"
       },
@@ -1821,7 +1821,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: A Nuż - Vixen; Tabb",
+    "main_game": "Słucha Spotify: Oj nie pójdę - Daj Ognia",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 31,
@@ -1850,7 +1850,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-23T02:46:08.742372+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
       },
@@ -2150,7 +2150,7 @@
     "name": "Młody Gipsy",
     "handle": "@mlodygipsy",
     "avatar": "https://cdn.discordapp.com/avatars/401424418720448514/828c3ab4a6267592bcb88bd3ca41941a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2177,7 +2177,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Warframe",
     "game_counts": {
       "Warframe": 188,
@@ -3158,7 +3158,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 326,
+      "Arthion": 327,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3170,7 +3170,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-23T23:46:05.814236+00:00",
+        "timestamp": "2026-12-24T00:01:42.213534+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3614,7 +3614,7 @@
       {
         "game": "League of Legends",
         "timestamp": "2026-12-23T10:46:08.833518+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1276790/capsule_231x87.jpg?t=1709574331"
       },
@@ -4003,7 +4003,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 137,
+      "Bellwright": 138,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -4044,7 +4044,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-23T23:46:05.814236+00:00",
+        "timestamp": "2026-12-24T00:01:42.213534+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
