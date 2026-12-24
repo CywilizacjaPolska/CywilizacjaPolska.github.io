@@ -76,7 +76,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-23T22:31:35.913185+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -1027,7 +1027,7 @@
     "name": "EasyCyngiel",
     "handle": "@easycyngiel",
     "avatar": "https://cdn.discordapp.com/avatars/365398211000664064/a3100caa9c54df71229a811079c57bba.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1074,10 +1074,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 81,
+      "Call of Duty®: Modern Warfare 4": 82,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
       "Path of Exile 2": 6,
@@ -1091,6 +1091,13 @@
       "The Witcher 3: Wild Hunt": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1797005586"
     },
     "activity_log": [
+      {
+        "game": "Call of Duty®: Modern Warfare 4",
+        "timestamp": "2026-12-24T16:45:59.947349+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
+      },
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-24T10:16:08.426339+00:00",
@@ -1118,13 +1125,6 @@
         "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
-      },
-      {
-        "game": "Path of Exile 2",
-        "timestamp": "2026-12-22T09:31:38.413484+00:00",
-        "time": "2 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       }
     ],
     "custom_status": "",
@@ -1564,7 +1564,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1607,7 +1607,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 2,
@@ -2946,7 +2946,7 @@
     "faction": "Heroes III ∙ Horn of the Abyss",
     "game_counts": {
       "Diablo II: Resurrected – Infernal Edition": 2,
-      "Heroes III ∙ Horn of the Abyss": 65,
+      "Heroes III ∙ Horn of the Abyss": 66,
       "Rocket League": 4,
       "Path of Exile 2": 19,
       "Dark Souls: Remastered": 1
@@ -2961,7 +2961,7 @@
     "activity_log": [
       {
         "game": "Heroes III ∙ Horn of the Abyss",
-        "timestamp": "2026-12-24T16:31:31.240637+00:00",
+        "timestamp": "2026-12-24T16:45:59.947349+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
@@ -3160,7 +3160,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 345,
+      "Arthion": 346,
       "Counter-Strike 2": 3,
       "Fortnite": 5
     },
@@ -3172,7 +3172,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-24T16:31:31.240637+00:00",
+        "timestamp": "2026-12-24T16:45:59.947349+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3421,7 +3421,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: Madryt - Opał; Jonatan; .voodoo people",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3590,7 +3590,7 @@
       "Slime Rancher": 2,
       "ICARUS": 3,
       "Cyberpunk 2077": 4,
-      "Tainted Grail: The Fall of Avalon": 11,
+      "Tainted Grail: The Fall of Avalon": 12,
       "World of Tanks": 1
     },
     "game_icons": {
@@ -3607,7 +3607,7 @@
     "activity_log": [
       {
         "game": "Tainted Grail: The Fall of Avalon",
-        "timestamp": "2026-12-24T16:31:31.240637+00:00",
+        "timestamp": "2026-12-24T16:45:59.947349+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
@@ -3948,7 +3948,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -3999,7 +3999,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "ROBLOX",
+    "main_game": "Brak",
     "faction": "Bellwright",
     "game_counts": {
       "The Ascent": 1,
@@ -4053,7 +4053,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-24T16:31:31.240637+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": null
       },
