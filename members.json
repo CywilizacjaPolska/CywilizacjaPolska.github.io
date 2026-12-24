@@ -559,7 +559,7 @@
       {
         "game": "Football Manager 2024",
         "timestamp": "2026-12-23T21:01:42.299939+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2473420/capsule_231x87.jpg?t=1764168295"
       },
@@ -1092,14 +1092,14 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-23T21:01:42.299939+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-23T09:02:02.892159+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
@@ -1184,7 +1184,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "14.06.2025",
-    "joined_days": 557,
+    "joined_days": 558,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1234,12 +1234,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Monster Hunter Rise",
     "faction": "Wand",
     "game_counts": {
       "Wand": 3,
       "GeForce NOW": 1,
-      "Monster Hunter Rise": 2
+      "Monster Hunter Rise": 3
     },
     "game_icons": {
       "Wand": "https://media.discordapp.net/external/vbb0bkPipWPrM4urmczjaxMM3-foYSwsa3hSjdUJd5c/https/api-cdn.wemod.com/steam_community/1446780/client_icon/96.webp",
@@ -1249,8 +1249,8 @@
     "activity_log": [
       {
         "game": "Monster Hunter Rise",
-        "timestamp": "2026-12-21T18:46:02.922394+00:00",
-        "time": "2 d. temu",
+        "timestamp": "2026-12-24T08:16:06.171841+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/capsule_231x87.jpg?t=1792548454"
       },
@@ -3628,7 +3628,7 @@
       {
         "game": "Valor Mortis",
         "timestamp": "2026-12-23T09:02:02.892159+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828710/b2622870180a0aab8c8c3274dd76fcc9f6db58bc/capsule_231x87_alt_assets_3_polish.jpg?t=1797232036"
       }
@@ -4045,7 +4045,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-24T02:01:47.017002+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
