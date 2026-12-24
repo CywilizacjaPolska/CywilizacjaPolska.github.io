@@ -62,7 +62,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-23T20:16:08.700819+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -257,7 +257,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -1094,7 +1094,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-24T10:16:08.426339+00:00",
-        "time": "45 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1797005586"
       },
@@ -1398,7 +1398,7 @@
     "name": "Raku",
     "handle": "@raku026",
     "avatar": "https://cdn.discordapp.com/avatars/698981552419504230/e5e25896a09171a19ac3051827dc10b6.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1441,13 +1441,13 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Warhammer 40,000: Rogue Trader",
     "faction": "Wartales",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
       "Wartales": 76,
       "Detroit: Become Human": 2,
-      "Warhammer 40,000: Rogue Trader": 3,
+      "Warhammer 40,000: Rogue Trader": 4,
       "Going Medieval": 11
     },
     "game_icons": {
@@ -1458,6 +1458,13 @@
       "Going Medieval": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
     },
     "activity_log": [
+      {
+        "game": "Warhammer 40,000: Rogue Trader",
+        "timestamp": "2026-12-24T11:16:08.983482+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
+      },
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-23T21:46:08.345547+00:00",
@@ -1485,16 +1492,9 @@
         "time": "1 tyg. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
-      },
-      {
-        "game": "Wartales",
-        "timestamp": "2026-12-13T10:20:59.158390+00:00",
-        "time": "1 tyg. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/781db0a2823bca41506f30ee2cd2cb3e0afc9f68/capsule_231x87_alt_assets_11_polish.jpg?t=1796825500"
       }
     ],
-    "custom_status": "",
+    "custom_status": "Ci co łby pejsate mają w dołach z wapnem zawitają",
     "joined": "14.03.2026",
     "joined_days": 284,
     "veteran_title": "Weteran Survivalu",
@@ -1564,7 +1564,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1607,12 +1607,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Crusader Kings III",
     "faction": "Warhammer 40,000: Dawn of War IV",
     "game_counts": {
       "VRChat": 2,
       "Warhammer 40,000: Dawn of War IV": 3,
-      "Crusader Kings III": 2
+      "Crusader Kings III": 3
     },
     "game_icons": {
       "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735",
@@ -1620,6 +1620,13 @@
       "Crusader Kings III": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
     },
     "activity_log": [
+      {
+        "game": "Crusader Kings III",
+        "timestamp": "2026-12-24T11:16:08.983482+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
+      },
       {
         "game": "Warhammer 40,000: Dawn of War IV",
         "timestamp": "2026-12-15T08:47:49.768564+00:00",
@@ -1647,13 +1654,6 @@
         "time": "1 tyg. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
-      },
-      {
-        "game": "Crusader Kings III",
-        "timestamp": "2026-12-13T18:43:49.620263+00:00",
-        "time": "1 tyg. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       }
     ],
     "custom_status": "",
@@ -3223,7 +3223,7 @@
     "name": "Niezrównoważony95",
     "handle": "@niezrownowazony95",
     "avatar": "https://cdn.discordapp.com/avatars/706224045984710678/99c7dd7d5c443ecfdb89e558628d611f.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3246,7 +3246,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3421,7 +3421,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Luty - Otsochodzi",
+    "main_game": "Słucha Spotify: Przeznaczenie - Kali",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3443,7 +3443,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3478,7 +3478,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3580,11 +3580,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Cyberpunk 2077",
+    "main_game": "Teamfight Tactics",
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 53,
+      "Teamfight Tactics": 54,
       "Valor Mortis": 11,
       "League of Legends": 4,
       "Slime Rancher": 2,
@@ -3602,9 +3602,16 @@
     },
     "activity_log": [
       {
+        "game": "Teamfight Tactics",
+        "timestamp": "2026-12-24T11:16:08.983482+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
+      {
         "game": "Cyberpunk 2077",
         "timestamp": "2026-12-24T11:01:44.814674+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/590e0988a2fb79f44d3e31e41fd4949eb76abc41/capsule_231x87.jpg?t=1794474878"
       },
@@ -3628,13 +3635,6 @@
         "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
-      },
-      {
-        "game": "League of Legends",
-        "timestamp": "2026-12-23T10:46:08.833518+00:00",
-        "time": "1 d. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1276790/capsule_231x87.jpg?t=1709574331"
       }
     ],
     "custom_status": "",
@@ -4049,14 +4049,14 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-24T02:01:47.017002+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
       {
         "game": "Sword & Banner Demo",
         "timestamp": "2026-12-23T14:16:08.217666+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5533850/4fa39be3f4eabed3cdbf763b05554c59b35c4847/capsule_231x87.jpg?t=1796333257"
       },
