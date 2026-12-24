@@ -207,7 +207,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-24T00:31:22.726391+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
@@ -419,7 +419,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-23T18:16:23.896253+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -1077,7 +1077,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 79,
+      "Call of Duty®: Modern Warfare 4": 80,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
       "Path of Exile 2": 6
@@ -1091,7 +1091,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-24T09:16:09.926728+00:00",
+        "timestamp": "2026-12-24T09:31:31.346691+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1250,7 +1250,7 @@
       {
         "game": "Monster Hunter Rise",
         "timestamp": "2026-12-24T09:01:42.354071+00:00",
-        "time": "Przed chwilą",
+        "time": "29 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/capsule_231x87.jpg?t=1792548454"
       },
@@ -1750,7 +1750,7 @@
       {
         "game": "Schedule I with Medal",
         "timestamp": "2026-12-23T21:31:22.297720+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/UFsgiHgtDcm1gBbKkFSm6Xscq3PdBkvEsLglmkh2kPk/https/cdn.medal.tv/asset/games/schedule-i-free-sample/icon-1737250012118.jpg"
       },
@@ -3600,7 +3600,7 @@
       {
         "game": "ICARUS",
         "timestamp": "2026-12-23T20:31:25.074624+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/a28c2bdd92b1f282815ad66a7beb41b175ae244c/capsule_231x87.jpg?t=1796853765"
       },
@@ -3621,7 +3621,7 @@
       {
         "game": "Slime Rancher",
         "timestamp": "2026-12-23T09:31:24.025878+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/443564201349218305/443572732945498123.png"
       },
@@ -3821,21 +3821,21 @@
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-24T03:16:12.510948+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
       {
         "game": "Unreal Engine with Medal",
         "timestamp": "2026-12-23T17:16:10.446747+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/tZZ-sfzc7MoJi8ZXwaBvM7TAVAjMrpM0X0foO0xT8hw/https/cdn.medal.tv/asset/games/unreal-engine/cover-1665520110366.jpg"
       },
       {
         "game": "Bellwright with Medal",
         "timestamp": "2026-12-23T09:31:24.025878+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/gX1vN0fdX_ONKuEGBLzVxYvo-cn8FVcUeT7D2JU9Vng/https/cdn.medal.tv/assets/img/steam/apps/1812450/icon-JmH-P2EHv5p8_DGX3SovkghUZFk.jpg"
       },
@@ -4561,7 +4561,7 @@
     "name": "ordogus",
     "handle": "@ordogus",
     "avatar": "https://cdn.discordapp.com/avatars/729403399258505317/b1a6f6ecc799a4f32464241b585eac82.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4580,7 +4580,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
