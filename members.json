@@ -55,7 +55,7 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-24T15:16:10.960683+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1101,7 +1101,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-24T10:16:08.426339+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1797005586"
       },
@@ -1288,7 +1288,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1323,7 +1323,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1461,14 +1461,14 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
       {
         "game": "Warhammer 40,000: Rogue Trader",
         "timestamp": "2026-12-24T11:16:08.983482+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
       },
@@ -1564,7 +1564,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1607,7 +1607,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 2,
@@ -1716,7 +1716,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brotato with Medal",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 18,
@@ -1725,7 +1725,8 @@
       "Schedule I with Medal": 5,
       "Sekiro: Shadows Die Twice with Medal": 1,
       "PayDay 2 with Medal": 2,
-      "Rocket League with Medal": 2
+      "Rocket League with Medal": 2,
+      "Brotato with Medal": 1
     },
     "game_icons": {
       "Counter-Strike 2 with Medal": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg",
@@ -1734,13 +1735,21 @@
       "Schedule I with Medal": "https://media.discordapp.net/external/UFsgiHgtDcm1gBbKkFSm6Xscq3PdBkvEsLglmkh2kPk/https/cdn.medal.tv/asset/games/schedule-i-free-sample/icon-1737250012118.jpg",
       "Sekiro: Shadows Die Twice with Medal": "https://media.discordapp.net/external/st3vhWFlqioFF8ipwNvPSTPfUCqi4G9mrYrec-EJLmw/https/cdn.medal.tv/games/407/cover.jpg",
       "PayDay 2 with Medal": "https://media.discordapp.net/external/6m52e1Ee4hONe-2iNIgcb8C0j8i1OZpJW1x6aRmdXFM/https/cdn.medal.tv/assets/img/steam/apps/218620/icon-vGv4Ehu0GlUAdPUWUdaVJplqJwo%3D.jpg",
-      "Rocket League with Medal": "https://media.discordapp.net/external/EAIthTzEkepjAAsUf0EP6j2r3QCnYLd3IgLeIi66u9I/https/cdn.medal.tv/asset/games/rocket-league/icon-1734632850188.jpg"
+      "Rocket League with Medal": "https://media.discordapp.net/external/EAIthTzEkepjAAsUf0EP6j2r3QCnYLd3IgLeIi66u9I/https/cdn.medal.tv/asset/games/rocket-league/icon-1734632850188.jpg",
+      "Brotato with Medal": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
     },
     "activity_log": [
       {
+        "game": "Brotato with Medal",
+        "timestamp": "2026-12-25T00:16:13.033664+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
+      },
+      {
         "game": "Schedule I with Medal",
         "timestamp": "2026-12-24T23:46:05.754451+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/UFsgiHgtDcm1gBbKkFSm6Xscq3PdBkvEsLglmkh2kPk/https/cdn.medal.tv/asset/games/schedule-i-free-sample/icon-1737250012118.jpg"
       },
@@ -1764,13 +1773,6 @@
         "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/6m52e1Ee4hONe-2iNIgcb8C0j8i1OZpJW1x6aRmdXFM/https/cdn.medal.tv/assets/img/steam/apps/218620/icon-vGv4Ehu0GlUAdPUWUdaVJplqJwo%3D.jpg"
-      },
-      {
-        "game": "Sekiro: Shadows Die Twice with Medal",
-        "timestamp": "2026-12-23T22:46:10.700254+00:00",
-        "time": "1 d. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://media.discordapp.net/external/st3vhWFlqioFF8ipwNvPSTPfUCqi4G9mrYrec-EJLmw/https/cdn.medal.tv/games/407/cover.jpg"
       }
     ],
     "custom_status": "𝓢𝓞𝓑𝓔𝓡",
@@ -3065,7 +3067,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 365,
+      "Arthion": 366,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3077,7 +3079,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-25T00:01:46.327736+00:00",
+        "timestamp": "2026-12-25T00:16:13.033664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3085,7 +3087,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3128,7 +3130,7 @@
     "name": "Niezrównoważony95",
     "handle": "@niezrownowazony95",
     "avatar": "https://cdn.discordapp.com/avatars/706224045984710678/99c7dd7d5c443ecfdb89e558628d611f.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3151,7 +3153,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3348,7 +3350,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3383,7 +3385,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3513,21 +3515,21 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
       {
         "game": "World of Tanks",
         "timestamp": "2026-12-24T15:16:10.960683+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/d7ebe4d7dfb1fe42c7eb4ded656356199dd4ac82/capsule_231x87.jpg?t=1797596666"
       },
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-24T13:16:11.206834+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3916,7 +3918,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 158,
+      "Bellwright": 159,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3957,7 +3959,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-25T00:01:46.327736+00:00",
+        "timestamp": "2026-12-25T00:16:13.033664+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -3972,7 +3974,7 @@
       {
         "game": "Bellwright",
         "timestamp": "2026-12-24T02:01:47.017002+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
       },
