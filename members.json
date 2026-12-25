@@ -1108,7 +1108,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-24T09:46:07.092046+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1623,7 +1623,7 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-24T12:01:37.880638+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1742,7 +1742,7 @@
       {
         "game": "Brotato with Medal",
         "timestamp": "2026-12-25T00:31:24.244275+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
       },
@@ -1763,7 +1763,7 @@
       {
         "game": "Counter-Strike 2 with Medal",
         "timestamp": "2026-12-24T22:01:35.342223+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       },
@@ -3067,7 +3067,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 368,
+      "Arthion": 369,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3079,7 +3079,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-25T00:46:06.228254+00:00",
+        "timestamp": "2026-12-25T01:01:39.543117+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3094,7 +3094,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-24T20:46:24.285240+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3130,7 +3130,7 @@
     "name": "Niezrównoważony95",
     "handle": "@niezrownowazony95",
     "avatar": "https://cdn.discordapp.com/avatars/706224045984710678/99c7dd7d5c443ecfdb89e558628d611f.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3153,7 +3153,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3536,7 +3536,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-24T11:46:27.816785+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3918,7 +3918,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 161,
+      "Bellwright": 162,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3959,7 +3959,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-25T00:46:06.228254+00:00",
+        "timestamp": "2026-12-25T01:01:39.543117+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
@@ -3967,7 +3967,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-24T20:46:24.285240+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
