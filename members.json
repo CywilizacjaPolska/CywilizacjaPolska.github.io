@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: True - Spandau Ballet",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -328,14 +328,14 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-25T19:31:28.544076+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
       {
         "game": "TLauncher",
         "timestamp": "2026-12-25T18:16:06.113890+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1140558605771350016/1142030771398385665.png"
       },
@@ -1096,7 +1096,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-24T23:01:41.033895+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1275,7 +1275,7 @@
     ],
     "custom_status": "Margonem",
     "joined": "18.06.2025",
-    "joined_days": 554,
+    "joined_days": 555,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1484,7 +1484,7 @@
       {
         "game": "Warhammer 40,000: Rogue Trader",
         "timestamp": "2026-12-21T20:01:44.203130+00:00",
-        "time": "3 d. temu",
+        "time": "4 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186680/ab031cfd5cf227ae2ec17b0ba93c468ec7c06978/capsule_231x87.jpg?t=1796743300"
       },
@@ -1721,7 +1721,7 @@
     "main_game": "Counter-Strike 2 with Medal",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
-      "Counter-Strike 2 with Medal": 46,
+      "Counter-Strike 2 with Medal": 47,
       "Minecraft with Medal": 1,
       "GTA V with Medal": 2,
       "Schedule I with Medal": 5,
@@ -1743,7 +1743,7 @@
     "activity_log": [
       {
         "game": "Counter-Strike 2 with Medal",
-        "timestamp": "2026-12-25T20:01:40.011219+00:00",
+        "timestamp": "2026-12-25T20:16:16.041828+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
@@ -1765,7 +1765,7 @@
       {
         "game": "Brotato with Medal",
         "timestamp": "2026-12-25T12:02:02.114063+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
       },
@@ -1829,7 +1829,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: Hallucination - Regard; Olly Alexander (Years & Years)",
+    "main_game": "CLIP STUDIO",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 37,
@@ -1837,7 +1837,7 @@
       "Warframe": 182,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 41
+      "CLIP STUDIO": 42
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1849,9 +1849,16 @@
     },
     "activity_log": [
       {
+        "game": "CLIP STUDIO",
+        "timestamp": "2026-12-25T20:16:16.041828+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
+      {
         "game": "Warframe",
         "timestamp": "2026-12-25T19:46:05.168255+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -1875,13 +1882,6 @@
         "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
-      },
-      {
-        "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2026-12-22T16:16:11.724837+00:00",
-        "time": "3 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
     ],
     "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
@@ -2188,7 +2188,7 @@
     "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
-      "Warframe": 205,
+      "Warframe": 206,
       "Counter-Strike 2": 26
     },
     "game_icons": {
@@ -2198,7 +2198,7 @@
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-25T20:01:40.011219+00:00",
+        "timestamp": "2026-12-25T20:16:16.041828+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
@@ -3069,7 +3069,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 402,
+      "Arthion": 403,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3081,7 +3081,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-25T20:01:40.011219+00:00",
+        "timestamp": "2026-12-25T20:16:16.041828+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3089,7 +3089,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3489,7 +3489,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Teamfight Tactics",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Teamfight Tactics",
     "game_counts": {
       "WARDOGS": 6,
@@ -3517,14 +3517,14 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-25T20:01:40.011219+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-25T19:31:28.544076+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3538,7 +3538,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-25T11:01:49.837373+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3552,7 +3552,7 @@
     ],
     "custom_status": "",
     "joined": "23.06.2025",
-    "joined_days": 549,
+    "joined_days": 550,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3708,7 +3708,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Conan Exiles with Medal",
+    "main_game": "⚔️Wychowany w piaskach -  Conan Exiles Enhanced",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3738,7 +3738,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-25T20:01:40.011219+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -3962,7 +3962,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-25T19:31:28.544076+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
