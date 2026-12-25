@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-25T22:01:39.211489+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -90,7 +90,7 @@
     ],
     "custom_status": "",
     "joined": "07.02.2023",
-    "joined_days": 1416,
+    "joined_days": 1417,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1718,7 +1718,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Zero Hour with Medal",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 49,
@@ -1728,7 +1728,8 @@
       "Sekiro: Shadows Die Twice with Medal": 1,
       "PayDay 2 with Medal": 2,
       "Rocket League with Medal": 2,
-      "Brotato with Medal": 7
+      "Brotato with Medal": 7,
+      "Zero Hour with Medal": 1
     },
     "game_icons": {
       "Counter-Strike 2 with Medal": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg",
@@ -1738,9 +1739,17 @@
       "Sekiro: Shadows Die Twice with Medal": "https://media.discordapp.net/external/st3vhWFlqioFF8ipwNvPSTPfUCqi4G9mrYrec-EJLmw/https/cdn.medal.tv/games/407/cover.jpg",
       "PayDay 2 with Medal": "https://media.discordapp.net/external/6m52e1Ee4hONe-2iNIgcb8C0j8i1OZpJW1x6aRmdXFM/https/cdn.medal.tv/assets/img/steam/apps/218620/icon-vGv4Ehu0GlUAdPUWUdaVJplqJwo%3D.jpg",
       "Rocket League with Medal": "https://media.discordapp.net/external/EAIthTzEkepjAAsUf0EP6j2r3QCnYLd3IgLeIi66u9I/https/cdn.medal.tv/asset/games/rocket-league/icon-1734632850188.jpg",
-      "Brotato with Medal": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
+      "Brotato with Medal": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg",
+      "Zero Hour with Medal": "https://media.discordapp.net/external/fVOsYw5fvPFNg0SMAPQ1QqJdwkvJtty1rIyATq1Mv1k/https/cdn.medal.tv/assets/img/steam/apps/1359090/icon-adAE4a2QkC3_L2kNf9YDthCu1ZI.jpg"
     },
     "activity_log": [
+      {
+        "game": "Zero Hour with Medal",
+        "timestamp": "2026-12-25T22:46:04.309836+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://media.discordapp.net/external/fVOsYw5fvPFNg0SMAPQ1QqJdwkvJtty1rIyATq1Mv1k/https/cdn.medal.tv/assets/img/steam/apps/1359090/icon-adAE4a2QkC3_L2kNf9YDthCu1ZI.jpg"
+      },
       {
         "game": "Brotato with Medal",
         "timestamp": "2026-12-25T21:16:12.223355+00:00",
@@ -1768,13 +1777,6 @@
         "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
-      },
-      {
-        "game": "Brotato with Medal",
-        "timestamp": "2026-12-25T12:02:02.114063+00:00",
-        "time": "10 godz. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
       }
     ],
     "custom_status": "𝓢𝓞𝓑𝓔𝓡",
@@ -1837,7 +1839,7 @@
       "Warframe": 182,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 51
+      "CLIP STUDIO": 52
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1850,7 +1852,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-25T22:31:53.307976+00:00",
+        "timestamp": "2026-12-25T22:46:04.309836+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -2158,7 +2160,7 @@
     "name": "Młody Gipsy",
     "handle": "@mlodygipsy",
     "avatar": "https://cdn.discordapp.com/avatars/401424418720448514/828c3ab4a6267592bcb88bd3ca41941a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2185,7 +2187,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Warframe",
+    "main_game": "Brak",
     "faction": "Warframe",
     "game_counts": {
       "Warframe": 215,
@@ -2199,7 +2201,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-25T22:31:53.307976+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -3069,7 +3071,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 412,
+      "Arthion": 413,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3081,7 +3083,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-25T22:31:53.307976+00:00",
+        "timestamp": "2026-12-25T22:46:04.309836+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3933,7 +3935,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 8
+      "Conan Exiles": 9
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3963,7 +3965,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-25T22:31:53.307976+00:00",
+        "timestamp": "2026-12-25T22:46:04.309836+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
