@@ -41,6 +41,13 @@ GAME_KEYWORDS = {
             "yennifer", "triss", "ciri",
         ],
     ),
+    "bellwright": (
+        "Bellwright",
+        [
+            "#bellwright",
+            "bellwright",
+        ],
+    ),
 }
 
 
@@ -303,7 +310,7 @@ def parse_screenshot_caption(raw_content: str, fallback_name: str = "") -> tuple
 
     # Usuń hashtagi z nazwami gier lub tagi z # na końcu/w treści tytułu (np. #bannerlord, #valheim, #conan, #enshrouded itp.)
     text_no_game_tags = re.sub(
-        r"\s*#(?:witcher3|wiedzmin3|wiedźmin3|the[-_ ]?witcher|wiedzmin|wiedźmin|bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b",
+        r"\s*#(?:bellwright|witcher3|wiedzmin3|wiedźmin3|the[-_ ]?witcher|wiedzmin|wiedźmin|bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b",
         "",
         text,
         flags=re.IGNORECASE,
@@ -595,7 +602,7 @@ async def sync_all_media() -> int:
                                     updated_existing = True
                                 cur_t = str(item.get("title") or "").strip()
                                 cleaned_cur_t = re.sub(
-                                    r"\s*#(?:witcher3|wiedzmin3|wiedźmin3|the[-_ ]?witcher|wiedzmin|wiedźmin|bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b",
+                                    r"\s*#(?:bellwright|witcher3|wiedzmin3|wiedźmin3|the[-_ ]?witcher|wiedzmin|wiedźmin|bannerlord|mount[-_ ]?blade|valheim|conan(?:[-_ ]?exiles)?|enshrouded|[a-z0-9ąćęłńóśźż_-]{2,24})\b",
                                     "",
                                     cur_t,
                                     flags=re.IGNORECASE,
