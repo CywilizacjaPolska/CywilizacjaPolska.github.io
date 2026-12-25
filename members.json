@@ -1792,7 +1792,7 @@
     "name": "𝕊𝕒𝕝𝕚 𓃦",
     "handle": "@sali_white_wolf",
     "avatar": "https://cdn.discordapp.com/avatars/327014602812555284/3c9be0e6f749b23478bca597e16023e5.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1827,7 +1827,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 31,
@@ -1882,7 +1882,7 @@
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
     ],
-    "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
+    "custom_status": "",
     "joined": "20.06.2025",
     "joined_days": 552,
     "veteran_title": "Legenda Osady",
@@ -3067,7 +3067,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 373,
+      "Arthion": 374,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3079,7 +3079,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-25T02:01:55.644329+00:00",
+        "timestamp": "2026-12-25T02:16:04.908707+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3918,7 +3918,7 @@
       "RuneScape: Dragonwilds": 2,
       "Kenshi": 2,
       "Mount & Blade II: Bannerlord": 6,
-      "Bellwright": 166,
+      "Bellwright": 167,
       "Dawn of Defiance": 1,
       "Minecraft Dungeons II  ": 3,
       "HumanitZ  ": 2,
@@ -3959,7 +3959,7 @@
     "activity_log": [
       {
         "game": "Bellwright",
-        "timestamp": "2026-12-25T02:01:55.644329+00:00",
+        "timestamp": "2026-12-25T02:16:04.908707+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812450/c479dda6fcd1e9edf38fe18a02ca21aab153664e/capsule_231x87_alt_assets_3.jpg?t=1796668304"
