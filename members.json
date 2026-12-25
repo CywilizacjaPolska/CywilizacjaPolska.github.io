@@ -335,7 +335,7 @@
       {
         "game": "TLauncher",
         "timestamp": "2026-12-25T18:16:06.113890+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1140558605771350016/1142030771398385665.png"
       },
@@ -1290,7 +1290,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1325,7 +1325,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1675,7 +1675,7 @@
     "name": "xMonst33rekk",
     "handle": "@yung_monsteerek",
     "avatar": "https://cdn.discordapp.com/avatars/1185613852306575360/fcd9aaf38b24a52a3d9ed54c6f438112.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1718,7 +1718,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Counter-Strike 2 with Medal",
     "game_counts": {
       "Counter-Strike 2 with Medal": 49,
@@ -1746,7 +1746,7 @@
       {
         "game": "Zero Hour with Medal",
         "timestamp": "2026-12-25T22:46:04.309836+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/fVOsYw5fvPFNg0SMAPQ1QqJdwkvJtty1rIyATq1Mv1k/https/cdn.medal.tv/assets/img/steam/apps/1359090/icon-adAE4a2QkC3_L2kNf9YDthCu1ZI.jpg"
       },
@@ -1779,7 +1779,7 @@
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       }
     ],
-    "custom_status": "𝓢𝓞𝓑𝓔𝓡",
+    "custom_status": "",
     "joined": "27.02.2026",
     "joined_days": 301,
     "veteran_title": "Weteran Survivalu",
@@ -1839,7 +1839,7 @@
       "Warframe": 182,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 53
+      "CLIP STUDIO": 54
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1852,7 +1852,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-25T23:01:43.954491+00:00",
+        "timestamp": "2026-12-25T23:16:09.037991+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -2201,7 +2201,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-25T22:31:53.307976+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -3071,7 +3071,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 414,
+      "Arthion": 415,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3083,7 +3083,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-25T23:01:43.954491+00:00",
+        "timestamp": "2026-12-25T23:16:09.037991+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3547,7 +3547,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-25T11:01:49.837373+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       }
@@ -3935,7 +3935,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 10
+      "Conan Exiles": 11
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3965,7 +3965,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-25T23:01:43.954491+00:00",
+        "timestamp": "2026-12-25T23:16:09.037991+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
@@ -4108,7 +4108,7 @@
       {
         "game": "Battlefield V",
         "timestamp": "2026-12-18T23:01:54.660141+00:00",
-        "time": "6 d. temu",
+        "time": "1 tyg. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238810/capsule_231x87.jpg?t=1772707365"
       },
