@@ -154,7 +154,7 @@
     "name": "Killer_ghost1900",
     "handle": "@killer_ghost1900.",
     "avatar": "https://cdn.discordapp.com/avatars/1489385320159121572/88aef4a535253de2fa27ea5aff90a529.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -193,7 +193,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "HELLDIVERS 2",
     "game_counts": {
       "HELLDIVERS 2": 24,
@@ -1753,7 +1753,7 @@
       {
         "game": "Brotato with Medal",
         "timestamp": "2026-12-25T21:16:12.223355+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
       },
@@ -1767,7 +1767,7 @@
       {
         "game": "Brotato with Medal",
         "timestamp": "2026-12-25T15:16:22.733536+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/xhsBqK8JSIOL5m-pHirmtEoJwLh7vBY1lf4h6Frqd2c/https/cdn.medal.tv/asset/games/brotato/icon-1736786622330.jpg"
       },
@@ -1839,7 +1839,7 @@
       "Warframe": 182,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 66
+      "CLIP STUDIO": 67
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1852,7 +1852,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-26T02:16:08.823050+00:00",
+        "timestamp": "2026-12-26T02:31:23.630958+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3041,7 +3041,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/164e508ab7469d7a20f7096262118af1.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3068,7 +3068,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 426,
@@ -3084,7 +3084,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-26T02:01:39.295732+00:00",
-        "time": "Przed chwilą",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3710,7 +3710,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "⚔️Wychowany w piaskach -  Conan Exiles Enhanced",
+    "main_game": "Conan Exiles with Medal",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3719,7 +3719,7 @@
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
-      "Conan Exiles with Medal": 9,
+      "Conan Exiles with Medal": 10,
       "Bellwright": 1,
       "Unreal Editor – Bellwright": 1,
       "Unreal Engine with Medal": 2
@@ -3739,8 +3739,8 @@
     "activity_log": [
       {
         "game": "Conan Exiles with Medal",
-        "timestamp": "2026-12-25T20:01:40.011219+00:00",
-        "time": "6 godz. temu",
+        "timestamp": "2026-12-26T02:31:23.630958+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -3935,7 +3935,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 23
+      "Conan Exiles": 24
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3965,7 +3965,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-26T02:16:08.823050+00:00",
+        "timestamp": "2026-12-26T02:31:23.630958+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
