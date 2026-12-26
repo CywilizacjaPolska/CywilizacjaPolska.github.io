@@ -19,6 +19,10 @@ DISCORD_TOKEN = raw_discord_token.strip().strip('"').strip("'")
 GUILD_ID = int(os.getenv("GUILD_ID", "1016310238141481010"))
 MEDAL_CHANNEL_ID = int(os.getenv("MEDAL_CHANNEL_ID", "1348464987387072585"))
 SCREENY_CHANNEL_ID = int(os.getenv("SCREENY_CHANNEL_ID", "1579255713631305900"))
+_raw_screeny_ids = os.getenv("SCREENY_CHANNEL_IDS", "1579255713631305900,1302154251811684353")
+SCREENY_CHANNEL_IDS = [int(x.strip()) for x in _raw_screeny_ids.split(",") if x.strip().isdigit()]
+if SCREENY_CHANNEL_ID > 0 and SCREENY_CHANNEL_ID not in SCREENY_CHANNEL_IDS:
+    SCREENY_CHANNEL_IDS.insert(0, SCREENY_CHANNEL_ID)
 OUTPUT_JSON_PATH = Path(os.getenv("MEDAL_JSON_PATH", "medal-clips.json"))
 POLL_INTERVAL_SECONDS = int(os.getenv("MEDAL_POLL_INTERVAL", "300"))
 HISTORY_LIMIT = int(os.getenv("MEDAL_HISTORY_LIMIT", "50"))
@@ -554,11 +558,14 @@ async def sync_all_media() -> int:
         screeny_scanned_ok = False
         active_image_keys: set[str] = set()
         active_screen_msg_ids: set[str] = set()
+        scanned_screen_channels = 0
 
-        screeny_channel = await _get_channel_safe(SCREENY_CHANNEL_ID)
-        if screeny_channel is not None:
-            screeny_scanned_ok = True
-            print(f"[INFO] Skanuję kanał screenów {SCREENY_CHANNEL_ID} (limit: {HISTORY_LIMIT})")
+        for ch_id in SCREENY_CHANNEL_IDS:
+            screeny_channel = await _get_channel_safe(ch_id)
+            if screeny_channel is None:
+                continue
+            scanned_screen_channels += 1
+            print(f"[INFO] Skanuję kanał screenów {ch_id} (limit: {HISTORY_LIMIT})")
             async for msg in screeny_channel.history(limit=HISTORY_LIMIT):
                 images = extract_message_images(msg)
                 if not images:
@@ -642,6 +649,8 @@ async def sync_all_media() -> int:
                     })
                     added_count += 1
 
+        screeny_scanned_ok = (scanned_screen_channels == len(SCREENY_CHANNEL_IDS) and scanned_screen_channels > 0)
+
         # Usuwamy wpisy usunięte z Discorda oraz linki, które przestały działać (403/404/410)
         removed_count = 0
         filtered_existing: list[dict] = []
@@ -701,7 +710,7 @@ async def sync_all_media() -> int:
             save_clips(OUTPUT_JSON_PATH, deduped_merged)
             print(f"[OK] Zapisano zmiany w {OUTPUT_JSON_PATH} (nowych: {added_count}, usuniętych: {removed_count}, zaktualizowano: {updated_existing})")
         else:
-            print(f"[INFO] Brak zmian do zapisania (kanał screenów: {SCREENY_CHANNEL_ID})")
+            print(f"[INFO] Brak zmian do zapisania (kanały screenów: {SCREENY_CHANNEL_IDS})")
 
         return added_count
 
@@ -846,7 +855,7 @@ async def on_ready():
 async def on_message(message: discord.Message):
     if message.author.bot:
         return
-    if message.channel.id == SCREENY_CHANNEL_ID:
+    if message.channel.id in SCREENY_CHANNEL_IDS:
         if extract_message_images(message):
             await asyncio.sleep(1.0)
             await sync_all_media()
@@ -878,7 +887,7 @@ async def on_message_edit(before: discord.Message, after: discord.Message):
 
 @client.event
 async def on_raw_message_delete(payload: discord.RawMessageDeleteEvent):
-    if payload.channel_id in (MEDAL_CHANNEL_ID, SCREENY_CHANNEL_ID):
+    if payload.channel_id == MEDAL_CHANNEL_ID or payload.channel_id in SCREENY_CHANNEL_IDS:
         await sync_all_media()
 
 
