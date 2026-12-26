@@ -312,7 +312,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 89,
+      "Farming Simulator 25": 90,
       "TLauncher": 4
     },
     "game_icons": {
@@ -327,7 +327,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-26T13:31:39.127000+00:00",
+        "timestamp": "2026-12-26T13:46:07.274956+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -1299,7 +1299,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1334,7 +1334,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1459,7 +1459,7 @@
       "Wartales": 76,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 4,
-      "Going Medieval": 73
+      "Going Medieval": 74
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1471,7 +1471,7 @@
     "activity_log": [
       {
         "game": "Going Medieval",
-        "timestamp": "2026-12-26T13:31:39.127000+00:00",
+        "timestamp": "2026-12-26T13:46:07.274956+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
@@ -1755,7 +1755,7 @@
       {
         "game": "Zero Hour with Medal",
         "timestamp": "2026-12-25T22:46:04.309836+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/fVOsYw5fvPFNg0SMAPQ1QqJdwkvJtty1rIyATq1Mv1k/https/cdn.medal.tv/assets/img/steam/apps/1359090/icon-adAE4a2QkC3_L2kNf9YDthCu1ZI.jpg"
       },
@@ -1840,7 +1840,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: Creep - SP3CTRUM; BELLA X",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 37,
@@ -1869,7 +1869,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-25T19:46:05.168255+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -2210,7 +2210,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-25T22:31:53.307976+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -3080,7 +3080,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 431,
+      "Arthion": 432,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3092,7 +3092,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-26T13:31:39.127000+00:00",
+        "timestamp": "2026-12-26T13:46:07.274956+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3287,7 +3287,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "09.08.2025",
-    "joined_days": 503,
+    "joined_days": 504,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3363,7 +3363,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3398,7 +3398,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3551,7 +3551,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-26T08:46:03.960270+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3730,7 +3730,7 @@
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
-      "Conan Exiles with Medal": 13,
+      "Conan Exiles with Medal": 14,
       "Bellwright": 1,
       "Unreal Editor – Bellwright": 1,
       "Unreal Engine with Medal": 2
@@ -3750,7 +3750,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles with Medal",
-        "timestamp": "2026-12-26T13:31:39.127000+00:00",
+        "timestamp": "2026-12-26T13:46:07.274956+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
@@ -4399,7 +4399,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 23
+      "Conan Exiles": 24
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4408,7 +4408,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-26T13:31:39.127000+00:00",
+        "timestamp": "2026-12-26T13:46:07.274956+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
