@@ -335,7 +335,7 @@
       {
         "game": "TLauncher",
         "timestamp": "2026-12-25T18:16:06.113890+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1140558605771350016/1142030771398385665.png"
       },
@@ -1839,7 +1839,7 @@
       "Warframe": 182,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 81
+      "CLIP STUDIO": 82
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1852,7 +1852,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-26T06:02:01.739108+00:00",
+        "timestamp": "2026-12-26T06:16:07.315069+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -4519,6 +4519,75 @@
     "recent_activity": []
   },
   {
+    "id": "1518993835957551134",
+    "name": "PiTeR",
+    "handle": "@piter9876",
+    "avatar": "https://cdn.discordapp.com/embed/avatars/3.png",
+    "status": "offline",
+    "role": "║🥴║Gracz",
+    "role_color": "#1f8b4c",
+    "all_roles": [
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
+      },
+      {
+        "name": "Widz🎬",
+        "color": "#1abc9c"
+      },
+      {
+        "name": "Zweryfikowany/a✅",
+        "color": "#9aff9a"
+      },
+      {
+        "name": "🎙️",
+        "color": "#ffffff"
+      },
+      {
+        "name": "FB",
+        "color": "#3498db"
+      },
+      {
+        "name": "45",
+        "color": "#1e88e5"
+      },
+      {
+        "name": "🗃️",
+        "color": "#f80505"
+      },
+      {
+        "name": "7Days to die",
+        "color": "#e91e63"
+      }
+    ],
+    "level": 5,
+    "xp": 750,
+    "rank": 66,
+    "tokens": 0,
+    "messages": 0,
+    "voice_time": "0h 0m",
+    "main_game": "Brak",
+    "faction": "Wędrowiec",
+    "game_counts": {},
+    "game_icons": {},
+    "activity_log": [],
+    "custom_status": "",
+    "joined": "26.12.2026",
+    "joined_days": 0,
+    "veteran_title": "Podróżnik",
+    "equipment": {
+      "weapon": "Brak",
+      "armor": "Brak",
+      "amulet": "Brak"
+    },
+    "achievements": [],
+    "recent_activity": []
+  },
+  {
     "id": "391135232029360130",
     "name": "SoCoCold",
     "handle": "@sococold",
@@ -4538,7 +4607,7 @@
     ],
     "level": 5,
     "xp": 789,
-    "rank": 66,
+    "rank": 67,
     "tokens": 0,
     "messages": 4,
     "voice_time": "0h 0m",
@@ -4579,7 +4648,7 @@
     ],
     "level": 5,
     "xp": 750,
-    "rank": 67,
+    "rank": 68,
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
