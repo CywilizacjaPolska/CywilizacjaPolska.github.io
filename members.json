@@ -1256,7 +1256,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-26T10:16:11.317939+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -1618,10 +1618,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "R.E.P.O.",
+    "main_game": "VRChat",
     "faction": "Crusader Kings III",
     "game_counts": {
-      "VRChat": 2,
+      "VRChat": 3,
       "Warhammer 40,000: Dawn of War IV": 8,
       "Crusader Kings III": 9,
       "R.E.P.O.": 2
@@ -1634,16 +1634,23 @@
     },
     "activity_log": [
       {
+        "game": "VRChat",
+        "timestamp": "2026-12-27T01:31:23.536824+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
+      },
+      {
         "game": "R.E.P.O.",
         "timestamp": "2026-12-27T01:16:09.186226+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346410610724866.png"
       },
       {
         "game": "Warhammer 40,000: Dawn of War IV",
         "timestamp": "2026-12-26T22:31:22.643255+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
       },
@@ -1660,13 +1667,6 @@
         "time": "1 tyg. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
-      },
-      {
-        "game": "VRChat",
-        "timestamp": "2026-12-14T22:35:41.350829+00:00",
-        "time": "1 tyg. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       }
     ],
     "custom_status": "",
@@ -3099,7 +3099,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-27T01:01:50.927418+00:00",
-        "time": "Przed chwilą",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3536,7 +3536,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-26T22:16:22.198229+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3550,7 +3550,7 @@
       {
         "game": "Cyberpunk 2077",
         "timestamp": "2026-12-26T10:16:11.317939+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/590e0988a2fb79f44d3e31e41fd4949eb76abc41/capsule_231x87.jpg?t=1794474878"
       },
@@ -3952,7 +3952,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 70
+      "Conan Exiles": 71
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3982,7 +3982,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-27T01:16:09.186226+00:00",
+        "timestamp": "2026-12-27T01:31:23.536824+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
@@ -4415,7 +4415,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-12-26T16:16:11.452727+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
       },
