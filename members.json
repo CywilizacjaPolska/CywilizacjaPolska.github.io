@@ -39,12 +39,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Dying Light 2: Stay Human - Reloaded Edition",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
       "Tom Clancy's The Division 2": 84,
       "Tom Clancy's The Division": 6,
-      "Dying Light 2: Stay Human - Reloaded Edition": 54
+      "Dying Light 2: Stay Human - Reloaded Edition": 55
     },
     "game_icons": {
       "Tom Clancy's The Division 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334",
@@ -52,6 +52,13 @@
       "Dying Light 2: Stay Human - Reloaded Edition": null
     },
     "activity_log": [
+      {
+        "game": "Dying Light 2: Stay Human - Reloaded Edition",
+        "timestamp": "2026-12-27T12:16:10.231676+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-26T21:46:06.737502+00:00",
@@ -79,13 +86,6 @@
         "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
-      },
-      {
-        "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-23T22:31:35.913185+00:00",
-        "time": "3 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       }
     ],
     "custom_status": "",
@@ -1299,7 +1299,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1334,7 +1334,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1459,7 +1459,7 @@
       "Wartales": 76,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 4,
-      "Going Medieval": 108
+      "Going Medieval": 109
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1471,7 +1471,7 @@
     "activity_log": [
       {
         "game": "Going Medieval",
-        "timestamp": "2026-12-27T12:01:45.323573+00:00",
+        "timestamp": "2026-12-27T12:16:10.231676+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
@@ -1618,10 +1618,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Crusader Kings III",
+    "main_game": "VRChat",
     "faction": "Crusader Kings III",
     "game_counts": {
-      "VRChat": 4,
+      "VRChat": 5,
       "Warhammer 40,000: Dawn of War IV": 8,
       "Crusader Kings III": 14,
       "R.E.P.O.": 2
@@ -1634,9 +1634,16 @@
     },
     "activity_log": [
       {
+        "game": "VRChat",
+        "timestamp": "2026-12-27T12:16:10.231676+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
+      },
+      {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-27T12:01:45.323573+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1650,7 +1657,7 @@
       {
         "game": "R.E.P.O.",
         "timestamp": "2026-12-27T01:16:09.186226+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346410610724866.png"
       },
@@ -1660,13 +1667,6 @@
         "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
-      },
-      {
-        "game": "Crusader Kings III",
-        "timestamp": "2026-12-26T21:16:08.216775+00:00",
-        "time": "14 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       }
     ],
     "custom_status": "",
@@ -1873,7 +1873,7 @@
       {
         "game": "Star Wars: The Old Republic",
         "timestamp": "2026-12-26T21:16:08.216775+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
       },
@@ -2216,7 +2216,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-27T00:02:05.287073+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -3056,7 +3056,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/164e508ab7469d7a20f7096262118af1.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3083,7 +3083,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 477,
@@ -3099,7 +3099,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-27T01:01:50.927418+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3149,7 +3149,7 @@
     "name": "Niezrównoważony95",
     "handle": "@niezrownowazony95",
     "avatar": "https://cdn.discordapp.com/avatars/706224045984710678/99c7dd7d5c443ecfdb89e558628d611f.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3172,7 +3172,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3510,7 +3510,7 @@
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 68,
+      "Teamfight Tactics": 69,
       "Valor Mortis": 11,
       "League of Legends": 4,
       "Slime Rancher": 2,
@@ -3535,7 +3535,7 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2026-12-27T12:01:45.323573+00:00",
+        "timestamp": "2026-12-27T12:16:10.231676+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3543,7 +3543,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-27T11:16:09.433060+00:00",
-        "time": "45 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3557,14 +3557,14 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-27T08:16:04.650649+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-27T08:01:55.829633+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
