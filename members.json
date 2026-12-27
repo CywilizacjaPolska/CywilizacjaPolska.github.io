@@ -1624,21 +1624,21 @@
       "VRChat": 2,
       "Warhammer 40,000: Dawn of War IV": 8,
       "Crusader Kings III": 9,
-      "R.E.P.O.": 1
+      "R.E.P.O.": 2
     },
     "game_icons": {
       "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735",
       "Warhammer 40,000: Dawn of War IV": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810",
       "Crusader Kings III": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637",
-      "R.E.P.O.": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346412414533652.png"
+      "R.E.P.O.": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346410610724866.png"
     },
     "activity_log": [
       {
         "game": "R.E.P.O.",
-        "timestamp": "2026-12-27T01:01:50.927418+00:00",
+        "timestamp": "2026-12-27T01:16:09.186226+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346412414533652.png"
+        "icon": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346410610724866.png"
       },
       {
         "game": "Warhammer 40,000: Dawn of War IV",
@@ -1650,7 +1650,7 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-26T21:16:08.216775+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1873,7 +1873,7 @@
       {
         "game": "Star Wars: The Old Republic",
         "timestamp": "2026-12-26T21:16:08.216775+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
       },
@@ -2216,7 +2216,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-27T00:02:05.287073+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -2401,7 +2401,7 @@
       {
         "game": "Battlefield 6",
         "timestamp": "2026-12-21T01:16:08.358778+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/d7ae078e0a543a97ff5a5d72165999535b0b1cdc/capsule_231x87.jpg?t=1796745552"
       },
@@ -3056,7 +3056,7 @@
     "name": "Melkolf",
     "handle": "@melkolf",
     "avatar": "https://cdn.discordapp.com/avatars/433350268046934026/164e508ab7469d7a20f7096262118af1.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3083,7 +3083,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Arthion",
+    "main_game": "Brak",
     "faction": "Arthion",
     "game_counts": {
       "Arthion": 477,
@@ -3099,7 +3099,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-27T01:01:50.927418+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3369,7 +3369,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3404,7 +3404,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3952,7 +3952,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 69
+      "Conan Exiles": 70
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -3982,7 +3982,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-27T01:01:50.927418+00:00",
+        "timestamp": "2026-12-27T01:16:09.186226+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
