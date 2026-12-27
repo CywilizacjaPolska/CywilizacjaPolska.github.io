@@ -21,6 +21,41 @@
       --game-accent-border: rgba(217, 119, 36, 0.55);
       --game-accent-text: #ffedd5;
     }
+
+    .mods-collapse-toggle {
+      width: 100%;
+      margin-top: 0.9rem;
+      padding: 0.72rem 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .mods-collapse-toggle:hover {
+      background: rgba(217, 119, 36, 0.12);
+      border-color: var(--game-accent-border);
+    }
+    .mods-collapse-toggle svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.25s ease;
+    }
+    .mods-collapse-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+    .mods-list.is-collapsed .mod-row:nth-child(n+6) {
+      display: none;
+    }
+
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -208,14 +243,14 @@
                 Kolekcja Steam Workshop (auto-pobieranie)
               </span>
             </div>
-            <div class="mods-list">
+            <div class="mods-list is-collapsed" id="mods-list">
               <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Pippi - User & Server Management</strong>
+                  <strong>ModControlPanel (Enhanced)</strong>
                   <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Narzędzia administracyjne, ekonomia serwerowa, portale i wydarzenia.</p>
+                <p>Panel konfiguracyjny do zarządzania ustawieniami modyfikacji bezpośrednio w grze.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -224,22 +259,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Less Building Placement Restrictions</strong>
-                  <span class="mod-tag mod-tag--workshop">Workshop</span>
-                </div>
-                <p>Większa swoboda łączenia elementów architektonicznych przy budowie zamków.</p>
-              </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
-              </div>
-            </div>
-<div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Hosav's Custom UI Mod</strong>
+                  <strong>Simple Modlist v5.0.6 (by Xevyr)</strong>
                   <span class="mod-tag mod-tag--qol">QoL</span>
                 </div>
-                <p>Minimapa, paski życia przeciwników oraz przejrzyste statystyki postaci.</p>
+                <p>Czytelna i uporządkowana lista aktywnych modów na serwerze.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -248,10 +271,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Fashionist</strong>
+                  <strong>Tot ! Enhanced Sudo 1.3.61</strong>
                   <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>System transmogryfikacji pancerzy i stojaki na uzbrojenie w twierdzach.</p>
+                <p>System uprawnień, komend i konfiguracji dla pakietu modów Tot.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -260,7 +283,55 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Unlock Plus</strong>
+                  <strong>Tot ! Enhanced Custom 1.10.44</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Zaawansowana personalizacja wyglądu postaci, twarzy, sylwetki i strojów.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Tot ! Enhanced Admin 0.9.41 alpha</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Rozbudowane narzędzia administracyjne z pakietu Tot dla ekipy serwera.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Tot ! Enhanced Chat 2.0.57 beta</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Rozszerzony czat serwerowy z kanałami, formatowaniem i funkcjami RP.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Stacksize Plus v2.0.3 (Enhanced)</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Zwiększone limity stackowania surowców, jedzenia i przedmiotów w ekwipunku.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Unlock Plus v2.0.6 (Enhanced)</strong>
                   <span class="mod-tag mod-tag--qol">QoL</span>
                 </div>
                 <p>Wygodne zarządzanie zamkami, drzwiami i dostępem dla członków klanu.</p>
@@ -269,7 +340,311 @@
                 <span class="mod-req">Wymagany</span>
               </div>
             </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Level 300 - Enhanced</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Rozszerzony limit poziomów postaci do 300 oraz dodatkowy rozwój atrybutów.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
             </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Better Thralls v3.3.0 (Enhanced)</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Ulepszone zarządzanie towarzyszami i możliwość prowadzenia większej liczby niewolników.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Follower Remote (by Xevyr) v5.0.7</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Zdalne wydawanie poleceń, przywoływanie i kontrola towarzyszy.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>[Enhanced] EAA Lv50 Thralls and Extended Stats</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Rozwinięty system poziomów do 50 oraz rozszerzone statystyki niewolników.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>[Enhanced] Thrallable (Human)Bosses</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Możliwość ujarzmiania i rekrutowania ludzkich bossów jako towarzyszy.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Heroic Thralls</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Wzmocnione, heroiczne warianty niewolników o zwiększonej skuteczności w walce.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Thrall Inventory x2 (1.0.2) - Enhanced</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Podwojona pojemność ekwipunku towarzyszy podczas wypraw i transportu łupów.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Human Trafficking QoL - Bind and Drag Up to 5 Thralls at Once</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Wygodne wiązanie i jednoczesne ciągnięcie do 5 nieprzytomnych niewolników.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3744644973)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3722270581)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Thrall Reputation</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>System reputacji i relacji powiązany z niewolnikami oraz towarzyszami.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Will Of The Master</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Dodatkowe opcje kontroli i posłuszeństwa towarzyszy wobec gracza.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Alter Ego (Multi-character for CE Enhanced)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>System wielu postaci pozwalający przełączać się między bohaterami na jednym koncie.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Diverse Barkeeps</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Większa różnorodność wyglądu i charakteru barmanów w tawernach.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Valkyrie</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Dodatkowy styl, wyposażenie i elementy inspirowane walkiriami.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Sorceress</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Nowe elementy estetyczne i wyposażenie w klimacie magii oraz czarostwa.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Reforge & Refit</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Rozszerzone możliwości przekuwania, modyfikacji i dopasowywania ekwipunku.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Primal Instincts Enhanced</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Ulepszone mechaniki przetrwania i walki w wersji Enhanced.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3782941793)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>High Heels System 3.2.9</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>System obsługi obuwia na obcasie i automatycznej korekty wysokości postaci.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3788272773)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Twin-Bar v5.1.3 (by Xevyr)</strong>
+                  <span class="mod-tag mod-tag--qol">QoL</span>
+                </div>
+                <p>Podwójny pasek skrótów zapewniający szybszy dostęp do broni i przedmiotów.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3748867573)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3741725671)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3718830483)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+            </div>
+            <button type="button" class="mods-collapse-toggle" id="mods-toggle-btn" aria-expanded="false" aria-controls="mods-list">
+              <span>Pokaż wszystkie mody (33)</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
             <p style="color: #94a3b8; font-size: 0.82rem; margin: 1.1rem 0 0; line-height: 1.5;">
               💡 Aktualną paczkę modów, ewentualne hasło dostępu oraz instrukcję instalacji jednym kliknięciem znajdziesz na naszym <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-weight: 700; text-decoration: none;">Discordzie ↗</a>.
             </p>
@@ -1060,6 +1435,29 @@
       } else {
         runDiscordInit();
       }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const modsList = document.getElementById('mods-list');
+      const toggleBtn = document.getElementById('mods-toggle-btn');
+      if (!modsList || !toggleBtn) return;
+
+      const totalMods = modsList.querySelectorAll('.mod-row').length;
+      const labelSpan = toggleBtn.querySelector('span');
+      if (labelSpan) labelSpan.textContent = `Pokaż wszystkie mody (${totalMods})`;
+
+      toggleBtn.addEventListener('click', () => {
+        const isCollapsed = modsList.classList.toggle('is-collapsed');
+        toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        if (labelSpan) {
+          labelSpan.textContent = isCollapsed
+            ? `Pokaż wszystkie mody (${totalMods})`
+            : 'Zwiń listę modów';
+        }
+      });
     })();
   </script>
 
