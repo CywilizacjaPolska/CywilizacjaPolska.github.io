@@ -539,6 +539,40 @@
       box-sizing: border-box !important;
       z-index: 9999 !important;
     }
+
+.gal-load-more-wrap {
+      display: none;
+      justify-content: center;
+      margin-top: 2.2rem;
+    }
+
+.gal-load-more-wrap.is-visible {
+      display: flex;
+    }
+
+.gal-load-more-btn {
+      background: linear-gradient(155deg, rgba(20, 29, 47, 0.96), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(229, 185, 78, 0.45);
+      color: #fde68a;
+      padding: 0.85rem 1.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+.gal-load-more-btn:hover {
+      background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
+      color: #090d16;
+      border-color: rgba(253, 224, 71, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 160, 23, 0.35);
+    }
+
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -619,6 +653,12 @@
             <button type="button" class="gal-filter-btn is-witcher-btn" data-filter="witcher3" onclick="filterGallery('witcher3', event)">🐺 Wiedźmin 3</button>
             <button type="button" class="gal-filter-btn" data-filter="bellwright" onclick="filterGallery('bellwright', event)">🏹 Bellwright</button>
           </div>
+        </div>
+
+        <div class="gal-load-more-wrap" id="gal-load-more-wrap">
+          <button type="button" class="gal-load-more-btn" id="gal-load-more-btn" onclick="loadMoreGalleryItems()">
+            Załaduj kolejne screeny
+          </button>
         </div>
       </div>
     </section>
@@ -837,6 +877,8 @@ const siteHeader = document.getElementById('site-header');
       });
     }
 
+    const GALLERY_ITEMS_PER_BATCH = 12;
+    let visibleGalleryLimit = GALLERY_ITEMS_PER_BATCH;
     let activeGalleryFilter = 'all';
     let lastClipsSignature = '';
 
@@ -897,7 +939,27 @@ const siteHeader = document.getElementById('site-header');
       }
     }
 
+    function updateLoadMoreButton(totalMatching) {
+      const wrap = document.getElementById('gal-load-more-wrap');
+      const btn = document.getElementById('gal-load-more-btn');
+      if (!wrap || !btn) return;
+
+      const remaining = Math.max(0, totalMatching - visibleGalleryLimit);
+      if (remaining > 0) {
+        wrap.classList.add('is-visible');
+        btn.textContent = `Załaduj kolejne screeny (pozostało: ${remaining})`;
+      } else {
+        wrap.classList.remove('is-visible');
+      }
+    }
+
+    function loadMoreGalleryItems() {
+      visibleGalleryLimit += GALLERY_ITEMS_PER_BATCH;
+      applyGalleryFilterToCards();
+    }
+
     function applyGalleryFilterToCards() {
+      let matchingCount = 0;
       document.querySelectorAll('#photo-grid .photo-card').forEach(card => {
         const cardGame = (card.dataset.game || '').toLowerCase();
         const cardType = (card.dataset.type || '').toLowerCase();
@@ -907,12 +969,19 @@ const siteHeader = document.getElementById('site-header');
           (activeGalleryFilter === 'image' && (cardType === 'image' || cardType === 'photo')) ||
           cardGame === activeGalleryFilter;
 
-        card.classList.toggle('is-hidden', !matches);
+        if (matches) {
+          matchingCount += 1;
+          card.classList.toggle('is-hidden', matchingCount > visibleGalleryLimit);
+        } else {
+          card.classList.add('is-hidden');
+        }
       });
+      updateLoadMoreButton(matchingCount);
     }
 
     function filterGallery(filterName, evt) {
       activeGalleryFilter = String(filterName || 'all').toLowerCase();
+      visibleGalleryLimit = GALLERY_ITEMS_PER_BATCH;
       document.querySelectorAll('.gal-filter-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === activeGalleryFilter);
       });
@@ -1305,7 +1374,7 @@ const siteHeader = document.getElementById('site-header');
               <div class="photo-thumb photo-thumb--clip">
                 <span class="photo-badge ${medalBadgeClass}">${escapeHtml(medalBadgeText)}</span>
                 <div class="medal-discord-frame">
-                  <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="eager" />
+                  <img src="${thumbSrc}" alt="${safeTitle}" class="medal-discord-cover" loading="lazy" />
                 </div>
                 <span class="medal-discord-play" aria-label="Odtwórz klip">▶</span>
                 <span class="photo-zoom-hint">▶ Odtwórz</span>
@@ -1344,6 +1413,7 @@ grid.prepend(fragment);
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         try { window.lucide.createIcons(); } catch (_) {}
       }
+      applyGalleryFilterToCards();
       loadMedalClips();
     });
   </script>
