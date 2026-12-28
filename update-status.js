@@ -25,16 +25,19 @@ function parseConanListPlayers(raw) {
   return players;
 }
 
-function queryConanRconListPlayers({ host, port, password, timeout = 5000 }) {
+function queryConanRconListPlayers({ host, port, password, timeout = 12000 }) {
   return new Promise((resolve, reject) => {
     const socket = net.createConnection({ host, port: Number(port) });
     let buffer = Buffer.alloc(0);
     let authed = false;
     let done = false;
+    let execResponseBody = '';
+    let quietTimer = null;
 
     const finish = (err, data) => {
       if (done) return;
       done = true;
+      if (quietTimer) clearTimeout(quietTimer);
       socket.destroy();
       if (err) reject(err);
       else resolve(data);
@@ -48,10 +51,20 @@ function queryConanRconListPlayers({ host, port, password, timeout = 5000 }) {
       pkt.writeInt32LE(id, 4);
       pkt.writeInt32LE(type, 8);
       bodyBuf.copy(pkt, 12);
+      pkt[12 + bodyBuf.length] = 0;
+      pkt[13 + bodyBuf.length] = 0;
       socket.write(pkt);
     };
 
-    socket.setTimeout(timeout, () => finish(new Error('RCON timeout')));
+    socket.setTimeout(timeout, () => {
+      if (authed && execResponseBody) {
+        return finish(null, parseConanListPlayers(execResponseBody));
+      }
+      const err = new Error('RCON timeout');
+      err.code = 'ETIMEDOUT';
+      finish(err);
+    });
+
     socket.on('error', (err) => finish(err));
 
     socket.on('connect', () => {
@@ -70,11 +83,16 @@ function queryConanRconListPlayers({ host, port, password, timeout = 5000 }) {
         buffer = buffer.slice(4 + len);
 
         if (!authed && type === 2) {
-          if (id === -1) return finish(new Error('Błędne hasło RCON'));
+          if (id === -1) return finish(new Error('Bledne haslo RCON'));
           authed = true;
           sendPacket(2, 2, 'ListPlayers'); // SERVERDATA_EXECCOMMAND = 2
         } else if (authed && id === 2) {
-          return finish(null, parseConanListPlayers(body));
+          execResponseBody += (execResponseBody ? '\n' : '') + body;
+          if (quietTimer) clearTimeout(quietTimer);
+          quietTimer = setTimeout(() => {
+            console.log('RCON raw ListPlayers:', JSON.stringify(execResponseBody));
+            finish(null, parseConanListPlayers(execResponseBody));
+          }, 400);
         }
       }
     });
@@ -117,7 +135,6 @@ function mergeConanPlayersWithRcon(gamedigPlayers, rconPlayers) {
     return p;
   });
 
-  // Jeśli RCON zwrócił graczy, których nie było w odpowiedzi GameDig
   for (const r of unusedRcon) {
     if (r.charName || r.playerName) {
       merged.push({
@@ -172,20 +189,22 @@ async function checkServers() {
 
         if (rconHost && rconPort && rconPassword) {
           try {
-            console.log(`Pobieranie nicków postaci z RCON (${rconHost}:${rconPort})...`);
+            console.log(`Pobieranie nickow postaci z RCON (${rconHost}:${rconPort})...`);
             const rconPlayers = await queryConanRconListPlayers({
               host: rconHost,
               port: rconPort,
               password: rconPassword,
-              timeout: 5000
+              timeout: 12000
             });
-            console.log(`RCON zwrócił ${rconPlayers.length} graczy.`);
+            console.log(`RCON zwrocil ${rconPlayers.length} graczy.`);
             playerList = mergeConanPlayersWithRcon(playerList, rconPlayers);
           } catch (rconErr) {
-            console.log(`Ostrzeżenie RCON dla conan: ${rconErr.message} (używam danych z GameDig)`);
+            console.log(
+              `Ostrzezenie RCON dla conan: ${rconErr.code ? rconErr.code + ' ' : ''}${rconErr.message} (uzywam danych z GameDig)`
+            );
           }
         } else {
-          console.log('Brak sekretów CONAN_RCON_PORT / CONAN_RCON_PASSWORD — pomijam RCON.');
+          console.log('Brak sekretow CONAN_RCON_PORT / CONAN_RCON_PASSWORD - pomijam RCON.');
         }
       }
 
@@ -195,17 +214,17 @@ async function checkServers() {
         playerList
       };
     } catch (error) {
-      console.log(`Błąd dla serwera ${key}:`, error.message);
+      console.log(`Blad dla serwera ${key}:`, error.message);
       statusData[key] = {
         online: false,
-        players: "0/0",
+        players: '0/0',
         playerList: []
       };
     }
   }
 
   fs.writeFileSync('status.json', JSON.stringify(statusData, null, 2));
-  console.log('Plik status.json został pomyślnie zaktualizowany!');
+  console.log('Plik status.json zostal pomyslnie zaktualizowany!');
 }
 
 checkServers();
