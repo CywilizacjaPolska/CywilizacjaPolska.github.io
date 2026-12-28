@@ -22,15 +22,29 @@ async function checkServers() {
       });
       
       console.log(`Sukces dla ${key}! Gracze: ${state.players.length}/${state.maxplayers}`);
+      const playerList = Array.isArray(state.players)
+        ? state.players
+            .map((p, idx) => {
+              const rawName = (p && (p.name || (p.raw && p.raw.name))) ? String(p.name || p.raw.name).trim() : '';
+              const timeVal = p && (p.time ?? (p.raw && p.raw.time));
+              return {
+                name: rawName || `Gracz #${idx + 1}`,
+                hasName: Boolean(rawName),
+                time: typeof timeVal === 'number' && Number.isFinite(timeVal) ? Math.round(timeVal) : null
+              };
+            })
+        : [];
       statusData[key] = {
         online: true,
-        players: `${state.players.length}/${state.maxplayers}`
+        players: `${state.players.length}/${state.maxplayers}`,
+        playerList
       };
     } catch (error) {
       console.log(`Błąd dla serwera ${key}:`, error.message);
       statusData[key] = {
         online: false,
-        players: "0/0"
+        players: "0/0",
+        playerList: []
       };
     }
   }

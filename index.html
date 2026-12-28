@@ -1875,6 +1875,118 @@
   }
 }
 
+
+.cp-players-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(217, 119, 36, 0.55);
+  background: rgba(217, 119, 36, 0.16);
+  color: #ffedd5;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.cp-players-btn:hover {
+  background: rgba(217, 119, 36, 0.32);
+  border-color: #f59e0b;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.cp-players-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 8, 15, 0.82);
+  backdrop-filter: blur(6px);
+}
+.cp-players-modal-backdrop.is-open {
+  display: flex;
+}
+.cp-players-modal {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(20, 27, 42, 0.98), rgba(9, 13, 22, 0.99));
+  border: 1px solid rgba(217, 119, 36, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  color: #e2e8f0;
+  font-family: "Manrope", sans-serif;
+}
+.cp-players-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cp-players-modal-head h3 {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  color: #ffedd5;
+}
+.cp-players-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.cp-players-modal-body {
+  padding: 1rem 1.2rem 1.2rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.cp-players-meta {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 0.85rem;
+}
+.cp-players-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.cp-players-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.cp-players-empty {
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  color: #94a3b8;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -2204,6 +2316,7 @@
                   </div>
                   <div class="cp-forge-status-right">
                     <span class="cp-forge-players" id="conan-players">brak odczytu</span>
+                    <button type="button" class="cp-players-btn" onclick="openConanPlayersModal(event)" title="Pokaż listę graczy na serwerze Conan Exiles">Gracze</button>
                     <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
                   </div>
                   <span class="copy-tooltip">Skopiowano IP!</span>
@@ -2351,6 +2464,7 @@
                 <span class="cp-players-wrap">
                   <i data-lucide="users" style="width: 15px; height: 15px; color: #94a3b8;"></i>
                   Gracze: <strong id="conan-players">brak odczytu</strong>
+                  <button type="button" class="cp-players-btn" onclick="openConanPlayersModal(event)" title="Pokaż listę graczy na serwerze Conan Exiles">Lista</button>
                 </span>
                 <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
               </div>
@@ -3411,6 +3525,9 @@
         if (!res.ok) throw new Error();
 
         const data = await res.json();
+        if (data && data.conan) {
+          window.__cpConanStatusCache = data.conan;
+        }
 
         ['valheim', 'conan', 'enshrouded'].forEach(game => {
           const info = data[game];
@@ -3943,6 +4060,86 @@
       } else {
         applyHeroPanelState();
       }
+    })();
+  </script>
+
+
+  <!-- MODAL LISTY GRACZY CONAN EXILES -->
+  <div class="cp-players-modal-backdrop" id="cp-conan-players-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-conan-players-title">
+    <div class="cp-players-modal" onclick="event.stopPropagation()">
+      <div class="cp-players-modal-head">
+        <h3 id="cp-conan-players-title">Gracze online — Conan Exiles</h3>
+        <button type="button" class="cp-players-modal-close" id="cp-conan-players-close" aria-label="Zamknij">×</button>
+      </div>
+      <div class="cp-players-modal-body" id="cp-conan-players-body"></div>
+    </div>
+  </div>
+  <script>
+    (function initConanPlayersModal() {
+      window.__cpConanStatusCache = window.__cpConanStatusCache || { online: false, players: '0/0', playerList: [] };
+
+      function formatPlaytime(seconds) {
+        if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) return '';
+        const mins = Math.floor(seconds / 60);
+        if (mins < 60) return `${mins} min`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${h}h ${m}m`;
+      }
+
+      function escapeSimple(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      window.openConanPlayersModal = function(event) {
+        if (event) event.stopPropagation();
+        const backdrop = document.getElementById('cp-conan-players-backdrop');
+        const body = document.getElementById('cp-conan-players-body');
+        if (!backdrop || !body) return;
+
+        const info = window.__cpConanStatusCache || {};
+        const list = Array.isArray(info.playerList) ? info.playerList : [];
+        const namedPlayers = list.filter(p => p && p.hasName && p.name);
+
+        let html = `<div class="cp-players-meta">Status: <strong style="color:${info.online ? '#22c55e' : '#ef4444'}">${info.online ? 'Online' : 'Offline'}</strong> · Gracze: <strong style="color:#ffedd5">${escapeSimple(info.players || '0/0')}</strong></div>`;
+
+        if (!info.online) {
+          html += `<div class="cp-players-empty">Serwer Conan Exiles jest obecnie offline lub brak odczytu z GameDig.</div>`;
+        } else if (namedPlayers.length > 0) {
+          html += `<ul class="cp-players-list">` + namedPlayers.map(p => {
+            const timeStr = formatPlaytime(p.time);
+            return `<li><span>⚔️ ${escapeSimple(p.name)}</span>${timeStr ? `<small style="color:#94a3b8">${escapeSimple(timeStr)}</small>` : ''}</li>`;
+          }).join('') + `</ul>`;
+        } else {
+          html += `<div class="cp-players-empty">Liczba graczy: <strong>${escapeSimple(info.players || '0/0')}</strong>, ale serwer/protokół Steam A2S nie zwrócił jawnych nicków (lub na serwerze nikogo nie ma).</div>`;
+        }
+
+        body.innerHTML = html;
+        backdrop.classList.add('is-open');
+      };
+
+      function closeConanPlayersModal() {
+        const backdrop = document.getElementById('cp-conan-players-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const closeBtn = document.getElementById('cp-conan-players-close');
+        const backdrop = document.getElementById('cp-conan-players-backdrop');
+        if (closeBtn) closeBtn.addEventListener('click', closeConanPlayersModal);
+        if (backdrop) {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeConanPlayersModal();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeConanPlayersModal();
+        });
+      });
     })();
   </script>
 
