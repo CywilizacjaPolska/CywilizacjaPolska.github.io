@@ -312,7 +312,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 118,
+      "Farming Simulator 25": 119,
       "TLauncher": 4
     },
     "game_icons": {
@@ -327,7 +327,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-28T14:46:27.931075+00:00",
+        "timestamp": "2026-12-28T15:01:57.008641+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -342,7 +342,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-25T15:01:39.538997+00:00",
-        "time": "2 d. temu",
+        "time": "3 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1575,7 +1575,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1618,7 +1618,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 5,
@@ -1787,7 +1787,7 @@
       {
         "game": "Counter-Strike 2 with Medal",
         "timestamp": "2026-12-25T15:01:39.538997+00:00",
-        "time": "2 d. temu",
+        "time": "3 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/jId-HfIslF0fCqZleFwwoG-vqOpwlmijkVD8cbCa8z0/https/cdn.medal.tv/asset/games/counter-strike-2/icon-1698262125344.jpg"
       }
@@ -1853,7 +1853,7 @@
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 111,
-      "Star Wars: The Old Republic": 20
+      "Star Wars: The Old Republic": 21
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1867,7 +1867,7 @@
     "activity_log": [
       {
         "game": "Star Wars: The Old Republic",
-        "timestamp": "2026-12-28T14:46:27.931075+00:00",
+        "timestamp": "2026-12-28T15:01:57.008641+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
@@ -2239,7 +2239,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-22T15:01:49.248492+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422774036381302794.png"
       },
@@ -2877,7 +2877,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "15.03.2026",
-    "joined_days": 287,
+    "joined_days": 288,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -3097,7 +3097,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 538,
+      "Arthion": 539,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3109,7 +3109,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-28T14:46:27.931075+00:00",
+        "timestamp": "2026-12-28T15:01:57.008641+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3566,7 +3566,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aimlabs",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
@@ -3600,7 +3600,7 @@
       {
         "game": "Aimlabs",
         "timestamp": "2026-12-28T14:46:27.931075+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/714010/907fa062895ed963ea6182be0a1059059df63057/capsule_231x87.jpg?t=1796842117"
       },
@@ -3628,7 +3628,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-27T17:01:42.431154+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -4175,7 +4175,7 @@
       {
         "game": "Sea of Thieves",
         "timestamp": "2026-12-28T11:01:48.586455+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
       },
@@ -4476,7 +4476,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 37
+      "Conan Exiles": 38
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4485,7 +4485,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-28T14:46:27.931075+00:00",
+        "timestamp": "2026-12-28T15:01:57.008641+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
