@@ -1197,8 +1197,7 @@
         } else if (namedPlayers.length > 0) {
           html += `<ul class="cp-players-list">` + namedPlayers.map(p => {
             const timeStr = formatPlaytime(p.time);
-                        const label = p.charName ? `${p.charName} (${p.name})` : p.name;
-            return `<li><span>⚔️ ${escapeSimple(label)}</span>${timeStr ? `<small style="color:#94a3b8">${escapeSimple(timeStr)}</small>` : ''}</li>`;
+            return `<li><span>⚔️ ${escapeSimple(p.name)}</span>${timeStr ? `<small style="color:#94a3b8">${escapeSimple(timeStr)}</small>` : ''}</li>`;
           }).join('') + `</ul>`;
         } else {
           html += `<div class="cp-players-empty">Liczba graczy: <strong>${escapeSimple(info.players || '0/0')}</strong>, ale serwer/protokół Steam A2S nie zwrócił jawnych nicków (lub na serwerze nikogo nie ma).</div>`;

@@ -2315,7 +2315,8 @@
                     <i data-lucide="copy" class="cp-forge-copy-icon"></i>
                   </div>
                   <div class="cp-forge-status-right">
-                    <button type="button" class="cp-players-btn" id="conan-players" onclick="openConanPlayersModal(event)" title="Pokaż listę graczy na serwerze Conan Exiles">brak odczytu</button>
+                    <span class="cp-forge-players" id="conan-players">brak odczytu</span>
+                    <button type="button" class="cp-players-btn" onclick="openConanPlayersModal(event)" title="Pokaż listę graczy na serwerze Conan Exiles">Gracze</button>
                     <span id="conan-status" class="status offline"><span class="dot"></span> Offline</span>
                   </div>
                   <span class="copy-tooltip">Skopiowano IP!</span>
@@ -4111,8 +4112,7 @@
         } else if (namedPlayers.length > 0) {
           html += `<ul class="cp-players-list">` + namedPlayers.map(p => {
             const timeStr = formatPlaytime(p.time);
-                        const label = p.charName ? `${p.charName} (${p.name})` : p.name;
-            return `<li><span>⚔️ ${escapeSimple(label)}</span>${timeStr ? `<small style="color:#94a3b8">${escapeSimple(timeStr)}</small>` : ''}</li>`;
+            return `<li><span>⚔️ ${escapeSimple(p.name)}</span>${timeStr ? `<small style="color:#94a3b8">${escapeSimple(timeStr)}</small>` : ''}</li>`;
           }).join('') + `</ul>`;
         } else {
           html += `<div class="cp-players-empty">Liczba graczy: <strong>${escapeSimple(info.players || '0/0')}</strong>, ale serwer/protokół Steam A2S nie zwrócił jawnych nicków (lub na serwerze nikogo nie ma).</div>`;
