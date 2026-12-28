@@ -257,7 +257,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -304,7 +304,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -328,7 +328,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-28T10:31:32.994080+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1096,7 +1096,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-28T06:46:15.645544+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1652,7 +1652,7 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-27T12:01:45.323573+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1847,7 +1847,7 @@
     "main_game": "NARAKA: BLADEPOINT",
     "faction": "Warframe",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 52,
+      "NARAKA: BLADEPOINT": 53,
       "Enshrouded": 33,
       "Warframe": 182,
       "Wand": 1,
@@ -1867,7 +1867,7 @@
     "activity_log": [
       {
         "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2026-12-28T10:46:08.461174+00:00",
+        "timestamp": "2026-12-28T11:01:48.586455+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
@@ -1882,7 +1882,7 @@
       {
         "game": "CLIP STUDIO",
         "timestamp": "2026-12-27T18:46:08.592623+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -2785,7 +2785,7 @@
       {
         "game": "Misa Online",
         "timestamp": "2026-12-28T07:46:10.332248+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4633090/a01f52e226c731f76e58a7fef97b01bc940081ea/capsule_231x87.jpg?t=1795126753"
       },
@@ -2999,7 +2999,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "20.07.2025",
-    "joined_days": 525,
+    "joined_days": 526,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3429,7 +3429,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3464,7 +3464,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3619,7 +3619,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-27T17:01:42.431154+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4045,7 +4045,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-12-28T02:46:35.495344+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
       },
@@ -4158,7 +4158,7 @@
     "main_game": "Sea of Thieves",
     "faction": "Sea of Thieves",
     "game_counts": {
-      "Sea of Thieves": 13,
+      "Sea of Thieves": 14,
       "Battlefield V": 9,
       "Battlefield 1": 2,
       "Going Medieval": 4
@@ -4172,7 +4172,7 @@
     "activity_log": [
       {
         "game": "Sea of Thieves",
-        "timestamp": "2026-12-28T10:46:08.461174+00:00",
+        "timestamp": "2026-12-28T11:01:48.586455+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
@@ -4512,7 +4512,7 @@
     ],
     "custom_status": "",
     "joined": "16.03.2026",
-    "joined_days": 286,
+    "joined_days": 287,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
