@@ -56,6 +56,90 @@
       display: none;
     }
 
+
+.sidebar-players-box {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.35rem;
+}
+.sidebar-players-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.sidebar-players-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  font-weight: 800;
+}
+.sidebar-players-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--game-accent-soft);
+  border: 1px solid var(--game-accent-border);
+  color: var(--game-accent-text);
+  white-space: nowrap;
+}
+.sidebar-players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.sidebar-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.84rem;
+}
+.sidebar-player-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.sidebar-player-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.85);
+  flex-shrink: 0;
+}
+.sidebar-player-name {
+  color: #f8fafc;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar-player-meta {
+  color: #94a3b8;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.sidebar-players-empty {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  margin: 0;
+  line-height: 1.45;
+}
+
 </style>
 </head>
 <body class="cywilizacja-world-site">
@@ -147,7 +231,7 @@
         </div>
         <div class="status-item">
           <small>Adres IP</small>
-          <strong style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: var(--gold);">146.59.1.3:20800</strong>
+          <strong style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: var(--gold);">146.59.1.3:20810</strong>
         </div>
       </div>
 
@@ -439,10 +523,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Better Thrall Food 35%</strong>
-                  <span class="mod-tag mod-tag--qol">QoL</span>
+                  <strong>Mod Steam Workshop (ID: 3744644973)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Poprawione jedzenie dla towarzyszy i niewolników zwiększające skuteczność leczenia oraz premii.</p>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -451,10 +535,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Spawn 98% Women [Enhanced] v1.3.1</strong>
+                  <strong>Mod Steam Workshop (ID: 3722270581)</strong>
                   <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Modyfikacja równoważąca proporcje płci przy generowaniu NPC w wersji Enhanced.</p>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -559,10 +643,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Regalia of Xotal</strong>
+                  <strong>Mod Steam Workshop (ID: 3782941793)</strong>
                   <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Dodatkowe stroje, insygnia i elementy kosmetyczne w klimacie mrocznego fantasy.</p>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -583,10 +667,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Cloth Doors [Enhanced]</strong>
+                  <strong>Mod Steam Workshop (ID: 3788272773)</strong>
                   <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Lekkie zasłony i drzwi materiałowe dopasowane do budowli na serwerze.</p>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -607,22 +691,10 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Hosav's Custom UI Enhanced - 2.5.4</strong>
-                  <span class="mod-tag mod-tag--qol">QoL</span>
-                </div>
-                <p>Ulepszony interfejs użytkownika (Enhanced): minimapa, paski życia przeciwników i przejrzyste statystyki.</p>
-              </div>
-              <div class="mod-row-side">
-                <span class="mod-req">Wymagany</span>
-              </div>
-            </div>
-<div class="mod-row">
-              <div class="mod-row-main">
-                <div class="mod-title-line">
-                  <strong>Ironlight-Settlements</strong>
+                  <strong>Mod Steam Workshop (ID: 3748867573)</strong>
                   <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Elementy osadnicze, dekoracje i rozbudowa zabudowy w świecie Conan Exiles.</p>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -631,10 +703,22 @@
 <div class="mod-row">
               <div class="mod-row-main">
                 <div class="mod-title-line">
-                  <strong>Mystical Travel Shelf (by Xevyr)</strong>
-                  <span class="mod-tag mod-tag--qol">QoL</span>
+                  <strong>Mod Steam Workshop (ID: 3741725671)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
                 </div>
-                <p>Wygodny system podróży i organizacji lokalizacji przygotowany przez Xevyra.</p>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
+              </div>
+              <div class="mod-row-side">
+                <span class="mod-req">Wymagany</span>
+              </div>
+            </div>
+<div class="mod-row">
+              <div class="mod-row-main">
+                <div class="mod-title-line">
+                  <strong>Mod Steam Workshop (ID: 3718830483)</strong>
+                  <span class="mod-tag mod-tag--workshop">Workshop</span>
+                </div>
+                <p>Modyfikacja z paczki serwera — sprawdź nazwę w Steam Workshop.</p>
               </div>
               <div class="mod-row-side">
                 <span class="mod-req">Wymagany</span>
@@ -684,18 +768,18 @@
             <h3>Adres i dołączenie</h3>
             <p style="color: #94a3b8; font-size: 0.86rem; line-height: 1.55; margin-bottom: 1.15rem;">Skopiuj adres IP lub kliknij przycisk poniżej, aby połączyć się bezpośrednio przez Steam.</p>
             
-            <div class="cp-server-ip-panel" onclick="copyServerIP(this, '146.59.1.3:20800')" title="Kliknij, aby skopiować IP" style="margin-bottom: 1rem;">
+            <div class="cp-server-ip-panel" onclick="copyServerIP(this, '146.59.1.3:20810')" title="Kliknij, aby skopiować IP" style="margin-bottom: 1rem;">
               <div>
                 <small>Adres serwera</small>
-                <strong>146.59.1.3:20800</strong>
+                <strong>146.59.1.3:20810</strong>
               </div>
-              <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '146.59.1.3:20800')">
+              <button type="button" class="cp-copy-btn" onclick="event.stopPropagation(); copyServerIP(this.closest('.cp-server-ip-panel'), '146.59.1.3:20810')">
                 <i data-lucide="copy" style="width: 13px; height: 13px;"></i> Kopiuj
               </button>
               <span class="copy-tooltip">Skopiowano IP!</span>
             </div>
 
-            <a href="steam://connect/146.59.1.3:20800" class="game-join-btn" style="margin-bottom: 1.25rem;">
+            <a href="steam://connect/146.59.1.3:20810" class="game-join-btn" style="margin-bottom: 1.25rem;">
               <span>Połącz przez Steam</span> <span>→</span>
             </a>
 
@@ -705,6 +789,16 @@
                 <a href="#parametry" style="color: #cbd5e1; text-decoration: none;">• Parametry świata</a>
                 <a href="#mody" style="color: #cbd5e1; text-decoration: none;">• Lista modów</a>
                 <a href="#kroki" style="color: #cbd5e1; text-decoration: none;">• Jak dołączyć krok po kroku</a>
+              </div>
+            </div>
+
+            <div class="sidebar-players-box" id="conan-sidebar-players" aria-live="polite">
+              <div class="sidebar-players-head">
+                <span class="sidebar-players-title">Gracze online</span>
+                <span class="sidebar-players-pill" id="conan-players-count">0 / 0</span>
+              </div>
+              <div class="sidebar-players-list" id="conan-players-list">
+                <p class="sidebar-players-empty">Ładowanie listy...</p>
               </div>
             </div>
 
@@ -854,6 +948,68 @@
       }
     }
 
+    function escapePlayerHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatPlayerTime(val) {
+      if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+        const mins = Math.floor(val / 60);
+        if (mins < 60) return `${mins} min`;
+        return `${Math.floor(mins / 60)}h ${mins % 60}m`;
+      }
+      if (typeof val === 'string' && val.trim()) return val.trim();
+      return '';
+    }
+
+    function renderConanSidebarPlayers(server) {
+      const listEl = document.getElementById('conan-players-list');
+      const countEl = document.getElementById('conan-players-count');
+      if (!listEl || !countEl) return;
+
+      const rawList =
+        server.playerList ||
+        server.playersList ||
+        server.onlinePlayers ||
+        [];
+
+      const list = Array.isArray(rawList) ? rawList : [];
+      const namedPlayers = list.filter(p => (typeof p === 'string' ? p.trim() : (p && p.hasName !== false && (p.name || p.nick))));
+
+      countEl.textContent = server.players ? `${server.players}` : `${namedPlayers.length}`;
+
+      if (!server.online) {
+        listEl.innerHTML = '<p class="sidebar-players-empty">Serwer jest offline.</p>';
+        return;
+      }
+
+      if (!namedPlayers.length) {
+        listEl.innerHTML = `<p class="sidebar-players-empty">Gracze: <strong>${escapePlayerHtml(server.players || '0/0')}</strong>. Brak jawnych nicków z serwera (lub nikogo nie ma).</p>`;
+        return;
+      }
+
+      listEl.innerHTML = namedPlayers.map((entry) => {
+        const isObj = typeof entry === 'object' && entry !== null;
+        const name = isObj ? (entry.name || entry.nick || 'Nieznany') : String(entry);
+        const meta = isObj ? formatPlayerTime(entry.duration ?? entry.time) || (entry.score != null ? `${entry.score} pkt` : '') : '';
+
+        return `
+          <div class="sidebar-player-row">
+            <div class="sidebar-player-left">
+              <span class="sidebar-player-dot" aria-hidden="true"></span>
+              <span class="sidebar-player-name" title="${escapePlayerHtml(name)}">${escapePlayerHtml(name)}</span>
+            </div>
+            ${meta ? `<span class="sidebar-player-meta">${escapePlayerHtml(meta)}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
     async function updateServerStatus() {
       const badge = document.getElementById("conan-status-badge");
       if (!badge) return;
@@ -871,9 +1027,11 @@
           badge.style.color = "#ef4444";
           badge.innerHTML = `<span style="display:inline-block;width:8px;height:8px;background:#ef4444;border-radius:50%;margin-right:6px;"></span> Offline`;
         }
+        renderConanSidebarPlayers(server);
       } catch (e) {
         badge.style.color = "#94a3b8";
         badge.innerHTML = `<span style="display:inline-block;width:8px;height:8px;background:#94a3b8;border-radius:50%;margin-right:6px;"></span> Offline`;
+        renderConanSidebarPlayers({ online: false });
       }
     }
 
