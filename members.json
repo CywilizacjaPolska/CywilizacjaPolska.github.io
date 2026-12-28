@@ -1575,7 +1575,7 @@
     "name": "void wolf wędrowiec",
     "handle": "@bertul_obserwator_61750",
     "avatar": "https://cdn.discordapp.com/avatars/1311077783522381905/0e7fbf1d1650e69a85505a36020269e4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1618,7 +1618,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 5,
@@ -1652,7 +1652,7 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-27T12:01:45.323573+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1875,7 +1875,7 @@
       {
         "game": "CLIP STUDIO",
         "timestamp": "2026-12-27T18:46:08.592623+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -1896,7 +1896,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-27T15:46:17.672376+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       }
@@ -2772,7 +2772,7 @@
       "Valheim": 2,
       "Sons of the Forest": 6,
       "Path of Exile 2": 6,
-      "Misa Online": 31
+      "Misa Online": 32
     },
     "game_icons": {
       "It Takes Two": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535",
@@ -2784,7 +2784,7 @@
     "activity_log": [
       {
         "game": "Misa Online",
-        "timestamp": "2026-12-28T05:46:08.015230+00:00",
+        "timestamp": "2026-12-28T06:01:52.485369+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4633090/a01f52e226c731f76e58a7fef97b01bc940081ea/capsule_231x87.jpg?t=1795126753"
@@ -3539,7 +3539,7 @@
     "name": "Yacetari",
     "handle": "@findubinian",
     "avatar": "https://cdn.discordapp.com/avatars/317993281868791809/a_2ee44460017f38f8aab5e5cf7047935a.gif?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3566,7 +3566,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
@@ -3619,7 +3619,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-27T17:01:42.431154+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4045,7 +4045,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-12-28T02:46:35.495344+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
       },
