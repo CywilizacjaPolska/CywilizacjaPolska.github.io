@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
-      "Tom Clancy's The Division 2": 126,
+      "Tom Clancy's The Division 2": 127,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 60
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -154,7 +154,7 @@
     "name": "Killer_ghost1900",
     "handle": "@killer_ghost1900.",
     "avatar": "https://cdn.discordapp.com/avatars/1489385320159121572/88aef4a535253de2fa27ea5aff90a529.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -193,11 +193,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "The Witcher 3: Wild Hunt",
     "faction": "The Witcher 3: Wild Hunt",
     "game_counts": {
       "HELLDIVERS 2": 24,
-      "The Witcher 3: Wild Hunt": 33
+      "The Witcher 3: Wild Hunt": 34
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -206,8 +206,8 @@
     "activity_log": [
       {
         "game": "The Witcher 3: Wild Hunt",
-        "timestamp": "2026-12-26T21:31:38.524365+00:00",
-        "time": "2 d. temu",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
@@ -328,7 +328,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-28T19:46:09.328158+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -408,7 +408,7 @@
     "main_game": "Project Zomboid",
     "faction": "Far Cry 4",
     "game_counts": {
-      "Project Zomboid": 69,
+      "Project Zomboid": 70,
       "Mount & Blade II: Bannerlord": 35,
       "Far Cry 4": 72
     },
@@ -420,7 +420,7 @@
     "activity_log": [
       {
         "game": "Project Zomboid",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
@@ -435,7 +435,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-26T22:01:39.809228+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -621,13 +621,13 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Valheim",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
       "World of Warcraft: Forever": 123,
       "CurseForge": 6,
       "Path of Exile 2": 31,
-      "Valheim": 5,
+      "Valheim": 6,
       "HELLDIVERS 2": 2
     },
     "game_icons": {
@@ -639,9 +639,16 @@
     },
     "activity_log": [
       {
+        "game": "Valheim",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
+      },
+      {
         "game": "World of Warcraft: Forever",
         "timestamp": "2026-12-28T21:16:07.892438+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -665,13 +672,6 @@
         "time": "6 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
-      },
-      {
-        "game": "World of Warcraft: Forever",
-        "timestamp": "2026-12-22T11:16:26.152233+00:00",
-        "time": "6 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
       }
     ],
     "custom_status": "",
@@ -1098,21 +1098,21 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-28T21:01:40.667682+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
       {
         "game": "Call of Duty®",
         "timestamp": "2026-12-28T16:46:13.418490+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1797360964"
       },
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-28T06:46:15.645544+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1343,7 +1343,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "01.03.2026",
-    "joined_days": 301,
+    "joined_days": 302,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -1488,7 +1488,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-23T21:46:08.345547+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1850,7 +1850,7 @@
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 56,
-      "Enshrouded": 37,
+      "Enshrouded": 38,
       "Warframe": 182,
       "Wand": 1,
       "Date Everything!": 20,
@@ -1869,7 +1869,7 @@
     "activity_log": [
       {
         "game": "Enshrouded",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/8af4416eb10538ba60047c325789ded4c7f02681/capsule_231x87.jpg?t=1796120795"
@@ -1877,14 +1877,14 @@
       {
         "game": "Star Wars: The Old Republic",
         "timestamp": "2026-12-28T20:46:24.873686+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-28T11:46:11.847636+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2209,7 +2209,7 @@
     "game_counts": {
       "Warframe": 226,
       "Counter-Strike 2": 26,
-      "Path of Exile 2": 26
+      "Path of Exile 2": 27
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png",
@@ -2219,7 +2219,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
@@ -2787,7 +2787,7 @@
       {
         "game": "Misa Online",
         "timestamp": "2026-12-28T07:46:10.332248+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4633090/a01f52e226c731f76e58a7fef97b01bc940081ea/capsule_231x87.jpg?t=1795126753"
       },
@@ -3099,7 +3099,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 565,
+      "Arthion": 566,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3111,7 +3111,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3367,7 +3367,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.06.2025",
-    "joined_days": 548,
+    "joined_days": 549,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3578,7 +3578,7 @@
       "Slime Rancher": 2,
       "ICARUS": 3,
       "Cyberpunk 2077": 10,
-      "Tainted Grail: The Fall of Avalon": 102,
+      "Tainted Grail: The Fall of Avalon": 103,
       "World of Tanks": 18,
       "ROBLOX": 9,
       "VALORANT": 22,
@@ -3601,7 +3601,7 @@
     "activity_log": [
       {
         "game": "Tainted Grail: The Fall of Avalon",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
@@ -4018,7 +4018,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 151
+      "Conan Exiles": 152
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -4048,7 +4048,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-28T21:46:06.581470+00:00",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
@@ -4358,7 +4358,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Counter-Strike 2",
+    "main_game": "Fat Chance Demo",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
       "Walk of Life": 6,
@@ -4366,7 +4366,8 @@
       "CurseForge": 3,
       "World of Warcraft: Forever": 38,
       "Fortnite": 21,
-      "Dead by Daylight": 1
+      "Dead by Daylight": 1,
+      "Fat Chance Demo": 1
     },
     "game_icons": {
       "Fortnite": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png",
@@ -4374,13 +4375,21 @@
       "World of Warcraft: Forever": null,
       "Walk of Life": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1910150/18adece21a966af8989d0a7fee7eaea0d80640e9/capsule_231x87.jpg?t=1795195478",
       "Dead by Daylight": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/capsule_231x87.jpg?t=1795112227",
-      "Counter-Strike 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
+      "Counter-Strike 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556",
+      "Fat Chance Demo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5060230/e99d36e57947aff05ec47152ea29858723d9c3d6/capsule_231x87.jpg?t=1798352200"
     },
     "activity_log": [
       {
+        "game": "Fat Chance Demo",
+        "timestamp": "2026-12-28T22:01:41.082727+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5060230/e99d36e57947aff05ec47152ea29858723d9c3d6/capsule_231x87.jpg?t=1798352200"
+      },
+      {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-28T21:46:06.581470+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -4404,13 +4413,6 @@
         "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
-      },
-      {
-        "game": "Fortnite",
-        "timestamp": "2026-12-08T19:49:28.613297+00:00",
-        "time": "2 tyg. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       }
     ],
     "custom_status": "",
