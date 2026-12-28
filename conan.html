@@ -995,14 +995,17 @@
 
       listEl.innerHTML = namedPlayers.map((entry) => {
         const isObj = typeof entry === 'object' && entry !== null;
-        const name = isObj ? (entry.name || entry.nick || 'Nieznany') : String(entry);
+        const accountName = isObj ? (entry.name || entry.nick || 'Nieznany') : String(entry);
+        const charName = isObj && entry.charName ? String(entry.charName).trim() : '';
+        const displayMain = charName || accountName;
+        const displaySub = charName && accountName ? ` (${accountName})` : '';
         const meta = isObj ? formatPlayerTime(entry.duration ?? entry.time) || (entry.score != null ? `${entry.score} pkt` : '') : '';
 
         return `
           <div class="sidebar-player-row">
             <div class="sidebar-player-left">
               <span class="sidebar-player-dot" aria-hidden="true"></span>
-              <span class="sidebar-player-name" title="${escapePlayerHtml(name)}">${escapePlayerHtml(name)}</span>
+              <span class="sidebar-player-name" title="${escapePlayerHtml(displayMain + displaySub)}">${escapePlayerHtml(displayMain)}${displaySub ? `<small style="color:#94a3b8;font-weight:500;">${escapePlayerHtml(displaySub)}</small>` : ''}</span>
             </div>
             ${meta ? `<span class="sidebar-player-meta">${escapePlayerHtml(meta)}</span>` : ''}
           </div>

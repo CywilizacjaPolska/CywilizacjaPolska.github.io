@@ -23,6 +23,10 @@ jobs:
         run: npm install gamedig
 
       - name: Uruchomienie skryptu sprawdzającego serwery
+        env:
+          CONAN_RCON_HOST: ${{ secrets.CONAN_RCON_HOST }}
+          CONAN_RCON_PORT: ${{ secrets.CONAN_RCON_PORT }}
+          CONAN_RCON_PASSWORD: ${{ secrets.CONAN_RCON_PASSWORD }}
         run: node update-status.js
 
       - name: Zapisanie i wysłanie zmiany pliku status.json na GitHub
