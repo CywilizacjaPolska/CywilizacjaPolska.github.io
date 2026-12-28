@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
-      "Tom Clancy's The Division 2": 118,
+      "Tom Clancy's The Division 2": 119,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 60
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-28T18:46:25.946012+00:00",
+        "timestamp": "2026-12-28T19:01:39.564633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -139,7 +139,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "08.03.2025",
-    "joined_days": 659,
+    "joined_days": 660,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -312,7 +312,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 125,
+      "Farming Simulator 25": 126,
       "TLauncher": 4
     },
     "game_icons": {
@@ -327,7 +327,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-28T18:46:25.946012+00:00",
+        "timestamp": "2026-12-28T19:01:39.564633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -1098,7 +1098,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-28T18:31:27.568816+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1301,7 +1301,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1336,7 +1336,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2468,7 +2468,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.11.2024",
-    "joined_days": 780,
+    "joined_days": 781,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3054,7 +3054,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 69,
+    "joined_days": 70,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -3099,7 +3099,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 553,
+      "Arthion": 554,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3111,7 +3111,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-28T18:46:25.946012+00:00",
+        "timestamp": "2026-12-28T19:01:39.564633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3602,14 +3602,14 @@
       {
         "game": "World of Tanks",
         "timestamp": "2026-12-28T18:31:27.568816+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/d7ebe4d7dfb1fe42c7eb4ded656356199dd4ac82/capsule_231x87.jpg?t=1797596666"
       },
       {
         "game": "VALORANT",
         "timestamp": "2026-12-28T18:16:25.218501+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3623,7 +3623,7 @@
       {
         "game": "Aimlabs",
         "timestamp": "2026-12-28T14:46:27.931075+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/714010/907fa062895ed963ea6182be0a1059059df63057/capsule_231x87.jpg?t=1796842117"
       },
@@ -3823,7 +3823,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-28T18:02:03.161201+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -4018,7 +4018,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 139
+      "Conan Exiles": 140
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -4048,7 +4048,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-28T18:46:25.946012+00:00",
+        "timestamp": "2026-12-28T19:01:39.564633+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
@@ -4166,22 +4166,22 @@
       "Battlefield V": 9,
       "Battlefield 1": 2,
       "Going Medieval": 4,
-      "Warframe": 3
+      "Warframe": 4
     },
     "game_icons": {
       "Sea of Thieves": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680",
       "Battlefield V": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238810/capsule_231x87.jpg?t=1772707365",
       "Battlefield 1": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238840/capsule_231x87.jpg?t=1777324289",
       "Going Medieval": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849",
-      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
+      "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
     },
     "activity_log": [
       {
         "game": "Warframe",
-        "timestamp": "2026-12-28T18:46:25.946012+00:00",
+        "timestamp": "2026-12-28T19:01:39.564633+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773491692077056.png"
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
       {
         "game": "Sea of Thieves",
@@ -4480,7 +4480,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 52
+      "Conan Exiles": 53
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4489,7 +4489,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-28T18:46:25.946012+00:00",
+        "timestamp": "2026-12-28T19:01:39.564633+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
@@ -4600,7 +4600,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 215,
+    "joined_days": 216,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
