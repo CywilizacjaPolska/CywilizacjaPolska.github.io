@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-29T18:16:17.777909+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -330,7 +330,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-29T18:16:17.777909+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -412,7 +412,7 @@
     "game_counts": {
       "Project Zomboid": 74,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 79
+      "Far Cry 4": 80
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -422,7 +422,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-29T19:16:11.666930+00:00",
+        "timestamp": "2026-12-29T19:31:24.152666+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -577,7 +577,7 @@
     ],
     "custom_status": "",
     "joined": "21.11.2023",
-    "joined_days": 1133,
+    "joined_days": 1134,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -592,7 +592,7 @@
     "name": "Finem",
     "handle": "@finem",
     "avatar": "https://cdn.discordapp.com/avatars/281862782163615749/3a782b781a3e59c6aab58f3dc7b27ce3.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -623,7 +623,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "World of Warcraft: Forever",
     "game_counts": {
       "World of Warcraft: Forever": 123,
@@ -1016,7 +1016,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "07.09.2025",
-    "joined_days": 477,
+    "joined_days": 478,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1465,7 +1465,7 @@
       "Wartales": 76,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 4,
-      "Going Medieval": 145
+      "Going Medieval": 146
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1477,7 +1477,7 @@
     "activity_log": [
       {
         "game": "Going Medieval",
-        "timestamp": "2026-12-29T19:16:11.666930+00:00",
+        "timestamp": "2026-12-29T19:31:24.152666+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
@@ -1632,7 +1632,7 @@
       "Crusader Kings III": 20,
       "R.E.P.O.": 2,
       "ASTRONEER": 9,
-      "RimWorld": 4
+      "RimWorld": 5
     },
     "game_icons": {
       "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735",
@@ -1645,7 +1645,7 @@
     "activity_log": [
       {
         "game": "RimWorld",
-        "timestamp": "2026-12-29T19:16:11.666930+00:00",
+        "timestamp": "2026-12-29T19:31:24.152666+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a805ac5e3ceb54a2d7d3e1c1049907f1ef8bbb89/capsule_231x87.jpg?t=1782756789"
@@ -1653,7 +1653,7 @@
       {
         "game": "VRChat",
         "timestamp": "2026-12-29T18:31:20.656536+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
@@ -1681,7 +1681,7 @@
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 70,
+    "joined_days": 71,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -3105,7 +3105,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 608,
+      "Arthion": 609,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3117,7 +3117,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-29T19:16:11.666930+00:00",
+        "timestamp": "2026-12-29T19:31:24.152666+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3532,7 +3532,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "16.09.2025",
-    "joined_days": 468,
+    "joined_days": 469,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3587,7 +3587,7 @@
       "Tainted Grail: The Fall of Avalon": 103,
       "World of Tanks": 21,
       "ROBLOX": 9,
-      "VALORANT": 47,
+      "VALORANT": 48,
       "Aimlabs": 2
     },
     "game_icons": {
@@ -3607,7 +3607,7 @@
     "activity_log": [
       {
         "game": "VALORANT",
-        "timestamp": "2026-12-29T19:16:11.666930+00:00",
+        "timestamp": "2026-12-29T19:31:24.152666+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3808,7 +3808,7 @@
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
-      "Conan Exiles with Medal": 69,
+      "Conan Exiles with Medal": 70,
       "Bellwright": 1,
       "Unreal Editor – Bellwright": 1,
       "Unreal Engine with Medal": 2
@@ -3828,7 +3828,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles with Medal",
-        "timestamp": "2026-12-29T19:16:11.666930+00:00",
+        "timestamp": "2026-12-29T19:31:24.152666+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
@@ -3864,7 +3864,7 @@
     ],
     "custom_status": "",
     "joined": "08.07.2022",
-    "joined_days": 1634,
+    "joined_days": 1635,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -4390,7 +4390,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-12-28T23:16:26.491949+00:00",
-        "time": "19 godz. temu",
+        "time": "20 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
