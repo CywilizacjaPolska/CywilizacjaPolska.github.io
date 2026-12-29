@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-29T00:01:48.751582+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -423,7 +423,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-28T23:02:04.683109+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -842,7 +842,7 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2026-12-29T00:01:48.751582+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
@@ -1116,14 +1116,14 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-28T21:01:40.667682+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
       {
         "game": "Call of Duty®",
         "timestamp": "2026-12-28T16:46:13.418490+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1797360964"
       },
@@ -1478,7 +1478,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-28T17:01:43.795046+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1646,7 +1646,7 @@
       {
         "game": "Warhammer 40,000: Dawn of War IV",
         "timestamp": "2026-12-29T13:01:43.680503+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1796889810"
       },
@@ -1861,7 +1861,7 @@
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 111,
-      "Star Wars: The Old Republic": 45
+      "Star Wars: The Old Republic": 46
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1875,7 +1875,7 @@
     "activity_log": [
       {
         "game": "Star Wars: The Old Republic",
-        "timestamp": "2026-12-29T13:46:11.358006+00:00",
+        "timestamp": "2026-12-29T14:02:07.888276+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
@@ -1890,7 +1890,7 @@
       {
         "game": "Star Wars: The Old Republic",
         "timestamp": "2026-12-28T20:46:24.873686+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
       },
@@ -3105,7 +3105,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 586,
+      "Arthion": 587,
       "Counter-Strike 2": 13,
       "Fortnite": 5
     },
@@ -3117,7 +3117,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-29T13:46:11.358006+00:00",
+        "timestamp": "2026-12-29T14:02:07.888276+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3422,7 +3422,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "27.12.2026",
-    "joined_days": 1,
+    "joined_days": 2,
     "veteran_title": "Świeżak",
     "equipment": {
       "weapon": "Brak",
@@ -3547,7 +3547,7 @@
     "name": "Yacetari",
     "handle": "@findubinian",
     "avatar": "https://cdn.discordapp.com/avatars/317993281868791809/a_2ee44460017f38f8aab5e5cf7047935a.gif?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3574,7 +3574,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
@@ -3615,7 +3615,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-28T22:01:41.082727+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -3829,7 +3829,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-29T03:01:41.042764+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -3999,7 +3999,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Conan Exiles",
     "faction": "Bellwright",
     "game_counts": {
       "The Ascent": 1,
@@ -4024,7 +4024,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 162
+      "Conan Exiles": 163
     },
     "game_icons": {
       "Tom Clancy's Ghost Recon: Wildlands": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/068505b164cb0af9bd49aa0627c1dae4831d149b/capsule_231x87.jpg?t=1790268185",
@@ -4054,8 +4054,8 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-29T00:41:18.001930+00:00",
-        "time": "13 godz. temu",
+        "timestamp": "2026-12-29T14:02:07.888276+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
       },
@@ -4192,7 +4192,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-28T20:01:57.133693+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -4489,7 +4489,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 63
+      "Conan Exiles": 64
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4498,7 +4498,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-29T13:46:11.358006+00:00",
+        "timestamp": "2026-12-29T14:02:07.888276+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
