@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
-      "Tom Clancy's The Division 2": 145,
+      "Tom Clancy's The Division 2": 146,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 61
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2026-12-29T22:16:06.406292+00:00",
+        "timestamp": "2026-12-29T22:31:24.288397+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -216,7 +216,7 @@
       {
         "game": "The Witcher 3: Wild Hunt",
         "timestamp": "2026-12-28T22:16:08.643099+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f70d05f73410bf77e59ccee6e131ce6381b854c6/capsule_231x87_polish.jpg?t=1793900434"
       },
@@ -330,7 +330,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-29T21:16:06.787373+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -423,7 +423,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-29T21:46:22.427794+00:00",
-        "time": "29 min. temu",
+        "time": "45 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -629,7 +629,7 @@
       "World of Warcraft: Forever": 123,
       "CurseForge": 6,
       "Path of Exile 2": 31,
-      "Valheim": 30,
+      "Valheim": 31,
       "HELLDIVERS 2": 2
     },
     "game_icons": {
@@ -642,7 +642,7 @@
     "activity_log": [
       {
         "game": "Valheim",
-        "timestamp": "2026-12-29T22:16:06.406292+00:00",
+        "timestamp": "2026-12-29T22:31:24.288397+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
@@ -1646,14 +1646,14 @@
       {
         "game": "RimWorld",
         "timestamp": "2026-12-29T19:31:24.152666+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a805ac5e3ceb54a2d7d3e1c1049907f1ef8bbb89/capsule_231x87.jpg?t=1782756789"
       },
       {
         "game": "VRChat",
         "timestamp": "2026-12-29T18:31:20.656536+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
@@ -1802,7 +1802,7 @@
     ],
     "custom_status": "",
     "joined": "27.02.2026",
-    "joined_days": 304,
+    "joined_days": 305,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -2226,7 +2226,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2026-12-29T00:16:08.251533+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -3105,7 +3105,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 615,
+      "Arthion": 616,
       "Counter-Strike 2": 13,
       "Fortnite": 10
     },
@@ -3117,7 +3117,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-29T22:16:06.406292+00:00",
+        "timestamp": "2026-12-29T22:31:24.288397+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3608,7 +3608,7 @@
       {
         "game": "VALORANT",
         "timestamp": "2026-12-29T21:16:06.787373+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3700,7 +3700,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "05.11.2026",
-    "joined_days": 53,
+    "joined_days": 54,
     "veteran_title": "Zwiadowca",
     "equipment": {
       "weapon": "Brak",
@@ -3829,7 +3829,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2026-12-29T21:16:06.787373+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -4020,7 +4020,7 @@
       "Dishonored 2": 1,
       "Witchfire": 2,
       "Half-Life": 6,
-      "ROBLOX": 55,
+      "ROBLOX": 56,
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
@@ -4056,7 +4056,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2026-12-29T22:16:06.406292+00:00",
+        "timestamp": "2026-12-29T22:31:24.288397+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -4390,7 +4390,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-12-28T23:16:26.491949+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
