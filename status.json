@@ -5,9 +5,20 @@
     "playerList": []
   },
   "conan": {
-    "online": false,
-    "players": "0/0",
-    "playerList": []
+    "online": true,
+    "players": "2/10",
+    "playerList": [
+      {
+        "name": "Skubaniec_Jeden#18115",
+        "hasName": true,
+        "time": 686
+      },
+      {
+        "name": "taramelion#57174",
+        "hasName": true,
+        "time": 639
+      }
+    ]
   },
   "enshrouded": {
     "online": false,
