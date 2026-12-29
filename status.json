@@ -6,27 +6,22 @@
   },
   "conan": {
     "online": true,
-    "players": "4/10",
+    "players": "3/10",
     "playerList": [
       {
         "name": "Skubaniec_Jeden#18115",
         "hasName": true,
-        "time": 14257
-      },
-      {
-        "name": "123#84251",
-        "hasName": true,
-        "time": 14243
+        "time": 15063
       },
       {
         "name": "taramelion#57174",
         "hasName": true,
-        "time": 14167
+        "time": 14973
       },
       {
         "name": "Kiki#54639",
         "hasName": true,
-        "time": 5921
+        "time": 6727
       }
     ]
   },
