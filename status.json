@@ -5,9 +5,15 @@
     "playerList": []
   },
   "conan": {
-    "online": false,
-    "players": "0/0",
-    "playerList": []
+    "online": true,
+    "players": "1/10",
+    "playerList": [
+      {
+        "name": "Skubaniec_Jeden#18115",
+        "hasName": true,
+        "time": 238
+      }
+    ]
   },
   "enshrouded": {
     "online": false,
