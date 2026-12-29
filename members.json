@@ -39,7 +39,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Dying Light 2: Stay Human - Reloaded Edition",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
       "Tom Clancy's The Division 2": 142,
@@ -55,14 +55,14 @@
       {
         "game": "Dying Light 2: Stay Human - Reloaded Edition",
         "timestamp": "2026-12-29T21:01:51.642274+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-29T20:31:25.452737+00:00",
-        "time": "30 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -314,7 +314,7 @@
       "7 Days to Die": 1,
       "7 Days To Die": 2,
       "Resident Evil Requiem": 2,
-      "Farming Simulator 25": 140,
+      "Farming Simulator 25": 141,
       "TLauncher": 4
     },
     "game_icons": {
@@ -329,7 +329,7 @@
     "activity_log": [
       {
         "game": "Farming Simulator 25",
-        "timestamp": "2026-12-29T21:01:51.642274+00:00",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
@@ -412,7 +412,7 @@
     "game_counts": {
       "Project Zomboid": 74,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 85
+      "Far Cry 4": 86
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -422,7 +422,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2026-12-29T21:01:51.642274+00:00",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -430,7 +430,7 @@
       {
         "game": "Project Zomboid",
         "timestamp": "2026-12-28T23:02:04.683109+00:00",
-        "time": "21 godz. temu",
+        "time": "22 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497"
       },
@@ -629,7 +629,7 @@
       "World of Warcraft: Forever": 123,
       "CurseForge": 6,
       "Path of Exile 2": 31,
-      "Valheim": 25,
+      "Valheim": 26,
       "HELLDIVERS 2": 2
     },
     "game_icons": {
@@ -642,7 +642,7 @@
     "activity_log": [
       {
         "game": "Valheim",
-        "timestamp": "2026-12-29T21:01:51.642274+00:00",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
@@ -1109,7 +1109,7 @@
       {
         "game": "Call of Duty: Modern Warfare 4",
         "timestamp": "2026-12-29T06:16:03.570266+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1797360964"
       },
@@ -1566,7 +1566,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "09.09.2025",
-    "joined_days": 475,
+    "joined_days": 476,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2425,7 +2425,7 @@
     ],
     "custom_status": "",
     "joined": "17.03.2025",
-    "joined_days": 651,
+    "joined_days": 652,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -3102,10 +3102,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Fortnite",
+    "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 610,
+      "Arthion": 611,
       "Counter-Strike 2": 13,
       "Fortnite": 10
     },
@@ -3116,9 +3116,16 @@
     },
     "activity_log": [
       {
+        "game": "Arthion",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
+      {
         "game": "Fortnite",
         "timestamp": "2026-12-29T21:01:51.642274+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -3142,13 +3149,6 @@
         "time": "5 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
-      },
-      {
-        "game": "Fortnite",
-        "timestamp": "2026-12-21T22:46:14.733542+00:00",
-        "time": "1 tyg. temu",
-        "tag": "Nowy gracz",
-        "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       }
     ],
     "custom_status": "",
@@ -3587,7 +3587,7 @@
       "Tainted Grail: The Fall of Avalon": 103,
       "World of Tanks": 21,
       "ROBLOX": 9,
-      "VALORANT": 54,
+      "VALORANT": 55,
       "Aimlabs": 2
     },
     "game_icons": {
@@ -3607,7 +3607,7 @@
     "activity_log": [
       {
         "game": "VALORANT",
-        "timestamp": "2026-12-29T21:01:51.642274+00:00",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3808,7 +3808,7 @@
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
-      "Conan Exiles with Medal": 76,
+      "Conan Exiles with Medal": 77,
       "Bellwright": 1,
       "Unreal Editor – Bellwright": 1,
       "Unreal Engine with Medal": 2
@@ -3828,7 +3828,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles with Medal",
-        "timestamp": "2026-12-29T21:01:51.642274+00:00",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
@@ -4020,7 +4020,7 @@
       "Dishonored 2": 1,
       "Witchfire": 2,
       "Half-Life": 6,
-      "ROBLOX": 50,
+      "ROBLOX": 51,
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
@@ -4056,7 +4056,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2026-12-29T21:01:51.642274+00:00",
+        "timestamp": "2026-12-29T21:16:06.787373+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -4064,7 +4064,7 @@
       {
         "game": "Heroes III ∙ Horn of the Abyss",
         "timestamp": "2026-12-29T16:01:57.260662+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1459223043418226751/1459229031454216387.png"
       },
@@ -4332,7 +4332,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "06.05.2026",
-    "joined_days": 236,
+    "joined_days": 237,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
@@ -4501,7 +4501,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-12-29T16:01:57.260662+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
       },
