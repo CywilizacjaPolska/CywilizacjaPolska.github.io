@@ -6,22 +6,17 @@
   },
   "conan": {
     "online": true,
-    "players": "3/10",
+    "players": "2/10",
     "playerList": [
       {
         "name": "Skubaniec_Jeden#18115",
         "hasName": true,
-        "time": 16642
-      },
-      {
-        "name": "taramelion#57174",
-        "hasName": true,
-        "time": 9271
+        "time": 17456
       },
       {
         "name": "Go Już NIE M@#09114",
         "hasName": true,
-        "time": 3520
+        "time": 4334
       }
     ]
   },
