@@ -564,7 +564,11 @@
     .lanyard-user-box .cp-snow-cap-overlay,
     .custom-card1 .cp-snow-cap-overlay,
     .custom-card .cp-snow-cap-overlay,
-
+    .showcase-spot .cp-snow-cap-overlay,
+    .gal-filters-sticky .cp-snow-cap-overlay,
+    .gal-filters-wrap .cp-snow-cap-overlay {
+      display: none !important;
+    }
 
     /* Zimowa plakietka w Hero */
     .cp-xmas-hero-pill {
@@ -774,23 +778,38 @@
     .cp-christmas-active:not(.winter-mode-off) .showcase-spot {
       position: relative;
       z-index: 2;
-      margin-top: 26px !important;
+      margin-top: 12px !important;
       border-color: rgba(186, 230, 253, 0.32) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 22px rgba(186, 230, 253, 0.12);
     }
 
     .cp-christmas-active:not(.winter-mode-off) .showcase-spot .cp-snow-cap-overlay {
-      top: -12px;
-      height: 20px;
-      border-radius: 14px 14px 0 0;
+      display: none !important;
     }
 
-    .cp-christmas-active:not(.winter-mode-off) .gallery-filters,
-    .cp-christmas-active:not(.winter-mode-off) .gal-filters,
-    .cp-christmas-active:not(.winter-mode-off) .filter-bar,
-    .cp-christmas-active:not(.winter-mode-off) [class*="filter"] {
-      position: relative;
-      z-index: 10;
+    .cp-christmas-active:not(.winter-mode-off) .gal-filters-sticky {
+      position: sticky;
+      top: 76px;
+      z-index: 60;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .gal-filters-wrap {
+      background: rgba(9, 13, 22, 0.86);
+      border-color: rgba(186, 230, 253, 0.28);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 18px rgba(186, 230, 253, 0.08);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn.active {
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 55%, #450a0a 100%) !important;
+      color: #fef3c7 !important;
+      border-color: rgba(250, 204, 21, 0.72) !important;
+      box-shadow: 0 6px 20px rgba(153, 27, 27, 0.45), 0 0 14px rgba(250, 204, 21, 0.24) !important;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .gal-sort-btn.active {
+      background: rgba(153, 27, 27, 0.45) !important;
+      color: #fef3c7 !important;
+      box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45) !important;
     }
 
     .cp-xmas-banner-tag {
@@ -1266,6 +1285,8 @@
       !el ||
       el.classList.contains('brand-shield') ||
       el.closest('.brand-shield') ||
+      el.matches('.showcase-spot, .gal-filters-sticky, .gal-filters-wrap') ||
+      el.closest('.showcase-spot, .gal-filters-sticky, .gal-filters-wrap') ||
       isDiscordUserCard(el) ||
       el.querySelector(':scope > .cp-snow-cap-overlay')
     ) return;
@@ -1530,9 +1551,7 @@
       }
     }
 
-    if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
-      attachSnowCap(spot, true);
-    }
+    spot.querySelectorAll(':scope > .cp-snow-cap-overlay').forEach((cap) => cap.remove());
 
     const preferredSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
 
