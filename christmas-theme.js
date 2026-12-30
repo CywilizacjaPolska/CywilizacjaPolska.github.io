@@ -883,9 +883,22 @@
         radial-gradient(circle at 50% 6%, rgba(186, 230, 253, 0.055) 0px, transparent 220px);
     }
 
-    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-mid-bg > section.section > * {
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-mid-bg > section.section > *:not(.gal-filters-sticky):not(:has(.gal-filters-sticky)) {
       position: relative;
       z-index: 1;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .cp-xmas-mid-bg > section.section > *:has(.gal-filters-sticky) {
+      position: static;
+      z-index: auto;
+      overflow: visible;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .gal-filters-sticky,
+    .gal-filters-sticky {
+      position: sticky;
+      top: var(--cp-header-height, 76px);
+      z-index: 950;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .site-footer.cp-xmas-footer-bg {
