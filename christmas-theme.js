@@ -772,8 +772,25 @@
     }
 
     .cp-christmas-active:not(.winter-mode-off) .showcase-spot {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px !important;
       border-color: rgba(186, 230, 253, 0.32) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 22px rgba(186, 230, 253, 0.12);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .showcase-spot .cp-snow-cap-overlay {
+      top: -12px;
+      height: 20px;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .gallery-filters,
+    .cp-christmas-active:not(.winter-mode-off) .gal-filters,
+    .cp-christmas-active:not(.winter-mode-off) .filter-bar,
+    .cp-christmas-active:not(.winter-mode-off) [class*="filter"] {
+      position: relative;
+      z-index: 10;
     }
 
     .cp-xmas-banner-tag {
@@ -1503,8 +1520,18 @@
       return;
     }
 
+    const prevSibling = spot.previousElementSibling;
+    if (prevSibling && prevSibling.getBoundingClientRect) {
+      const spotRect = spot.getBoundingClientRect();
+      const prevRect = prevSibling.getBoundingClientRect();
+      if (prevRect.bottom > spotRect.top - 8) {
+        const overlap = Math.ceil(prevRect.bottom - spotRect.top + 18);
+        spot.style.marginTop = `${Math.max(28, overlap)}px`;
+      }
+    }
+
     if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
-      attachSnowCap(spot, false);
+      attachSnowCap(spot, true);
     }
 
     const preferredSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
