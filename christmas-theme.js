@@ -778,6 +778,7 @@
     .cp-christmas-active:not(.winter-mode-off) .showcase-spot {
       position: relative;
       z-index: 1;
+      isolation: isolate;
       border-color: rgba(186, 230, 253, 0.32) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 22px rgba(186, 230, 253, 0.12);
     }
@@ -788,14 +789,31 @@
 
     .cp-christmas-active:not(.winter-mode-off) .gal-filters-sticky {
       position: sticky;
-      top: 76px;
+      top: var(--cp-header-height, 76px);
       z-index: 950;
+      margin-bottom: 2.2rem;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .gal-filters-wrap {
-      background: rgba(9, 13, 22, 0.9);
-      border-color: rgba(186, 230, 253, 0.28);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 18px rgba(186, 230, 253, 0.08);
+      position: relative;
+      background: linear-gradient(160deg, rgba(13, 21, 36, 0.92), rgba(7, 11, 20, 0.95));
+      border: 1px solid rgba(186, 230, 253, 0.34);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(186, 230, 253, 0.14),
+        inset 0 1px 0 rgba(224, 242, 254, 0.22);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .gal-filters-wrap::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.85), rgba(250, 204, 21, 0.9), rgba(186, 230, 253, 0.85), transparent);
+      pointer-events: none;
     }
 
     .cp-xmas-banner-tag {
