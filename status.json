@@ -6,17 +6,12 @@
   },
   "conan": {
     "online": true,
-    "players": "2/10",
+    "players": "1/10",
     "playerList": [
-      {
-        "name": "taramelion#57174",
-        "hasName": true,
-        "time": 7634
-      },
       {
         "name": "123#84251",
         "hasName": true,
-        "time": 6828
+        "time": 7706
       }
     ]
   },
