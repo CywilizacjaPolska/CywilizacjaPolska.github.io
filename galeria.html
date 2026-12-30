@@ -10,70 +10,114 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css?v=3.1.2" />
   <style>
-.subpage-hero {
+    .subpage-hero {
       position: relative;
-      padding: 9.2rem 0 4.5rem;
+      padding: 9.2rem 0 3.6rem;
       overflow: hidden;
     }
 
-.gallery-hero {
+    .gallery-hero {
       text-align: center;
     }
 
-.gallery-hero p {
+    .gallery-hero p {
       margin: 0 auto 1.75rem;
     }
 
-.gal-filters-wrap {
+    /* Sticky glassmorphism filter bar */
+    .gal-filters-sticky {
+      position: sticky;
+      top: 76px;
+      z-index: 40;
+      margin: -1.4rem auto 2.2rem;
+      max-width: 1020px;
+      padding: 0 1rem;
+    }
+
+    .gal-filters-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.65rem;
-      max-width: 780px;
-      margin: 1.5rem auto 0;
-      padding: 0.7rem 0.9rem;
-      border-radius: 16px;
-      background: rgba(9, 13, 22, 0.72);
-      border: 1px solid rgba(229, 185, 78, 0.22);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(229, 185, 78, 0.24);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
-.gal-filter-row {
+    .gal-filter-row {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       width: 100%;
     }
 
-.gal-filter-row--types {
-      padding-bottom: 0.6rem;
+    .gal-filter-row--types {
+      padding-bottom: 0.58rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      justify-content: space-between;
     }
 
-.gal-filters {
+    .gal-type-group {
       display: flex;
-      justify-content: center;
-      gap: 0.7rem;
+      align-items: center;
       flex-wrap: wrap;
-      margin-top: 1.5rem;
+      gap: 0.45rem;
     }
 
-.gal-filter-btn {
+    .gal-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(15, 22, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.22rem;
+      border-radius: 10px;
+    }
+
+    .gal-sort-btn {
+      background: transparent;
+      border: 0;
+      color: #94a3b8;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.34rem 0.72rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .gal-sort-btn:hover {
+      color: #f8fafc;
+    }
+
+    .gal-sort-btn.active {
+      background: rgba(229, 185, 78, 0.18);
+      color: #fde68a;
+      box-shadow: inset 0 0 0 1px rgba(229, 185, 78, 0.38);
+    }
+
+    .gal-filter-btn {
       background: rgba(15, 22, 36, 0.86);
       border: 1px solid rgba(255, 255, 255, 0.13);
       color: #e2e8f0;
-      padding: 0.52rem 1.05rem;
+      padding: 0.48rem 0.96rem;
       border-radius: 999px;
       cursor: pointer;
       font-family: "Manrope", sans-serif;
       font-weight: 700;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       letter-spacing: 0.01em;
       line-height: 1.2;
       white-space: nowrap;
@@ -81,141 +125,248 @@
       transition: all 0.2s ease;
     }
 
-.gal-filter-btn.is-type-btn {
+    .gal-filter-btn.is-type-btn {
       border-radius: 10px;
       background: rgba(20, 29, 47, 0.9);
       border-color: rgba(229, 185, 78, 0.26);
     }
 
-.gal-filter-btn.is-witcher-btn:not(.active):hover {
+    .gal-filter-btn.is-witcher-btn:not(.active):hover {
       border-color: rgba(212, 160, 23, 0.75);
       color: #fde68a;
     }
 
-.gal-filter-btn:hover {
+    .gal-filter-btn:hover {
       border-color: rgba(212, 160, 23, 0.55);
       color: #fff;
       transform: translateY(-1px);
     }
 
-.gal-filter-btn.active {
+    .gal-filter-btn.active {
       background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
       color: #090d16;
       border-color: rgba(253, 224, 71, 0.75);
       box-shadow: 0 6px 20px rgba(212, 160, 23, 0.32);
     }
 
-@media (max-width: 640px) {
+    @media (max-width: 768px) {
+      .gal-filters-sticky {
+        top: 66px;
+        margin-top: -1rem;
+      }
+      .gal-filter-row--types {
+        justify-content: center;
+      }
       .gal-filters-wrap {
         border-radius: 14px;
         padding: 0.6rem;
         gap: 0.55rem;
       }
       .gal-filter-btn {
-        padding: 0.46rem 0.85rem;
-        font-size: 0.79rem;
+        padding: 0.44rem 0.8rem;
+        font-size: 0.78rem;
       }
     }
 
-.showcase-spot {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      background: linear-gradient(155deg, rgba(18, 25, 40, 0.96), rgba(9, 13, 22, 0.99));
-      border: 1px solid rgba(212, 160, 23, 0.35);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 3rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    }
-
-@media (max-width: 900px) {
-      .showcase-spot { grid-template-columns: 1fr; }
-    }
-
-.showcase-img {
-      min-height: 290px;
-      background-size: cover;
-      background-position: center;
-      cursor: zoom-in;
+    /* Cinematic Showcase Spot (Budowla miesiąca) */
+    .showcase-spot {
       position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      background: #090d16;
+      border: 1px solid rgba(212, 160, 23, 0.42);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 2.6rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.62);
+      cursor: zoom-in;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-.showcase-body {
-      padding: 2rem 2.2rem;
+    .showcase-spot:hover {
+      border-color: rgba(250, 204, 21, 0.68);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(250, 204, 21, 0.14);
+    }
+
+    .showcase-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .showcase-spot:hover .showcase-bg {
+      transform: scale(1.04);
+    }
+
+    .showcase-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 17, 0.94) 0%, rgba(6, 9, 17, 0.76) 44%, rgba(6, 9, 17, 0.18) 100%),
+        linear-gradient(180deg, rgba(6, 9, 17, 0.12) 0%, rgba(6, 9, 17, 0.85) 100%);
+      pointer-events: none;
+    }
+
+    .showcase-body {
+      position: relative;
+      z-index: 2;
+      max-width: 610px;
+      padding: 2.4rem 2.6rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-.showcase-body h2 {
+    .showcase-body h2 {
       font-family: "Cinzel", serif;
       color: #fff;
-      font-size: 1.7rem;
-      margin: 0.35rem 0 0.75rem;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin: 0.45rem 0 0.8rem;
+      line-height: 1.18;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
     }
 
-.showcase-body p {
-      color: #cbd5e1;
-      font-size: 0.92rem;
+    .showcase-body p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
       line-height: 1.65;
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.45rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-.photo-grid {
+    .showcase-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem 1.25rem;
+    }
+
+    .showcase-world-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(15, 22, 36, 0.82);
+      border: 1px solid rgba(229, 185, 78, 0.42);
+      color: var(--gold, #e5b94e);
+      font-size: 0.82rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 720px) {
+      .showcase-spot {
+        min-height: 320px;
+      }
+      .showcase-overlay {
+        background: linear-gradient(180deg, rgba(6, 9, 17, 0.25) 0%, rgba(6, 9, 17, 0.92) 72%, rgba(6, 9, 17, 0.97) 100%);
+      }
+      .showcase-body {
+        padding: 1.6rem 1.4rem;
+      }
+    }
+
+    /* Bento Grid Gallery */
+    .photo-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 260px;
+      grid-auto-flow: dense;
+      gap: 1.25rem;
     }
 
-@media (max-width: 960px) {
-      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1024px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 250px;
+      }
     }
 
-@media (max-width: 620px) {
-      .photo-grid { grid-template-columns: 1fr; }
+    @media (max-width: 620px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+      }
     }
 
-.photo-card {
+    /* Bento Card — image-first with overlay info */
+    .photo-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(15, 22, 36, 0.97) 0%, rgba(8, 12, 20, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      background: #0a0f1a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-.photo-card.is-hidden {
+    .photo-card.is-hidden {
       display: none;
     }
 
-.photo-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(212, 160, 23, 0.48);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58);
+    /* Bento spans (only on desktop/tablet) */
+    @media (min-width: 1025px) {
+      .photo-card.is-bento-wide {
+        grid-column: span 2;
+      }
+      .photo-card.is-bento-tall {
+        grid-row: span 2;
+      }
     }
 
-.photo-thumb {
+    @media (min-width: 621px) and (max-width: 1024px) {
+      .photo-card.is-bento-wide {
+        grid-column: span 2;
+      }
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 185, 78, 0.58);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 185, 78, 0.18);
+    }
+
+    .photo-thumb {
       position: relative;
-      height: 210px;
-      background-size: cover;
-      background-position: center;
+      width: 100%;
+      height: 100%;
       cursor: zoom-in;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #090d16;
     }
 
-.photo-thumb--clip {
-      aspect-ratio: 16 / 9;
-      height: auto;
-      background-color: #090d16;
+    .photo-thumb--clip {
       cursor: pointer;
     }
 
-.medal-discord-frame {
+    .photo-media-img,
+    .medal-discord-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      filter: brightness(0.92) contrast(1.03);
+    }
+
+    .photo-card:hover .photo-media-img,
+    .photo-card:hover .medal-discord-cover {
+      transform: scale(1.055);
+      filter: brightness(1) contrast(1.05);
+    }
+
+    .medal-discord-frame {
       position: relative;
       z-index: 1;
       width: 100%;
@@ -229,186 +380,258 @@
       justify-content: center;
     }
 
-.medal-discord-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-.medal-discord-play {
-      position: absolute;
-      z-index: 3;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(15, 19, 28, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f8fafc;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      padding-left: 3px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-.photo-thumb--clip:hover .medal-discord-play {
-      transform: scale(1.08);
-      background: rgba(24, 29, 42, 0.94);
-      border-color: rgba(250, 204, 21, 0.65);
-      color: #facc15;
-    }
-
-.photo-thumb::after {
+    .photo-thumb::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 12, 20, 0.05) 60%, rgba(8, 12, 20, 0.75) 100%);
+      background:
+        linear-gradient(180deg, rgba(6, 9, 17, 0.42) 0%, rgba(6, 9, 17, 0.04) 36%, rgba(6, 9, 17, 0.25) 58%, rgba(6, 9, 17, 0.92) 100%);
       pointer-events: none;
       z-index: 2;
+      transition: opacity 0.25s ease;
     }
 
-.photo-badge {
+    .photo-badge {
       position: absolute;
       top: 12px;
       left: 12px;
       z-index: 4;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 0.25rem 0.62rem;
-      border-radius: 5px;
-      backdrop-filter: blur(6px);
+      padding: 0.28rem 0.64rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
       pointer-events: none;
     }
 
-.badge-v { background: rgba(12, 34, 24, 0.9); border: 1px solid #38b078; color: #dcfce7; }
+    .badge-v { background: rgba(12, 34, 24, 0.88); border: 1px solid #38b078; color: #dcfce7; }
+    .badge-c { background: rgba(42, 20, 9, 0.88); border: 1px solid #d97724; color: #ffedd5; }
+    .badge-e { background: rgba(11, 25, 46, 0.88); border: 1px solid #4da3ff; color: #dbeafe; }
+    .badge-m { background: linear-gradient(135deg, rgba(120, 53, 15, 0.92), rgba(69, 26, 3, 0.95)); border: 1px solid #f59e0b; color: #fde68a; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28); }
+    .badge-b { background: rgba(62, 16, 24, 0.9); border: 1px solid #d9485f; color: #ffe4e8; }
+    .badge-w { background: linear-gradient(135deg, rgba(69, 10, 18, 0.94), rgba(28, 7, 12, 0.96)); border: 1px solid #d4a017; color: #f8e3a1; box-shadow: 0 4px 14px rgba(153, 27, 27, 0.35); }
+    .badge-bw { background: linear-gradient(135deg, rgba(34, 42, 26, 0.94), rgba(20, 26, 15, 0.96)); border: 1px solid #8a9a5b; color: #e6d5a7; box-shadow: 0 4px 14px rgba(138, 154, 91, 0.28); }
 
-.badge-c { background: rgba(42, 20, 9, 0.9); border: 1px solid #d97724; color: #ffedd5; }
-
-.badge-e { background: rgba(11, 25, 46, 0.9); border: 1px solid #4da3ff; color: #dbeafe; }
-
-.badge-m { background: linear-gradient(135deg, rgba(120, 53, 15, 0.94), rgba(69, 26, 3, 0.96)); border: 1px solid #f59e0b; color: #fde68a; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25); }
-
-.badge-b { background: rgba(62, 16, 24, 0.92); border: 1px solid #d9485f; color: #ffe4e8; }
-
-.badge-w { background: linear-gradient(135deg, rgba(69, 10, 18, 0.95), rgba(28, 7, 12, 0.97)); border: 1px solid #d4a017; color: #f8e3a1; box-shadow: 0 4px 14px rgba(153, 27, 27, 0.35); }
-
-.badge-bw { background: linear-gradient(135deg, rgba(34, 42, 26, 0.95), rgba(20, 26, 15, 0.97)); border: 1px solid #8a9a5b; color: #e6d5a7; box-shadow: 0 4px 14px rgba(138, 154, 91, 0.28); }
-
-.photo-zoom-hint {
+    .photo-zoom-hint {
       position: absolute;
-      bottom: 10px;
+      top: 12px;
       right: 12px;
       z-index: 4;
-      color: #e2e8f0;
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.74rem;
+      color: #f8fafc;
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
     }
 
-.photo-body {
-      padding: 1.15rem 1.3rem 1.3rem;
+    .photo-card:hover .photo-zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .medal-discord-play {
+      position: absolute;
+      z-index: 4;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(15, 19, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      padding-left: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .photo-card:hover .medal-discord-play {
+      transform: scale(1.1);
+      background: rgba(24, 29, 42, 0.94);
+      border-color: rgba(250, 204, 21, 0.75);
+      color: #facc15;
+    }
+
+    /* Overlay text inside image card */
+    .photo-body {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 4;
+      padding: 1.15rem 1.2rem 1rem;
       display: flex;
       flex-direction: column;
-      flex: 1;
+      justify-content: flex-end;
+      pointer-events: none;
     }
 
-.photo-body h3 {
+    .photo-body h3 {
       font-family: "Cinzel", serif;
       color: #fff;
-      font-size: 1.08rem;
-      margin: 0 0 0.4rem;
-      line-height: 1.35;
+      font-size: 1.02rem;
+      margin: 0 0 0.3rem;
+      line-height: 1.28;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-.photo-body p {
-      color: #94a3b8;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      margin: 0 0 1rem;
+    .photo-card.is-bento-wide .photo-body h3,
+    .photo-card.is-bento-tall .photo-body h3 {
+      font-size: 1.22rem;
     }
 
-.photo-author {
-      margin-top: auto;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    .photo-body p {
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      line-height: 1.42;
+      margin: 0;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.28s ease, margin 0.28s ease;
+    }
+
+    .photo-card:hover .photo-body p {
+      max-height: 60px;
+      opacity: 1;
+      margin-bottom: 0.45rem;
+    }
+
+    .photo-author {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: #cbd5e1;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
-.cp-lightbox {
+    .photo-author span:last-child {
+      color: #e5b94e;
+      white-space: nowrap;
+    }
+
+    /* Enhanced Lightbox */
+    .cp-lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 15, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(4, 7, 13, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       z-index: 10000;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.25rem;
     }
 
-.cp-lightbox.is-open {
+    .cp-lightbox.is-open {
       display: flex;
     }
 
-.cp-lightbox-inner {
-      max-width: 1040px;
+    .cp-lightbox-inner {
+      position: relative;
+      max-width: 1080px;
       width: 100%;
       background: #0d1320;
-      border: 1px solid rgba(212, 160, 23, 0.35);
-      border-radius: 16px;
+      border: 1px solid rgba(212, 160, 23, 0.4);
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
     }
 
-.cp-lightbox-media {
+    .cp-lightbox-media {
+      position: relative;
       width: 100%;
-      background: #070b13;
+      background: #05080f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-.cp-lightbox-img {
+    .cp-lightbox-img {
       width: 100%;
-      max-height: 72vh;
-      object-fit: cover;
+      max-height: 74vh;
+      object-fit: contain;
       display: block;
+      background: #05080f;
     }
 
-.cp-lightbox-player-box {
+    .cp-lightbox-player-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 70vh;
+      max-height: 72vh;
       background: #05080f;
       position: relative;
     }
 
-.cp-lightbox-iframe {
+    .cp-lightbox-iframe {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
     }
 
-.cp-lightbox-footer-actions {
+    .cp-lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(229, 185, 78, 0.42);
+      color: #fde68a;
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .cp-lightbox-nav:hover {
+      background: rgba(229, 185, 78, 0.92);
+      color: #090d16;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .cp-lightbox-nav--prev { left: 14px; }
+    .cp-lightbox-nav--next { right: 14px; }
+
+    .cp-lightbox-nav.is-disabled {
+      display: none;
+    }
+
+    .cp-lightbox-footer-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-shrink: 0;
     }
 
-.cp-lightbox-open-btn {
+    .cp-lightbox-open-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -422,15 +645,17 @@
       white-space: nowrap;
     }
 
-.cp-lightbox-bar {
+    .cp-lightbox-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 1rem;
       padding: 1rem 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-.cp-lightbox-close {
+    .cp-lightbox-close {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
@@ -438,9 +663,14 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
+      transition: background 0.18s ease;
     }
 
-@media (min-width: 981px) {
+    .cp-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (min-width: 981px) {
       .site-header .main-nav {
         position: static !important;
         display: flex !important;
@@ -468,7 +698,7 @@
       }
     }
 
-#cp-snow-canvas {
+    #cp-snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -477,11 +707,21 @@
       z-index: 9000;
     }
 
-.cp-holiday-toggle {
-      position: fixed;
-      bottom: 84px;
-      right: 22px;
-      z-index: 9500;
+    .cp-holiday-toggle {
+      position: fixed !important;
+      bottom: 24px !important;
+      left: 24px !important;
+      right: auto !important;
+      top: auto !important;
+      width: auto !important;
+      max-width: max-content !important;
+      height: auto !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+      z-index: 9999 !important;
       background: rgba(18, 25, 40, 0.92);
       border: 1px solid rgba(229, 185, 78, 0.45);
       color: #fde68a;
@@ -496,18 +736,18 @@
       transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
-.cp-holiday-toggle:hover {
+    .cp-holiday-toggle:hover {
       transform: translateY(-2px);
       border-color: #facc15;
     }
 
-.cp-holiday-toggle.is-off {
+    .cp-holiday-toggle.is-off {
       opacity: 0.68;
       color: #cbd5e1;
       border-color: rgba(255, 255, 255, 0.18);
     }
 
-.cp-holiday-ribbon {
+    .cp-holiday-ribbon {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -523,34 +763,17 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-.cp-holiday-toggle {
-      position: fixed !important;
-      bottom: 24px !important;
-      left: 24px !important;
-      right: auto !important;
-      top: auto !important;
-      width: auto !important;
-      max-width: max-content !important;
-      height: auto !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      white-space: nowrap !important;
-      box-sizing: border-box !important;
-      z-index: 9999 !important;
-    }
-
-.gal-load-more-wrap {
+    .gal-load-more-wrap {
       display: none;
       justify-content: center;
-      margin-top: 2.2rem;
+      margin-top: 2.4rem;
     }
 
-.gal-load-more-wrap.is-visible {
+    .gal-load-more-wrap.is-visible {
       display: flex;
     }
 
-.gal-load-more-btn {
+    .gal-load-more-btn {
       background: linear-gradient(155deg, rgba(20, 29, 47, 0.96), rgba(9, 13, 22, 0.98));
       border: 1px solid rgba(229, 185, 78, 0.45);
       color: #fde68a;
@@ -565,15 +788,14 @@
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-.gal-load-more-btn:hover {
+    .gal-load-more-btn:hover {
       background: linear-gradient(135deg, #facc15 0%, #d4a017 65%, #b8860b 100%);
       color: #090d16;
       border-color: rgba(253, 224, 71, 0.85);
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(212, 160, 23, 0.35);
     }
-
-</style>
+  </style>
 </head>
 <body class="cywilizacja-world-site">
 
@@ -638,12 +860,29 @@
         <div class="eyebrow">Twórczość społeczności</div>
         <h1>Galeria <span class="hero-gold-word">naszych światów.</span></h1>
         <p>Monumentalne twierdze, nordyckie porty, bitwy klanów oraz klipy prosto z kanału Medal i serwerów Cywilizacji Polskiej. Kliknij dowolne zdjęcie lub klip, aby powiększyć.</p>
+      </div>
+    </section>
 
-                <div class="gal-filters-wrap" role="group" aria-label="Filtrowanie galerii">
+    <div class="cp-hero-rift" aria-hidden="true">
+      <div class="cp-hero-rift-arc"></div>
+      <div class="cp-hero-rift-sparks"></div>
+      <div class="cp-hero-rift-emblem"><span></span></div>
+    </div>
+
+    <section class="section" style="padding-top: 1.5rem;">
+      <!-- PRZYKLEJONY PASEK FILTRÓW (GLASSMORPHISM) -->
+      <div class="gal-filters-sticky">
+        <div class="gal-filters-wrap" role="group" aria-label="Filtrowanie galerii">
           <div class="gal-filter-row gal-filter-row--types">
-            <button type="button" class="gal-filter-btn is-type-btn active" data-filter="all" onclick="filterGallery('all', event)">✦ Wszystkie ujęcia</button>
-            <button type="button" class="gal-filter-btn is-type-btn" data-filter="medal" onclick="filterGallery('medal', event)">🎬 Klipy Medal</button>
-            <button type="button" class="gal-filter-btn is-type-btn" data-filter="image" onclick="filterGallery('image', event)">🖼️ Screeny</button>
+            <div class="gal-type-group">
+              <button type="button" class="gal-filter-btn is-type-btn active" data-filter="all" onclick="filterGallery('all', event)">✦ Wszystkie ujęcia</button>
+              <button type="button" class="gal-filter-btn is-type-btn" data-filter="medal" onclick="filterGallery('medal', event)">🎬 Klipy Medal</button>
+              <button type="button" class="gal-filter-btn is-type-btn" data-filter="image" onclick="filterGallery('image', event)">🖼️ Screeny</button>
+            </div>
+            <div class="gal-sort-group" role="group" aria-label="Sortowanie galerii">
+              <button type="button" class="gal-sort-btn active" data-sort="default" onclick="sortGallery('default', event)">Domyślne</button>
+              <button type="button" class="gal-sort-btn" data-sort="shuffle" onclick="sortGallery('shuffle', event)">🎲 Losowe</button>
+            </div>
           </div>
           <div class="gal-filter-row gal-filter-row--games">
             <button type="button" class="gal-filter-btn" data-filter="valheim" onclick="filterGallery('valheim', event)">🪓 Valheim</button>
@@ -655,36 +894,30 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <div class="cp-hero-rift" aria-hidden="true">
-      <div class="cp-hero-rift-arc"></div>
-      <div class="cp-hero-rift-sparks"></div>
-      <div class="cp-hero-rift-emblem"><span></span></div>
-    </div>
-
-    <section class="section" style="padding-top: 2rem;">
       <div class="container">
 
-        <!-- WYRÓŻNIENIE MIESIĄCA -->
-        <article class="showcase-spot">
-          <div class="showcase-img" style="background-image: url('img/valheim1.jpg');" onclick="openLightbox('img/valheim1.jpg', 'Wielka Sala Biesiadna w Valheim', 'Wspólny projekt graczy na serwerze PVE Valheim')"></div>
+        <!-- WYRÓŻNIENIE MIESIĄCA (FILMOWY UKŁAD) -->
+        <article class="showcase-spot" onclick="openLightbox('img/valheim1.jpg', 'Wielka Sala Biesiadna w Valheim', 'Wspólny projekt graczy na serwerze PVE Valheim')">
+          <img src="img/valheim1.jpg" alt="Wielka Sala Biesiadna Odyna" class="showcase-bg" />
+          <div class="showcase-overlay" aria-hidden="true"></div>
           <div class="showcase-body">
             <div class="eyebrow">🏆 Budowla miesiąca</div>
             <h2>Wielka Sala Biesiadna Odyna</h2>
             <p>Wzniesiona z czarnego drewna i kamienia twierdza portowa, w której zbieramy się przed każdą większą wyprawą morską. Wyposażona w pełne zaplecze kuźni, magazynów i przystań dla drakkarów.</p>
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-              <span style="color: var(--gold); font-size: 0.85rem; font-weight: 700;">🪓 Świat: Valheim PVE</span>
-              <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="padding: 0.6rem 1.1rem; font-size: 0.84rem;">Wyślij swój screen lub klip na Discord ↗</a>
+            <div class="showcase-meta">
+              <span class="showcase-world-pill">🪓 Świat: Valheim PVE</span>
+              <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="padding: 0.58rem 1.1rem; font-size: 0.84rem;" onclick="event.stopPropagation()">Wyślij swój screen lub klip na Discord ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- SIATKA ZDJĘĆ I KLIPÓW -->
+        <!-- SIATKA BENTO GRID ZDJĘĆ I KLIPÓW -->
         <div class="photo-grid" id="photo-grid">
 
-          <article class="photo-card" data-game="valheim" data-type="photo">
-            <div class="photo-thumb" style="background-image: url('img/valheim2.jpg');" onclick="openLightbox('img/valheim2.jpg', 'Wyprawa drakkarem na nieznane wody', 'Valheim · Ekspedycja morska')">
+          <article class="photo-card is-bento-wide" data-game="valheim" data-type="photo">
+            <div class="photo-thumb" onclick="openLightbox('img/valheim2.jpg', 'Wyprawa drakkarem na nieznane wody', 'Valheim · Ekspedycja morska', this)">
+              <img src="img/valheim2.jpg" alt="Wyprawa drakkarem" class="photo-media-img" loading="lazy" />
               <span class="photo-badge badge-v">Valheim</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
             </div>
@@ -699,7 +932,8 @@
           </article>
 
           <article class="photo-card" data-game="conan" data-type="photo">
-            <div class="photo-thumb" style="background-image: url('img/conanforte.png');" onclick="openLightbox('img/conanforte.png', 'Monumentalna Twierdza pośród nocnej mgły', 'Conan Exiles · Wyspa Siptah')">
+            <div class="photo-thumb" onclick="openLightbox('img/conanforte.png', 'Monumentalna Twierdza pośród nocnej mgły', 'Conan Exiles · Wyspa Siptah', this)">
+              <img src="img/conanforte.png" alt="Twierdza pośród nocnej mgły" class="photo-media-img" loading="lazy" />
               <span class="photo-badge badge-c">Conan Exiles</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
             </div>
@@ -714,7 +948,8 @@
           </article>
 
           <article class="photo-card" data-game="enshrouded" data-type="photo">
-            <div class="photo-thumb" style="background-image: url('img/ekipaenh.png');" onclick="openLightbox('img/ekipaenh.png', 'Chwila oddechu przed Świątynią Słońca', 'Enshrouded · Odpoczynek przed walką')">
+            <div class="photo-thumb" onclick="openLightbox('img/ekipaenh.png', 'Chwila oddechu przed Świątynią Słońca', 'Enshrouded · Odpoczynek przed walką', this)">
+              <img src="img/ekipaenh.png" alt="Chwila oddechu przed Świątynią Słońca" class="photo-media-img" loading="lazy" />
               <span class="photo-badge badge-e">Enshrouded</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
             </div>
@@ -729,7 +964,8 @@
           </article>
 
           <article class="photo-card" data-game="valheim" data-type="photo">
-            <div class="photo-thumb" style="background-image: url('img/valheimekip1.png');" onclick="openLightbox('img/valheimekip1.png', 'Wieczorny seans po wyprawie', 'Valheim · Odpoczynek w Bazie')">
+            <div class="photo-thumb" onclick="openLightbox('img/valheimekip1.png', 'Wieczorny seans po wyprawie', 'Valheim · Odpoczynek w Bazie', this)">
+              <img src="img/valheimekip1.png" alt="Wieczorny seans po wyprawie" class="photo-media-img" loading="lazy" />
               <span class="photo-badge badge-v">Valheim</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
             </div>
@@ -744,7 +980,8 @@
           </article>
 
           <article class="photo-card" data-game="conan" data-type="photo">
-            <div class="photo-thumb" style="background-image: url('img/conan2.jpg');" onclick="openLightbox('img/conan2.jpg', 'Bitwa klanów na pustkowiach', 'Conan Exiles · Starcie klanowe')">
+            <div class="photo-thumb" onclick="openLightbox('img/conan2.jpg', 'Bitwa klanów na pustkowiach', 'Conan Exiles · Starcie klanowe', this)">
+              <img src="img/conan2.jpg" alt="Starcie na pustkowiach" class="photo-media-img" loading="lazy" />
               <span class="photo-badge badge-c">Conan Exiles</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
             </div>
@@ -758,8 +995,9 @@
             </div>
           </article>
 
-          <article class="photo-card" data-game="enshrouded" data-type="photo">
-            <div class="photo-thumb" style="background-image: url('img/enshgaler.jpg');" onclick="openLightbox('img/enshgaler.jpg', 'Medytacja nad nocnym horyzontem', 'Enshrouded · Piękne Widoki')">
+          <article class="photo-card is-bento-wide" data-game="enshrouded" data-type="photo">
+            <div class="photo-thumb" onclick="openLightbox('img/enshgaler.jpg', 'Medytacja nad nocnym horyzontem', 'Enshrouded · Piękne Widoki', this)">
+              <img src="img/enshgaler.jpg" alt="Medytacja nad nocnym horyzontem" class="photo-media-img" loading="lazy" />
               <span class="photo-badge badge-e">Enshrouded</span>
               <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
             </div>
@@ -784,14 +1022,16 @@
     </section>
   </main>
 
-  <!-- LIGHTBOX (POWIĘKSZENIE ZDJĘCIA ORAZ ODTWARZACZ KLIPU MEDAL) -->
+  <!-- LIGHTBOX (POWIĘKSZENIE ZDJĘCIA ORAZ ODTWARZACZ KLIPU MEDAL + NAWIGACJA) -->
   <div class="cp-lightbox" id="cp-lightbox" onclick="closeLightbox(event)">
     <div class="cp-lightbox-inner" onclick="event.stopPropagation()">
+      <button type="button" class="cp-lightbox-nav cp-lightbox-nav--prev is-disabled" id="cp-lb-prev" aria-label="Poprzednie" onclick="navigateLightbox(-1)">‹</button>
+      <button type="button" class="cp-lightbox-nav cp-lightbox-nav--next is-disabled" id="cp-lb-next" aria-label="Następne" onclick="navigateLightbox(1)">›</button>
       <div id="cp-lightbox-media" class="cp-lightbox-media"></div>
       <div class="cp-lightbox-bar">
         <div>
-          <strong id="cp-lightbox-title" style="display: block; color: #fff; font-family: 'Cinzel', serif; font-size: 1.15rem;"></strong>
-          <small id="cp-lightbox-sub" style="color: #94a3b8; font-size: 0.85rem;"></small>
+          <strong id="cp-lightbox-title" style="display: block; color: #fff; font-family: 'Cinzel', serif; font-size: 1.12rem;"></strong>
+          <small id="cp-lightbox-sub" style="color: #94a3b8; font-size: 0.84rem;"></small>
         </div>
         <div class="cp-lightbox-footer-actions" id="cp-lightbox-actions">
           <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
@@ -852,7 +1092,7 @@
 
   <script>
     if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
-const siteHeader = document.getElementById('site-header');
+    const siteHeader = document.getElementById('site-header');
     function syncHeaderScroll() {
       if (!siteHeader) return;
       siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -881,6 +1121,7 @@ const siteHeader = document.getElementById('site-header');
     let visibleGalleryLimit = GALLERY_ITEMS_PER_BATCH;
     let activeGalleryFilter = 'all';
     let lastClipsSignature = '';
+    let currentLightboxIndex = -1;
 
     function escapeHtml(value) {
       return String(value ?? '')
@@ -912,13 +1153,9 @@ const siteHeader = document.getElementById('site-header');
       try {
         const u = new URL(rawUrl);
         const match = u.pathname.match(/\/(?:clips?|v)\/([A-Za-z0-9_-]+)/i);
-        if (match && match[1]) {
-          return match[1];
-        }
+        if (match && match[1]) return match[1];
         const parts = u.pathname.split('/').filter(Boolean);
-        if (parts.length > 0) {
-          return parts[parts.length - 1].replace(/[^a-zA-Z0-9_-]/g, '');
-        }
+        if (parts.length > 0) return parts[parts.length - 1].replace(/[^a-zA-Z0-9_-]/g, '');
       } catch {
         return '';
       }
@@ -937,6 +1174,18 @@ const siteHeader = document.getElementById('site-header');
       } catch {
         return '';
       }
+    }
+
+    function updateBentoLayout() {
+      const visibleCards = Array.from(document.querySelectorAll('#photo-grid .photo-card:not(.is-hidden)'));
+      visibleCards.forEach((card, idx) => {
+        card.classList.remove('is-bento-wide', 'is-bento-tall');
+        if (idx === 0 || idx % 6 === 0) {
+          card.classList.add('is-bento-wide');
+        } else if (card.dataset.type === 'medal' && idx % 4 === 1) {
+          card.classList.add('is-bento-wide');
+        }
+      });
     }
 
     function updateLoadMoreButton(totalMatching) {
@@ -976,6 +1225,7 @@ const siteHeader = document.getElementById('site-header');
           card.classList.add('is-hidden');
         }
       });
+      updateBentoLayout();
       updateLoadMoreButton(matchingCount);
     }
 
@@ -992,7 +1242,48 @@ const siteHeader = document.getElementById('site-header');
       applyGalleryFilterToCards();
     }
 
-    function openLightbox(src, title, sub) {
+    function sortGallery(mode, evt) {
+      const grid = document.getElementById('photo-grid');
+      if (!grid) return;
+      document.querySelectorAll('.gal-sort-btn').forEach(b => b.classList.remove('active'));
+      if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+
+      const cards = Array.from(grid.querySelectorAll('.photo-card'));
+      if (mode === 'shuffle') {
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+      } else {
+        cards.sort((a, b) => Number(a.dataset.origIndex || 0) - Number(b.dataset.origIndex || 0));
+      }
+      cards.forEach(c => grid.appendChild(c));
+      applyGalleryFilterToCards();
+    }
+
+    function getVisibleCards() {
+      return Array.from(document.querySelectorAll('#photo-grid .photo-card:not(.is-hidden)'));
+    }
+
+    function updateLightboxNavButtons() {
+      const prevBtn = document.getElementById('cp-lb-prev');
+      const nextBtn = document.getElementById('cp-lb-next');
+      const cards = getVisibleCards();
+      const showNav = currentLightboxIndex >= 0 && cards.length > 1;
+      if (prevBtn) prevBtn.classList.toggle('is-disabled', !showNav);
+      if (nextBtn) nextBtn.classList.toggle('is-disabled', !showNav);
+    }
+
+    function navigateLightbox(step) {
+      const cards = getVisibleCards();
+      if (!cards.length || currentLightboxIndex < 0) return;
+      currentLightboxIndex = (currentLightboxIndex + step + cards.length) % cards.length;
+      const targetCard = cards[currentLightboxIndex];
+      const thumb = targetCard?.querySelector('.photo-thumb');
+      if (thumb) thumb.click();
+    }
+
+    function openLightbox(src, title, sub, triggerEl) {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
       const actions = document.getElementById('cp-lightbox-actions');
@@ -1000,22 +1291,35 @@ const siteHeader = document.getElementById('site-header');
       const s = document.getElementById('cp-lightbox-sub');
       if (!box || !media) return;
 
+      if (triggerEl) {
+        const card = triggerEl.closest('.photo-card');
+        currentLightboxIndex = card ? getVisibleCards().indexOf(card) : -1;
+      } else {
+        currentLightboxIndex = -1;
+      }
+
       media.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" class="cp-lightbox-img" />`;
       if (actions) {
-        actions.innerHTML = `<button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>`;
+        actions.innerHTML = `
+          <a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="cp-lightbox-open-btn">Oryginał ↗</a>
+          <button type="button" class="cp-lightbox-close" onclick="closeLightbox()">Zamknij ✕</button>
+        `;
       }
       if (t) t.textContent = title || '';
       if (s) s.textContent = sub || '';
+      updateLightboxNavButtons();
       box.classList.add('is-open');
     }
 
-    function openMedalClipModal(clip) {
+    function openMedalClipModal(clip, cardEl) {
       const box = document.getElementById('cp-lightbox');
       const media = document.getElementById('cp-lightbox-media');
       const actions = document.getElementById('cp-lightbox-actions');
       const t = document.getElementById('cp-lightbox-title');
       const s = document.getElementById('cp-lightbox-sub');
       if (!box || !media || !clip) return;
+
+      currentLightboxIndex = cardEl ? getVisibleCards().indexOf(cardEl) : -1;
 
       const safeUrl = isSafeHttpUrl(clip.url) ? clip.url : 'https://medal.tv';
       const embedUrl = buildMedalEmbedUrl(safeUrl);
@@ -1045,6 +1349,7 @@ const siteHeader = document.getElementById('site-header');
       }
       if (t) t.textContent = safeTitle;
       if (s) s.textContent = `Autor: ${safeAuthor} · ${safeDate}`;
+      updateLightboxNavButtons();
       box.classList.add('is-open');
     }
 
@@ -1053,36 +1358,20 @@ const siteHeader = document.getElementById('site-header');
       const media = document.getElementById('cp-lightbox-media');
       if (media) media.innerHTML = '';
       if (box) box.classList.remove('is-open');
+      currentLightboxIndex = -1;
     }
 
     document.addEventListener('keydown', (e) => {
+      const box = document.getElementById('cp-lightbox');
+      if (!box || !box.classList.contains('is-open')) return;
       if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
     });
 
-        const GAME_THUMB_FALLBACKS = {
-      valheim: 'img/valheim1.jpg',
-      conan: 'img/conanforte.png',
-      enshrouded: 'img/enshgaler.jpg'
-    };
-
     function normalizeClipData(clip) {
-      const rawThumb = String(
-        clip.thumb ||
-        clip.thumbnail ||
-        clip.posterUrl ||
-        clip.poster ||
-        clip.image ||
-        ''
-      ).trim();
-
-      const rawPoster = String(
-        clip.posterUrl ||
-        clip.poster ||
-        clip.thumbnail ||
-        clip.thumb ||
-        ''
-      ).trim();
-
+      const rawThumb = String(clip.thumb || clip.thumbnail || clip.posterUrl || clip.poster || clip.image || '').trim();
+      const rawPoster = String(clip.posterUrl || clip.poster || clip.thumbnail || clip.thumb || '').trim();
       const clipId = extractMedalClipId(clip.url);
       const combinedInfo = [clip.title, clip.description, clip.desc, clip.gameLabel, clip.url].filter(Boolean).join(' ');
       const rawGame = String(clip.game || '').trim().toLowerCase();
@@ -1147,6 +1436,7 @@ const siteHeader = document.getElementById('site-header');
 
         const fragment = document.createDocumentFragment();
         const seenClipKeys = new Set();
+
         function verifyWorkingImage(candidates) {
           return new Promise((resolve) => {
             const urls = candidates.filter((u, idx, arr) =>
@@ -1167,11 +1457,8 @@ const siteHeader = document.getElementById('site-header');
               }
               const currentUrl = urls[i++];
               probe.onload = () => {
-                if (probe.naturalWidth > 0 && probe.naturalHeight > 0) {
-                  resolve(currentUrl);
-                } else {
-                  tryNext();
-                }
+                if (probe.naturalWidth > 0 && probe.naturalHeight > 0) resolve(currentUrl);
+                else tryNext();
               };
               probe.onerror = () => tryNext();
               probe.src = currentUrl;
@@ -1202,40 +1489,21 @@ const siteHeader = document.getElementById('site-header');
               const fallbackImg = [clip.url, clip.thumb, clip.thumbnail, clip.posterUrl, clip.image]
                 .find((u) => isSafeThumbUrl(u) && !String(u).startsWith('data:')) || '';
               const workingImg = await verifyWorkingImage([
-                clip.url,
-                clip.thumb,
-                clip.thumbnail,
-                clip.posterUrl,
-                clip.image
+                clip.url, clip.thumb, clip.thumbnail, clip.posterUrl, clip.image
               ]);
               const chosenImg = workingImg || fallbackImg;
               if (!chosenImg) return null;
-              return {
-                ...clip,
-                ...normalized,
-                gameLabel: resolvedLabel,
-                _itemType: 'image',
-                _workingThumb: chosenImg
-              };
+              return { ...clip, ...normalized, gameLabel: resolvedLabel, _itemType: 'image', _workingThumb: chosenImg };
             }
 
             const resolvedThumb = await resolveClipThumbnail(normalized);
-            const workingThumb = await verifyWorkingImage([
-              resolvedThumb,
-              normalized.posterUrl,
-              normalized.thumb
-            ]);
+            const workingThumb = await verifyWorkingImage([resolvedThumb, normalized.posterUrl, normalized.thumb]);
             if (!workingThumb) return null;
-            return {
-              ...normalized,
-              gameLabel: resolvedLabel,
-              _itemType: 'medal',
-              _workingThumb: workingThumb
-            };
+            return { ...normalized, gameLabel: resolvedLabel, _itemType: 'medal', _workingThumb: workingThumb };
           })
         );
 
-                resolvedClips.forEach(clip => {
+        resolvedClips.forEach(clip => {
           if (!clip || !clip._workingThumb) return;
 
           const gameKey = String(clip.game || 'medal').toLowerCase();
@@ -1245,81 +1513,28 @@ const siteHeader = document.getElementById('site-header');
             .replace(/\s+/g, ' ')
             .replace(/^[\s\-|:,]+|[\s\-|:,]+$/g, '') || rawTitleText.trim();
           const safeTitle = escapeHtml(displayTitleText);
-          const safeDesc = escapeHtml(
-            clip.description ||
-            clip.desc ||
-            (clip._itemType === 'image'
-              ? 'Screen wrzucony przez społeczność na Discordzie.'
-              : 'Klip z kanału #medal na Discordzie.')
-          );
           const safeAuthor = escapeHtml(clip.author || 'Gracz');
           const safeDate = escapeHtml(clip.date || (clip._itemType === 'image' ? 'Discord' : 'Medal.tv'));
           const thumbSrc = escapeHtml(clip._workingThumb);
 
           const detectGameFromText = (rawClip) => {
-            const textBlob = [
-              rawClip.title,
-              rawClip.description,
-              rawClip.desc,
-              rawClip.url
-            ].filter(Boolean).join(' ');
-
-            if (/valheim|drakkar|ashlands|mistlands|odin|odyn/i.test(textBlob)) {
-              return { key: 'valheim', label: 'Valheim' };
-            }
-            if (/conan\s*exiles|conan-exiles|\bconan\b|siptah|wygnancy/i.test(textBlob)) {
-              return { key: 'conan', label: 'Conan Exiles' };
-            }
-            if (/enshrouded|embervale|całun|calun/i.test(textBlob)) {
-              return { key: 'enshrouded', label: 'Enshrouded' };
-            }
-            if (/bannerlord|mount\s*&?\s*blade|mount-blade|calradia|kalradia|influencer/i.test(textBlob)) {
-              return { key: 'bannerlord', label: 'Bannerlord' };
-            }
-            if (/#?(?:witcher\s*3|witcher3|wiedzmin\s*3|wiedzmin3|wiedźmin\s*3|wiedźmin3|the\s+witcher|wiedźmin|wiedzmin|dziki\s+gon|wild\s+hunt|geralt|novigrad|kaer\s+morhen|skellige|velen|toussaint)\b/i.test(textBlob)) {
-              return { key: 'witcher3', label: 'Wiedźmin 3' };
-            }
-            if (/#?bellwright\b/i.test(textBlob)) {
-              return { key: 'bellwright', label: 'Bellwright' };
-            }
-
+            const textBlob = [rawClip.title, rawClip.description, rawClip.desc, rawClip.url].filter(Boolean).join(' ');
+            if (/valheim|drakkar|ashlands|mistlands|odin|odyn/i.test(textBlob)) return { key: 'valheim', label: 'Valheim' };
+            if (/conan\s*exiles|conan-exiles|\bconan\b|siptah|wygnancy/i.test(textBlob)) return { key: 'conan', label: 'Conan Exiles' };
+            if (/enshrouded|embervale|całun|calun/i.test(textBlob)) return { key: 'enshrouded', label: 'Enshrouded' };
+            if (/bannerlord|mount\s*&?\s*blade|mount-blade|calradia|kalradia|influencer/i.test(textBlob)) return { key: 'bannerlord', label: 'Bannerlord' };
+            if (/#?(?:witcher\s*3|witcher3|wiedzmin\s*3|wiedzmin3|wiedźmin\s*3|wiedźmin3|the\s+witcher|wiedźmin|wiedzmin|dziki\s+gon|wild\s+hunt|geralt|novigrad|kaer\s+morhen|skellige|velen|toussaint)\b/i.test(textBlob)) return { key: 'witcher3', label: 'Wiedźmin 3' };
+            if (/#?bellwright\b/i.test(textBlob)) return { key: 'bellwright', label: 'Bellwright' };
             const clippedMatch = String(rawClip.title || '').match(/clipped\s+(.+?)\s+with\s+medal(?:\.tv)?/i);
-            if (clippedMatch && clippedMatch[1]) {
+            if (clippedMatch && clippedMatch[1] && !/^imported\s+clips$/i.test(clippedMatch[1].trim())) {
               const gName = clippedMatch[1].trim();
-              if (!/^imported\s+clips$/i.test(gName)) {
-                return {
-                  key: gName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game',
-                  label: gName
-                };
-              }
+              return { key: gName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game', label: gName };
             }
-
-            try {
-              const parsedUrl = new URL(String(rawClip.url || ''));
-              const slugMatch = parsedUrl.pathname.match(/\/games\/([^/]+)/i);
-              if (slugMatch && slugMatch[1]) {
-                const slugClean = slugMatch[1].replace(/[-_]+/g, ' ').trim();
-                if (slugClean && !/^(imported clips|clips|clip|medal)$/i.test(slugClean)) {
-                  const formatted = slugClean.replace(/\b\w/g, c => c.toUpperCase());
-                  return {
-                    key: slugClean.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-                    label: formatted
-                  };
-                }
-              }
-            } catch (_) {}
-
             const explicitKey = String(rawClip.game || '').trim().toLowerCase();
             const explicitLabel = String(rawClip.gameLabel || '').trim();
-            if (
-              explicitKey &&
-              !['medal', 'medal.tv', 'screen', 'image', 'photo', 'screenshot'].includes(explicitKey) &&
-              explicitLabel &&
-              !/^(medal(\.tv)?|screen|image|photo|screenshot)$/i.test(explicitLabel)
-            ) {
+            if (explicitKey && !['medal', 'medal.tv', 'screen', 'image', 'photo', 'screenshot'].includes(explicitKey) && explicitLabel && !/^(medal(\.tv)?|screen|image|photo|screenshot)$/i.test(explicitLabel)) {
               return { key: explicitKey, label: explicitLabel };
             }
-
             return { key: '', label: '' };
           };
 
@@ -1339,7 +1554,7 @@ const siteHeader = document.getElementById('site-header');
           const imageBadgeText = detectedGame.label ? detectedGame.label : (clip.gameLabel || 'Screen');
 
           const normalizedDescRaw = (clip._itemType === 'image')
-            ? 'Screen wrzucony przez społeczność na Discordzie'
+            ? 'Kliknij, aby zobaczyć w pełnym rozmiarze'
             : (clip.description || clip.desc || 'Klip z kanału #medal na Discordzie.');
           const safeCardDesc = escapeHtml(normalizedDescRaw);
 
@@ -1351,7 +1566,8 @@ const siteHeader = document.getElementById('site-header');
           if (clip._itemType === 'image') {
             card.dataset.type = 'image';
             card.innerHTML = `
-              <div class="photo-thumb" style="background-image: url('${thumbSrc}');">
+              <div class="photo-thumb">
+                <img src="${thumbSrc}" alt="${safeTitle}" class="photo-media-img" loading="lazy" />
                 <span class="photo-badge ${imageBadgeClass}">${escapeHtml(imageBadgeText)}</span>
                 <span class="photo-zoom-hint"><i data-lucide="maximize-2" style="width: 12px; height: 12px;"></i> Powiększ</span>
               </div>
@@ -1360,13 +1576,12 @@ const siteHeader = document.getElementById('site-header');
                 <p>${safeCardDesc}</p>
                 <div class="photo-author">
                   <span>📸 ${safeAuthor}</span>
-                  <span style="color: #e5b94e;">${safeDate}</span>
+                  <span>${safeDate}</span>
                 </div>
               </div>
             `;
-
-            card.querySelector('.photo-thumb')?.addEventListener('click', () => {
-              openLightbox(clip._workingThumb, displayTitleText, `${normalizedDescRaw} · ${clip.author || 'Gracz'} (${clip.date || 'Discord'})`);
+            card.querySelector('.photo-thumb')?.addEventListener('click', (e) => {
+              openLightbox(clip._workingThumb, displayTitleText, `${clip.author || 'Gracz'} · ${clip.date || 'Discord'}`, e.currentTarget);
             });
           } else {
             card.dataset.type = 'medal';
@@ -1384,27 +1599,25 @@ const siteHeader = document.getElementById('site-header');
                 <p>${safeCardDesc}</p>
                 <div class="photo-author">
                   <span>🎬 ${safeAuthor}</span>
-                  <span style="color: #e5b94e;">${safeDate}</span>
+                  <span>${safeDate}</span>
                 </div>
               </div>
             `;
-
             const imgEl = card.querySelector('.medal-discord-cover');
-            imgEl?.addEventListener('error', () => {
-              card.remove();
-            });
-
-            card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip));
+            imgEl?.addEventListener('error', () => card.remove());
+            card.querySelector('.photo-thumb')?.addEventListener('click', () => openMedalClipModal(clip, card));
           }
 
           fragment.appendChild(card);
         });
 
-grid.prepend(fragment);
+        grid.prepend(fragment);
+        Array.from(grid.querySelectorAll('.photo-card')).forEach((c, idx) => {
+          c.dataset.origIndex = String(idx);
+        });
         applyGalleryFilterToCards();
-        if (window.lucide)
-    if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
-} catch (err) {
+        if (window.lucide && typeof window.lucide.createIcons === "function") { try { window.lucide.createIcons(); } catch (_) {} }
+      } catch (err) {
         console.warn('Nie udało się wczytać medal-clips.json:', err);
       }
     }
@@ -1413,16 +1626,15 @@ grid.prepend(fragment);
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         try { window.lucide.createIcons(); } catch (_) {}
       }
+      document.querySelectorAll('#photo-grid .photo-card').forEach((c, idx) => {
+        c.dataset.origIndex = String(idx);
+      });
       applyGalleryFilterToCards();
       loadMedalClips();
     });
   </script>
 
-  
-
-  <!-- ==========================================================
-       Zimowa Wersja strony — Klimat świąteczny (1–5)
-       ========================================================== -->
+  <!-- Zimowa Wersja strony — Klimat świąteczny -->
   <div class="cp-winter-lights" id="cp-winter-lights" aria-hidden="true"></div>
   <script src="christmas-theme.js?v=6" defer></script>
 
@@ -1467,7 +1679,6 @@ grid.prepend(fragment);
       if (window.__cpDiscordAuthInit) return;
       window.__cpDiscordAuthInit = true;
 
-      // Wpisz tutaj swój stały Discord Application Client ID (lub podaj go w oknie logowania na stronie)
       const DEFAULT_DISCORD_CLIENT_ID = '1571521661121990676';
       const STORAGE_CLIENT_ID_KEY = 'cp_discord_client_id_v1';
       const STORAGE_USER_KEY = 'cp_discord_user_v1';
@@ -1490,11 +1701,8 @@ grid.prepend(fragment);
       function saveClientId(val) {
         try {
           const clean = String(val || '').trim();
-          if (clean) {
-            localStorage.setItem(STORAGE_CLIENT_ID_KEY, clean);
-          } else {
-            localStorage.removeItem(STORAGE_CLIENT_ID_KEY);
-          }
+          if (clean) localStorage.setItem(STORAGE_CLIENT_ID_KEY, clean);
+          else localStorage.removeItem(STORAGE_CLIENT_ID_KEY);
         } catch (e) {}
       }
 
@@ -1512,11 +1720,8 @@ grid.prepend(fragment);
 
       function setStoredUser(userObj) {
         try {
-          if (userObj) {
-            localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
-          } else {
-            localStorage.removeItem(STORAGE_USER_KEY);
-          }
+          if (userObj) localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
+          else localStorage.removeItem(STORAGE_USER_KEY);
         } catch (e) {}
       }
 
@@ -1548,11 +1753,8 @@ grid.prepend(fragment);
         }
         let idx = 0;
         try {
-          if (user.discriminator && user.discriminator !== '0') {
-            idx = Number(user.discriminator) % 5;
-          } else {
-            idx = Number((BigInt(user.id) >> 22n) % 6n);
-          }
+          if (user.discriminator && user.discriminator !== '0') idx = Number(user.discriminator) % 5;
+          else idx = Number((BigInt(user.id) >> 22n) % 6n);
         } catch (e) {
           idx = 0;
         }
@@ -1567,14 +1769,9 @@ grid.prepend(fragment);
       function syncWelcomeWithDiscord(user) {
         if (!user) return;
         const displayName = getDisplayName(user);
-        try {
-          localStorage.setItem(STORAGE_VISITOR_LABEL_KEY, displayName);
-        } catch (e) {}
-
+        try { localStorage.setItem(STORAGE_VISITOR_LABEL_KEY, displayName); } catch (e) {}
         const userSpan = document.querySelector('.cp-hero-welcome-user');
-        if (userSpan) {
-          userSpan.textContent = displayName;
-        }
+        if (userSpan) userSpan.textContent = displayName;
       }
 
       function renderDiscordUI() {
@@ -1594,9 +1791,7 @@ grid.prepend(fragment);
               </button>
             `;
             const chip = document.getElementById('cp-discord-profile-chip');
-            if (chip) {
-              chip.addEventListener('click', () => openProfileModal(user));
-            }
+            if (chip) chip.addEventListener('click', () => openProfileModal(user));
           } else {
             navSlot.innerHTML = `
               <button type="button" class="cp-discord-login-btn" id="cp-discord-login-btn">
@@ -1608,11 +1803,8 @@ grid.prepend(fragment);
             if (loginBtn) {
               loginBtn.addEventListener('click', () => {
                 const clientId = getClientId();
-                if (clientId) {
-                  startDiscordOAuth(clientId);
-                } else {
-                  openLoginModal();
-                }
+                if (clientId) startDiscordOAuth(clientId);
+                else openLoginModal();
               });
             }
           }
@@ -1639,60 +1831,34 @@ grid.prepend(fragment);
               </div>
             `;
             const panelLogout = document.getElementById('cp-discord-panel-logout');
-            if (panelLogout) {
-              panelLogout.addEventListener('click', () => logoutDiscord());
-            }
+            if (panelLogout) panelLogout.addEventListener('click', () => logoutDiscord());
           } else {
             loggedPanel.style.display = 'none';
             loggedPanel.innerHTML = '';
           }
         }
 
-        if (user) {
-          syncWelcomeWithDiscord(user);
-        }
-        if (typeof window.cpSyncGuestNotice === 'function') {
-          window.cpSyncGuestNotice();
-        }
-        if (typeof window.cpRefreshHeroWelcome === 'function') {
-          window.cpRefreshHeroWelcome();
-        }
-        try {
-          window.dispatchEvent(new CustomEvent('cp:discord-auth-change', { detail: { user } }));
-        } catch (e) {}
-
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
+        if (user) syncWelcomeWithDiscord(user);
+        if (typeof window.cpSyncGuestNotice === 'function') window.cpSyncGuestNotice();
+        if (typeof window.cpRefreshHeroWelcome === 'function') window.cpRefreshHeroWelcome();
+        try { window.dispatchEvent(new CustomEvent('cp:discord-auth-change', { detail: { user } })); } catch (e) {}
+        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
       function openModal() {
         const backdrop = document.getElementById('cp-discord-modal-backdrop');
-        if (backdrop) {
-          backdrop.classList.add('is-open');
-        }
+        if (backdrop) backdrop.classList.add('is-open');
       }
 
       function closeModal() {
         const backdrop = document.getElementById('cp-discord-modal-backdrop');
-        if (backdrop) {
-          backdrop.classList.remove('is-open');
-        }
+        if (backdrop) backdrop.classList.remove('is-open');
       }
 
       function loginWithManualNickname(nick) {
         const cleanNick = String(nick || '').trim();
-        if (!cleanNick) {
-          showToast('Wpisz nazwę użytkownika');
-          return;
-        }
-        setStoredUser({
-          id: 'manual-' + Date.now(),
-          username: cleanNick,
-          global_name: cleanNick,
-          avatar: null,
-          discriminator: '0'
-        });
+        if (!cleanNick) { showToast('Wpisz nazwę użytkownika'); return; }
+        setStoredUser({ id: 'manual-' + Date.now(), username: cleanNick, global_name: cleanNick, avatar: null, discriminator: '0' });
         renderDiscordUI();
         closeModal();
         showToast(`Zalogowano jako ${cleanNick}`);
@@ -1702,13 +1868,10 @@ grid.prepend(fragment);
         const titleEl = document.getElementById('cp-discord-modal-title');
         const bodyEl = document.getElementById('cp-discord-modal-body');
         const footerEl = document.getElementById('cp-discord-modal-footer');
-
         if (titleEl) titleEl.textContent = 'Logowanie przez Discord';
         if (bodyEl) {
           bodyEl.innerHTML = `
-            <p>
-              Zaloguj się kontem Discord (OAuth2) lub wpisz swoją nazwę użytkownika poniżej, jeśli OAuth2 w Discord Developer Portal nie ma jeszcze dodanego adresu Redirect URI.
-            </p>
+            <p>Zaloguj się kontem Discord (OAuth2) lub wpisz swoją nazwę użytkownika poniżej, jeśli OAuth2 w Discord Developer Portal nie ma jeszcze dodanego adresu Redirect URI.</p>
             <div class="cp-discord-field">
               <label for="cp-discord-manual-nick-input">Szybkie logowanie nickiem na tej stronie</label>
               <div style="display:flex;gap:0.45rem;">
@@ -1730,51 +1893,31 @@ grid.prepend(fragment);
           footerEl.innerHTML = `
             <button type="button" class="cp-discord-btn-secondary" id="cp-discord-save-id-btn">Zapisz ID</button>
             <button type="button" class="cp-discord-btn-primary" id="cp-discord-start-oauth-btn">
-              <i data-lucide="external-link"></i>
-              <span>Zaloguj z Discord</span>
+              <i data-lucide="external-link"></i><span>Zaloguj z Discord</span>
             </button>
           `;
         }
-
         const manualBtn = document.getElementById('cp-discord-manual-nick-btn');
         const manualInput = document.getElementById('cp-discord-manual-nick-input');
         if (manualBtn && manualInput) {
           manualBtn.addEventListener('click', () => loginWithManualNickname(manualInput.value));
           manualInput.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') {
-              ev.preventDefault();
-              loginWithManualNickname(manualInput.value);
-            }
+            if (ev.key === 'Enter') { ev.preventDefault(); loginWithManualNickname(manualInput.value); }
           });
         }
-
         const saveBtn = document.getElementById('cp-discord-save-id-btn');
         const startBtn = document.getElementById('cp-discord-start-oauth-btn');
         const inputEl = document.getElementById('cp-discord-client-id-input');
-
-        if (saveBtn && inputEl) {
-          saveBtn.addEventListener('click', () => {
-            saveClientId(inputEl.value);
-            showToast('Zapisano Discord Client ID');
-          });
-        }
-
+        if (saveBtn && inputEl) saveBtn.addEventListener('click', () => { saveClientId(inputEl.value); showToast('Zapisano Discord Client ID'); });
         if (startBtn && inputEl) {
           startBtn.addEventListener('click', () => {
             const clientId = inputEl.value.trim();
-            if (!clientId) {
-              showToast('Wpisz najpierw swój Discord Client ID');
-              inputEl.focus();
-              return;
-            }
+            if (!clientId) { showToast('Wpisz najpierw swój Discord Client ID'); inputEl.focus(); return; }
             saveClientId(clientId);
             startDiscordOAuth(clientId);
           });
         }
-
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
         openModal();
       }
 
@@ -1782,12 +1925,10 @@ grid.prepend(fragment);
         const titleEl = document.getElementById('cp-discord-modal-title');
         const bodyEl = document.getElementById('cp-discord-modal-body');
         const footerEl = document.getElementById('cp-discord-modal-footer');
-
         const avatar = escapeHtml(getAvatarUrl(user));
         const name = escapeHtml(getDisplayName(user));
         const username = escapeHtml(user.username || 'brak');
         const id = escapeHtml(user.id || '');
-
         if (titleEl) titleEl.textContent = 'Twój profil Discord';
         if (bodyEl) {
           bodyEl.innerHTML = `
@@ -1798,9 +1939,7 @@ grid.prepend(fragment);
                 <div style="font-size:0.8rem;color:#94a3b8;">@${username} · ID: ${id}</div>
               </div>
             </div>
-            <p style="margin-bottom:0;">
-              Jesteś zalogowany na stronie Cywilizacji Polska. Możesz przejść na serwer Discord lub wylogować się z tej przeglądarki.
-            </p>
+            <p style="margin-bottom:0;">Jesteś zalogowany na stronie Cywilizacji Polska. Możesz przejść na serwer Discord lub wylogować się z tej przeglądarki.</p>
           `;
         }
         if (footerEl) {
@@ -1809,62 +1948,32 @@ grid.prepend(fragment);
           const profileHref = `ekipa.html?user=${encodedUser}&nick=${encodedNick}#${encodedUser || 'profil'}`;
           footerEl.innerHTML = `
             <button type="button" class="cp-discord-btn-secondary" id="cp-discord-logout-modal-btn">Wyloguj</button>
-            <a href="${escapeHtml(profileHref)}" id="cp-discord-community-profile-btn" class="cp-discord-btn-secondary" style="text-decoration:none;border-color:rgba(229,185,78,0.55);color:#f3c64f;">
-              <span>Mój profil w społeczności →</span>
-            </a>
-            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;">
-              <span>Otwórz Discord ↗</span>
-            </a>
+            <a href="${escapeHtml(profileHref)}" id="cp-discord-community-profile-btn" class="cp-discord-btn-secondary" style="text-decoration:none;border-color:rgba(229,185,78,0.55);color:#f3c64f;"><span>Mój profil w społeczności →</span></a>
+            <a href="https://discord.gg/jmFhmU2VWR" target="_blank" rel="noopener noreferrer" class="cp-discord-btn-primary" style="text-decoration:none;"><span>Otwórz Discord ↗</span></a>
           `;
         }
-
         const profileCommunityBtn = document.getElementById('cp-discord-community-profile-btn');
         if (profileCommunityBtn) {
           profileCommunityBtn.addEventListener('click', () => {
-            try {
-              localStorage.setItem('cp_selected_community_user_v1', JSON.stringify({
-                id: user.id || '',
-                username: user.username || '',
-                global_name: user.global_name || user.username || ''
-              }));
-            } catch (e) {}
+            try { localStorage.setItem('cp_selected_community_user_v1', JSON.stringify({ id: user.id || '', username: user.username || '', global_name: user.global_name || user.username || '' })); } catch (e) {}
           });
         }
-
         const logoutBtn = document.getElementById('cp-discord-logout-modal-btn');
-        if (logoutBtn) {
-          logoutBtn.addEventListener('click', () => {
-            logoutDiscord();
-            closeModal();
-          });
-        }
-
+        if (logoutBtn) logoutBtn.addEventListener('click', () => { logoutDiscord(); closeModal(); });
         openModal();
       }
 
       function startDiscordOAuth(clientId) {
         const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
-        try {
-          sessionStorage.setItem(STORAGE_OAUTH_STATE_KEY, state);
-        } catch (e) {}
-
+        try { sessionStorage.setItem(STORAGE_OAUTH_STATE_KEY, state); } catch (e) {}
         const redirectUri = getRedirectUri();
-        const params = new URLSearchParams({
-          client_id: clientId,
-          redirect_uri: redirectUri,
-          response_type: 'token',
-          scope: 'identify',
-          state: state
-        });
-
+        const params = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, response_type: 'token', scope: 'identify', state: state });
         window.location.href = `https://discord.com/oauth2/authorize?${params.toString()}`;
       }
 
       function logoutDiscord() {
         setStoredUser(null);
-        try {
-          localStorage.removeItem(STORAGE_VISITOR_LABEL_KEY);
-        } catch (e) {}
+        try { localStorage.removeItem(STORAGE_VISITOR_LABEL_KEY); } catch (e) {}
         renderDiscordUI();
         showToast('Wylogowano z Discorda');
       }
@@ -1872,63 +1981,28 @@ grid.prepend(fragment);
       async function handleOAuthCallbackIfPresent() {
         const hash = window.location.hash || '';
         const search = window.location.search || '';
-        const cleanHash = hash.startsWith('#') ? hash.slice(1) : hash;
-        const hashParams = new URLSearchParams(cleanHash);
+        const hashParams = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
         const queryParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
-
         const oauthError = hashParams.get('error') || queryParams.get('error');
         const oauthErrorDesc = hashParams.get('error_description') || queryParams.get('error_description');
         const accessToken = hashParams.get('access_token');
         const tokenType = hashParams.get('token_type') || 'Bearer';
         const returnedState = hashParams.get('state') || queryParams.get('state');
-
         if (!oauthError && !accessToken) return;
-
         let expectedState = '';
-        try {
-          expectedState = sessionStorage.getItem(STORAGE_OAUTH_STATE_KEY) || '';
-          sessionStorage.removeItem(STORAGE_OAUTH_STATE_KEY);
-        } catch (e) {}
-
-        try {
-          history.replaceState(null, '', window.location.pathname);
-        } catch (e) {}
-
-        if (oauthError) {
-          console.error('Błąd autoryzacji Discord:', oauthError, oauthErrorDesc);
-          showToast('Błąd Discord OAuth: ' + (oauthErrorDesc || oauthError));
-          return;
-        }
-
+        try { expectedState = sessionStorage.getItem(STORAGE_OAUTH_STATE_KEY) || ''; sessionStorage.removeItem(STORAGE_OAUTH_STATE_KEY); } catch (e) {}
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        if (oauthError) { showToast('Błąd Discord OAuth: ' + (oauthErrorDesc || oauthError)); return; }
         if (!accessToken) return;
-        if (expectedState && returnedState && expectedState !== returnedState) {
-          showToast('Nieprawidłowy stan autoryzacji Discord (state)');
-          return;
-        }
-
+        if (expectedState && returnedState && expectedState !== returnedState) { showToast('Nieprawidłowy stan autoryzacji Discord (state)'); return; }
         try {
-          const resp = await fetch('https://discord.com/api/v10/users/@me', {
-            headers: {
-              Authorization: `${tokenType} ${accessToken}`
-            }
-          });
-          if (!resp.ok) {
-            const errText = await resp.text().catch(() => '');
-            throw new Error(`Discord API HTTP ${resp.status}: ${errText}`);
-          }
+          const resp = await fetch('https://discord.com/api/v10/users/@me', { headers: { Authorization: `${tokenType} ${accessToken}` } });
+          if (!resp.ok) throw new Error(`Discord API HTTP ${resp.status}`);
           const profile = await resp.json();
           if (profile && profile.id) {
-            setStoredUser({
-              id: profile.id,
-              username: profile.username,
-              global_name: profile.global_name,
-              avatar: profile.avatar,
-              discriminator: profile.discriminator
-            });
+            setStoredUser({ id: profile.id, username: profile.username, global_name: profile.global_name, avatar: profile.avatar, discriminator: profile.discriminator });
             renderDiscordUI();
             showToast(`Zalogowano jako ${getDisplayName(profile)}`);
-          } else {
-            throw new Error('Brak pola id w odpowiedzi profilu Discord');
           }
         } catch (err) {
           console.error('Błąd pobierania profilu Discord:', err);
@@ -1939,44 +2013,26 @@ grid.prepend(fragment);
       window.cpDiscordOpenLogin = openLoginModal;
       window.cpDiscordLoginDirectOrModal = function() {
         const clientId = getClientId();
-        if (clientId) {
-          startDiscordOAuth(clientId);
-        } else {
-          openLoginModal();
-        }
+        if (clientId) startDiscordOAuth(clientId);
+        else openLoginModal();
       };
       window.cpDiscordLogout = logoutDiscord;
 
       function runDiscordInit() {
         const closeBtn = document.getElementById('cp-discord-modal-close');
         const backdrop = document.getElementById('cp-discord-modal-backdrop');
-
-        if (closeBtn && !closeBtn.dataset.bound) {
-          closeBtn.dataset.bound = '1';
-          closeBtn.addEventListener('click', closeModal);
-        }
-        if (backdrop && !backdrop.dataset.bound) {
-          backdrop.dataset.bound = '1';
-          backdrop.addEventListener('click', (e) => {
-            if (e.target === backdrop) closeModal();
-          });
-        }
+        if (closeBtn && !closeBtn.dataset.bound) { closeBtn.dataset.bound = '1'; closeBtn.addEventListener('click', closeModal); }
+        if (backdrop && !backdrop.dataset.bound) { backdrop.dataset.bound = '1'; backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); }); }
         if (!window.__cpDiscordEscBound) {
           window.__cpDiscordEscBound = true;
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-          });
+          document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
         }
-
         renderDiscordUI();
         handleOAuthCallbackIfPresent();
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', runDiscordInit, { once: true });
-      } else {
-        runDiscordInit();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runDiscordInit, { once: true });
+      else runDiscordInit();
     })();
   </script>
 

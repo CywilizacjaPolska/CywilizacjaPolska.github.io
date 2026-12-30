@@ -328,7 +328,6 @@
       const overlay = getOrCreateOverlay(isSubpageEntry);
       if (!overlay) return;
       overlay.classList.remove('is-hiding');
-      // Wyraźny, przyjemny czas wyświetlenia zarówno przy wejściu na podstronę, jak i przy starcie
       if (isSubpageEntry) {
         scheduleHide(550, 1600);
       } else {
@@ -358,7 +357,6 @@
       }
     });
 
-    // Kliknięcie linku wewnętrznego — pokazujemy preloader i zapisujemy znacznik przejścia
     document.addEventListener('click', (event) => {
       if (event.defaultPrevented) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -419,7 +417,7 @@
       box-shadow: 0 0 14px rgba(186, 230, 253, 0.4);
     }
 
-    /* Śnieg + girlanda lampek na górnej krawędzi footera */
+    /* Śnieg + girlanda lampek na górnej krawędzi footera (wyrównana, nie nachodzi na kolumny) */
     .cp-christmas-active:not(.winter-mode-off) .site-footer.cp-xmas-footer-host {
       position: relative;
       overflow: visible;
@@ -427,10 +425,10 @@
 
     .cp-footer-snow-layer {
       position: absolute;
-      top: -6px;
+      top: -4px;
       left: 0;
       right: 0;
-      height: 44px;
+      height: 28px;
       pointer-events: none;
       z-index: 6;
       background-image: url("footer-snow-vector.svg");
@@ -441,10 +439,10 @@
 
     .cp-footer-lights-layer {
       position: absolute;
-      top: 6px;
+      top: 2px;
       left: 0;
       right: 0;
-      height: 52px;
+      height: 32px;
       pointer-events: none;
       z-index: 7;
       background-image: url("footer-lights-vector.svg");
@@ -455,12 +453,8 @@
     }
 
     @keyframes cpFooterLightsPulse {
-      0%, 100% {
-        opacity: 0.86;
-      }
-      50% {
-        opacity: 1;
-      }
+      0%, 100% { opacity: 0.86; }
+      50% { opacity: 1; }
     }
 
     /* Lampeczki na dole paska nawigacji (.site-header) */
@@ -531,15 +525,11 @@
     }
 
     @keyframes cpNavBulbTwinkle {
-      0%, 100% {
-        opacity: 0.5;
-      }
-      50% {
-        opacity: 0.96;
-      }
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.96; }
     }
 
-    /* Smukły śnieg z błękitno-lodowym nawisem — bez wymuszania !important na overflow */
+    /* Smukły śnieg z błękitno-lodowym nawisem */
     .cp-christmas-active:not(.winter-mode-off) .cp-snow-drift-box {
       position: relative;
     }
@@ -569,11 +559,13 @@
       opacity: 0.8;
     }
 
-    /* Bezpieczne wyłączenie śniegu na kartach użytkowników Discord w panelu kontaktowym */
+    /* Wyłączenie śniegu na kartach galerii i Discorda, żeby nie zasłaniał plakietek */
     .discord-custom-banner .cp-snow-cap-overlay,
     .lanyard-user-box .cp-snow-cap-overlay,
     .custom-card1 .cp-snow-cap-overlay,
-    .custom-card .cp-snow-cap-overlay {
+    .custom-card .cp-snow-cap-overlay,
+    .gallery-card .cp-snow-cap-overlay,
+    .photo-card .cp-snow-cap-overlay {
       display: none !important;
     }
 
@@ -614,7 +606,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* Karty serwerów: czysta, wyważona oprawa świąteczna bez przeładowania i mignięć */
+    /* Karty serwerów */
     .cp-server-winter-tag {
       display: inline-flex;
       align-items: center;
@@ -678,12 +670,12 @@
       font-weight: 600;
       letter-spacing: 0.02em;
       color: #e0f2fe;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(186, 230, 253, 0.28);
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(186, 230, 253, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       pointer-events: none;
     }
 
-    /* Sekcja LIVE: zimowy dopisek przy statusie transmisji */
     .cp-xmas-live-pill {
       display: inline-flex;
       align-items: center;
@@ -699,10 +691,10 @@
       letter-spacing: 0.04em;
     }
 
-    /* Strefa Głosowa: ciepły blask biesiadnego paleniska + delikatne złote iskry w tle */
     .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box {
       position: relative;
       overflow: hidden;
+      border-color: rgba(250, 204, 21, 0.24) !important;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box::before {
@@ -732,9 +724,9 @@
       font-weight: 600;
     }
 
-    /* Kroki 01-03, girlanda nad banerem i końcowy baner Discorda */
     .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost {
       position: relative;
+      background-image: linear-gradient(180deg, rgba(186, 230, 253, 0.03), transparent 45%);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -779,6 +771,7 @@
 
     .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
       border-color: rgba(186, 230, 253, 0.32) !important;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(125, 211, 252, 0.09);
     }
 
     .cp-xmas-banner-tag {
@@ -796,7 +789,6 @@
       line-height: 1.35;
     }
 
-    /* Powolny, subtelny złoto-lodowy połysk na głównych przyciskach CTA */
     .cp-christmas-active:not(.winter-mode-off) .cp-xmas-cta-shimmer {
       position: relative;
       overflow: hidden;
@@ -822,15 +814,10 @@
     }
 
     @keyframes cpCtaSlowSweep {
-      0%, 72% {
-        left: -130%;
-      }
-      92%, 100% {
-        left: 165%;
-      }
+      0%, 72% { left: -130%; }
+      92%, 100% { left: 165%; }
     }
 
-    /* Świąteczna atmosfera tła w środkowej sekcji strony i w footerze */
     .cp-christmas-active:not(.winter-mode-off) main#main.cp-xmas-mid-bg {
       background-image:
         radial-gradient(ellipse 85% 420px at 50% 18%, rgba(56, 189, 248, 0.065), transparent 72%),
@@ -897,7 +884,6 @@
       display: none !important;
     }
 
-    /* Natychmiastowe ukrycie wszystkich elementów świątecznych po kliknięciu "Wył." */
     html.winter-mode-off .cp-top-frost-bar,
     html.winter-mode-off .cp-footer-snow-layer,
     html.winter-mode-off .cp-footer-lights-layer,
@@ -918,68 +904,11 @@
       display: none !important;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .cp-nav-bulb,
-      .cp-banner-bulb,
-      .cp-footer-lights-layer,
-      .cp-xmas-cta-shimmer::after {
-        animation: none;
-      }
-    }
-
-    /* Delikatny, równomierny klimat tła i szronu — bez dokładania kolejnych plakietek i pasków */
-    .cp-christmas-active:not(.winter-mode-off) .cp-server-holiday-perk {
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.65));
-      border-color: rgba(186, 230, 253, 0.3);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost {
-      background-image: linear-gradient(180deg, rgba(186, 230, 253, 0.03), transparent 45%);
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box {
-      border-color: rgba(250, 204, 21, 0.24) !important;
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(125, 211, 252, 0.09);
-    }
-
     html.winter-mode-off .step.cp-xmas-step-frost {
       background-image: none;
     }
 
-    /* Delikatne, spójne wykończenie światła i szronu bez przeładowania */
-    .cp-christmas-active:not(.winter-mode-off) .cp-server-holiday-perk {
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.65));
-      border-color: rgba(186, 230, 253, 0.3);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .step.cp-xmas-step-frost {
-      background-image: linear-gradient(180deg, rgba(186, 230, 253, 0.03), transparent 45%);
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .voice-zone-box.cp-xmas-hearth-box {
-      border-color: rgba(250, 204, 21, 0.24) !important;
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(125, 211, 252, 0.09);
-    }
-
-    html.winter-mode-off .step.cp-xmas-step-frost {
-      background-image: none;
-    }
-
-
-    /* ==========================================================
-       ŚWIĄTECZNE KOLORY I POŚWIATY PRZYCISKÓW (WERSJA ŚWIĄTECZNA)
-       Szmaragdowa zieleń igliwia + karmazynowe wino + szampańskie złoto
-       ========================================================== */
-
-    /* 1. Główne złote CTA -> szlachetne szampańskie złoto z lodowo-złotą poświatą i świątecznym połyskiem */
+    /* ŚWIĄTECZNE KOLORY I POŚWIATY PRZYCISKÓW */
     .cp-christmas-active:not(.winter-mode-off) .button-primary,
     .cp-christmas-active:not(.winter-mode-off) .hero-discord-btn,
     .cp-christmas-active:not(.winter-mode-off) .voice-zone-btn,
@@ -1010,7 +939,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
     }
 
-    /* 2. Przyciski dołączenia i kopiowania na kartach serwerów -> klasyczny ciemny styl jak przy wyłączonym trybie świątecznym */
     .cp-christmas-active:not(.winter-mode-off) .cp-join-btn,
     .cp-christmas-active:not(.winter-mode-off) .game-join-btn,
     .cp-christmas-active:not(.winter-mode-off) .cp-forge-btn,
@@ -1018,7 +946,6 @@
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease, background 0.22s ease !important;
     }
 
-    /* 3. Przyciski drugorzędne i powrotu (.button-secondary, .profile-back-btn, .cp-lightbox-close) -> mroźny szron ze złotą obwódką */
     .cp-christmas-active:not(.winter-mode-off) .button-secondary,
     .cp-christmas-active:not(.winter-mode-off) .profile-back-btn,
     .cp-christmas-active:not(.winter-mode-off) .cp-lightbox-close {
@@ -1043,7 +970,6 @@
         0 0 24px rgba(125, 211, 252, 0.18) !important;
     }
 
-    /* 4. Przyciski filtrów, kategorii i paginacji (.filter-btn, .gal-filter-btn, .ev-filter-btn, .cat-btn, .cp-page-btn) */
     .cp-christmas-active:not(.winter-mode-off) .filter-btn,
     .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn,
     .cp-christmas-active:not(.winter-mode-off) .ev-filter-btn,
@@ -1063,7 +989,6 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), 0 0 14px rgba(186, 230, 253, 0.18) !important;
     }
 
-    /* Aktywne filtry i aktywna strona paginacji -> królewski karmazyn / rubin ze złotą poświatą */
     .cp-christmas-active:not(.winter-mode-off) .filter-btn.active,
     .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn.active,
     .cp-christmas-active:not(.winter-mode-off) .ev-filter-btn.active,
@@ -1078,7 +1003,6 @@
         inset 0 1px 0 rgba(254, 240, 138, 0.32) !important;
     }
 
-    /* 5. Pływający przycisk Discord w prawym dolnym rogu -> szlachetny świąteczny rubin ze złotą obwódką */
     .cp-christmas-active:not(.winter-mode-off) .floating-discord-btn {
       background: linear-gradient(145deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%) !important;
       color: #fde68a !important;
@@ -1094,7 +1018,6 @@
         0 0 28px rgba(254, 240, 138, 0.5) !important;
     }
 
-    /* 6. Przycisk przełącznika „Klimat świąteczny: Wł.” w lewym dolnym rogu -> ciemny szmaragd ze złotem */
     .cp-christmas-active:not(.winter-mode-off) .cp-holiday-toggle:not(.is-off) {
       background: linear-gradient(145deg, rgba(13, 46, 35, 0.94), rgba(8, 24, 20, 0.96)) !important;
       border: 1px solid rgba(250, 204, 21, 0.55) !important;
@@ -1112,7 +1035,6 @@
         0 0 24px rgba(250, 204, 21, 0.34) !important;
     }
 
-    /* Dodatkowe dopasowanie podstron do klimatu index.html */
     .cp-christmas-active:not(.winter-mode-off) .subpage-hero .container,
     .cp-christmas-active:not(.winter-mode-off) .crew-hero .container,
     .cp-christmas-active:not(.winter-mode-off) .events-hero .container,
@@ -1143,10 +1065,7 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(186, 230, 253, 0.12);
     }
 
-
-    /* ==========================================================
-       ZIMOWO-ŚWIĄTECZNA OPRAWA LOGO (CZAPKA MIKOŁAJA + POŁYSK)
-       ========================================================== */
+    /* ZIMOWO-ŚWIĄTECZNA OPRAWA LOGO */
     .cp-christmas-active:not(.winter-mode-off) .brand-shield {
       position: relative;
       overflow: visible !important;
@@ -1159,7 +1078,6 @@
       filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.5)) drop-shadow(0 0 22px rgba(186, 230, 253, 0.36));
     }
 
-    /* Czapka Świętego Mikołaja na lewym górnym skraju tarczy */
     .cp-logo-santa-hat {
       position: absolute;
       top: -14px;
@@ -1178,7 +1096,6 @@
       animation: cpLogoSantaPomBounce 2.6s ease-in-out infinite;
     }
 
-    /* Świąteczne gwiazdki i płatek śniegu wokół tarczy */
     .cp-logo-sparkle {
       position: absolute;
       top: -6px;
@@ -1206,7 +1123,6 @@
       animation-delay: -1.2s;
     }
 
-    /* Subtelny złoto-lodowy połysk na nazwie CYWILIZACJA i poświata POLSKA */
     .cp-christmas-active:not(.winter-mode-off) .brand-title {
       background: linear-gradient(
         110deg,
@@ -1229,41 +1145,23 @@
     }
 
     @keyframes cpLogoSantaHatSway {
-      0%, 100% {
-        transform: rotate(-2deg);
-      }
-      50% {
-        transform: rotate(2deg);
-      }
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
     }
 
     @keyframes cpLogoSantaPomBounce {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(1.4px);
-      }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(1.4px); }
     }
 
     @keyframes cpLogoSparklePulse {
-      0%, 100% {
-        transform: scale(0.88) rotate(-8deg);
-        opacity: 0.72;
-      }
-      50% {
-        transform: scale(1.14) rotate(12deg);
-        opacity: 1;
-      }
+      0%, 100% { transform: scale(0.88) rotate(-8deg); opacity: 0.72; }
+      50% { transform: scale(1.14) rotate(12deg); opacity: 1; }
     }
 
     @keyframes cpLogoTitleShimmer {
-      0%, 62% {
-        background-position: 100% 0;
-      }
-      100% {
-        background-position: -100% 0;
-      }
+      0%, 62% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
     }
 
     html.winter-mode-off .cp-logo-santa-hat,
@@ -1279,6 +1177,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .cp-nav-bulb,
+      .cp-banner-bulb,
+      .cp-footer-lights-layer,
+      .cp-xmas-cta-shimmer::after,
       .cp-logo-santa-hat,
       .cp-logo-santa-pom,
       .cp-logo-sparkle,
@@ -1287,7 +1189,6 @@
         animation: none;
       }
     }
-
   `;
   document.head.appendChild(styleEl);
 
@@ -1342,7 +1243,14 @@
   }
 
   function attachSnowCap(el, subtle) {
-    if (!el || el.classList.contains('brand-shield') || el.closest('.brand-shield') || isDiscordUserCard(el) || el.querySelector(':scope > .cp-snow-cap-overlay')) return;
+    if (
+      !el ||
+      el.classList.contains('brand-shield') ||
+      el.closest('.brand-shield') ||
+      el.matches('.gallery-card, .photo-card') ||
+      isDiscordUserCard(el) ||
+      el.querySelector(':scope > .cp-snow-cap-overlay')
+    ) return;
     el.classList.add('cp-snow-drift-box');
     const cap = document.createElement('div');
     cap.className = subtle ? 'cp-snow-cap-overlay cp-snow-cap-overlay--subtle' : 'cp-snow-cap-overlay';
@@ -1539,8 +1447,6 @@
     });
   }
 
-
-
   const XMAS_SHOWCASE_CONFIG = {
     imageSrc: 'img/valheim1-xmas.jpg',
     fallbackImageSrc: 'img/valheim1.jpg',
@@ -1550,16 +1456,16 @@
     worldText: '❄️ Świat: Valheim PVE · Edycja świąteczna'
   };
 
+  function preloadShowcaseImage(src, fallbackSrc, onReady) {
+    const probe = new Image();
+    probe.onload = () => onReady(src);
+    probe.onerror = () => onReady(fallbackSrc || src);
+    probe.src = src;
+  }
+
   function applyChristmasGalleryShowcase() {
     const spot = document.querySelector('body .showcase-spot');
     if (!spot) return;
-
-    const imgEl = spot.querySelector('.showcase-img');
-    const bodyEl = spot.querySelector('.showcase-body');
-    const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
-    const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
-    const descEl = bodyEl ? bodyEl.querySelector('p') : null;
-    const worldEl = bodyEl ? bodyEl.querySelector('span[style*="color: var(--gold)"]') : null;
 
     if (!spot.dataset.origHtml) {
       spot.dataset.origHtml = spot.innerHTML;
@@ -1577,22 +1483,37 @@
       return;
     }
 
-    spot.dataset.xmasApplied = '1';
+    const imgEl = spot.querySelector('.showcase-img');
+    const bodyEl = spot.querySelector('.showcase-body');
+    const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
+    const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
+    const descEl = bodyEl ? bodyEl.querySelector('p') : null;
+    const worldEl = bodyEl ? bodyEl.querySelector('span[style*="color: var(--gold)"]') : null;
 
-    if (imgEl) {
-      const targetSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
-      imgEl.style.backgroundImage = `url('${targetSrc}')`;
+    const preferredSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
+
+    const applySrc = (finalSrc) => {
+      if (!imgEl) return;
+      imgEl.style.backgroundImage = `url("${finalSrc}")`;
+      imgEl.style.backgroundSize = 'cover';
+      imgEl.style.backgroundPosition = 'center';
+      imgEl.dataset.xmasImg = finalSrc;
       imgEl.onclick = () => {
         if (typeof window.openLightbox === 'function') {
           window.openLightbox(
-            targetSrc,
+            finalSrc,
             XMAS_SHOWCASE_CONFIG.titleText,
             `${XMAS_SHOWCASE_CONFIG.descText} · ${XMAS_SHOWCASE_CONFIG.worldText}`
           );
         }
       };
+    };
+
+    if (spot.dataset.xmasApplied !== '1' || (imgEl && imgEl.dataset.xmasImg !== preferredSrc)) {
+      preloadShowcaseImage(preferredSrc, XMAS_SHOWCASE_CONFIG.fallbackImageSrc, applySrc);
     }
 
+    spot.dataset.xmasApplied = '1';
     if (eyebrowEl) eyebrowEl.textContent = XMAS_SHOWCASE_CONFIG.badgeText;
     if (titleEl) titleEl.textContent = XMAS_SHOWCASE_CONFIG.titleText;
     if (descEl) descEl.textContent = XMAS_SHOWCASE_CONFIG.descText;
@@ -1607,7 +1528,6 @@
         '.event-card',
         '.featured-event-card',
         '.chronicle-card',
-        '.photo-card',
         '.mods-box',
         '.cp-top3-card',
         '.rules-sidebar'
@@ -1615,7 +1535,7 @@
     ).forEach((box) => attachSnowCap(box, false));
 
     document.querySelectorAll(
-      '.param-tile, .mini-feature-card, .gallery-card, .cp-podium-panel'
+      '.param-tile, .mini-feature-card, .cp-podium-panel'
     ).forEach((tile) => attachSnowCap(tile, true));
 
     if (CP_CHRISTMAS_CONFIG.enableHeroAndDiscordFx) {
@@ -1673,15 +1593,10 @@
                 <stop offset="100%" stop-color="#cbd5e1"/>
               </linearGradient>
             </defs>
-            <!-- Opadający w dół ogonek czapki -->
             <path d="M14.5 13.5C9.5 15 6.8 19.5 6.2 24.5L9.8 24.5C10.5 20.5 12.5 18 16 17Z" fill="url(#cpLogoHatFold)"/>
-            <!-- Główna kopuła czapki -->
             <path d="M12.5 24.5C11.5 14.5 15.5 5.2 22.5 4.8C29 4.4 36.5 10.5 41.2 17.5L12.5 24.5Z" fill="url(#cpLogoHatRed)"/>
-            <!-- Subtelne załamanie materiału -->
             <path d="M16 14C20 11 26 11.5 31 14" stroke="#7f1d1d" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
-            <!-- Biały puszysty otok dopasowany pod skosem (-16 deg) do lewego rogu tarczy -->
             <rect x="9.5" y="19.5" width="33.5" height="7.4" rx="3.7" transform="rotate(-16 26 23)" fill="url(#cpLogoHatFur)"/>
-            <!-- Pompon zwisający w dół po lewej stronie -->
             <circle class="cp-logo-santa-pom" cx="7.4" cy="25.8" r="3.9" fill="url(#cpLogoHatFur)"/>
           </svg>
         `;
@@ -1707,7 +1622,6 @@
   }
 
   decorateBrandLogos();
-
   applyChristmasGalleryShowcase();
 
   if (typeof MutationObserver !== 'undefined' && document.body) {
