@@ -564,10 +564,7 @@
     .lanyard-user-box .cp-snow-cap-overlay,
     .custom-card1 .cp-snow-cap-overlay,
     .custom-card .cp-snow-cap-overlay,
-    .gallery-card .cp-snow-cap-overlay,
-    .photo-card .cp-snow-cap-overlay {
-      display: none !important;
-    }
+
 
     /* Zimowa plakietka w Hero */
     .cp-xmas-hero-pill {
@@ -772,6 +769,11 @@
     .cp-christmas-active:not(.winter-mode-off) .discord-banner-illustrated.cp-xmas-banner-frost {
       border-color: rgba(186, 230, 253, 0.32) !important;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(125, 211, 252, 0.09);
+    }
+
+    .cp-christmas-active:not(.winter-mode-off) .showcase-spot {
+      border-color: rgba(186, 230, 253, 0.32) !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 22px rgba(186, 230, 253, 0.12);
     }
 
     .cp-xmas-banner-tag {
@@ -1247,7 +1249,6 @@
       !el ||
       el.classList.contains('brand-shield') ||
       el.closest('.brand-shield') ||
-      el.matches('.gallery-card, .photo-card') ||
       isDiscordUserCard(el) ||
       el.querySelector(':scope > .cp-snow-cap-overlay')
     ) return;
@@ -1467,8 +1468,20 @@
     const spot = document.querySelector('body .showcase-spot');
     if (!spot) return;
 
-    if (!spot.dataset.origHtml) {
-      spot.dataset.origHtml = spot.innerHTML;
+    const imgEl = spot.querySelector('.showcase-img');
+    const bodyEl = spot.querySelector('.showcase-body');
+    const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
+    const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
+    const descEl = bodyEl ? bodyEl.querySelector('p') : null;
+    const worldEl = bodyEl ? bodyEl.querySelector('span[style*="color: var(--gold)"]') : null;
+
+    if (!spot.dataset.origSaved) {
+      spot.dataset.origSaved = '1';
+      if (imgEl) spot.dataset.origBg = imgEl.style.backgroundImage || '';
+      if (eyebrowEl) spot.dataset.origEyebrow = eyebrowEl.textContent || '';
+      if (titleEl) spot.dataset.origTitle = titleEl.textContent || '';
+      if (descEl) spot.dataset.origDesc = descEl.textContent || '';
+      if (worldEl) spot.dataset.origWorld = worldEl.textContent || '';
     }
 
     const isWinterOn =
@@ -1477,18 +1490,22 @@
 
     if (!isWinterOn) {
       if (spot.dataset.xmasApplied === '1') {
-        spot.innerHTML = spot.dataset.origHtml;
+        if (imgEl && typeof spot.dataset.origBg === 'string') {
+          imgEl.style.backgroundImage = spot.dataset.origBg;
+        }
+        if (eyebrowEl && typeof spot.dataset.origEyebrow === 'string') eyebrowEl.textContent = spot.dataset.origEyebrow;
+        if (titleEl && typeof spot.dataset.origTitle === 'string') titleEl.textContent = spot.dataset.origTitle;
+        if (descEl && typeof spot.dataset.origDesc === 'string') descEl.textContent = spot.dataset.origDesc;
+        if (worldEl && typeof spot.dataset.origWorld === 'string') worldEl.textContent = spot.dataset.origWorld;
         delete spot.dataset.xmasApplied;
+        delete spot.dataset.xmasAppliedSrc;
       }
       return;
     }
 
-    const imgEl = spot.querySelector('.showcase-img');
-    const bodyEl = spot.querySelector('.showcase-body');
-    const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
-    const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
-    const descEl = bodyEl ? bodyEl.querySelector('p') : null;
-    const worldEl = bodyEl ? bodyEl.querySelector('span[style*="color: var(--gold)"]') : null;
+    if (CP_CHRISTMAS_CONFIG.enableBoxSnowCaps) {
+      attachSnowCap(spot, false);
+    }
 
     const preferredSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
 
@@ -1528,6 +1545,7 @@
         '.event-card',
         '.featured-event-card',
         '.chronicle-card',
+        '.photo-card',
         '.mods-box',
         '.cp-top3-card',
         '.rules-sidebar'
@@ -1535,7 +1553,7 @@
     ).forEach((box) => attachSnowCap(box, false));
 
     document.querySelectorAll(
-      '.param-tile, .mini-feature-card, .cp-podium-panel'
+      '.param-tile, .mini-feature-card, .gallery-card, .cp-podium-panel'
     ).forEach((tile) => attachSnowCap(tile, true));
 
     if (CP_CHRISTMAS_CONFIG.enableHeroAndDiscordFx) {
