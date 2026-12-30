@@ -777,8 +777,7 @@
 
     .cp-christmas-active:not(.winter-mode-off) .showcase-spot {
       position: relative;
-      z-index: 2;
-      margin-top: 12px !important;
+      z-index: 1;
       border-color: rgba(186, 230, 253, 0.32) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 22px rgba(186, 230, 253, 0.12);
     }
@@ -790,26 +789,13 @@
     .cp-christmas-active:not(.winter-mode-off) .gal-filters-sticky {
       position: sticky;
       top: 76px;
-      z-index: 60;
+      z-index: 950;
     }
 
     .cp-christmas-active:not(.winter-mode-off) .gal-filters-wrap {
-      background: rgba(9, 13, 22, 0.86);
+      background: rgba(9, 13, 22, 0.9);
       border-color: rgba(186, 230, 253, 0.28);
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 18px rgba(186, 230, 253, 0.08);
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .gal-filter-btn.active {
-      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 55%, #450a0a 100%) !important;
-      color: #fef3c7 !important;
-      border-color: rgba(250, 204, 21, 0.72) !important;
-      box-shadow: 0 6px 20px rgba(153, 27, 27, 0.45), 0 0 14px rgba(250, 204, 21, 0.24) !important;
-    }
-
-    .cp-christmas-active:not(.winter-mode-off) .gal-sort-btn.active {
-      background: rgba(153, 27, 27, 0.45) !important;
-      color: #fef3c7 !important;
-      box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.45) !important;
     }
 
     .cp-xmas-banner-tag {
@@ -1507,6 +1493,7 @@
     if (!spot) return;
 
     const imgEl = spot.querySelector('.showcase-img');
+    const bgImgEl = spot.querySelector('.showcase-bg');
     const bodyEl = spot.querySelector('.showcase-body');
     const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
     const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
@@ -1516,6 +1503,7 @@
     if (!spot.dataset.origSaved) {
       spot.dataset.origSaved = '1';
       if (imgEl) spot.dataset.origBg = imgEl.style.backgroundImage || '';
+      if (bgImgEl) spot.dataset.origSrc = bgImgEl.getAttribute('src') || '';
       if (eyebrowEl) spot.dataset.origEyebrow = eyebrowEl.textContent || '';
       if (titleEl) spot.dataset.origTitle = titleEl.textContent || '';
       if (descEl) spot.dataset.origDesc = descEl.textContent || '';
@@ -1531,6 +1519,9 @@
         if (imgEl && typeof spot.dataset.origBg === 'string') {
           imgEl.style.backgroundImage = spot.dataset.origBg;
         }
+        if (bgImgEl && typeof spot.dataset.origSrc === 'string' && spot.dataset.origSrc) {
+          bgImgEl.setAttribute('src', spot.dataset.origSrc);
+        }
         if (eyebrowEl && typeof spot.dataset.origEyebrow === 'string') eyebrowEl.textContent = spot.dataset.origEyebrow;
         if (titleEl && typeof spot.dataset.origTitle === 'string') titleEl.textContent = spot.dataset.origTitle;
         if (descEl && typeof spot.dataset.origDesc === 'string') descEl.textContent = spot.dataset.origDesc;
@@ -1541,15 +1532,8 @@
       return;
     }
 
-    const prevSibling = spot.previousElementSibling;
-    if (prevSibling && prevSibling.getBoundingClientRect) {
-      const spotRect = spot.getBoundingClientRect();
-      const prevRect = prevSibling.getBoundingClientRect();
-      if (prevRect.bottom > spotRect.top - 8) {
-        const overlap = Math.ceil(prevRect.bottom - spotRect.top + 18);
-        spot.style.marginTop = `${Math.max(28, overlap)}px`;
-      }
-    }
+    spot.style.marginTop = '';
+    spot.style.zIndex = '1';
 
     spot.querySelectorAll(':scope > .cp-snow-cap-overlay').forEach((cap) => cap.remove());
 
@@ -1561,7 +1545,11 @@
       imgEl.style.backgroundSize = 'cover';
       imgEl.style.backgroundPosition = 'center';
       imgEl.dataset.xmasImg = finalSrc;
-      imgEl.onclick = () => {
+      if (bgImgEl) {
+        bgImgEl.setAttribute('src', finalSrc);
+        bgImgEl.dataset.xmasImg = finalSrc;
+      }
+      spot.onclick = () => {
         if (typeof window.openLightbox === 'function') {
           window.openLightbox(
             finalSrc,
