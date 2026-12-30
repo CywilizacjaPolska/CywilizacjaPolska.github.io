@@ -423,7 +423,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-29T21:46:22.427794+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -629,7 +629,7 @@
       "World of Warcraft: Forever": 123,
       "CurseForge": 6,
       "Path of Exile 2": 31,
-      "Valheim": 41,
+      "Valheim": 42,
       "HELLDIVERS 2": 2
     },
     "game_icons": {
@@ -642,7 +642,7 @@
     "activity_log": [
       {
         "game": "Valheim",
-        "timestamp": "2026-12-30T12:46:17.555120+00:00",
+        "timestamp": "2026-12-30T13:01:40.879280+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
@@ -1852,7 +1852,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: To The Moon And Back - UNKLFNKL; Dayana",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 58,
@@ -1883,7 +1883,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-30T10:01:39.838563+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -3105,7 +3105,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 631,
+      "Arthion": 632,
       "Counter-Strike 2": 13,
       "Fortnite": 10
     },
@@ -3117,7 +3117,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-30T12:46:17.555120+00:00",
+        "timestamp": "2026-12-30T13:01:40.879280+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3132,7 +3132,7 @@
       {
         "game": "Arthion",
         "timestamp": "2026-12-29T19:46:29.622245+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3631,7 +3631,7 @@
       {
         "game": "Tainted Grail: The Fall of Avalon",
         "timestamp": "2026-12-30T10:01:39.838563+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466060/b206ec038e28366626149529b8e873d1ed9d7a7a/capsule_231x87.jpg?t=1797354310"
       },
@@ -4059,7 +4059,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2026-12-30T02:46:30.944781+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
       },
@@ -4189,7 +4189,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-30T12:01:39.707676+00:00",
-        "time": "44 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -4493,7 +4493,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 75
+      "Conan Exiles": 76
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4502,7 +4502,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-30T12:46:17.555120+00:00",
+        "timestamp": "2026-12-30T13:01:40.879280+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
@@ -4734,6 +4734,59 @@
     "recent_activity": []
   },
   {
+    "id": "1561759643758235812",
+    "name": "Zbyszard",
+    "handle": "@zbyszard2.",
+    "avatar": "https://cdn.discordapp.com/avatars/1561759643758235812/3f59ad715fd388dc0b169c83d830fb85.png?size=1024",
+    "status": "online",
+    "role": "║🥴║Gracz",
+    "role_color": "#1f8b4c",
+    "all_roles": [
+      {
+        "name": "║🥴║Gracz",
+        "color": "#1f8b4c"
+      },
+      {
+        "name": "✅Good✅",
+        "color": "#94a3b8"
+      }
+    ],
+    "level": 5,
+    "xp": 750,
+    "rank": 69,
+    "tokens": 0,
+    "messages": 0,
+    "voice_time": "0h 0m",
+    "main_game": "Conan Exiles",
+    "faction": "Conan Exiles",
+    "game_counts": {
+      "Conan Exiles": 1
+    },
+    "game_icons": {
+      "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
+    },
+    "activity_log": [
+      {
+        "game": "Conan Exiles",
+        "timestamp": "2026-12-30T13:01:40.879280+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
+      }
+    ],
+    "custom_status": "",
+    "joined": "30.12.2026",
+    "joined_days": 0,
+    "veteran_title": "Podróżnik",
+    "equipment": {
+      "weapon": "Brak",
+      "armor": "Brak",
+      "amulet": "Brak"
+    },
+    "achievements": [],
+    "recent_activity": []
+  },
+  {
     "id": "330743441199857675",
     "name": "𝖂𝖎𝖙𝖈𝖍 𝕭𝖑𝖆𝖈𝖐",
     "handle": "@witchblack",
@@ -4753,7 +4806,7 @@
     ],
     "level": 5,
     "xp": 750,
-    "rank": 69,
+    "rank": 70,
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
