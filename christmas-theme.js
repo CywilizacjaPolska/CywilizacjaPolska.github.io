@@ -787,6 +787,12 @@
       display: none !important;
     }
 
+    .cp-christmas-active:not(.winter-mode-off) .showcase-spot .showcase-img {
+      background-image: var(--cp-xmas-showcase-img, url("img/valheim1-xmas.jpg")) !important;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+
     .cp-christmas-active:not(.winter-mode-off) .gal-filters-sticky {
       position: sticky;
       top: var(--cp-header-height, 76px);
@@ -1525,6 +1531,8 @@
 
     const imgEl = spot.querySelector('.showcase-img');
     const bgImgEl = spot.querySelector('.showcase-bg');
+    const pictureImgEl = spot.querySelector('picture img');
+    const anyImgEl = bgImgEl || pictureImgEl || spot.querySelector('img');
     const bodyEl = spot.querySelector('.showcase-body');
     const eyebrowEl = bodyEl ? bodyEl.querySelector('.eyebrow') : null;
     const titleEl = bodyEl ? bodyEl.querySelector('h2') : null;
@@ -1534,7 +1542,8 @@
     if (!spot.dataset.origSaved) {
       spot.dataset.origSaved = '1';
       if (imgEl) spot.dataset.origBg = imgEl.style.backgroundImage || '';
-      if (bgImgEl) spot.dataset.origSrc = bgImgEl.getAttribute('src') || '';
+      spot.dataset.origSpotBg = spot.style.backgroundImage || '';
+      if (anyImgEl) spot.dataset.origSrc = anyImgEl.getAttribute('src') || '';
       if (eyebrowEl) spot.dataset.origEyebrow = eyebrowEl.textContent || '';
       if (titleEl) spot.dataset.origTitle = titleEl.textContent || '';
       if (descEl) spot.dataset.origDesc = descEl.textContent || '';
@@ -1550,8 +1559,11 @@
         if (imgEl && typeof spot.dataset.origBg === 'string') {
           imgEl.style.backgroundImage = spot.dataset.origBg;
         }
-        if (bgImgEl && typeof spot.dataset.origSrc === 'string' && spot.dataset.origSrc) {
-          bgImgEl.setAttribute('src', spot.dataset.origSrc);
+        if (typeof spot.dataset.origSpotBg === 'string') {
+          spot.style.backgroundImage = spot.dataset.origSpotBg;
+        }
+        if (anyImgEl && typeof spot.dataset.origSrc === 'string' && spot.dataset.origSrc) {
+          anyImgEl.setAttribute('src', spot.dataset.origSrc);
         }
         if (eyebrowEl && typeof spot.dataset.origEyebrow === 'string') eyebrowEl.textContent = spot.dataset.origEyebrow;
         if (titleEl && typeof spot.dataset.origTitle === 'string') titleEl.textContent = spot.dataset.origTitle;
@@ -1565,20 +1577,33 @@
 
     spot.style.marginTop = '';
     spot.style.zIndex = '1';
-
     spot.querySelectorAll(':scope > .cp-snow-cap-overlay').forEach((cap) => cap.remove());
 
-    const preferredSrc = XMAS_SHOWCASE_CONFIG.imageSrc || XMAS_SHOWCASE_CONFIG.fallbackImageSrc;
+    const preferredSrc = XMAS_SHOWCASE_CONFIG.imageSrc || 'img/valheim1-xmas.jpg';
+    const fallbackSrc = XMAS_SHOWCASE_CONFIG.fallbackImageSrc || 'img/valheim1.jpg';
 
     const applySrc = (finalSrc) => {
-      if (!imgEl) return;
-      imgEl.style.backgroundImage = `url("${finalSrc}")`;
-      imgEl.style.backgroundSize = 'cover';
-      imgEl.style.backgroundPosition = 'center';
-      imgEl.dataset.xmasImg = finalSrc;
+      const cssUrl = `url("${finalSrc}")`;
+      spot.style.setProperty('--cp-xmas-showcase-img', cssUrl);
+      if (imgEl) {
+        imgEl.style.setProperty('background-image', cssUrl, 'important');
+        imgEl.style.backgroundSize = 'cover';
+        imgEl.style.backgroundPosition = 'center';
+        imgEl.dataset.xmasImg = finalSrc;
+      }
+      if (spot.style.backgroundImage && spot.style.backgroundImage.includes('url(')) {
+        spot.style.setProperty('background-image', cssUrl, 'important');
+      }
+      spot.querySelectorAll('source[srcset]').forEach((srcEl) => {
+        srcEl.setAttribute('srcset', finalSrc);
+      });
       if (bgImgEl) {
         bgImgEl.setAttribute('src', finalSrc);
         bgImgEl.dataset.xmasImg = finalSrc;
+      }
+      if (pictureImgEl && pictureImgEl !== bgImgEl) {
+        pictureImgEl.setAttribute('src', finalSrc);
+        pictureImgEl.dataset.xmasImg = finalSrc;
       }
       spot.onclick = () => {
         if (typeof window.openLightbox === 'function') {
@@ -1591,9 +1616,13 @@
       };
     };
 
-    if (spot.dataset.xmasApplied !== '1' || (imgEl && imgEl.dataset.xmasImg !== preferredSrc)) {
-      preloadShowcaseImage(preferredSrc, XMAS_SHOWCASE_CONFIG.fallbackImageSrc, applySrc);
-    }
+    // Zastosuj od razu img/valheim1-xmas.jpg, a w tle sprawdź fallback tylko jeśli plik nie istnieje
+    applySrc(preferredSrc);
+    preloadShowcaseImage(preferredSrc, fallbackSrc, (resolvedSrc) => {
+      if (resolvedSrc === preferredSrc) {
+        applySrc(preferredSrc);
+      }
+    });
 
     spot.dataset.xmasApplied = '1';
     if (eyebrowEl) eyebrowEl.textContent = XMAS_SHOWCASE_CONFIG.badgeText;
