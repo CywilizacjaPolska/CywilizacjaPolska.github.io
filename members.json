@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-30T22:16:18.743914+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -1478,7 +1478,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-30T19:16:25.187310+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1646,14 +1646,14 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-30T22:46:08.116997+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
       {
         "game": "VRChat",
         "timestamp": "2026-12-30T22:16:18.743914+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
@@ -1860,7 +1860,7 @@
       "Warframe": 201,
       "Wand": 1,
       "Date Everything!": 20,
-      "CLIP STUDIO": 113,
+      "CLIP STUDIO": 114,
       "Star Wars: The Old Republic": 79
     },
     "game_icons": {
@@ -1875,7 +1875,7 @@
     "activity_log": [
       {
         "game": "CLIP STUDIO",
-        "timestamp": "2026-12-30T23:16:08.490534+00:00",
+        "timestamp": "2026-12-30T23:31:22.958378+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": null
@@ -2216,7 +2216,7 @@
       "Warframe": 226,
       "Counter-Strike 2": 26,
       "Path of Exile 2": 36,
-      "South Park: The Stick of Truth": 6
+      "South Park: The Stick of Truth": 7
     },
     "game_icons": {
       "Warframe": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png",
@@ -2227,7 +2227,7 @@
     "activity_log": [
       {
         "game": "South Park: The Stick of Truth",
-        "timestamp": "2026-12-30T23:16:08.490534+00:00",
+        "timestamp": "2026-12-30T23:31:22.958378+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/213670/capsule_231x87.jpg?t=1777994062"
@@ -3107,7 +3107,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 662,
+      "Arthion": 663,
       "Counter-Strike 2": 13,
       "Fortnite": 10
     },
@@ -3119,7 +3119,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-30T23:16:08.490534+00:00",
+        "timestamp": "2026-12-30T23:31:22.958378+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3141,7 +3141,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-24T23:16:13.564913+00:00",
-        "time": "5 d. temu",
+        "time": "6 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3368,7 +3368,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: IMPULSIVE - Sped Up - Thekidszn; 10X",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3626,7 +3626,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2026-12-30T11:16:10.920453+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3640,7 +3640,7 @@
       {
         "game": "VALORANT",
         "timestamp": "2026-12-30T10:16:09.819501+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       }
@@ -4028,7 +4028,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 192,
+      "Conan Exiles": 193,
       "Heroes III ∙ Horn of the Abyss": 1
     },
     "game_icons": {
@@ -4060,7 +4060,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-30T23:16:08.490534+00:00",
+        "timestamp": "2026-12-30T23:31:22.958378+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
@@ -4068,7 +4068,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-30T16:16:12.438634+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4174,7 +4174,7 @@
     "main_game": "Sea of Thieves",
     "faction": "Sea of Thieves",
     "game_counts": {
-      "Sea of Thieves": 48,
+      "Sea of Thieves": 49,
       "Battlefield V": 9,
       "Battlefield 1": 2,
       "Going Medieval": 4,
@@ -4192,7 +4192,7 @@
     "activity_log": [
       {
         "game": "Sea of Thieves",
-        "timestamp": "2026-12-30T23:16:08.490534+00:00",
+        "timestamp": "2026-12-30T23:31:22.958378+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
@@ -4269,7 +4269,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 162,
+    "joined_days": 163,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -4396,7 +4396,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2026-12-28T23:16:26.491949+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -4431,7 +4431,7 @@
     ],
     "custom_status": "",
     "joined": "20.07.2026",
-    "joined_days": 162,
+    "joined_days": 163,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
