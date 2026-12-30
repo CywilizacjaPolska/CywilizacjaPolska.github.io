@@ -6,27 +6,22 @@
   },
   "conan": {
     "online": true,
-    "players": "4/10",
+    "players": "3/10",
     "playerList": [
-      {
-        "name": "remigiusz899#83025",
-        "hasName": true,
-        "time": 18277
-      },
       {
         "name": "Skubaniec_Jeden#18115",
         "hasName": true,
-        "time": 18198
+        "time": 19010
       },
       {
         "name": "ადამ#87539",
         "hasName": true,
-        "time": 17513
+        "time": 18325
       },
       {
         "name": "Go Już NIE M@#09114",
         "hasName": true,
-        "time": 3931
+        "time": 4743
       }
     ]
   },
