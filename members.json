@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-31T18:31:25.423595+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -330,7 +330,7 @@
       {
         "game": "Farming Simulator 25",
         "timestamp": "2026-12-31T17:31:25.332061+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/f56e9279a16ad2f6a0532a7ef72042d7428c00c7/capsule_231x87.jpg?t=1793106374"
       },
@@ -1102,7 +1102,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2026-12-31T12:31:24.411475+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1660,7 +1660,7 @@
       {
         "game": "RimWorld",
         "timestamp": "2026-12-29T19:31:24.152666+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a805ac5e3ceb54a2d7d3e1c1049907f1ef8bbb89/capsule_231x87.jpg?t=1782756789"
       },
@@ -1852,12 +1852,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Warframe",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 65,
       "Enshrouded": 41,
-      "Warframe": 212,
+      "Warframe": 213,
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 115,
@@ -1874,9 +1874,16 @@
     },
     "activity_log": [
       {
+        "game": "Warframe",
+        "timestamp": "2026-12-31T19:45:58.913663+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
+      },
+      {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2026-12-31T19:15:58.493715+00:00",
-        "time": "15 min. temu",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -1900,13 +1907,6 @@
         "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773699796533248.png"
-      },
-      {
-        "game": "CLIP STUDIO",
-        "timestamp": "2026-12-30T23:46:19.980236+00:00",
-        "time": "19 godz. temu",
-        "tag": "Nowy gracz",
-        "icon": null
       }
     ],
     "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
@@ -2242,7 +2242,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-26T19:31:27.874887+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773887512870923.png"
       },
@@ -3107,7 +3107,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 688,
+      "Arthion": 689,
       "Counter-Strike 2": 13,
       "Fortnite": 10
     },
@@ -3119,7 +3119,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2026-12-31T19:31:22.478024+00:00",
+        "timestamp": "2026-12-31T19:45:58.913663+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3592,7 +3592,7 @@
       "VALORANT": 59,
       "Aimlabs": 2,
       "Wand": 3,
-      "Star Wars Zero Company": 3,
+      "Star Wars Zero Company": 4,
       "Baldur's Gate 3": 6
     },
     "game_icons": {
@@ -3615,7 +3615,7 @@
     "activity_log": [
       {
         "game": "Star Wars Zero Company",
-        "timestamp": "2026-12-31T19:31:22.478024+00:00",
+        "timestamp": "2026-12-31T19:45:58.913663+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075800/56484e8832119b4b37b3fa3a6a5ec23209cd835c/capsule_231x87.jpg?t=1790340688"
@@ -3760,7 +3760,7 @@
     "name": "Ej-dżej",
     "handle": "@endriu799111",
     "avatar": "https://cdn.discordapp.com/avatars/879347951506440222/b4b6f30a9b6e4bc510f868af34105c94.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👑║𝗪ł𝗮𝘀́𝗰𝗶𝗰𝗶𝗲𝗹",
     "role_color": "#f1c40f",
     "all_roles": [
@@ -3807,7 +3807,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Conan Exiles with Medal",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3816,7 +3816,7 @@
       "Xenstride Launcher": 1,
       "Mount & Blade II: Bannerlord": 1,
       "7 Days To Die": 6,
-      "Conan Exiles with Medal": 87,
+      "Conan Exiles with Medal": 88,
       "Bellwright": 1,
       "Unreal Editor – Bellwright": 1,
       "Unreal Engine with Medal": 2
@@ -3836,8 +3836,8 @@
     "activity_log": [
       {
         "game": "Conan Exiles with Medal",
-        "timestamp": "2026-12-30T20:01:57.799391+00:00",
-        "time": "23 godz. temu",
+        "timestamp": "2026-12-31T19:45:58.913663+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -4156,7 +4156,7 @@
     "name": "Damurashi",
     "handle": "@damurashi",
     "avatar": "https://cdn.discordapp.com/avatars/595151649987756032/8ed285595e3313f5f1bf3dc877058108.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4175,7 +4175,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Sea of Thieves",
     "game_counts": {
       "Sea of Thieves": 55,
@@ -4199,7 +4199,7 @@
       {
         "game": "Ben 10: Power Trip",
         "timestamp": "2026-12-31T18:31:25.423595+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063040/capsule_231x87.jpg?t=1670856335"
       },
@@ -4503,7 +4503,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 105
+      "Conan Exiles": 106
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4512,7 +4512,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2026-12-31T19:31:22.478024+00:00",
+        "timestamp": "2026-12-31T19:45:58.913663+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
@@ -4767,11 +4767,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "ROBLOX",
     "faction": "ROBLOX",
     "game_counts": {
       "Conan Exiles": 1,
-      "ROBLOX": 18,
+      "ROBLOX": 19,
       "Fortnite": 1
     },
     "game_icons": {
@@ -4782,8 +4782,8 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2026-12-31T19:01:36.799172+00:00",
-        "time": "29 min. temu",
+        "timestamp": "2026-12-31T19:45:58.913663+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
       },
