@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2027-01-01T02:01:29.605925+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -211,7 +211,7 @@
       {
         "game": "CurseForge",
         "timestamp": "2027-01-01T00:46:17.980141+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/tcBJDdXr-Qmi-KIZhIRBZC5-srgDEgbnp_ZhVVJ3QBM/https/curseforge.overwolf.com/app/games/minecraft/assets/logo.webp"
       },
@@ -1092,7 +1092,7 @@
     "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 125,
+      "Call of Duty®: Modern Warfare 4": 126,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
       "Path of Exile 2": 20,
@@ -1112,7 +1112,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2027-01-01T12:46:10.889481+00:00",
+        "timestamp": "2027-01-01T13:01:30.246415+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
@@ -1469,14 +1469,14 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Going Medieval",
     "faction": "Going Medieval",
     "game_counts": {
       "Warhammer 40,000: Darktide": 11,
       "Wartales": 76,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 4,
-      "Going Medieval": 160
+      "Going Medieval": 161
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1488,8 +1488,8 @@
     "activity_log": [
       {
         "game": "Going Medieval",
-        "timestamp": "2026-12-31T15:01:58.487444+00:00",
-        "time": "21 godz. temu",
+        "timestamp": "2027-01-01T13:01:30.246415+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1645,7 +1645,7 @@
       "ASTRONEER": 9,
       "RimWorld": 5,
       "HELLDIVERS 2": 1,
-      "Medieval Dynasty": 2
+      "Medieval Dynasty": 3
     },
     "game_icons": {
       "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735",
@@ -1660,7 +1660,7 @@
     "activity_log": [
       {
         "game": "Medieval Dynasty",
-        "timestamp": "2027-01-01T12:46:10.889481+00:00",
+        "timestamp": "2027-01-01T13:01:30.246415+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1129580/68d72c9933d96010176cec800b4b2ae4697f6b2d/capsule_231x87.jpg?t=1797891084"
@@ -1900,7 +1900,7 @@
       {
         "game": "CLIP STUDIO",
         "timestamp": "2027-01-01T09:46:19.842093+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -2459,7 +2459,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2486,7 +2486,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3151,7 +3151,7 @@
       {
         "game": "Arthion",
         "timestamp": "2027-01-01T00:46:17.980141+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3608,7 +3608,7 @@
       "ROBLOX": 27,
       "VALORANT": 59,
       "Aimlabs": 2,
-      "Wand": 6,
+      "Wand": 7,
       "Star Wars Zero Company": 11,
       "Baldur's Gate 3": 6
     },
@@ -3632,7 +3632,7 @@
     "activity_log": [
       {
         "game": "Wand",
-        "timestamp": "2027-01-01T12:46:10.889481+00:00",
+        "timestamp": "2027-01-01T13:01:30.246415+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/R25fIF5dDb5rtCs1sZ3ufe42UHd0mNs5TL1wVhxoD-Q/https/api-cdn.wemod.com/steam_community/1466060/client_icon/96.webp"
@@ -3654,7 +3654,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2027-01-01T09:46:19.842093+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4192,7 +4192,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Minecraft",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Sea of Thieves",
     "game_counts": {
       "Sea of Thieves": 55,
@@ -4216,14 +4216,14 @@
       {
         "game": "Minecraft",
         "timestamp": "2027-01-01T12:46:10.889481+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
       },
       {
         "game": "Ben 10: Power Trip",
         "timestamp": "2027-01-01T12:31:14.717697+00:00",
-        "time": "Przed chwilą",
+        "time": "30 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063040/capsule_231x87.jpg?t=1670856335"
       },
@@ -4784,7 +4784,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Słucha Spotify: I Love You - Fontaines D.C.",
     "faction": "ROBLOX",
     "game_counts": {
       "Conan Exiles": 1,
@@ -4837,7 +4837,7 @@
     ],
     "custom_status": "",
     "joined": "30.12.2026",
-    "joined_days": 1,
+    "joined_days": 2,
     "veteran_title": "Świeżak",
     "equipment": {
       "weapon": "Brak",
