@@ -6,12 +6,17 @@
   },
   "conan": {
     "online": true,
-    "players": "1/10",
+    "players": "2/10",
     "playerList": [
       {
         "name": "ადამ#87539",
         "hasName": true,
-        "time": 13898
+        "time": 14812
+      },
+      {
+        "name": "Skubaniec_Jeden#18115",
+        "hasName": true,
+        "time": 798
       }
     ]
   },
