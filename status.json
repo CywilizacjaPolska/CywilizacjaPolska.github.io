@@ -6,17 +6,12 @@
   },
   "conan": {
     "online": true,
-    "players": "2/10",
+    "players": "1/10",
     "playerList": [
       {
         "name": "Kiki#54639",
         "hasName": true,
-        "time": 23224
-      },
-      {
-        "name": "Skubaniec_Jeden#18115",
-        "hasName": true,
-        "time": 19946
+        "time": 24085
       }
     ]
   },
