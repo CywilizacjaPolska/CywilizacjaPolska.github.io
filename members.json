@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
-      "Tom Clancy's The Division 2": 186,
+      "Tom Clancy's The Division 2": 187,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 61
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2027-01-01T14:01:42.038155+00:00",
+        "timestamp": "2027-01-01T14:15:55.349143+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -382,7 +382,7 @@
     "name": "you made me poco loco",
     "handle": "@pumeks.",
     "avatar": "https://cdn.discordapp.com/avatars/1096470876272197764/49c9d09cb3304c659cd9892f44b5c459.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -409,7 +409,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Far Cry 4",
     "game_counts": {
       "Project Zomboid": 74,
@@ -1316,7 +1316,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1351,7 +1351,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1476,7 +1476,7 @@
       "Wartales": 76,
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 4,
-      "Going Medieval": 163
+      "Going Medieval": 164
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1488,7 +1488,7 @@
     "activity_log": [
       {
         "game": "Going Medieval",
-        "timestamp": "2027-01-01T14:01:42.038155+00:00",
+        "timestamp": "2027-01-01T14:15:55.349143+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
@@ -2031,11 +2031,23 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
-    "faction": "Wędrowiec",
-    "game_counts": {},
-    "game_icons": {},
-    "activity_log": [],
+    "main_game": "Into the Dead: Our Darkest Days",
+    "faction": "Into the Dead: Our Darkest Days",
+    "game_counts": {
+      "Into the Dead: Our Darkest Days": 1
+    },
+    "game_icons": {
+      "Into the Dead: Our Darkest Days": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239710/4e1fa15136b5706b589bc02b6f0df98211ee08f9/capsule_231x87.jpg?t=1797560599"
+    },
+    "activity_log": [
+      {
+        "game": "Into the Dead: Our Darkest Days",
+        "timestamp": "2027-01-01T14:15:55.349143+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239710/4e1fa15136b5706b589bc02b6f0df98211ee08f9/capsule_231x87.jpg?t=1797560599"
+      }
+    ],
     "custom_status": "",
     "joined": "23.12.2024",
     "joined_days": 738,
@@ -3124,7 +3136,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 711,
+      "Arthion": 712,
       "Counter-Strike 2": 13,
       "Fortnite": 18
     },
@@ -3136,7 +3148,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2027-01-01T14:01:42.038155+00:00",
+        "timestamp": "2027-01-01T14:15:55.349143+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3144,7 +3156,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2027-01-01T03:01:55.862254+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -3608,7 +3620,7 @@
       "ROBLOX": 27,
       "VALORANT": 59,
       "Aimlabs": 2,
-      "Wand": 9,
+      "Wand": 10,
       "Star Wars Zero Company": 11,
       "Baldur's Gate 3": 6
     },
@@ -3632,7 +3644,7 @@
     "activity_log": [
       {
         "game": "Wand",
-        "timestamp": "2027-01-01T14:01:42.038155+00:00",
+        "timestamp": "2027-01-01T14:15:55.349143+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/R25fIF5dDb5rtCs1sZ3ufe42UHd0mNs5TL1wVhxoD-Q/https/api-cdn.wemod.com/steam_community/1466060/client_icon/96.webp"
@@ -3973,7 +3985,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -4024,7 +4036,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Conan Exiles",
     "game_counts": {
       "The Ascent": 1,
@@ -4788,7 +4800,7 @@
     "faction": "ROBLOX",
     "game_counts": {
       "Conan Exiles": 1,
-      "ROBLOX": 36,
+      "ROBLOX": 37,
       "Fortnite": 1,
       "Counter-Strike 2": 4
     },
@@ -4801,7 +4813,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2027-01-01T14:01:42.038155+00:00",
+        "timestamp": "2027-01-01T14:15:55.349143+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
