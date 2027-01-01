@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -83,7 +83,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2026-12-27T18:31:36.441840+00:00",
-        "time": "4 d. temu",
+        "time": "5 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       }
@@ -211,7 +211,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -414,7 +414,7 @@
     "game_counts": {
       "Project Zomboid": 74,
       "Mount & Blade II: Bannerlord": 35,
-      "Far Cry 4": 129
+      "Far Cry 4": 130
     },
     "game_icons": {
       "Project Zomboid": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/capsule_231x87.jpg?t=1794338497",
@@ -424,7 +424,7 @@
     "activity_log": [
       {
         "game": "Far Cry 4",
-        "timestamp": "2027-01-01T18:31:12.173879+00:00",
+        "timestamp": "2027-01-01T18:45:57.991212+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
@@ -704,7 +704,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -735,12 +735,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "",
+    "custom_status": "DETERMINACJA",
     "joined": "17.09.2024",
     "joined_days": 835,
     "veteran_title": "Legenda Osady",
@@ -1095,7 +1095,7 @@
       "Call of Duty®: Modern Warfare 4": 128,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
-      "Path of Exile 2": 21,
+      "Path of Exile 2": 22,
       "The Witcher 3: Wild Hunt": 4,
       "Call of Duty®": 1,
       "Call of Duty: Modern Warfare 4": 1
@@ -1112,7 +1112,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2027-01-01T18:31:12.173879+00:00",
+        "timestamp": "2027-01-01T18:45:57.991212+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -1120,7 +1120,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1668,7 +1668,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2027-01-01T00:31:21.934583+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -1876,7 +1876,7 @@
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 124,
-      "Star Wars: The Old Republic": 93,
+      "Star Wars: The Old Republic": 94,
       "Black Desert": 2
     },
     "game_icons": {
@@ -1892,7 +1892,7 @@
     "activity_log": [
       {
         "game": "Star Wars: The Old Republic",
-        "timestamp": "2027-01-01T18:31:12.173879+00:00",
+        "timestamp": "2027-01-01T18:45:57.991212+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
@@ -1900,7 +1900,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2027-01-01T18:01:30.795740+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2043,7 +2043,7 @@
       {
         "game": "Into the Dead: Our Darkest Days",
         "timestamp": "2027-01-01T18:01:30.795740+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239710/4e1fa15136b5706b589bc02b6f0df98211ee08f9/capsule_231x87.jpg?t=1797560599"
       }
@@ -2257,7 +2257,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3136,7 +3136,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 727,
+      "Arthion": 728,
       "Counter-Strike 2": 13,
       "Fortnite": 18
     },
@@ -3148,7 +3148,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2027-01-01T18:31:12.173879+00:00",
+        "timestamp": "2027-01-01T18:45:57.991212+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3645,14 +3645,14 @@
       {
         "game": "Star Wars Zero Company",
         "timestamp": "2027-01-01T18:01:30.795740+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075800/56484e8832119b4b37b3fa3a6a5ec23209cd835c/capsule_231x87.jpg?t=1790340688"
       },
       {
         "game": "Wand",
         "timestamp": "2027-01-01T15:31:17.128364+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/R25fIF5dDb5rtCs1sZ3ufe42UHd0mNs5TL1wVhxoD-Q/https/api-cdn.wemod.com/steam_community/1466060/client_icon/96.webp"
       },
@@ -3666,7 +3666,7 @@
       {
         "game": "World of Tanks",
         "timestamp": "2027-01-01T10:31:19.276375+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/d7ebe4d7dfb1fe42c7eb4ded656356199dd4ac82/capsule_231x87.jpg?t=1797596666"
       },
@@ -4207,7 +4207,7 @@
     "main_game": "Sea of Thieves",
     "faction": "Sea of Thieves",
     "game_counts": {
-      "Sea of Thieves": 60,
+      "Sea of Thieves": 61,
       "Battlefield V": 9,
       "Battlefield 1": 2,
       "Going Medieval": 4,
@@ -4227,7 +4227,7 @@
     "activity_log": [
       {
         "game": "Sea of Thieves",
-        "timestamp": "2027-01-01T18:31:12.173879+00:00",
+        "timestamp": "2027-01-01T18:45:57.991212+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
@@ -4242,7 +4242,7 @@
       {
         "game": "Ben 10: Power Trip",
         "timestamp": "2027-01-01T12:31:14.717697+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063040/capsule_231x87.jpg?t=1670856335"
       },
@@ -4800,7 +4800,7 @@
     "faction": "ROBLOX",
     "game_counts": {
       "Conan Exiles": 1,
-      "ROBLOX": 51,
+      "ROBLOX": 52,
       "Fortnite": 1,
       "Counter-Strike 2": 4
     },
@@ -4813,7 +4813,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2027-01-01T18:31:12.173879+00:00",
+        "timestamp": "2027-01-01T18:45:57.991212+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -4821,7 +4821,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2026-12-31T23:31:14.807611+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -4890,7 +4890,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.05.2026",
-    "joined_days": 219,
+    "joined_days": 220,
     "veteran_title": "Weteran Survivalu",
     "equipment": {
       "weapon": "Brak",
