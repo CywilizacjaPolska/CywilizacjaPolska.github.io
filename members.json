@@ -970,7 +970,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "04.03.2025",
-    "joined_days": 667,
+    "joined_days": 668,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1865,7 +1865,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "CLIP STUDIO",
+    "main_game": "Black Desert",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 68,
@@ -1874,7 +1874,8 @@
       "Wand": 1,
       "Date Everything!": 20,
       "CLIP STUDIO": 124,
-      "Star Wars: The Old Republic": 91
+      "Star Wars: The Old Republic": 91,
+      "Black Desert": 1
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1883,13 +1884,21 @@
       "Wand": "https://media.discordapp.net/external/c3904LrmG1pU_wxxA5IviLw0c-6GNA2KyhjZB9p9er8/https/api-cdn.wemod.com/steam_community/1203620/client_icon/96.webp",
       "Date Everything!": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2201320/c5236ed8b07d1f4e654dc0312234cbe2e0d9e3e5/capsule_231x87.jpg?t=1786456292",
       "CLIP STUDIO": null,
-      "Star Wars: The Old Republic": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
+      "Star Wars: The Old Republic": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265",
+      "Black Desert": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
     },
     "activity_log": [
       {
+        "game": "Black Desert",
+        "timestamp": "2027-01-01T10:01:26.742403+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
+      },
+      {
         "game": "CLIP STUDIO",
         "timestamp": "2027-01-01T09:46:19.842093+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -1913,13 +1922,6 @@
         "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
-      },
-      {
-        "game": "Warframe",
-        "timestamp": "2026-12-31T23:46:01.240681+00:00",
-        "time": "10 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       }
     ],
     "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
@@ -3589,7 +3591,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "ROBLOX",
+    "main_game": "World of Tanks",
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
@@ -3600,7 +3602,7 @@
       "ICARUS": 3,
       "Cyberpunk 2077": 10,
       "Tainted Grail: The Fall of Avalon": 107,
-      "World of Tanks": 23,
+      "World of Tanks": 24,
       "ROBLOX": 25,
       "VALORANT": 59,
       "Aimlabs": 2,
@@ -3627,9 +3629,16 @@
     },
     "activity_log": [
       {
+        "game": "World of Tanks",
+        "timestamp": "2027-01-01T10:01:26.742403+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/d7ebe4d7dfb1fe42c7eb4ded656356199dd4ac82/capsule_231x87.jpg?t=1797596666"
+      },
+      {
         "game": "ROBLOX",
         "timestamp": "2027-01-01T09:46:19.842093+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3653,13 +3662,6 @@
         "time": "18 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075800/56484e8832119b4b37b3fa3a6a5ec23209cd835c/capsule_231x87.jpg?t=1790340688"
-      },
-      {
-        "game": "ROBLOX",
-        "timestamp": "2026-12-31T15:01:58.487444+00:00",
-        "time": "18 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
       }
     ],
     "custom_status": "",
@@ -4761,7 +4763,7 @@
     "name": "Zbyszard",
     "handle": "@zbyszard2.",
     "avatar": "https://cdn.discordapp.com/avatars/1561759643758235812/3f59ad715fd388dc0b169c83d830fb85.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4780,7 +4782,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "ROBLOX",
     "game_counts": {
       "Conan Exiles": 1,
