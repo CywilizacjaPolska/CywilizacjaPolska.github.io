@@ -425,7 +425,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2026-12-31T18:01:36.609877+00:00",
-        "time": "17 godz. temu",
+        "time": "18 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -567,7 +567,7 @@
       {
         "game": "fm",
         "timestamp": "2026-12-31T21:16:01.944998+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2973390/capsule_231x87_polish.jpg?t=1721408420"
       },
@@ -704,7 +704,7 @@
     "name": "Kamil-L",
     "handle": "@kam1l_l",
     "avatar": "https://cdn.discordapp.com/avatars/334423123850166272/ae19825d8ee2f15dbdc6862aed8a562a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -735,12 +735,12 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "DETERMINACJA",
+    "custom_status": "",
     "joined": "17.09.2024",
     "joined_days": 835,
     "veteran_title": "Legenda Osady",
@@ -1042,7 +1042,7 @@
     "name": "EasyCyngiel",
     "handle": "@easycyngiel",
     "avatar": "https://cdn.discordapp.com/avatars/365398211000664064/a3100caa9c54df71229a811079c57bba.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1089,10 +1089,10 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Call of Duty®: Modern Warfare 4",
     "faction": "Call of Duty®: Modern Warfare 4",
     "game_counts": {
-      "Call of Duty®: Modern Warfare 4": 123,
+      "Call of Duty®: Modern Warfare 4": 124,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
       "Path of Exile 2": 20,
@@ -1112,8 +1112,8 @@
     "activity_log": [
       {
         "game": "Call of Duty®: Modern Warfare 4",
-        "timestamp": "2026-12-31T12:31:24.411475+00:00",
-        "time": "23 godz. temu",
+        "timestamp": "2027-01-01T12:31:14.717697+00:00",
+        "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1489,7 +1489,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2026-12-31T15:01:58.487444+00:00",
-        "time": "20 godz. temu",
+        "time": "21 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1635,7 +1635,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Medieval Dynasty",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 19,
@@ -1644,7 +1644,8 @@
       "R.E.P.O.": 2,
       "ASTRONEER": 9,
       "RimWorld": 5,
-      "HELLDIVERS 2": 1
+      "HELLDIVERS 2": 1,
+      "Medieval Dynasty": 1
     },
     "game_icons": {
       "VRChat": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735",
@@ -1653,9 +1654,17 @@
       "R.E.P.O.": "https://cdn.discordapp.com/app-assets/1412070858389717093/1412346410610724866.png",
       "ASTRONEER": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/7d4b9d3d63fba4a91535a30dc636e98ba81b7f28/capsule_231x87_alt_assets_0.jpg?t=1797445319",
       "RimWorld": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a805ac5e3ceb54a2d7d3e1c1049907f1ef8bbb89/capsule_231x87.jpg?t=1782756789",
-      "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
+      "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
+      "Medieval Dynasty": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1129580/68d72c9933d96010176cec800b4b2ae4697f6b2d/capsule_231x87.jpg?t=1797891084"
     },
     "activity_log": [
+      {
+        "game": "Medieval Dynasty",
+        "timestamp": "2027-01-01T12:31:14.717697+00:00",
+        "time": "Teraz",
+        "tag": "Nowy gracz",
+        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1129580/68d72c9933d96010176cec800b4b2ae4697f6b2d/capsule_231x87.jpg?t=1797891084"
+      },
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2027-01-01T00:31:21.934583+00:00",
@@ -1666,7 +1675,7 @@
       {
         "game": "Crusader Kings III",
         "timestamp": "2026-12-31T22:16:03.423419+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/969346b7534d84360e80d8997c3f58636140893f/capsule_231x87.jpg?t=1796026637"
       },
@@ -1683,13 +1692,6 @@
         "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a805ac5e3ceb54a2d7d3e1c1049907f1ef8bbb89/capsule_231x87.jpg?t=1782756789"
-      },
-      {
-        "game": "VRChat",
-        "timestamp": "2026-12-29T18:31:20.656536+00:00",
-        "time": "2 d. temu",
-        "tag": "Ostatnio grane",
-        "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       }
     ],
     "custom_status": "",
@@ -1891,7 +1893,7 @@
       {
         "game": "Black Desert",
         "timestamp": "2027-01-01T10:16:01.062691+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
       },
@@ -1912,7 +1914,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2027-01-01T01:16:01.902003+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -1926,7 +1928,7 @@
     ],
     "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
     "joined": "20.06.2025",
-    "joined_days": 559,
+    "joined_days": 560,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1994,7 +1996,7 @@
     "name": "[THE]Hunter",
     "handle": "@thehunter1493",
     "avatar": "https://cdn.discordapp.com/avatars/621028044122882059/b5251a23783ece965c077eb82c4f4bb6.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2029,7 +2031,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3142,7 +3144,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2027-01-01T03:01:55.862254+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -3454,7 +3456,7 @@
     "name": "Sauron",
     "handle": "@sauron3096",
     "avatar": "https://cdn.discordapp.com/avatars/439482852724178944/9c6d7234942faaddcb807cd85a6a76ef.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3489,7 +3491,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3606,7 +3608,7 @@
       "ROBLOX": 27,
       "VALORANT": 59,
       "Aimlabs": 2,
-      "Wand": 4,
+      "Wand": 5,
       "Star Wars Zero Company": 11,
       "Baldur's Gate 3": 6
     },
@@ -3630,7 +3632,7 @@
     "activity_log": [
       {
         "game": "Wand",
-        "timestamp": "2027-01-01T12:01:33.994807+00:00",
+        "timestamp": "2027-01-01T12:31:14.717697+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/R25fIF5dDb5rtCs1sZ3ufe42UHd0mNs5TL1wVhxoD-Q/https/api-cdn.wemod.com/steam_community/1466060/client_icon/96.webp"
@@ -3638,7 +3640,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2027-01-01T11:15:59.413981+00:00",
-        "time": "45 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3852,7 +3854,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2027-01-01T01:16:01.902003+00:00",
-        "time": "10 godz. temu",
+        "time": "11 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -4171,7 +4173,7 @@
     "name": "Damurashi",
     "handle": "@damurashi",
     "avatar": "https://cdn.discordapp.com/avatars/595151649987756032/8ed285595e3313f5f1bf3dc877058108.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║🥴║Gracz",
     "role_color": "#1f8b4c",
     "all_roles": [
@@ -4190,7 +4192,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Ben 10: Power Trip",
     "faction": "Sea of Thieves",
     "game_counts": {
       "Sea of Thieves": 55,
@@ -4199,7 +4201,7 @@
       "Going Medieval": 4,
       "Warframe": 14,
       "Minecraft": 10,
-      "Ben 10: Power Trip": 5
+      "Ben 10: Power Trip": 6
     },
     "game_icons": {
       "Sea of Thieves": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680",
@@ -4213,8 +4215,8 @@
     "activity_log": [
       {
         "game": "Ben 10: Power Trip",
-        "timestamp": "2026-12-31T18:31:25.423595+00:00",
-        "time": "17 godz. temu",
+        "timestamp": "2027-01-01T12:31:14.717697+00:00",
+        "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063040/capsule_231x87.jpg?t=1670856335"
       },
@@ -4235,7 +4237,7 @@
       {
         "game": "Warframe",
         "timestamp": "2026-12-30T12:01:39.707676+00:00",
-        "time": "1 d. temu",
+        "time": "2 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/422772752647323649/422773248191627264.png"
       },
@@ -4528,7 +4530,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2027-01-01T02:15:59.233747+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
       },
@@ -4800,7 +4802,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2027-01-01T02:15:59.233747+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -4814,7 +4816,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2026-12-31T22:16:03.423419+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
