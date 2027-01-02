@@ -2482,7 +2482,7 @@
     "name": "♿Matrixuuu♿",
     "handle": "@matrixuuu",
     "avatar": "https://cdn.discordapp.com/avatars/280663015957856256/4f1fca43169c99c226b292e9659c82b2.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "🚬Pełnoletni",
     "role_color": "#d4a017",
     "all_roles": [
@@ -2509,7 +2509,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -3620,7 +3620,7 @@
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 83,
+      "Teamfight Tactics": 84,
       "Valor Mortis": 11,
       "League of Legends": 8,
       "Slime Rancher": 2,
@@ -3657,7 +3657,7 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2027-01-02T08:31:17.499851+00:00",
+        "timestamp": "2027-01-02T08:45:58.647997+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
