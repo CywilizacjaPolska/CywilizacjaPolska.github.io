@@ -211,7 +211,7 @@
       {
         "game": "CurseForge",
         "timestamp": "2027-01-02T00:45:59.067819+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/tcBJDdXr-Qmi-KIZhIRBZC5-srgDEgbnp_ZhVVJ3QBM/https/curseforge.overwolf.com/app/games/minecraft/assets/logo.webp"
       },
@@ -810,7 +810,7 @@
     "name": "Paracetamol?? aka GoŁy",
     "handle": "@goly2711",
     "avatar": "https://cdn.discordapp.com/embed/avatars/5.png",
-    "status": "online",
+    "status": "offline",
     "role": "║🐺║EKIPA",
     "role_color": "#e67e22",
     "all_roles": [
@@ -841,7 +841,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Hell Let Loose",
     "game_counts": {
       "Hell Let Loose": 16
@@ -1870,7 +1870,7 @@
     "main_game": "NARAKA: BLADEPOINT",
     "faction": "Warframe",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 70,
+      "NARAKA: BLADEPOINT": 71,
       "Enshrouded": 57,
       "Warframe": 220,
       "Wand": 1,
@@ -1892,7 +1892,7 @@
     "activity_log": [
       {
         "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2027-01-02T01:31:20.715380+00:00",
+        "timestamp": "2027-01-02T01:45:55.919101+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
@@ -2433,7 +2433,7 @@
     "game_counts": {
       "Fortnite": 1,
       "Battlefield 6": 39,
-      "Call of Duty®: MWIII": 11
+      "Call of Duty®: MWIII": 12
     },
     "game_icons": {
       "Fortnite": null,
@@ -2443,7 +2443,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: MWIII",
-        "timestamp": "2027-01-02T01:31:20.715380+00:00",
+        "timestamp": "2027-01-02T01:45:55.919101+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1149118246826561609/1149445585217265714.png"
@@ -3158,7 +3158,7 @@
       {
         "game": "Arthion",
         "timestamp": "2027-01-02T00:45:59.067819+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3879,7 +3879,7 @@
       {
         "game": "Gothic 1 Remake with Medal",
         "timestamp": "2027-01-02T01:01:29.309618+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/E1g19JiLORuwsLMp17JIav1_2HiyVHA7sNCiIDALysc/https/cdn.medal.tv/assets/img/steam/apps/1297900/icon-3qj5vF93XxYlzib2yta3oIi7uSA.png"
       },
@@ -4827,7 +4827,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2027-01-02T00:45:59.067819+00:00",
-        "time": "45 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
