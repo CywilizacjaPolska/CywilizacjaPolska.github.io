@@ -42,7 +42,7 @@
     "main_game": "Tom Clancy's The Division 2",
     "faction": "Tom Clancy's The Division 2",
     "game_counts": {
-      "Tom Clancy's The Division 2": 219,
+      "Tom Clancy's The Division 2": 220,
       "Tom Clancy's The Division": 6,
       "Dying Light 2: Stay Human - Reloaded Edition": 61
     },
@@ -54,7 +54,7 @@
     "activity_log": [
       {
         "game": "Tom Clancy's The Division 2",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
@@ -213,7 +213,7 @@
       {
         "game": "Minecraft",
         "timestamp": "2027-01-02T07:31:11.972521+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
       },
@@ -310,7 +310,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Słucha Spotify: JEDEN TANIEC JEDNA NOC - MiłyPan; Defis; Topky",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -427,7 +427,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2027-01-02T19:31:14.822381+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -642,7 +642,7 @@
       "World of Warcraft: Forever": 123,
       "CurseForge": 6,
       "Path of Exile 2": 31,
-      "Valheim": 86,
+      "Valheim": 87,
       "HELLDIVERS 2": 2
     },
     "game_icons": {
@@ -655,7 +655,7 @@
     "activity_log": [
       {
         "game": "Valheim",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
@@ -691,7 +691,7 @@
     ],
     "custom_status": "",
     "joined": "22.02.2025",
-    "joined_days": 678,
+    "joined_days": 679,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -1097,7 +1097,7 @@
       "Call of Duty®: Modern Warfare 4": 138,
       "Grand Theft Auto VI": 6,
       "Call of Duty": 1,
-      "Path of Exile 2": 31,
+      "Path of Exile 2": 32,
       "The Witcher 3: Wild Hunt": 4,
       "Call of Duty®": 1,
       "Call of Duty: Modern Warfare 4": 1,
@@ -1116,7 +1116,7 @@
     "activity_log": [
       {
         "game": "Path of Exile 2",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
@@ -1481,7 +1481,7 @@
       "Detroit: Become Human": 2,
       "Warhammer 40,000: Rogue Trader": 4,
       "Going Medieval": 186,
-      "A Total War Saga: Troy": 1
+      "A Total War Saga: Troy": 2
     },
     "game_icons": {
       "Warhammer 40,000: Darktide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/1b1802b9a9674ff383afb95b37ebacb96a93d05b/capsule_231x87_alt_assets_21.jpg?t=1796091782",
@@ -1494,7 +1494,7 @@
     "activity_log": [
       {
         "game": "A Total War Saga: Troy",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1099410/capsule_231x87.jpg?t=1763642600"
@@ -1641,7 +1641,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "VRChat",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Crusader Kings III",
     "game_counts": {
       "VRChat": 21,
@@ -1667,14 +1667,14 @@
       {
         "game": "VRChat",
         "timestamp": "2027-01-02T21:16:15.095307+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/capsule_231x87.jpg?t=1796663735"
       },
       {
         "game": "RimWorld",
         "timestamp": "2027-01-02T20:45:58.193883+00:00",
-        "time": "30 min. temu",
+        "time": "45 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a805ac5e3ceb54a2d7d3e1c1049907f1ef8bbb89/capsule_231x87.jpg?t=1782756789"
       },
@@ -2263,7 +2263,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2027-01-01T21:31:12.232558+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -3151,7 +3151,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 780,
+      "Arthion": 781,
       "Counter-Strike 2": 13,
       "Fortnite": 22
     },
@@ -3163,7 +3163,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3178,7 +3178,7 @@
       {
         "game": "Arthion",
         "timestamp": "2027-01-01T21:31:12.232558+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3624,7 +3624,7 @@
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 100,
+      "Teamfight Tactics": 101,
       "Valor Mortis": 11,
       "League of Legends": 8,
       "Slime Rancher": 2,
@@ -3663,7 +3663,7 @@
     "activity_log": [
       {
         "game": "Teamfight Tactics",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3692,7 +3692,7 @@
       {
         "game": "Star Wars Zero Company",
         "timestamp": "2027-01-02T16:16:21.160808+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075800/56484e8832119b4b37b3fa3a6a5ec23209cd835c/capsule_231x87.jpg?t=1790340688"
       }
@@ -3912,7 +3912,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Gothic 1 Remake with Medal",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Mount & Blade II with Medal",
     "game_counts": {
       "Mount & Blade II with Medal": 115,
@@ -3944,7 +3944,7 @@
       {
         "game": "Gothic 1 Remake with Medal",
         "timestamp": "2027-01-02T21:16:15.095307+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/E1g19JiLORuwsLMp17JIav1_2HiyVHA7sNCiIDALysc/https/cdn.medal.tv/assets/img/steam/apps/1297900/icon-3qj5vF93XxYlzib2yta3oIi7uSA.png"
       },
@@ -4139,7 +4139,7 @@
       "Diablo III": 4,
       "TBH Task Bar Hero": 5,
       "Sword & Banner Demo": 7,
-      "Conan Exiles": 215,
+      "Conan Exiles": 216,
       "Heroes III ∙ Horn of the Abyss": 1
     },
     "game_icons": {
@@ -4171,7 +4171,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2027-01-02T21:16:15.095307+00:00",
+        "timestamp": "2027-01-02T21:31:17.303438+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/374a2283e9154beb85ba88850578e1cbf1d1c169/capsule_231x87.jpg?t=1797531075"
@@ -4620,7 +4620,7 @@
       {
         "game": "Conan Exiles",
         "timestamp": "2027-01-02T16:16:21.160808+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
       },
