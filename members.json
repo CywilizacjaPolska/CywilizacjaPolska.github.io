@@ -200,7 +200,7 @@
       "The Witcher 3: Wild Hunt": 35,
       "Need for Speed: Heat": 1,
       "CurseForge": 15,
-      "Minecraft": 2
+      "Minecraft": 3
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -212,7 +212,7 @@
     "activity_log": [
       {
         "game": "Minecraft",
-        "timestamp": "2027-01-02T05:31:18.632493+00:00",
+        "timestamp": "2027-01-02T05:45:59.027119+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
@@ -220,7 +220,7 @@
       {
         "game": "CurseForge",
         "timestamp": "2027-01-02T05:01:46.543554+00:00",
-        "time": "29 min. temu",
+        "time": "44 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/tcBJDdXr-Qmi-KIZhIRBZC5-srgDEgbnp_ZhVVJ3QBM/https/curseforge.overwolf.com/app/games/minecraft/assets/logo.webp"
       },
@@ -1879,7 +1879,7 @@
       "Date Everything!": 20,
       "CLIP STUDIO": 124,
       "Star Wars: The Old Republic": 99,
-      "Black Desert": 7
+      "Black Desert": 8
     },
     "game_icons": {
       "NARAKA: BLADEPOINT": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728",
@@ -1894,7 +1894,7 @@
     "activity_log": [
       {
         "game": "Black Desert",
-        "timestamp": "2027-01-02T05:31:18.632493+00:00",
+        "timestamp": "2027-01-02T05:45:59.027119+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
