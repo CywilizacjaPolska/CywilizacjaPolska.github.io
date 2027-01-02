@@ -218,7 +218,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -425,7 +425,7 @@
       {
         "game": "Far Cry 4",
         "timestamp": "2027-01-01T20:15:58.285129+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/69d90231217655f7ec20b9592fa761b66fe1df65/capsule_231x87.jpg?t=1793367666"
       },
@@ -853,7 +853,7 @@
       {
         "game": "Hell Let Loose",
         "timestamp": "2027-01-01T23:15:58.511229+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/69692fc982df6854de6ce4b162073e9d682cbee7/capsule_231x87_alt_assets_6.jpg?t=1790181050"
       }
@@ -1113,14 +1113,14 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2027-01-01T19:15:57.571883+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797031047"
       },
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1870,7 +1870,7 @@
     "main_game": "NARAKA: BLADEPOINT",
     "faction": "Warframe",
     "game_counts": {
-      "NARAKA: BLADEPOINT": 75,
+      "NARAKA: BLADEPOINT": 76,
       "Enshrouded": 57,
       "Warframe": 220,
       "Wand": 1,
@@ -1892,7 +1892,7 @@
     "activity_log": [
       {
         "game": "NARAKA: BLADEPOINT",
-        "timestamp": "2027-01-02T03:01:57.557254+00:00",
+        "timestamp": "2027-01-02T03:15:59.356240+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
@@ -1900,7 +1900,7 @@
       {
         "game": "Star Wars: The Old Republic",
         "timestamp": "2027-01-01T20:15:58.285129+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_231x87.jpg?t=1797379265"
       },
@@ -2264,7 +2264,7 @@
       {
         "game": "Counter-Strike 2",
         "timestamp": "2027-01-01T18:15:59.068123+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556"
       },
@@ -3663,7 +3663,7 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2027-01-01T20:15:58.285129+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
