@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2027-01-01T22:46:00.110367+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -1101,7 +1101,7 @@
       "The Witcher 3: Wild Hunt": 4,
       "Call of Duty®": 1,
       "Call of Duty: Modern Warfare 4": 1,
-      "ICARUS": 4
+      "ICARUS": 5
     },
     "game_icons": {
       "Call of Duty®: Modern Warfare 4": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974",
@@ -1116,7 +1116,7 @@
     "activity_log": [
       {
         "game": "ICARUS",
-        "timestamp": "2027-01-02T11:45:57.187356+00:00",
+        "timestamp": "2027-01-02T12:01:28.313348+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/a28c2bdd92b1f282815ad66a7beb41b175ae244c/capsule_231x87.jpg?t=1796853765"
@@ -1124,7 +1124,7 @@
       {
         "game": "Call of Duty®: Modern Warfare 4",
         "timestamp": "2027-01-02T10:46:07.185019+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974"
       },
@@ -1493,7 +1493,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2027-01-02T11:31:31.782107+00:00",
-        "time": "Przed chwilą",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1897,14 +1897,14 @@
       {
         "game": "Black Desert",
         "timestamp": "2027-01-02T05:45:59.027119+00:00",
-        "time": "5 godz. temu",
+        "time": "6 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2027-01-02T04:01:28.100625+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2437,7 +2437,7 @@
     "game_counts": {
       "Fortnite": 1,
       "Battlefield 6": 39,
-      "Call of Duty®: MWIII": 18
+      "Call of Duty®: MWIII": 19
     },
     "game_icons": {
       "Fortnite": null,
@@ -2447,7 +2447,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: MWIII",
-        "timestamp": "2027-01-02T11:45:57.187356+00:00",
+        "timestamp": "2027-01-02T12:01:28.313348+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1149118246826561609/1149445585217265714.png"
@@ -3149,7 +3149,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 750,
+      "Arthion": 751,
       "Counter-Strike 2": 13,
       "Fortnite": 22
     },
@@ -3161,7 +3161,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2027-01-02T11:45:57.187356+00:00",
+        "timestamp": "2027-01-02T12:01:28.313348+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3169,7 +3169,7 @@
       {
         "game": "Fortnite",
         "timestamp": "2027-01-01T22:46:00.110367+00:00",
-        "time": "12 godz. temu",
+        "time": "13 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -3636,7 +3636,7 @@
       "Wand": 14,
       "Star Wars Zero Company": 17,
       "Baldur's Gate 3": 6,
-      "Queen's Domain": 11,
+      "Queen's Domain": 12,
       "Hearthstone": 3
     },
     "game_icons": {
@@ -3661,7 +3661,7 @@
     "activity_log": [
       {
         "game": "Queen's Domain",
-        "timestamp": "2027-01-02T11:45:57.187356+00:00",
+        "timestamp": "2027-01-02T12:01:28.313348+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/a6f01f7863ee0be19fa710061f41799b84c1f371/capsule_231x87.jpg?t=1797529311"
@@ -3683,14 +3683,14 @@
       {
         "game": "Teamfight Tactics",
         "timestamp": "2027-01-02T08:45:58.647997+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Queen's Domain",
         "timestamp": "2027-01-01T21:46:16.498990+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/a6f01f7863ee0be19fa710061f41799b84c1f371/capsule_231x87.jpg?t=1797529311"
       }
@@ -4004,7 +4004,7 @@
     "name": "Psycho1425",
     "handle": "@psycho1425",
     "avatar": "https://cdn.discordapp.com/avatars/634884694248259584/079d24a4eab24c194096a9ff66753901.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║💼║Moderator",
     "role_color": "#a84300",
     "all_roles": [
@@ -4055,7 +4055,7 @@
     "tokens": 0,
     "messages": 5,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Conan Exiles",
     "game_counts": {
       "The Ascent": 1,
@@ -4254,7 +4254,7 @@
       {
         "game": "Minecraft",
         "timestamp": "2027-01-01T12:46:10.889481+00:00",
-        "time": "22 godz. temu",
+        "time": "23 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
       },
@@ -4551,7 +4551,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 138
+      "Conan Exiles": 139
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4560,7 +4560,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2027-01-02T11:45:57.187356+00:00",
+        "timestamp": "2027-01-02T12:01:28.313348+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
@@ -4833,7 +4833,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2027-01-02T10:46:07.185019+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
