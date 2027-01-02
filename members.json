@@ -200,7 +200,7 @@
       "The Witcher 3: Wild Hunt": 35,
       "Need for Speed: Heat": 1,
       "CurseForge": 15,
-      "Minecraft": 4
+      "Minecraft": 5
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -212,7 +212,7 @@
     "activity_log": [
       {
         "game": "Minecraft",
-        "timestamp": "2027-01-02T06:01:27.307060+00:00",
+        "timestamp": "2027-01-02T06:15:56.535639+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
@@ -220,7 +220,7 @@
       {
         "game": "CurseForge",
         "timestamp": "2027-01-02T05:01:46.543554+00:00",
-        "time": "59 min. temu",
+        "time": "1 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/tcBJDdXr-Qmi-KIZhIRBZC5-srgDEgbnp_ZhVVJ3QBM/https/curseforge.overwolf.com/app/games/minecraft/assets/logo.webp"
       },
@@ -1663,7 +1663,7 @@
       {
         "game": "Medieval Dynasty",
         "timestamp": "2027-01-01T13:01:30.246415+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1129580/68d72c9933d96010176cec800b4b2ae4697f6b2d/capsule_231x87.jpg?t=1797891084"
       },
@@ -1895,14 +1895,14 @@
       {
         "game": "Black Desert",
         "timestamp": "2027-01-02T05:45:59.027119+00:00",
-        "time": "15 min. temu",
+        "time": "29 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
       },
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2027-01-02T04:01:28.100625+00:00",
-        "time": "1 godz. temu",
+        "time": "2 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -1916,7 +1916,7 @@
       {
         "game": "NARAKA: BLADEPOINT",
         "timestamp": "2027-01-01T18:01:30.795740+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/6712a090f5bf3c269d76ef38a7b703f39c7a064a/capsule_231x87.jpg?t=1796268728"
       },
@@ -2045,7 +2045,7 @@
       {
         "game": "Into the Dead: Our Darkest Days",
         "timestamp": "2027-01-01T18:01:30.795740+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239710/4e1fa15136b5706b589bc02b6f0df98211ee08f9/capsule_231x87.jpg?t=1797560599"
       }
@@ -2446,7 +2446,7 @@
       {
         "game": "Call of Duty®: MWIII",
         "timestamp": "2027-01-02T02:01:32.062022+00:00",
-        "time": "3 godz. temu",
+        "time": "4 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1149118246826561609/1149445585217265714.png"
       },
@@ -3672,7 +3672,7 @@
       {
         "game": "Star Wars Zero Company",
         "timestamp": "2027-01-01T18:01:30.795740+00:00",
-        "time": "11 godz. temu",
+        "time": "12 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075800/56484e8832119b4b37b3fa3a6a5ec23209cd835c/capsule_231x87.jpg?t=1790340688"
       },
@@ -3881,7 +3881,7 @@
       {
         "game": "Gothic 1 Remake with Medal",
         "timestamp": "2027-01-02T01:01:29.309618+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/E1g19JiLORuwsLMp17JIav1_2HiyVHA7sNCiIDALysc/https/cdn.medal.tv/assets/img/steam/apps/1297900/icon-3qj5vF93XxYlzib2yta3oIi7uSA.png"
       },
@@ -4243,7 +4243,7 @@
       {
         "game": "Sea of Thieves",
         "timestamp": "2027-01-01T20:01:53.275877+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/5d210ce2851af775943157ce7e97dc5fc27e1d9d/capsule_231x87.jpg?t=1793617680"
       },
@@ -4736,7 +4736,7 @@
     "activity_log": [],
     "custom_status": "",
     "joined": "26.12.2026",
-    "joined_days": 6,
+    "joined_days": 7,
     "veteran_title": "Świeżak",
     "equipment": {
       "weapon": "Brak",
