@@ -6,17 +6,12 @@
   },
   "conan": {
     "online": true,
-    "players": "2/10",
+    "players": "1/10",
     "playerList": [
       {
         "name": "remigiusz899#83025",
         "hasName": true,
-        "time": 4912
-      },
-      {
-        "name": "123#84251",
-        "hasName": true,
-        "time": 3445
+        "time": 5838
       }
     ]
   },
