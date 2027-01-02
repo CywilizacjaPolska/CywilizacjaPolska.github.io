@@ -213,7 +213,7 @@
       {
         "game": "Minecraft",
         "timestamp": "2027-01-02T07:31:11.972521+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
       },
@@ -263,7 +263,7 @@
     "name": "Maniutek mały fiutek",
     "handle": "@maniutek9418",
     "avatar": "https://cdn.discordapp.com/avatars/668020497891590164/d086d40ae0e0ba39a745c926ca88a20a.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -310,7 +310,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Aktywny na Discordzie",
+    "main_game": "Brak",
     "faction": "Farming Simulator 25",
     "game_counts": {
       "Cyberpunk 2077": 14,
@@ -656,7 +656,7 @@
       {
         "game": "Valheim",
         "timestamp": "2027-01-01T22:31:15.159920+00:00",
-        "time": "13 godz. temu",
+        "time": "14 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
       },
@@ -742,7 +742,7 @@
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "",
+    "custom_status": "DETERMINACJA",
     "joined": "17.09.2024",
     "joined_days": 836,
     "veteran_title": "Legenda Osady",
@@ -1101,7 +1101,7 @@
       "The Witcher 3: Wild Hunt": 4,
       "Call of Duty®": 1,
       "Call of Duty: Modern Warfare 4": 1,
-      "ICARUS": 6
+      "ICARUS": 7
     },
     "game_icons": {
       "Call of Duty®: Modern Warfare 4": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/50d218e79ead2650bc6b7360995cc8dd3fbe2c29/capsule_231x87.jpg?t=1794873974",
@@ -1116,7 +1116,7 @@
     "activity_log": [
       {
         "game": "ICARUS",
-        "timestamp": "2027-01-02T12:16:00.544068+00:00",
+        "timestamp": "2027-01-02T12:31:24.697604+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/a28c2bdd92b1f282815ad66a7beb41b175ae244c/capsule_231x87.jpg?t=1796853765"
@@ -1493,7 +1493,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2027-01-02T11:31:31.782107+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1932,7 +1932,7 @@
     ],
     "custom_status": "A ja tu poczekam, może ponarzekam… Może ktoś naprawi, a nuż przyniesie z daleka lekarstwo… A ja będę żyła, jakby nie było jutra.",
     "joined": "20.06.2025",
-    "joined_days": 560,
+    "joined_days": 561,
     "veteran_title": "Legenda Osady",
     "equipment": {
       "weapon": "Brak",
@@ -2261,7 +2261,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2027-01-01T21:31:12.232558+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -2437,7 +2437,7 @@
     "game_counts": {
       "Fortnite": 1,
       "Battlefield 6": 39,
-      "Call of Duty®: MWIII": 20
+      "Call of Duty®: MWIII": 21
     },
     "game_icons": {
       "Fortnite": null,
@@ -2447,7 +2447,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: MWIII",
-        "timestamp": "2027-01-02T12:16:00.544068+00:00",
+        "timestamp": "2027-01-02T12:31:24.697604+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1149118246826561609/1149445585217265714.png"
@@ -3149,7 +3149,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 752,
+      "Arthion": 753,
       "Counter-Strike 2": 13,
       "Fortnite": 22
     },
@@ -3161,7 +3161,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2027-01-02T12:16:00.544068+00:00",
+        "timestamp": "2027-01-02T12:31:24.697604+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3176,7 +3176,7 @@
       {
         "game": "Arthion",
         "timestamp": "2027-01-01T21:31:12.232558+00:00",
-        "time": "14 godz. temu",
+        "time": "15 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3636,7 +3636,7 @@
       "Wand": 14,
       "Star Wars Zero Company": 17,
       "Baldur's Gate 3": 6,
-      "Queen's Domain": 13,
+      "Queen's Domain": 14,
       "Hearthstone": 3
     },
     "game_icons": {
@@ -3661,7 +3661,7 @@
     "activity_log": [
       {
         "game": "Queen's Domain",
-        "timestamp": "2027-01-02T12:16:00.544068+00:00",
+        "timestamp": "2027-01-02T12:31:24.697604+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/a6f01f7863ee0be19fa710061f41799b84c1f371/capsule_231x87.jpg?t=1797529311"
@@ -3676,7 +3676,7 @@
       {
         "game": "Hearthstone",
         "timestamp": "2027-01-02T09:31:17.069927+00:00",
-        "time": "2 godz. temu",
+        "time": "3 godz. temu",
         "tag": "Nowy gracz",
         "icon": null
       },
@@ -3892,7 +3892,7 @@
       {
         "game": "Conan Exiles with Medal",
         "timestamp": "2027-01-01T17:16:15.126712+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/h-Gg_AtDm1-dd9nb4hS9JTw9DTOppmFijpzYNx23P54/https/cdn.medal.tv/assets/img/steam/apps/440900/icon-Gdm6xZgxldIdSvNY_wamHh5hZws%3D.jpg"
       },
@@ -4261,7 +4261,7 @@
       {
         "game": "Ben 10: Power Trip",
         "timestamp": "2027-01-01T12:31:14.717697+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063040/capsule_231x87.jpg?t=1670856335"
       },
@@ -4551,7 +4551,7 @@
     "faction": "Conan Exiles",
     "game_counts": {
       "Dune: Awakening": 15,
-      "Conan Exiles": 140
+      "Conan Exiles": 141
     },
     "game_icons": {
       "Conan Exiles": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825",
@@ -4560,7 +4560,7 @@
     "activity_log": [
       {
         "game": "Conan Exiles",
-        "timestamp": "2027-01-02T12:16:00.544068+00:00",
+        "timestamp": "2027-01-02T12:31:24.697604+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/c99dc6953376feafb9d5805e69755ab5f39354a9/capsule_231x87_alt_assets_10_polish.jpg?t=1794495825"
