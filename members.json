@@ -199,7 +199,7 @@
       "HELLDIVERS 2": 28,
       "The Witcher 3: Wild Hunt": 35,
       "Need for Speed: Heat": 1,
-      "CurseForge": 13
+      "CurseForge": 14
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -210,7 +210,7 @@
     "activity_log": [
       {
         "game": "CurseForge",
-        "timestamp": "2027-01-02T00:31:15.623363+00:00",
+        "timestamp": "2027-01-02T00:45:59.067819+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/tcBJDdXr-Qmi-KIZhIRBZC5-srgDEgbnp_ZhVVJ3QBM/https/curseforge.overwolf.com/app/games/minecraft/assets/logo.webp"
@@ -740,7 +740,7 @@
     "game_counts": {},
     "game_icons": {},
     "activity_log": [],
-    "custom_status": "",
+    "custom_status": "DETERMINACJA",
     "joined": "17.09.2024",
     "joined_days": 836,
     "veteran_title": "Legenda Osady",
@@ -1148,7 +1148,7 @@
     ],
     "custom_status": "",
     "joined": "19.10.2026",
-    "joined_days": 74,
+    "joined_days": 75,
     "veteran_title": "Obywatel w Sieci",
     "equipment": {
       "weapon": "Brak",
@@ -1316,7 +1316,7 @@
     "name": "Michael Cod",
     "handle": "@michal1028",
     "avatar": "https://cdn.discordapp.com/avatars/699674976118374470/f0fdb97baf7c9c46efde9f95328c37c4.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1351,7 +1351,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -1668,7 +1668,7 @@
       {
         "game": "HELLDIVERS 2",
         "timestamp": "2027-01-01T00:31:21.934583+00:00",
-        "time": "23 godz. temu",
+        "time": "1 d. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888"
       },
@@ -2433,7 +2433,7 @@
     "game_counts": {
       "Fortnite": 1,
       "Battlefield 6": 39,
-      "Call of Duty®: MWIII": 7
+      "Call of Duty®: MWIII": 8
     },
     "game_icons": {
       "Fortnite": null,
@@ -2443,7 +2443,7 @@
     "activity_log": [
       {
         "game": "Call of Duty®: MWIII",
-        "timestamp": "2027-01-02T00:31:15.623363+00:00",
+        "timestamp": "2027-01-02T00:45:59.067819+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://cdn.discordapp.com/app-assets/1149118246826561609/1149445585217265714.png"
@@ -3145,7 +3145,7 @@
     "main_game": "Arthion",
     "faction": "Arthion",
     "game_counts": {
-      "Arthion": 743,
+      "Arthion": 744,
       "Counter-Strike 2": 13,
       "Fortnite": 22
     },
@@ -3157,7 +3157,7 @@
     "activity_log": [
       {
         "game": "Arthion",
-        "timestamp": "2027-01-02T00:31:15.623363+00:00",
+        "timestamp": "2027-01-02T00:45:59.067819+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
@@ -3677,7 +3677,7 @@
       {
         "game": "Wand",
         "timestamp": "2027-01-01T15:31:17.128364+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/R25fIF5dDb5rtCs1sZ3ufe42UHd0mNs5TL1wVhxoD-Q/https/api-cdn.wemod.com/steam_community/1466060/client_icon/96.webp"
       },
@@ -4813,7 +4813,7 @@
     "faction": "ROBLOX",
     "game_counts": {
       "Conan Exiles": 1,
-      "ROBLOX": 69,
+      "ROBLOX": 70,
       "Fortnite": 1,
       "Counter-Strike 2": 4
     },
@@ -4826,7 +4826,7 @@
     "activity_log": [
       {
         "game": "ROBLOX",
-        "timestamp": "2027-01-02T00:31:15.623363+00:00",
+        "timestamp": "2027-01-02T00:45:59.067819+00:00",
         "time": "Teraz",
         "tag": "Ostatnio grane",
         "icon": null
