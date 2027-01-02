@@ -55,7 +55,7 @@
       {
         "game": "Tom Clancy's The Division 2",
         "timestamp": "2027-01-01T22:46:00.110367+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/8ab82706b3f45e858c4cdf86d8e41bb26991df49/capsule_231x87_alt_assets_14.jpg?t=1796292334"
       },
@@ -200,7 +200,7 @@
       "The Witcher 3: Wild Hunt": 35,
       "Need for Speed: Heat": 1,
       "CurseForge": 15,
-      "Minecraft": 3
+      "Minecraft": 4
     },
     "game_icons": {
       "HELLDIVERS 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/85bb38d698c37821791f0e8867689e7e6a7daff8/capsule_231x87_polish.jpg?t=1796723888",
@@ -212,7 +212,7 @@
     "activity_log": [
       {
         "game": "Minecraft",
-        "timestamp": "2027-01-02T05:45:59.027119+00:00",
+        "timestamp": "2027-01-02T06:01:27.307060+00:00",
         "time": "Teraz",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
@@ -220,7 +220,7 @@
       {
         "game": "CurseForge",
         "timestamp": "2027-01-02T05:01:46.543554+00:00",
-        "time": "44 min. temu",
+        "time": "59 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://media.discordapp.net/external/tcBJDdXr-Qmi-KIZhIRBZC5-srgDEgbnp_ZhVVJ3QBM/https/curseforge.overwolf.com/app/games/minecraft/assets/logo.webp"
       },
@@ -1491,7 +1491,7 @@
       {
         "game": "Going Medieval",
         "timestamp": "2027-01-01T21:46:16.498990+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029780/cadd703b5a8b22f3e0f1c452d33db93bedb05d4b/capsule_231x87.jpg?t=1796643849"
       },
@@ -1869,7 +1869,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Black Desert",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Warframe",
     "game_counts": {
       "NARAKA: BLADEPOINT": 79,
@@ -1895,7 +1895,7 @@
       {
         "game": "Black Desert",
         "timestamp": "2027-01-02T05:45:59.027119+00:00",
-        "time": "Teraz",
+        "time": "15 min. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/9c7d41b88a3babd2cfa8a669424573022bef7574/capsule_231x87.jpg?t=1798584012"
       },
@@ -3160,14 +3160,14 @@
       {
         "game": "Arthion",
         "timestamp": "2027-01-02T00:45:59.067819+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
       {
         "game": "Fortnite",
         "timestamp": "2027-01-01T22:46:00.110367+00:00",
-        "time": "6 godz. temu",
+        "time": "7 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://cdn.discordapp.com/app-assets/432980957394370572/1169923443119116288.png"
       },
@@ -3658,7 +3658,7 @@
       {
         "game": "Queen's Domain",
         "timestamp": "2027-01-01T21:46:16.498990+00:00",
-        "time": "7 godz. temu",
+        "time": "8 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/a6f01f7863ee0be19fa710061f41799b84c1f371/capsule_231x87.jpg?t=1797529311"
       },
@@ -4250,7 +4250,7 @@
       {
         "game": "Minecraft",
         "timestamp": "2027-01-01T12:46:10.889481+00:00",
-        "time": "16 godz. temu",
+        "time": "17 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
       },
@@ -4829,7 +4829,7 @@
       {
         "game": "ROBLOX",
         "timestamp": "2027-01-02T00:45:59.067819+00:00",
-        "time": "4 godz. temu",
+        "time": "5 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
