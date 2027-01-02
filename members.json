@@ -154,7 +154,7 @@
     "name": "Killer_ghost1900",
     "handle": "@killer_ghost1900.",
     "avatar": "https://cdn.discordapp.com/avatars/1489385320159121572/88aef4a535253de2fa27ea5aff90a529.png?size=1024",
-    "status": "online",
+    "status": "offline",
     "role": "║🕶️║𝗠𝗼𝗱𝗲𝗿𝗮𝗰𝗷𝗮",
     "role_color": "#e74c3c",
     "all_roles": [
@@ -193,7 +193,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Minecraft",
+    "main_game": "Brak",
     "faction": "The Witcher 3: Wild Hunt",
     "game_counts": {
       "HELLDIVERS 2": 28,
@@ -213,7 +213,7 @@
       {
         "game": "Minecraft",
         "timestamp": "2027-01-02T07:31:11.972521+00:00",
-        "time": "Teraz",
+        "time": "Przed chwilą",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/a189cb1a47d619baeb962ede3362330f81f24e5f/capsule_231x87.jpg?t=1796114035"
       },
@@ -656,7 +656,7 @@
       {
         "game": "Valheim",
         "timestamp": "2027-01-01T22:31:15.159920+00:00",
-        "time": "8 godz. temu",
+        "time": "9 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/cc4520a33c5a7c4d9d8df5f48598c0817d781514/capsule_231x87.jpg?t=1791544831"
       },
@@ -1541,7 +1541,7 @@
     "name": "Vastotherix",
     "handle": "@vastotherix",
     "avatar": "https://cdn.discordapp.com/avatars/741322143932874793/ba05088677505c1bb18d9b67005ddeaf.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "Widz🎬",
     "role_color": "#1abc9c",
     "all_roles": [
@@ -1572,7 +1572,7 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Aktywny na Discordzie",
     "faction": "Wędrowiec",
     "game_counts": {},
     "game_icons": {},
@@ -2259,7 +2259,7 @@
       {
         "game": "Path of Exile 2",
         "timestamp": "2027-01-01T21:31:12.232558+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923"
       },
@@ -3174,7 +3174,7 @@
       {
         "game": "Arthion",
         "timestamp": "2027-01-01T21:31:12.232558+00:00",
-        "time": "9 godz. temu",
+        "time": "10 godz. temu",
         "tag": "Ostatnio grane",
         "icon": null
       },
@@ -3589,7 +3589,7 @@
     "name": "Yacetari",
     "handle": "@findubinian",
     "avatar": "https://cdn.discordapp.com/avatars/317993281868791809/2ee44460017f38f8aab5e5cf7047935a.png?size=1024",
-    "status": "offline",
+    "status": "online",
     "role": "║👨‍🦰║𝗣𝗮𝗻/𝗗𝘇̇𝗲𝗻𝘁𝗲𝗹𝗺𝗲𝗻",
     "role_color": "#3498db",
     "all_roles": [
@@ -3616,11 +3616,11 @@
     "tokens": 0,
     "messages": 0,
     "voice_time": "0h 0m",
-    "main_game": "Brak",
+    "main_game": "Teamfight Tactics",
     "faction": "Tainted Grail: The Fall of Avalon",
     "game_counts": {
       "WARDOGS": 6,
-      "Teamfight Tactics": 80,
+      "Teamfight Tactics": 81,
       "Valor Mortis": 11,
       "League of Legends": 8,
       "Slime Rancher": 2,
@@ -3656,6 +3656,13 @@
     },
     "activity_log": [
       {
+        "game": "Teamfight Tactics",
+        "timestamp": "2027-01-02T07:45:56.246177+00:00",
+        "time": "Teraz",
+        "tag": "Ostatnio grane",
+        "icon": null
+      },
+      {
         "game": "Queen's Domain",
         "timestamp": "2027-01-01T21:46:16.498990+00:00",
         "time": "9 godz. temu",
@@ -3679,16 +3686,9 @@
       {
         "game": "Wand",
         "timestamp": "2027-01-01T15:31:17.128364+00:00",
-        "time": "15 godz. temu",
+        "time": "16 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://media.discordapp.net/external/R25fIF5dDb5rtCs1sZ3ufe42UHd0mNs5TL1wVhxoD-Q/https/api-cdn.wemod.com/steam_community/1466060/client_icon/96.webp"
-      },
-      {
-        "game": "ROBLOX",
-        "timestamp": "2027-01-01T11:15:59.413981+00:00",
-        "time": "20 godz. temu",
-        "tag": "Ostatnio grane",
-        "icon": null
       }
     ],
     "custom_status": "",
@@ -4257,7 +4257,7 @@
       {
         "game": "Ben 10: Power Trip",
         "timestamp": "2027-01-01T12:31:14.717697+00:00",
-        "time": "18 godz. temu",
+        "time": "19 godz. temu",
         "tag": "Nowy gracz",
         "icon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063040/capsule_231x87.jpg?t=1670856335"
       },
