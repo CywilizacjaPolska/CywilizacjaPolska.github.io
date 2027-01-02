@@ -1891,7 +1891,7 @@
           <div id="top3-podium" class="cp-top3-banner"></div>
         </section>
 
-                <div class="cp-main-crew-header">
+                <div id="main-crew-header" class="cp-main-crew-header" style="display: none;">
                   <h2 class="cp-main-crew-title">Główna Administracja</h2>
                 </div>
                 <div id="members-container" class="members-grid"></div>
@@ -3386,9 +3386,16 @@
       });
     }
 
+    function renderMainCrewHeader() {
+      const headerEl = document.getElementById("main-crew-header");
+      if (!headerEl) return;
+      headerEl.style.display = currentFilter === "admin" ? "" : "none";
+    }
+
     function applyFilters() {
       updateFilterCounts();
       renderTop3Podium(allMembers);
+      renderMainCrewHeader();
       renderDiscordStaffSection(allMembers);
 
       let filtered = [...allMembers];
@@ -3425,6 +3432,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      renderMainCrewHeader();
       loadMembers();
 
       setInterval(() => {
